@@ -56,6 +56,57 @@
                 }
             }
         },
+        "typography_presets": {
+            "name": "Typography presets",
+            "presets": {
+                "wordmark": "Wordmark",
+                "descriptor": "Descriptor",
+                "section_title": "Section title",
+                "subtitle": "Subtitle",
+                "body": "Body",
+                "lede": "Lede",
+                "mono": "Mono technical note"
+            },
+            "labels": {
+                "family": "Font family",
+                "size": "Size",
+                "weight": "Weight",
+                "italic": "Italic",
+                "case": "Text case",
+                "letter_spacing": "Letter spacing"
+            },
+            "options": {
+                "family": {
+                    "heading": "Heading",
+                    "body": "Body",
+                    "mono": "Monospace"
+                },
+                "size": {
+                    "title_4xl": "Display 4XL (step 8)",
+                    "title_3xl": "Display 3XL (step 7)",
+                    "title_2xl": "Display 2XL (step 6)",
+                    "title_xl": "Display XL (step 5)",
+                    "title_l": "Title L (step 4)",
+                    "title_m": "Title M (step 2)",
+                    "title_s": "Title S (step 1)",
+                    "title_xs": "Title XS (step 0)",
+                    "copy_xl": "Copy XL (step 2)",
+                    "copy_l": "Copy L (step 1)",
+                    "copy_m": "Copy M (step 0)",
+                    "copy_s": "Copy S (step -1)",
+                    "step_n2": "Micro (step -2)"
+                },
+                "weight": {
+                    "light": "Light",
+                    "regular": "Regular",
+                    "bold": "Bold"
+                },
+                "case": {
+                    "none": "None",
+                    "uppercase": "Uppercase"
+                }
+            }
+        },
         "layout": {
             "page_settings": "Page settings"
         },
@@ -191,7 +242,8 @@
             "name": "Heading",
             "settings": {
                 "heading": "Heading",
-                "semantic_level": "Heading level"
+                "semantic_level": "Heading level",
+                "preset": "Type preset"
             },
             "options": {
                 "h1": "H1",
@@ -199,7 +251,10 @@
                 "h3": "H3",
                 "h4": "H4",
                 "h5": "H5",
-                "h6": "H6"
+                "h6": "H6",
+                "preset": {
+                    "default": "Default (Title M)"
+                }
             },
             "defaults": {
                 "heading": "Add a heading"
@@ -211,7 +266,13 @@
         "text": {
             "name": "Text",
             "settings": {
-                "text": "Text"
+                "text": "Text",
+                "preset": "Type preset"
+            },
+            "options": {
+                "preset": {
+                    "default": "Default (Copy M)"
+                }
             },
             "defaults": {
                 "text": "<p>Add supporting text for this section.</p>"
@@ -224,7 +285,15 @@
             "name": "Button",
             "settings": {
                 "label": "Button label",
-                "link": "Button link"
+                "link": "Button link",
+                "style": "Style"
+            },
+            "options": {
+                "style": {
+                    "primary": "Primary",
+                    "outline": "Outline",
+                    "link": "Link"
+                }
             },
             "defaults": {
                 "label": "Shop now"

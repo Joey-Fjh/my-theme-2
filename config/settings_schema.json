@@ -274,6 +274,875 @@
         ]
     },
     {
+        "name": "t:config.typography_presets.name",
+        "settings": [
+            {
+                "type": "header",
+                "content": "t:config.typography_presets.presets.wordmark"
+            },
+            {
+                "type": "select",
+                "id": "type_preset_wordmark_family",
+                "label": "t:config.typography_presets.labels.family",
+                "options": [
+                    {
+                        "value": "heading",
+                        "label": "t:config.typography_presets.options.family.heading"
+                    },
+                    { "value": "body", "label": "t:config.typography_presets.options.family.body" },
+                    { "value": "mono", "label": "t:config.typography_presets.options.family.mono" }
+                ],
+                "default": "heading"
+            },
+            {
+                "type": "select",
+                "id": "type_preset_wordmark_size",
+                "label": "t:config.typography_presets.labels.size",
+                "options": [
+                    {
+                        "value": "title_4xl",
+                        "label": "t:config.typography_presets.options.size.title_4xl"
+                    },
+                    {
+                        "value": "title_3xl",
+                        "label": "t:config.typography_presets.options.size.title_3xl"
+                    },
+                    {
+                        "value": "title_2xl",
+                        "label": "t:config.typography_presets.options.size.title_2xl"
+                    },
+                    {
+                        "value": "title_xl",
+                        "label": "t:config.typography_presets.options.size.title_xl"
+                    },
+                    {
+                        "value": "title_l",
+                        "label": "t:config.typography_presets.options.size.title_l"
+                    },
+                    {
+                        "value": "title_m",
+                        "label": "t:config.typography_presets.options.size.title_m"
+                    },
+                    {
+                        "value": "title_s",
+                        "label": "t:config.typography_presets.options.size.title_s"
+                    },
+                    {
+                        "value": "title_xs",
+                        "label": "t:config.typography_presets.options.size.title_xs"
+                    },
+                    {
+                        "value": "copy_xl",
+                        "label": "t:config.typography_presets.options.size.copy_xl"
+                    },
+                    {
+                        "value": "copy_l",
+                        "label": "t:config.typography_presets.options.size.copy_l"
+                    },
+                    {
+                        "value": "copy_m",
+                        "label": "t:config.typography_presets.options.size.copy_m"
+                    },
+                    {
+                        "value": "copy_s",
+                        "label": "t:config.typography_presets.options.size.copy_s"
+                    },
+                    {
+                        "value": "step_n2",
+                        "label": "t:config.typography_presets.options.size.step_n2"
+                    }
+                ],
+                "default": "title_4xl"
+            },
+            {
+                "type": "select",
+                "id": "type_preset_wordmark_weight",
+                "label": "t:config.typography_presets.labels.weight",
+                "options": [
+                    {
+                        "value": "light",
+                        "label": "t:config.typography_presets.options.weight.light"
+                    },
+                    {
+                        "value": "regular",
+                        "label": "t:config.typography_presets.options.weight.regular"
+                    },
+                    { "value": "bold", "label": "t:config.typography_presets.options.weight.bold" }
+                ],
+                "default": "bold"
+            },
+            {
+                "type": "checkbox",
+                "id": "type_preset_wordmark_italic",
+                "label": "t:config.typography_presets.labels.italic",
+                "default": true
+            },
+            {
+                "type": "select",
+                "id": "type_preset_wordmark_case",
+                "label": "t:config.typography_presets.labels.case",
+                "options": [
+                    { "value": "none", "label": "t:config.typography_presets.options.case.none" },
+                    {
+                        "value": "uppercase",
+                        "label": "t:config.typography_presets.options.case.uppercase"
+                    }
+                ],
+                "default": "uppercase"
+            },
+            {
+                "type": "range",
+                "id": "type_preset_wordmark_letter_spacing",
+                "label": "t:config.typography_presets.labels.letter_spacing",
+                "min": -6,
+                "max": 14,
+                "step": 1,
+                "unit": "%",
+                "default": -5
+            },
+            {
+                "type": "header",
+                "content": "t:config.typography_presets.presets.descriptor"
+            },
+            {
+                "type": "select",
+                "id": "type_preset_descriptor_family",
+                "label": "t:config.typography_presets.labels.family",
+                "options": [
+                    {
+                        "value": "heading",
+                        "label": "t:config.typography_presets.options.family.heading"
+                    },
+                    { "value": "body", "label": "t:config.typography_presets.options.family.body" },
+                    { "value": "mono", "label": "t:config.typography_presets.options.family.mono" }
+                ],
+                "default": "heading"
+            },
+            {
+                "type": "select",
+                "id": "type_preset_descriptor_size",
+                "label": "t:config.typography_presets.labels.size",
+                "options": [
+                    {
+                        "value": "title_4xl",
+                        "label": "t:config.typography_presets.options.size.title_4xl"
+                    },
+                    {
+                        "value": "title_3xl",
+                        "label": "t:config.typography_presets.options.size.title_3xl"
+                    },
+                    {
+                        "value": "title_2xl",
+                        "label": "t:config.typography_presets.options.size.title_2xl"
+                    },
+                    {
+                        "value": "title_xl",
+                        "label": "t:config.typography_presets.options.size.title_xl"
+                    },
+                    {
+                        "value": "title_l",
+                        "label": "t:config.typography_presets.options.size.title_l"
+                    },
+                    {
+                        "value": "title_m",
+                        "label": "t:config.typography_presets.options.size.title_m"
+                    },
+                    {
+                        "value": "title_s",
+                        "label": "t:config.typography_presets.options.size.title_s"
+                    },
+                    {
+                        "value": "title_xs",
+                        "label": "t:config.typography_presets.options.size.title_xs"
+                    },
+                    {
+                        "value": "copy_xl",
+                        "label": "t:config.typography_presets.options.size.copy_xl"
+                    },
+                    {
+                        "value": "copy_l",
+                        "label": "t:config.typography_presets.options.size.copy_l"
+                    },
+                    {
+                        "value": "copy_m",
+                        "label": "t:config.typography_presets.options.size.copy_m"
+                    },
+                    {
+                        "value": "copy_s",
+                        "label": "t:config.typography_presets.options.size.copy_s"
+                    },
+                    {
+                        "value": "step_n2",
+                        "label": "t:config.typography_presets.options.size.step_n2"
+                    }
+                ],
+                "default": "title_3xl"
+            },
+            {
+                "type": "select",
+                "id": "type_preset_descriptor_weight",
+                "label": "t:config.typography_presets.labels.weight",
+                "options": [
+                    {
+                        "value": "light",
+                        "label": "t:config.typography_presets.options.weight.light"
+                    },
+                    {
+                        "value": "regular",
+                        "label": "t:config.typography_presets.options.weight.regular"
+                    },
+                    { "value": "bold", "label": "t:config.typography_presets.options.weight.bold" }
+                ],
+                "default": "light"
+            },
+            {
+                "type": "checkbox",
+                "id": "type_preset_descriptor_italic",
+                "label": "t:config.typography_presets.labels.italic",
+                "default": true
+            },
+            {
+                "type": "select",
+                "id": "type_preset_descriptor_case",
+                "label": "t:config.typography_presets.labels.case",
+                "options": [
+                    { "value": "none", "label": "t:config.typography_presets.options.case.none" },
+                    {
+                        "value": "uppercase",
+                        "label": "t:config.typography_presets.options.case.uppercase"
+                    }
+                ],
+                "default": "uppercase"
+            },
+            {
+                "type": "range",
+                "id": "type_preset_descriptor_letter_spacing",
+                "label": "t:config.typography_presets.labels.letter_spacing",
+                "min": -6,
+                "max": 14,
+                "step": 1,
+                "unit": "%",
+                "default": -5
+            },
+            {
+                "type": "header",
+                "content": "t:config.typography_presets.presets.section_title"
+            },
+            {
+                "type": "select",
+                "id": "type_preset_section_title_family",
+                "label": "t:config.typography_presets.labels.family",
+                "options": [
+                    {
+                        "value": "heading",
+                        "label": "t:config.typography_presets.options.family.heading"
+                    },
+                    { "value": "body", "label": "t:config.typography_presets.options.family.body" },
+                    { "value": "mono", "label": "t:config.typography_presets.options.family.mono" }
+                ],
+                "default": "heading"
+            },
+            {
+                "type": "select",
+                "id": "type_preset_section_title_size",
+                "label": "t:config.typography_presets.labels.size",
+                "options": [
+                    {
+                        "value": "title_4xl",
+                        "label": "t:config.typography_presets.options.size.title_4xl"
+                    },
+                    {
+                        "value": "title_3xl",
+                        "label": "t:config.typography_presets.options.size.title_3xl"
+                    },
+                    {
+                        "value": "title_2xl",
+                        "label": "t:config.typography_presets.options.size.title_2xl"
+                    },
+                    {
+                        "value": "title_xl",
+                        "label": "t:config.typography_presets.options.size.title_xl"
+                    },
+                    {
+                        "value": "title_l",
+                        "label": "t:config.typography_presets.options.size.title_l"
+                    },
+                    {
+                        "value": "title_m",
+                        "label": "t:config.typography_presets.options.size.title_m"
+                    },
+                    {
+                        "value": "title_s",
+                        "label": "t:config.typography_presets.options.size.title_s"
+                    },
+                    {
+                        "value": "title_xs",
+                        "label": "t:config.typography_presets.options.size.title_xs"
+                    },
+                    {
+                        "value": "copy_xl",
+                        "label": "t:config.typography_presets.options.size.copy_xl"
+                    },
+                    {
+                        "value": "copy_l",
+                        "label": "t:config.typography_presets.options.size.copy_l"
+                    },
+                    {
+                        "value": "copy_m",
+                        "label": "t:config.typography_presets.options.size.copy_m"
+                    },
+                    {
+                        "value": "copy_s",
+                        "label": "t:config.typography_presets.options.size.copy_s"
+                    },
+                    {
+                        "value": "step_n2",
+                        "label": "t:config.typography_presets.options.size.step_n2"
+                    }
+                ],
+                "default": "title_m"
+            },
+            {
+                "type": "select",
+                "id": "type_preset_section_title_weight",
+                "label": "t:config.typography_presets.labels.weight",
+                "options": [
+                    {
+                        "value": "light",
+                        "label": "t:config.typography_presets.options.weight.light"
+                    },
+                    {
+                        "value": "regular",
+                        "label": "t:config.typography_presets.options.weight.regular"
+                    },
+                    { "value": "bold", "label": "t:config.typography_presets.options.weight.bold" }
+                ],
+                "default": "bold"
+            },
+            {
+                "type": "checkbox",
+                "id": "type_preset_section_title_italic",
+                "label": "t:config.typography_presets.labels.italic",
+                "default": false
+            },
+            {
+                "type": "select",
+                "id": "type_preset_section_title_case",
+                "label": "t:config.typography_presets.labels.case",
+                "options": [
+                    { "value": "none", "label": "t:config.typography_presets.options.case.none" },
+                    {
+                        "value": "uppercase",
+                        "label": "t:config.typography_presets.options.case.uppercase"
+                    }
+                ],
+                "default": "uppercase"
+            },
+            {
+                "type": "range",
+                "id": "type_preset_section_title_letter_spacing",
+                "label": "t:config.typography_presets.labels.letter_spacing",
+                "min": -6,
+                "max": 14,
+                "step": 1,
+                "unit": "%",
+                "default": -2
+            },
+            {
+                "type": "header",
+                "content": "t:config.typography_presets.presets.subtitle"
+            },
+            {
+                "type": "select",
+                "id": "type_preset_subtitle_family",
+                "label": "t:config.typography_presets.labels.family",
+                "options": [
+                    {
+                        "value": "heading",
+                        "label": "t:config.typography_presets.options.family.heading"
+                    },
+                    { "value": "body", "label": "t:config.typography_presets.options.family.body" },
+                    { "value": "mono", "label": "t:config.typography_presets.options.family.mono" }
+                ],
+                "default": "body"
+            },
+            {
+                "type": "select",
+                "id": "type_preset_subtitle_size",
+                "label": "t:config.typography_presets.labels.size",
+                "options": [
+                    {
+                        "value": "title_4xl",
+                        "label": "t:config.typography_presets.options.size.title_4xl"
+                    },
+                    {
+                        "value": "title_3xl",
+                        "label": "t:config.typography_presets.options.size.title_3xl"
+                    },
+                    {
+                        "value": "title_2xl",
+                        "label": "t:config.typography_presets.options.size.title_2xl"
+                    },
+                    {
+                        "value": "title_xl",
+                        "label": "t:config.typography_presets.options.size.title_xl"
+                    },
+                    {
+                        "value": "title_l",
+                        "label": "t:config.typography_presets.options.size.title_l"
+                    },
+                    {
+                        "value": "title_m",
+                        "label": "t:config.typography_presets.options.size.title_m"
+                    },
+                    {
+                        "value": "title_s",
+                        "label": "t:config.typography_presets.options.size.title_s"
+                    },
+                    {
+                        "value": "title_xs",
+                        "label": "t:config.typography_presets.options.size.title_xs"
+                    },
+                    {
+                        "value": "copy_xl",
+                        "label": "t:config.typography_presets.options.size.copy_xl"
+                    },
+                    {
+                        "value": "copy_l",
+                        "label": "t:config.typography_presets.options.size.copy_l"
+                    },
+                    {
+                        "value": "copy_m",
+                        "label": "t:config.typography_presets.options.size.copy_m"
+                    },
+                    {
+                        "value": "copy_s",
+                        "label": "t:config.typography_presets.options.size.copy_s"
+                    },
+                    {
+                        "value": "step_n2",
+                        "label": "t:config.typography_presets.options.size.step_n2"
+                    }
+                ],
+                "default": "copy_s"
+            },
+            {
+                "type": "select",
+                "id": "type_preset_subtitle_weight",
+                "label": "t:config.typography_presets.labels.weight",
+                "options": [
+                    {
+                        "value": "light",
+                        "label": "t:config.typography_presets.options.weight.light"
+                    },
+                    {
+                        "value": "regular",
+                        "label": "t:config.typography_presets.options.weight.regular"
+                    },
+                    { "value": "bold", "label": "t:config.typography_presets.options.weight.bold" }
+                ],
+                "default": "regular"
+            },
+            {
+                "type": "checkbox",
+                "id": "type_preset_subtitle_italic",
+                "label": "t:config.typography_presets.labels.italic",
+                "default": false
+            },
+            {
+                "type": "select",
+                "id": "type_preset_subtitle_case",
+                "label": "t:config.typography_presets.labels.case",
+                "options": [
+                    { "value": "none", "label": "t:config.typography_presets.options.case.none" },
+                    {
+                        "value": "uppercase",
+                        "label": "t:config.typography_presets.options.case.uppercase"
+                    }
+                ],
+                "default": "none"
+            },
+            {
+                "type": "range",
+                "id": "type_preset_subtitle_letter_spacing",
+                "label": "t:config.typography_presets.labels.letter_spacing",
+                "min": -6,
+                "max": 14,
+                "step": 1,
+                "unit": "%",
+                "default": 0
+            },
+            {
+                "type": "header",
+                "content": "t:config.typography_presets.presets.body"
+            },
+            {
+                "type": "select",
+                "id": "type_preset_body_family",
+                "label": "t:config.typography_presets.labels.family",
+                "options": [
+                    {
+                        "value": "heading",
+                        "label": "t:config.typography_presets.options.family.heading"
+                    },
+                    { "value": "body", "label": "t:config.typography_presets.options.family.body" },
+                    { "value": "mono", "label": "t:config.typography_presets.options.family.mono" }
+                ],
+                "default": "body"
+            },
+            {
+                "type": "select",
+                "id": "type_preset_body_size",
+                "label": "t:config.typography_presets.labels.size",
+                "options": [
+                    {
+                        "value": "title_4xl",
+                        "label": "t:config.typography_presets.options.size.title_4xl"
+                    },
+                    {
+                        "value": "title_3xl",
+                        "label": "t:config.typography_presets.options.size.title_3xl"
+                    },
+                    {
+                        "value": "title_2xl",
+                        "label": "t:config.typography_presets.options.size.title_2xl"
+                    },
+                    {
+                        "value": "title_xl",
+                        "label": "t:config.typography_presets.options.size.title_xl"
+                    },
+                    {
+                        "value": "title_l",
+                        "label": "t:config.typography_presets.options.size.title_l"
+                    },
+                    {
+                        "value": "title_m",
+                        "label": "t:config.typography_presets.options.size.title_m"
+                    },
+                    {
+                        "value": "title_s",
+                        "label": "t:config.typography_presets.options.size.title_s"
+                    },
+                    {
+                        "value": "title_xs",
+                        "label": "t:config.typography_presets.options.size.title_xs"
+                    },
+                    {
+                        "value": "copy_xl",
+                        "label": "t:config.typography_presets.options.size.copy_xl"
+                    },
+                    {
+                        "value": "copy_l",
+                        "label": "t:config.typography_presets.options.size.copy_l"
+                    },
+                    {
+                        "value": "copy_m",
+                        "label": "t:config.typography_presets.options.size.copy_m"
+                    },
+                    {
+                        "value": "copy_s",
+                        "label": "t:config.typography_presets.options.size.copy_s"
+                    },
+                    {
+                        "value": "step_n2",
+                        "label": "t:config.typography_presets.options.size.step_n2"
+                    }
+                ],
+                "default": "copy_m"
+            },
+            {
+                "type": "select",
+                "id": "type_preset_body_weight",
+                "label": "t:config.typography_presets.labels.weight",
+                "options": [
+                    {
+                        "value": "light",
+                        "label": "t:config.typography_presets.options.weight.light"
+                    },
+                    {
+                        "value": "regular",
+                        "label": "t:config.typography_presets.options.weight.regular"
+                    },
+                    { "value": "bold", "label": "t:config.typography_presets.options.weight.bold" }
+                ],
+                "default": "regular"
+            },
+            {
+                "type": "checkbox",
+                "id": "type_preset_body_italic",
+                "label": "t:config.typography_presets.labels.italic",
+                "default": false
+            },
+            {
+                "type": "select",
+                "id": "type_preset_body_case",
+                "label": "t:config.typography_presets.labels.case",
+                "options": [
+                    { "value": "none", "label": "t:config.typography_presets.options.case.none" },
+                    {
+                        "value": "uppercase",
+                        "label": "t:config.typography_presets.options.case.uppercase"
+                    }
+                ],
+                "default": "none"
+            },
+            {
+                "type": "range",
+                "id": "type_preset_body_letter_spacing",
+                "label": "t:config.typography_presets.labels.letter_spacing",
+                "min": -6,
+                "max": 14,
+                "step": 1,
+                "unit": "%",
+                "default": 0
+            },
+            {
+                "type": "header",
+                "content": "t:config.typography_presets.presets.lede"
+            },
+            {
+                "type": "select",
+                "id": "type_preset_lede_family",
+                "label": "t:config.typography_presets.labels.family",
+                "options": [
+                    {
+                        "value": "heading",
+                        "label": "t:config.typography_presets.options.family.heading"
+                    },
+                    { "value": "body", "label": "t:config.typography_presets.options.family.body" },
+                    { "value": "mono", "label": "t:config.typography_presets.options.family.mono" }
+                ],
+                "default": "mono"
+            },
+            {
+                "type": "select",
+                "id": "type_preset_lede_size",
+                "label": "t:config.typography_presets.labels.size",
+                "options": [
+                    {
+                        "value": "title_4xl",
+                        "label": "t:config.typography_presets.options.size.title_4xl"
+                    },
+                    {
+                        "value": "title_3xl",
+                        "label": "t:config.typography_presets.options.size.title_3xl"
+                    },
+                    {
+                        "value": "title_2xl",
+                        "label": "t:config.typography_presets.options.size.title_2xl"
+                    },
+                    {
+                        "value": "title_xl",
+                        "label": "t:config.typography_presets.options.size.title_xl"
+                    },
+                    {
+                        "value": "title_l",
+                        "label": "t:config.typography_presets.options.size.title_l"
+                    },
+                    {
+                        "value": "title_m",
+                        "label": "t:config.typography_presets.options.size.title_m"
+                    },
+                    {
+                        "value": "title_s",
+                        "label": "t:config.typography_presets.options.size.title_s"
+                    },
+                    {
+                        "value": "title_xs",
+                        "label": "t:config.typography_presets.options.size.title_xs"
+                    },
+                    {
+                        "value": "copy_xl",
+                        "label": "t:config.typography_presets.options.size.copy_xl"
+                    },
+                    {
+                        "value": "copy_l",
+                        "label": "t:config.typography_presets.options.size.copy_l"
+                    },
+                    {
+                        "value": "copy_m",
+                        "label": "t:config.typography_presets.options.size.copy_m"
+                    },
+                    {
+                        "value": "copy_s",
+                        "label": "t:config.typography_presets.options.size.copy_s"
+                    },
+                    {
+                        "value": "step_n2",
+                        "label": "t:config.typography_presets.options.size.step_n2"
+                    }
+                ],
+                "default": "copy_m"
+            },
+            {
+                "type": "select",
+                "id": "type_preset_lede_weight",
+                "label": "t:config.typography_presets.labels.weight",
+                "options": [
+                    {
+                        "value": "light",
+                        "label": "t:config.typography_presets.options.weight.light"
+                    },
+                    {
+                        "value": "regular",
+                        "label": "t:config.typography_presets.options.weight.regular"
+                    },
+                    { "value": "bold", "label": "t:config.typography_presets.options.weight.bold" }
+                ],
+                "default": "regular"
+            },
+            {
+                "type": "checkbox",
+                "id": "type_preset_lede_italic",
+                "label": "t:config.typography_presets.labels.italic",
+                "default": false
+            },
+            {
+                "type": "select",
+                "id": "type_preset_lede_case",
+                "label": "t:config.typography_presets.labels.case",
+                "options": [
+                    { "value": "none", "label": "t:config.typography_presets.options.case.none" },
+                    {
+                        "value": "uppercase",
+                        "label": "t:config.typography_presets.options.case.uppercase"
+                    }
+                ],
+                "default": "uppercase"
+            },
+            {
+                "type": "range",
+                "id": "type_preset_lede_letter_spacing",
+                "label": "t:config.typography_presets.labels.letter_spacing",
+                "min": -6,
+                "max": 14,
+                "step": 1,
+                "unit": "%",
+                "default": 8
+            },
+            {
+                "type": "header",
+                "content": "t:config.typography_presets.presets.mono"
+            },
+            {
+                "type": "select",
+                "id": "type_preset_mono_family",
+                "label": "t:config.typography_presets.labels.family",
+                "options": [
+                    {
+                        "value": "heading",
+                        "label": "t:config.typography_presets.options.family.heading"
+                    },
+                    { "value": "body", "label": "t:config.typography_presets.options.family.body" },
+                    { "value": "mono", "label": "t:config.typography_presets.options.family.mono" }
+                ],
+                "default": "mono"
+            },
+            {
+                "type": "select",
+                "id": "type_preset_mono_size",
+                "label": "t:config.typography_presets.labels.size",
+                "options": [
+                    {
+                        "value": "title_4xl",
+                        "label": "t:config.typography_presets.options.size.title_4xl"
+                    },
+                    {
+                        "value": "title_3xl",
+                        "label": "t:config.typography_presets.options.size.title_3xl"
+                    },
+                    {
+                        "value": "title_2xl",
+                        "label": "t:config.typography_presets.options.size.title_2xl"
+                    },
+                    {
+                        "value": "title_xl",
+                        "label": "t:config.typography_presets.options.size.title_xl"
+                    },
+                    {
+                        "value": "title_l",
+                        "label": "t:config.typography_presets.options.size.title_l"
+                    },
+                    {
+                        "value": "title_m",
+                        "label": "t:config.typography_presets.options.size.title_m"
+                    },
+                    {
+                        "value": "title_s",
+                        "label": "t:config.typography_presets.options.size.title_s"
+                    },
+                    {
+                        "value": "title_xs",
+                        "label": "t:config.typography_presets.options.size.title_xs"
+                    },
+                    {
+                        "value": "copy_xl",
+                        "label": "t:config.typography_presets.options.size.copy_xl"
+                    },
+                    {
+                        "value": "copy_l",
+                        "label": "t:config.typography_presets.options.size.copy_l"
+                    },
+                    {
+                        "value": "copy_m",
+                        "label": "t:config.typography_presets.options.size.copy_m"
+                    },
+                    {
+                        "value": "copy_s",
+                        "label": "t:config.typography_presets.options.size.copy_s"
+                    },
+                    {
+                        "value": "step_n2",
+                        "label": "t:config.typography_presets.options.size.step_n2"
+                    }
+                ],
+                "default": "copy_s"
+            },
+            {
+                "type": "select",
+                "id": "type_preset_mono_weight",
+                "label": "t:config.typography_presets.labels.weight",
+                "options": [
+                    {
+                        "value": "regular",
+                        "label": "t:config.typography_presets.options.weight.regular"
+                    },
+                    { "value": "bold", "label": "t:config.typography_presets.options.weight.bold" }
+                ],
+                "default": "regular"
+            },
+            {
+                "type": "checkbox",
+                "id": "type_preset_mono_italic",
+                "label": "t:config.typography_presets.labels.italic",
+                "default": false
+            },
+            {
+                "type": "select",
+                "id": "type_preset_mono_case",
+                "label": "t:config.typography_presets.labels.case",
+                "options": [
+                    { "value": "none", "label": "t:config.typography_presets.options.case.none" },
+                    {
+                        "value": "uppercase",
+                        "label": "t:config.typography_presets.options.case.uppercase"
+                    }
+                ],
+                "default": "uppercase"
+            },
+            {
+                "type": "range",
+                "id": "type_preset_mono_letter_spacing",
+                "label": "t:config.typography_presets.labels.letter_spacing",
+                "min": -6,
+                "max": 14,
+                "step": 1,
+                "unit": "%",
+                "default": 8
+            }
+        ]
+    },
+    {
         "name": "t:general.layout",
         "settings": [
             {

@@ -1,5 +1,7 @@
 {% style %}
     {% liquid
+        assign body_font_light = settings.type_body_font | font_modify: 'weight', '300'
+        assign body_font_light_italic = body_font_light | font_modify: 'style', 'italic'
         assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'
         assign body_font_italic = settings.type_body_font | font_modify: 'style', 'italic'
         assign body_font_bold_italic = body_font_bold | font_modify: 'style', 'italic'
@@ -13,6 +15,12 @@
     %}
 
     {{ settings.type_body_font | font_face: font_display: 'swap' }}
+    {%- if body_font_light -%}
+        {{ body_font_light | font_face: font_display: 'swap' }}
+    {%- endif -%}
+    {%- if body_font_light_italic -%}
+        {{ body_font_light_italic | font_face: font_display: 'swap' }}
+    {%- endif -%}
     {%- if body_font_bold -%}
         {{ body_font_bold | font_face: font_display: 'swap' }}
     {%- endif -%}
@@ -26,6 +34,9 @@
     {{ settings.type_header_font | font_face: font_display: 'swap' }}
     {%- if heading_font_selected -%}
         {{ heading_font_selected | font_face: font_display: 'swap' }}
+    {%- endif -%}
+    {%- if heading_font_light -%}
+        {{ heading_font_light | font_face: font_display: 'swap' }}
     {%- endif -%}
     {%- if heading_font_light_italic -%}
         {{ heading_font_light_italic | font_face: font_display: 'swap' }}
@@ -232,6 +243,253 @@
         --font-heading-line-factor-{{ step_key }}: {{ line_factor }};
         --font-heading-tracking-factor-{{ step_key }}: {{ tracking_factor }};
             {%- endif -%}
+        {%- endfor -%}
+
+        {%- comment -%} Global typography presets {%- endcomment -%}
+        {%- assign type_preset_names = 'wordmark,descriptor,section_title,subtitle,body,lede,mono' | split: ',' -%}
+        {%- for preset_name in type_preset_names -%}
+            {%- liquid
+                assign preset_css_name = preset_name | replace: '_', '-'
+                case preset_name
+                    when 'wordmark'
+                        assign p_family = settings.type_preset_wordmark_family
+                        assign p_size = settings.type_preset_wordmark_size
+                        assign p_weight = settings.type_preset_wordmark_weight
+                        assign p_italic = settings.type_preset_wordmark_italic
+                        assign p_case = settings.type_preset_wordmark_case
+                        assign p_tracking = settings.type_preset_wordmark_letter_spacing
+                    when 'descriptor'
+                        assign p_family = settings.type_preset_descriptor_family
+                        assign p_size = settings.type_preset_descriptor_size
+                        assign p_weight = settings.type_preset_descriptor_weight
+                        assign p_italic = settings.type_preset_descriptor_italic
+                        assign p_case = settings.type_preset_descriptor_case
+                        assign p_tracking = settings.type_preset_descriptor_letter_spacing
+                    when 'section_title'
+                        assign p_family = settings.type_preset_section_title_family
+                        assign p_size = settings.type_preset_section_title_size
+                        assign p_weight = settings.type_preset_section_title_weight
+                        assign p_italic = settings.type_preset_section_title_italic
+                        assign p_case = settings.type_preset_section_title_case
+                        assign p_tracking = settings.type_preset_section_title_letter_spacing
+                    when 'subtitle'
+                        assign p_family = settings.type_preset_subtitle_family
+                        assign p_size = settings.type_preset_subtitle_size
+                        assign p_weight = settings.type_preset_subtitle_weight
+                        assign p_italic = settings.type_preset_subtitle_italic
+                        assign p_case = settings.type_preset_subtitle_case
+                        assign p_tracking = settings.type_preset_subtitle_letter_spacing
+                    when 'body'
+                        assign p_family = settings.type_preset_body_family
+                        assign p_size = settings.type_preset_body_size
+                        assign p_weight = settings.type_preset_body_weight
+                        assign p_italic = settings.type_preset_body_italic
+                        assign p_case = settings.type_preset_body_case
+                        assign p_tracking = settings.type_preset_body_letter_spacing
+                    when 'lede'
+                        assign p_family = settings.type_preset_lede_family
+                        assign p_size = settings.type_preset_lede_size
+                        assign p_weight = settings.type_preset_lede_weight
+                        assign p_italic = settings.type_preset_lede_italic
+                        assign p_case = settings.type_preset_lede_case
+                        assign p_tracking = settings.type_preset_lede_letter_spacing
+                    when 'mono'
+                        assign p_family = settings.type_preset_mono_family
+                        assign p_size = settings.type_preset_mono_size
+                        assign p_weight = settings.type_preset_mono_weight
+                        assign p_italic = settings.type_preset_mono_italic
+                        assign p_case = settings.type_preset_mono_case
+                        assign p_tracking = settings.type_preset_mono_letter_spacing
+                endcase
+
+                case p_family
+                    when 'heading'
+                        assign p_family_var = 'var(--font-heading-family)'
+                        if p_weight == 'light'
+                            if heading_font_light
+                                assign p_weight_val = heading_font_light.weight
+                            else
+                                assign p_weight_val = settings.type_header_font.weight
+                            endif
+                        elsif p_weight == 'bold'
+                            if heading_font_bold
+                                assign p_weight_val = heading_font_bold.weight
+                            else
+                                assign p_weight_val = settings.type_header_font.weight
+                            endif
+                        else
+                            assign p_weight_val = settings.type_header_font.weight
+                        endif
+                    when 'mono'
+                        assign p_family_var = 'var(--font-mono-family)'
+                        if p_weight == 'bold'
+                            assign p_weight_val = 700
+                        else
+                            assign p_weight_val = 400
+                        endif
+                    else
+                        assign p_family_var = 'var(--font-body-family)'
+                        if p_weight == 'light'
+                            if body_font_light
+                                assign p_weight_val = body_font_light.weight
+                            else
+                                assign p_weight_val = settings.type_body_font.weight
+                            endif
+                        elsif p_weight == 'bold'
+                            if body_font_bold
+                                assign p_weight_val = body_font_bold.weight
+                            else
+                                assign p_weight_val = settings.type_body_font.weight
+                            endif
+                        else
+                            assign p_weight_val = settings.type_body_font.weight
+                        endif
+                endcase
+
+                if p_italic
+                    assign p_style_val = 'italic'
+                else
+                    assign p_style_val = 'normal'
+                endif
+
+                if p_case == 'uppercase'
+                    assign p_case_val = 'uppercase'
+                else
+                    assign p_case_val = 'none'
+                endif
+
+                assign p_tracking_num = p_tracking | default: 0 | divided_by: 100.0
+                assign p_tier_n = -1
+                assign p_is_display_tier = false
+                assign p_scale_var = 'var(--font-body-scale)'
+                assign p_step_var = 'var(--type-step-0)'
+                assign p_floor_var = ''
+                assign p_cap_var = ''
+                assign p_line_var = 'var(--font-body-line-height)'
+                assign p_line_factor_var = '1'
+                assign p_wrap_val = 'pretty'
+
+                case p_size
+                    when 'title_4xl'
+                        assign p_is_display_tier = true
+                        assign p_tier_n = 8
+                        assign p_scale_var = 'var(--font-heading-scale)'
+                        assign p_step_var = 'var(--type-step-8)'
+                        assign p_floor_var = 'var(--font-heading-floor-4)'
+                        assign p_cap_var = 'var(--font-heading-cap-8)'
+                        assign p_line_var = 'var(--font-heading-line-height)'
+                        assign p_line_factor_var = 'var(--font-heading-line-factor-8)'
+                        assign p_wrap_val = 'balance'
+                    when 'title_3xl'
+                        assign p_is_display_tier = true
+                        assign p_tier_n = 7
+                        assign p_scale_var = 'var(--font-heading-scale)'
+                        assign p_step_var = 'var(--type-step-7)'
+                        assign p_floor_var = 'var(--font-heading-floor-3)'
+                        assign p_cap_var = 'var(--font-heading-cap-7)'
+                        assign p_line_var = 'var(--font-heading-line-height)'
+                        assign p_line_factor_var = 'var(--font-heading-line-factor-7)'
+                        assign p_wrap_val = 'balance'
+                    when 'title_2xl'
+                        assign p_is_display_tier = true
+                        assign p_tier_n = 6
+                        assign p_scale_var = 'var(--font-heading-scale)'
+                        assign p_step_var = 'var(--type-step-6)'
+                        assign p_floor_var = 'var(--font-heading-floor-2)'
+                        assign p_cap_var = 'var(--font-heading-cap-6)'
+                        assign p_line_var = 'var(--font-heading-line-height)'
+                        assign p_line_factor_var = 'var(--font-heading-line-factor-6)'
+                        assign p_wrap_val = 'balance'
+                    when 'title_xl'
+                        assign p_is_display_tier = true
+                        assign p_tier_n = 5
+                        assign p_scale_var = 'var(--font-heading-scale)'
+                        assign p_step_var = 'var(--type-step-5)'
+                        assign p_floor_var = 'var(--font-heading-floor-1)'
+                        assign p_cap_var = 'var(--font-heading-cap-5)'
+                        assign p_line_var = 'var(--font-heading-line-height)'
+                        assign p_line_factor_var = 'var(--font-heading-line-factor-5)'
+                        assign p_wrap_val = 'balance'
+                    when 'title_l'
+                        assign p_is_display_tier = true
+                        assign p_tier_n = 4
+                        assign p_scale_var = 'var(--font-heading-scale)'
+                        assign p_step_var = 'var(--type-step-4)'
+                        assign p_floor_var = 'var(--font-heading-floor-0)'
+                        assign p_cap_var = 'var(--font-heading-cap-4)'
+                        assign p_line_var = 'var(--font-heading-line-height)'
+                        assign p_line_factor_var = 'var(--font-heading-line-factor-4)'
+                        assign p_wrap_val = 'balance'
+                    when 'title_m'
+                        assign p_is_display_tier = true
+                        assign p_tier_n = 2
+                        assign p_scale_var = 'var(--font-heading-scale)'
+                        assign p_step_var = 'var(--type-step-2)'
+                        assign p_floor_var = 'var(--font-heading-floor-0)'
+                        assign p_cap_var = 'var(--font-heading-cap-2)'
+                        assign p_line_var = 'var(--font-heading-line-height)'
+                        assign p_line_factor_var = 'var(--font-heading-line-factor-2)'
+                        assign p_wrap_val = 'balance'
+                    when 'title_s'
+                        assign p_is_display_tier = true
+                        assign p_tier_n = 1
+                        assign p_scale_var = 'var(--font-heading-scale)'
+                        assign p_step_var = 'var(--type-step-1)'
+                        assign p_floor_var = 'var(--font-heading-floor-0)'
+                        assign p_cap_var = 'var(--font-heading-cap-1)'
+                        assign p_line_var = 'var(--font-heading-line-height)'
+                        assign p_line_factor_var = 'var(--font-heading-line-factor-1)'
+                        assign p_wrap_val = 'balance'
+                    when 'title_xs'
+                        assign p_is_display_tier = true
+                        assign p_tier_n = 0
+                        assign p_scale_var = 'var(--font-heading-scale)'
+                        assign p_step_var = 'var(--type-step-0)'
+                        assign p_floor_var = 'var(--font-heading-floor-0)'
+                        assign p_cap_var = 'var(--font-heading-cap-0)'
+                        assign p_line_var = 'var(--font-heading-line-height)'
+                        assign p_line_factor_var = 'var(--font-heading-line-factor-0)'
+                        assign p_wrap_val = 'balance'
+                    when 'copy_xl'
+                        assign p_step_var = 'var(--type-step-2)'
+                    when 'copy_l'
+                        assign p_step_var = 'var(--type-step-1)'
+                    when 'copy_m'
+                        assign p_step_var = 'var(--type-step-0)'
+                    when 'copy_s'
+                        assign p_step_var = 'var(--type-step--1)'
+                    when 'step_n2'
+                        assign p_step_var = 'var(--type-step--2)'
+                endcase
+
+                if p_tier_n >= 0
+                    assign p_tracking_delta = p_tier_n | times: 0.05
+                    if p_tracking_num > 0
+                        assign p_tracking_factor_val = 1 | minus: p_tracking_delta
+                    else
+                        assign p_tracking_factor_val = 1 | plus: p_tracking_delta
+                    endif
+                else
+                    assign p_tracking_factor_val = 1
+                endif
+            -%}
+        --font-preset-{{ preset_css_name }}-family: {{ p_family_var }};
+        --font-preset-{{ preset_css_name }}-weight: {{ p_weight_val }};
+        --font-preset-{{ preset_css_name }}-style: {{ p_style_val }};
+        --font-preset-{{ preset_css_name }}-case: {{ p_case_val }};
+            {%- if p_is_display_tier -%}
+        --font-preset-{{ preset_css_name }}-scale: {{ p_scale_var }};
+        --font-preset-{{ preset_css_name }}-step: {{ p_step_var }};
+        --font-preset-{{ preset_css_name }}-floor: {{ p_floor_var }};
+        --font-preset-{{ preset_css_name }}-cap: {{ p_cap_var }};
+            {%- else -%}
+        --font-preset-{{ preset_css_name }}-size: calc({{ p_scale_var }} * {{ p_step_var }});
+            {%- endif -%}
+        --font-preset-{{ preset_css_name }}-line-height: {{ p_line_var }};
+        --font-preset-{{ preset_css_name }}-line-factor: {{ p_line_factor_var }};
+        --font-preset-{{ preset_css_name }}-tracking: {{ p_tracking_num }}em;
+        --font-preset-{{ preset_css_name }}-tracking-factor: {{ p_tracking_factor_val }};
+        --font-preset-{{ preset_css_name }}-wrap: {{ p_wrap_val }};
         {%- endfor -%}
 
         {% comment %} Motion Variables {% endcomment %}

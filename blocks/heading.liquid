@@ -1,7 +1,31 @@
-{%- assign heading_tag = block.settings.semantic_level -%}
+{%- liquid
+    assign heading_tag = block.settings.semantic_level | default: 'h2'
+    unless heading_tag == 'h1' or heading_tag == 'h2' or heading_tag == 'h3' or heading_tag == 'h4' or heading_tag == 'h5' or heading_tag == 'h6'
+        assign heading_tag = 'h2'
+    endunless
+
+    case block.settings.preset
+        when 'wordmark'
+            assign heading_class = 'type-preset-wordmark'
+        when 'descriptor'
+            assign heading_class = 'type-preset-descriptor'
+        when 'section_title'
+            assign heading_class = 'type-preset-section-title'
+        when 'subtitle'
+            assign heading_class = 'type-preset-subtitle'
+        when 'body'
+            assign heading_class = 'type-preset-body'
+        when 'lede'
+            assign heading_class = 'type-preset-lede'
+        when 'mono'
+            assign heading_class = 'type-preset-mono'
+        else
+            assign heading_class = 'title-m'
+    endcase
+-%}
 
 {%- if block.settings.heading != blank -%}
-    <{{ heading_tag }} class="title-m" {{ block.shopify_attributes }}>
+    <{{ heading_tag }} class="{{ heading_class }}" {{ block.shopify_attributes }}>
         {{ block.settings.heading }}
     </{{ heading_tag }}>
 {%- elsif request.design_mode -%}
@@ -34,6 +58,28 @@
                 { "value": "h6", "label": "t:blocks.heading.options.h6" }
             ],
             "default": "h2"
+        },
+        {
+            "type": "select",
+            "id": "preset",
+            "label": "t:blocks.heading.settings.preset",
+            "options": [
+                { "value": "default", "label": "t:blocks.heading.options.preset.default" },
+                { "value": "wordmark", "label": "t:config.typography_presets.presets.wordmark" },
+                {
+                    "value": "descriptor",
+                    "label": "t:config.typography_presets.presets.descriptor"
+                },
+                {
+                    "value": "section_title",
+                    "label": "t:config.typography_presets.presets.section_title"
+                },
+                { "value": "subtitle", "label": "t:config.typography_presets.presets.subtitle" },
+                { "value": "body", "label": "t:config.typography_presets.presets.body" },
+                { "value": "lede", "label": "t:config.typography_presets.presets.lede" },
+                { "value": "mono", "label": "t:config.typography_presets.presets.mono" }
+            ],
+            "default": "default"
         }
     ],
     "presets": [

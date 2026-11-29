@@ -1,6 +1,33 @@
-<div class="copy-m" {{ block.shopify_attributes }}>
-    {{ block.settings.text }}
-</div>
+{%- liquid
+    case block.settings.preset
+        when 'wordmark'
+            assign text_class = 'type-preset-wordmark'
+        when 'descriptor'
+            assign text_class = 'type-preset-descriptor'
+        when 'section_title'
+            assign text_class = 'type-preset-section-title'
+        when 'subtitle'
+            assign text_class = 'type-preset-subtitle'
+        when 'body'
+            assign text_class = 'type-preset-body'
+        when 'lede'
+            assign text_class = 'type-preset-lede'
+        when 'mono'
+            assign text_class = 'type-preset-mono'
+        else
+            assign text_class = 'copy-m'
+    endcase
+-%}
+
+{%- if block.settings.text != blank -%}
+    <div class="{{ text_class }}" {{ block.shopify_attributes }}>
+        {{ block.settings.text }}
+    </div>
+{%- elsif request.design_mode -%}
+    <div {{ block.shopify_attributes }}>
+        {{ 'blocks.text.placeholders.empty' | t }}
+    </div>
+{%- endif -%}
 
 {% schema %}
 {
@@ -12,6 +39,28 @@
             "id": "text",
             "label": "t:blocks.text.settings.text",
             "default": "t:blocks.text.defaults.text"
+        },
+        {
+            "type": "select",
+            "id": "preset",
+            "label": "t:blocks.text.settings.preset",
+            "options": [
+                { "value": "default", "label": "t:blocks.text.options.preset.default" },
+                { "value": "wordmark", "label": "t:config.typography_presets.presets.wordmark" },
+                {
+                    "value": "descriptor",
+                    "label": "t:config.typography_presets.presets.descriptor"
+                },
+                {
+                    "value": "section_title",
+                    "label": "t:config.typography_presets.presets.section_title"
+                },
+                { "value": "subtitle", "label": "t:config.typography_presets.presets.subtitle" },
+                { "value": "body", "label": "t:config.typography_presets.presets.body" },
+                { "value": "lede", "label": "t:config.typography_presets.presets.lede" },
+                { "value": "mono", "label": "t:config.typography_presets.presets.mono" }
+            ],
+            "default": "default"
         }
     ],
     "presets": [

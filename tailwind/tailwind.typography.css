@@ -209,6 +209,170 @@ font-size only via local CSS variables.
 }
 
 /* =========================================================
+Global typography presets (element-agnostic)
+One shared recipe holds the size clamp, display cqi cap,
+line-height, and tracking formulas once. Each type-preset-*
+utility maps only its own custom properties into the recipe.
+Copy steps emit --font-preset-<name>-size directly and bypass
+the display cqi clamp to match copy-* sizing.
+========================================================= */
+@layer utilities {
+    .type-preset-wordmark,
+    .type-preset-descriptor,
+    .type-preset-section-title,
+    .type-preset-subtitle,
+    .type-preset-body,
+    .type-preset-lede,
+    .type-preset-mono {
+        font-family: var(--font-preset-family);
+        font-style: var(--font-preset-style);
+        font-weight: var(--font-preset-weight);
+        text-transform: var(--font-preset-case);
+        word-break: break-word;
+        text-wrap: var(--font-preset-wrap);
+        --font-preset-tier-size: clamp(
+            calc(
+                var(--font-preset-scale, 1) * var(--font-preset-floor, var(--font-heading-floor-0))
+            ),
+            min(
+                calc(var(--font-preset-scale, 1) * var(--font-preset-step)),
+                calc(var(--font-preset-scale, 1) * var(--font-preset-cap) * 1cqi)
+            ),
+            calc(var(--font-preset-scale, 1) * var(--font-preset-step))
+        );
+        font-size: var(--font-preset-size, var(--font-preset-tier-size));
+        --font-preset-tier-line-height: max(
+            1,
+            calc(var(--font-preset-line-height) * var(--font-preset-line-factor))
+        );
+        --font-preset-tier-tracking: calc(
+            var(--font-preset-tracking) * var(--font-preset-tracking-factor)
+        );
+        line-height: var(--font-preset-tier-line-height);
+        letter-spacing: var(--font-preset-tier-tracking);
+    }
+}
+
+@utility type-preset-wordmark {
+    --font-preset-family: var(--font-preset-wordmark-family);
+    --font-preset-style: var(--font-preset-wordmark-style);
+    --font-preset-weight: var(--font-preset-wordmark-weight);
+    --font-preset-case: var(--font-preset-wordmark-case);
+    --font-preset-wrap: var(--font-preset-wordmark-wrap);
+    --font-preset-size: var(--font-preset-wordmark-size);
+    --font-preset-scale: var(--font-preset-wordmark-scale);
+    --font-preset-step: var(--font-preset-wordmark-step);
+    --font-preset-floor: var(--font-preset-wordmark-floor);
+    --font-preset-cap: var(--font-preset-wordmark-cap);
+    --font-preset-line-height: var(--font-preset-wordmark-line-height);
+    --font-preset-line-factor: var(--font-preset-wordmark-line-factor);
+    --font-preset-tracking: var(--font-preset-wordmark-tracking);
+    --font-preset-tracking-factor: var(--font-preset-wordmark-tracking-factor);
+}
+
+@utility type-preset-descriptor {
+    --font-preset-family: var(--font-preset-descriptor-family);
+    --font-preset-style: var(--font-preset-descriptor-style);
+    --font-preset-weight: var(--font-preset-descriptor-weight);
+    --font-preset-case: var(--font-preset-descriptor-case);
+    --font-preset-wrap: var(--font-preset-descriptor-wrap);
+    --font-preset-size: var(--font-preset-descriptor-size);
+    --font-preset-scale: var(--font-preset-descriptor-scale);
+    --font-preset-step: var(--font-preset-descriptor-step);
+    --font-preset-floor: var(--font-preset-descriptor-floor);
+    --font-preset-cap: var(--font-preset-descriptor-cap);
+    --font-preset-line-height: var(--font-preset-descriptor-line-height);
+    --font-preset-line-factor: var(--font-preset-descriptor-line-factor);
+    --font-preset-tracking: var(--font-preset-descriptor-tracking);
+    --font-preset-tracking-factor: var(--font-preset-descriptor-tracking-factor);
+}
+
+@utility type-preset-section-title {
+    --font-preset-family: var(--font-preset-section-title-family);
+    --font-preset-style: var(--font-preset-section-title-style);
+    --font-preset-weight: var(--font-preset-section-title-weight);
+    --font-preset-case: var(--font-preset-section-title-case);
+    --font-preset-wrap: var(--font-preset-section-title-wrap);
+    --font-preset-size: var(--font-preset-section-title-size);
+    --font-preset-scale: var(--font-preset-section-title-scale);
+    --font-preset-step: var(--font-preset-section-title-step);
+    --font-preset-floor: var(--font-preset-section-title-floor);
+    --font-preset-cap: var(--font-preset-section-title-cap);
+    --font-preset-line-height: var(--font-preset-section-title-line-height);
+    --font-preset-line-factor: var(--font-preset-section-title-line-factor);
+    --font-preset-tracking: var(--font-preset-section-title-tracking);
+    --font-preset-tracking-factor: var(--font-preset-section-title-tracking-factor);
+}
+
+@utility type-preset-subtitle {
+    --font-preset-family: var(--font-preset-subtitle-family);
+    --font-preset-style: var(--font-preset-subtitle-style);
+    --font-preset-weight: var(--font-preset-subtitle-weight);
+    --font-preset-case: var(--font-preset-subtitle-case);
+    --font-preset-wrap: var(--font-preset-subtitle-wrap);
+    --font-preset-size: var(--font-preset-subtitle-size);
+    --font-preset-scale: var(--font-preset-subtitle-scale);
+    --font-preset-step: var(--font-preset-subtitle-step);
+    --font-preset-floor: var(--font-preset-subtitle-floor);
+    --font-preset-cap: var(--font-preset-subtitle-cap);
+    --font-preset-line-height: var(--font-preset-subtitle-line-height);
+    --font-preset-line-factor: var(--font-preset-subtitle-line-factor);
+    --font-preset-tracking: var(--font-preset-subtitle-tracking);
+    --font-preset-tracking-factor: var(--font-preset-subtitle-tracking-factor);
+}
+
+@utility type-preset-body {
+    --font-preset-family: var(--font-preset-body-family);
+    --font-preset-style: var(--font-preset-body-style);
+    --font-preset-weight: var(--font-preset-body-weight);
+    --font-preset-case: var(--font-preset-body-case);
+    --font-preset-wrap: var(--font-preset-body-wrap);
+    --font-preset-size: var(--font-preset-body-size);
+    --font-preset-scale: var(--font-preset-body-scale);
+    --font-preset-step: var(--font-preset-body-step);
+    --font-preset-floor: var(--font-preset-body-floor);
+    --font-preset-cap: var(--font-preset-body-cap);
+    --font-preset-line-height: var(--font-preset-body-line-height);
+    --font-preset-line-factor: var(--font-preset-body-line-factor);
+    --font-preset-tracking: var(--font-preset-body-tracking);
+    --font-preset-tracking-factor: var(--font-preset-body-tracking-factor);
+}
+
+@utility type-preset-lede {
+    --font-preset-family: var(--font-preset-lede-family);
+    --font-preset-style: var(--font-preset-lede-style);
+    --font-preset-weight: var(--font-preset-lede-weight);
+    --font-preset-case: var(--font-preset-lede-case);
+    --font-preset-wrap: var(--font-preset-lede-wrap);
+    --font-preset-size: var(--font-preset-lede-size);
+    --font-preset-scale: var(--font-preset-lede-scale);
+    --font-preset-step: var(--font-preset-lede-step);
+    --font-preset-floor: var(--font-preset-lede-floor);
+    --font-preset-cap: var(--font-preset-lede-cap);
+    --font-preset-line-height: var(--font-preset-lede-line-height);
+    --font-preset-line-factor: var(--font-preset-lede-line-factor);
+    --font-preset-tracking: var(--font-preset-lede-tracking);
+    --font-preset-tracking-factor: var(--font-preset-lede-tracking-factor);
+}
+
+@utility type-preset-mono {
+    --font-preset-family: var(--font-preset-mono-family);
+    --font-preset-style: var(--font-preset-mono-style);
+    --font-preset-weight: var(--font-preset-mono-weight);
+    --font-preset-case: var(--font-preset-mono-case);
+    --font-preset-wrap: var(--font-preset-mono-wrap);
+    --font-preset-size: var(--font-preset-mono-size);
+    --font-preset-scale: var(--font-preset-mono-scale);
+    --font-preset-step: var(--font-preset-mono-step);
+    --font-preset-floor: var(--font-preset-mono-floor);
+    --font-preset-cap: var(--font-preset-mono-cap);
+    --font-preset-line-height: var(--font-preset-mono-line-height);
+    --font-preset-line-factor: var(--font-preset-mono-line-factor);
+    --font-preset-tracking: var(--font-preset-mono-tracking);
+    --font-preset-tracking-factor: var(--font-preset-mono-tracking-factor);
+}
+
+/* =========================================================
 RTL / Arabic-script typography overrides
 These override the CSS custom properties consumed by heading-base
 and body-base, so all typography utilities respond automatically.
@@ -224,4 +388,18 @@ handles it.
     --font-heading-letter-spacing: 0em;
     --font-body-text-transform: none;
     --font-heading-text-transform: none;
+    --font-preset-wordmark-tracking: 0em;
+    --font-preset-descriptor-tracking: 0em;
+    --font-preset-section-title-tracking: 0em;
+    --font-preset-subtitle-tracking: 0em;
+    --font-preset-body-tracking: 0em;
+    --font-preset-lede-tracking: 0em;
+    --font-preset-mono-tracking: 0em;
+    --font-preset-wordmark-case: none;
+    --font-preset-descriptor-case: none;
+    --font-preset-section-title-case: none;
+    --font-preset-subtitle-case: none;
+    --font-preset-body-case: none;
+    --font-preset-lede-case: none;
+    --font-preset-mono-case: none;
 }

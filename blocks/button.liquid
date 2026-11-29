@@ -1,14 +1,70 @@
+{%- liquid
+    assign button_style = block.settings.style | default: 'primary'
+-%}
+
 {%- if block.settings.label != blank and block.settings.link != blank -%}
     <div {{ block.shopify_attributes }}>
-        <a class="btn" href="{{ block.settings.link }}">
-            {{- block.settings.label | escape -}}
-        </a>
+        {%- if button_style == 'outline' -%}
+            <a class="block-button--outline btn" href="{{ block.settings.link }}">
+                {{- block.settings.label | escape -}}
+            </a>
+        {%- elsif button_style == 'link' -%}
+            <a class="block-button--link copy-m" href="{{ block.settings.link }}">
+                <span>{{- block.settings.label | escape -}}</span>
+                {%- render 'icons', icon: 'icon-chevron-right', size: 'xs' -%}
+            </a>
+        {%- else -%}
+            <a class="btn" href="{{ block.settings.link }}">
+                {{- block.settings.label | escape -}}
+            </a>
+        {%- endif -%}
     </div>
 {%- elsif request.design_mode -%}
     <div {{ block.shopify_attributes }}>
         {{ 'blocks.button.placeholders.empty' | t }}
     </div>
 {%- endif -%}
+
+{% stylesheet %}
+    .block-button--outline {
+        border: 1px solid rgb(var(--color-border));
+        background-color: rgb(var(--color-background));
+        color: rgb(var(--color-foreground));
+        transition:
+            background-color var(--motion-duration-fast) var(--motion-ease-default),
+            color var(--motion-duration-fast) var(--motion-ease-default),
+            border-color var(--motion-duration-fast) var(--motion-ease-default);
+    }
+
+    .block-button--link {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-tight);
+        min-height: 2.4rem;
+        max-width: 100%;
+        color: rgb(var(--color-accent-background));
+        text-decoration: none;
+        text-underline-offset: 0.25em;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .block-button--outline:hover {
+            background-color: rgb(var(--color-foreground));
+            color: rgb(var(--color-background));
+            border-color: rgb(var(--color-foreground));
+        }
+
+        .block-button--link:hover {
+            text-decoration: underline;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .block-button--outline {
+            transition-duration: 0.01ms;
+        }
+    }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -26,6 +82,17 @@
             "id": "link",
             "label": "t:blocks.button.settings.link",
             "default": "/collections/all"
+        },
+        {
+            "type": "select",
+            "id": "style",
+            "label": "t:blocks.button.settings.style",
+            "options": [
+                { "value": "primary", "label": "t:blocks.button.options.style.primary" },
+                { "value": "outline", "label": "t:blocks.button.options.style.outline" },
+                { "value": "link", "label": "t:blocks.button.options.style.link" }
+            ],
+            "default": "primary"
         }
     ],
     "presets": [
