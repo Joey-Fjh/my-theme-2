@@ -1,0 +1,38 @@
+{
+    "batch": "AL-H1",
+    "url": "/",
+    "design": "docs/design/axis-layr-homepage-design.jpg",
+    "frame": {
+        "selector": ".hero__frame",
+        "designBox": [135, 91, 1617, 953]
+    },
+    "pad": [24, 34],
+    "compareWidths": [1440],
+    "captureWidths": [1024, 768, 375],
+    "fills": [
+        {
+            "selector": ".hero__portrait-ring .hero__portrait-media, .hero__portrait-ring .hero__portrait-empty",
+            "designBox": [688, 95, 1544, 951]
+        }
+    ],
+    "masks": [{ "selector": ".header__bar" }],
+    "measure": [
+        { "name": "outer ring", "selector": ".hero__stage", "designBox": [659, 74, 1556, 970] },
+        { "name": "cta", "selector": ".hero__copy .block-button--outline", "designBox": [169, 802, 531, 860] },
+        { "name": "wordmark", "selector": ".hero__copy .type-preset-wordmark" },
+        { "name": "descriptor", "selector": ".hero__copy .type-preset-descriptor" }
+    ],
+    "sources": [
+        "sections/hero.liquid",
+        "sections/header.liquid",
+        "snippets/crosshair.liquid",
+        "snippets/css-variables.liquid",
+        "blocks/button.liquid",
+        "blocks/dash.liquid",
+        "blocks/heading.liquid",
+        "blocks/text.liquid",
+        "templates/index.json",
+        "config/settings_schema.json",
+        "assets/tailwind.output.css"
+    ]
+}

@@ -94,7 +94,7 @@ Each step is a batch under the Batch SOP in `AGENTS.md`, with its own acceptance
 | 4. Mapping | Approved design language and the inherited design slots | Each value mapped to a setting, code-owned input, or gap | Coordinator proposes; user decides each gap |
 | 5. Values | Mapping table | Agreed value per mapped place | User approves |
 | 6. Preset | Settings-backed mapped values | Defaults in `config/settings_schema.json` and the default preset in `config/settings_data.json` | User authorizes in that batch's plan only |
-| 7. Build | Preset and design language | Sections and blocks that consume tokens and tier or scheme classes, **one section or coherent slice at a time** when the plan says so | Implementer under `lint:theme` |
+| 7. Build | Preset, design language and the confirmed detail inventory | Sections and blocks that consume tokens and tier or scheme classes, **one section or coherent slice at a time** when the plan says so, with fidelity evidence | Implementer under `lint:theme` and the fidelity gate |
 | 8. Verify and accept | Built pages | Browser pass at **375, 768, 1024, and 1440** for **visual** batches, then user acceptance | User (see `AGENTS.md` Batch SOP step 8) |
 
 Notes on selected steps:
@@ -110,6 +110,7 @@ Notes on selected steps:
     - A value with no place of either kind is a **gap**. Each gap is decided once: new setting or token (architecture batch), signature component CSS for one section, or defer until its named future batch lands.
 - **Step 6, merchant protection.** `config/settings_data.json`, live merchant edits in the theme editor, and merchant-chosen scheme values are merchant-owned. Mapping and preset batches **replace defaults only** with explicit authorization; they do not overwrite merchant-chosen values without a `Merchant-Change:` authorized commit (`AGENTS.md`, Core Rules).
 - **Step 7.** Anything a section needs outside the chain is a named exception in the plan, not a silent literal.
+- **Step 7, fidelity.** Fidelity to the design input is required whatever its origin (AI image, designer file, Stitch or Figma export). Before the plan is accepted, the section's design region gets a **detail inventory** from zoomed crops: numbered, with position and size in design pixels, each marked intended or noise and confirmed by the user. The plan names its fidelity spec in `**Fidelity:**`. The build runs `npm.cmd run fidelity` (captures, side-by-side, overlay, diff ratio, measured deltas, overflow) until every inventory item is ticked with evidence or listed as unmatched with a reason. The procedure is the `design-fidelity` skill (`.agents/skills/design-fidelity/SKILL.md`). The end-of-turn check, `lint:records` and `lint:fidelity` in CI enforce the evidence; the overlays and the user's browser pass decide the look. Intermediate widths without a design remain text rules judged in the browser.
 - **Step 8.** Every **visual** batch (sections, blocks, preset-facing visual tokens, or design-token work that changes rendered UI) ends with a browser pass at the four widths above and explicit user acceptance. Non-visual batches follow the plan's runtime verification when one applies.
 
 ## The DESIGN.md format and designmd CLI

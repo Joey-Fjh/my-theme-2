@@ -87,15 +87,20 @@ Get-Item CLAUDE.md, .claude\skills | Select-Object Name, LinkType, Target
 
 `.claude/settings.json` registers a SessionStart hook that runs `doctor-agent.mjs --hook` when an inert entry adapter is detected. Project hooks run only after the workspace trust dialog is accepted, so the hook is the strongest repository-level warning for Claude Code rather than a guarantee on a fresh clone before trust. README remains the layer that works with no tooling and no trust; the `AGENTS.md` guardrail reaches Codex always, and Claude Code whenever `CLAUDE.md` is intact.
 
-Each client keeps its hook config and a thin adapter in its own directory: `.claude/settings.json` with `.claude/claude-hook.mjs`, and `.codex/config.toml` with `.codex/codex-hook.mjs`. The decisions live in `.agents/tools/harness/core.mjs`.
+Each client keeps its hook config and a thin adapter in its own directory: `.claude/settings.json` with `.claude/claude-hook.mjs`, `.codex/config.toml` with `.codex/codex-hook.mjs`, and, where Gemini (Antigravity) requires it, `.agents/hooks.json` with `.agents/gemini-hook.mjs`. The decisions live in `.agents/tools/harness/core.mjs`.
 
 - **Claude Code** keeps asks and fails open: a broken hook never blocks the client.
 - **Codex** turns every ask into a deny, and its guards fail closed.
 - **Codex** runs a changed hook entry only after you trust it again (`/hooks`, then `t`), and must be started at the repository root.
+- **Gemini (Antigravity)** reads `AGENTS.md`, the skills in `.agents/skills/`, workspace hooks from `.agents/hooks.json` (behind folder trust) and MCP servers from `.agents/plugins/project-mcp/`. Its guards fail closed and its Stop hook continues the turn with `{"decision":"continue"}`. Antigravity runs these hook commands from `.agents/` itself, so `hooks.json` calls `node gemini-hook.mjs`; the adapter takes the repository root from the payload. Its file tools observed on Windows are `write_file` and `edit_file` (argument `Path`). A forum report says Stop hooks may not fire in the Antigravity IDE on Windows; `lint:records` and `lint:fidelity` in CI are the hook-independent backstop.
+
+### Design fidelity
+
+Visual batches built against a design follow the `design-fidelity` skill: a confirmed detail inventory, then `npm.cmd run fidelity -- docs/design/fidelity/AL-H1/spec.json` (the AL-H1 Hero spec as the worked example) with `shopify theme dev` running. It writes side-by-side, overlay and diff images plus `report.md` next to the spec. Changing a section, block, snippet, layout or `tailwind/` stylesheet then needs a fresh report named by the plan, or a `Fidelity: <reason>` commit trailer when there is no design target; the end-of-turn check and `npm.cmd run lint:fidelity` in CI enforce it.
 
 ### MCP servers
 
-Agents use Shopify Dev MCP and Context7 for documentation, and Chrome DevTools MCP (`chrome-devtools`) to drive a browser against `shopify theme dev`: console messages, network requests, script evaluation, and performance traces. It needs a local Chrome (stable channel) and starts it with `--isolated`, so every session begins with a clean profile and an empty cache. Each client keeps its own config: `.mcp.json` (Claude Code) and `.codex/config.toml` (Codex); `npm.cmd run doctor:agent` fails when their server lists differ.
+Agents use Shopify Dev MCP and Context7 for documentation, and Chrome DevTools MCP (`chrome-devtools`) to drive a browser against `shopify theme dev`: console messages, network requests, script evaluation, and performance traces. It needs a local Chrome (stable channel) and starts it with `--isolated`, so every session begins with a clean profile and an empty cache. Each client keeps its own config: `.mcp.json` (Claude Code), `.codex/config.toml` (Codex) and `.agents/plugins/project-mcp/mcp_config.json` (Gemini/Antigravity); `npm.cmd run doctor:agent` fails when their server lists differ.
 
 If an expected MCP is missing, check in this order: client configuration, project trust, client restart, Node/npm, and network. Codex loads project-level `.codex/config.toml` only for trusted projects; `trust_level` is machine-local and cannot be set by repository files.
 

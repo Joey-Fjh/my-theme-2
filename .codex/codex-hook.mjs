@@ -94,8 +94,11 @@ function postToolUse(input) {
 function stop(input) {
     const continued = Boolean(input.stop_hook_active);
     const result = stopCheck(root(input), input.session_id, { continued });
-    if (!result || continued || result.failures.length === 0) return null;
-    const reason = [result.failures.join('\n'), result.notice ? `harness: ${result.notice}` : '']
+    // A continued turn blocks only on fidelity-gate failures, which the core reports once per
+    // worktree state, so this cannot loop; other failures keep the one-continuation rule.
+    const blocking = continued ? result?.gateFailures || [] : result?.failures || [];
+    if (!result || blocking.length === 0) return null;
+    const reason = [blocking.join('\n'), result.notice ? `harness: ${result.notice}` : '']
         .filter(Boolean)
         .join('\n');
     return { decision: 'block', reason: cap(reason) };

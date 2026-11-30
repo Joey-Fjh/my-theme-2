@@ -1,0 +1,259 @@
+{
+    "tool": "fidelity/1",
+    "batch": "AL-H1",
+    "generatedAt": "2026-11-30T17:31:59.787Z",
+    "spec": "docs/design/fidelity/AL-H1/spec.json",
+    "design": "docs/design/axis-layr-homepage-design.jpg",
+    "baseUrl": "http://127.0.0.1:9292",
+    "url": "/",
+    "diffThreshold": 48,
+    "specHash": "463060a50d995f384bb72300716ff41644ec19ba0426f86c7ffb04275c9ccb2d",
+    "sources": {
+        "sections/hero.liquid": "406fa2775bf70d1d12e05e7525371695001010541bf869733c859af3cdd334a6",
+        "sections/header.liquid": "9103e32bc751e85adfa12313af6cd0ab8540210e91565b410ca673547f32270b",
+        "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
+        "snippets/css-variables.liquid": "6570aa49742f909b09f512bd2aeed460eb396a6e22a1b54189d34890cde80571",
+        "blocks/button.liquid": "35d71e837533a3ff3b42c60541d64f2b1e9633ac3c09dea50b89921442218bb4",
+        "blocks/dash.liquid": "e6b93f4c5ca87285a4bd1624f409e9d104887e4a66618efcb12712c6d7e366ba",
+        "blocks/heading.liquid": "3c4c648fe43a77965479a6dff389e2f908d8a9d49bb98d773f478ea284d47589",
+        "blocks/text.liquid": "9f3a9d22dec081b3de472c7aa404b5ad4764c73f3ccc5c2a56fcff7404e4a27a",
+        "templates/index.json": "4aa568d66278a0607aea38414c3541746bf3f30ad72f17f4eaae0881d7dd1d84",
+        "config/settings_schema.json": "c21c9c6c88fa414749702784ac6ce220928cca4511f07ca302f6c453ddd58351",
+        "assets/tailwind.output.css": "6849c4f2991e176afbb459324a954d5d354bb6e01255adfe4137c44886fb7ed7"
+    },
+    "artifacts": {
+        "w1440-live.jpg": "76dd98ad3b4e280e00bb1e65466962b59d0aafa2c69d2066d09e0e999ca588cb",
+        "w1440-design.jpg": "02fb46c07d73dcb6660b31731bce464295c970ffb140987068af60a7df77c849",
+        "w1440-side.jpg": "4184bd9bd9f565b31d8681d7d23206981152f2efbb1db9289aacab99c944ca59",
+        "w1440-overlay.jpg": "0e10d908653f173864d9bf358c68abaeda705cb297b8d1dc79273b636c51821b",
+        "w1440-diff.jpg": "f4d1a6504df1e84d3091af5dcc04eeb02d158d906bdca242269ebc689cd402b2",
+        "w1024-live.jpg": "f6e42e5f151a2a96971813e93a13401451a63c39ab0c4e59447c4cca33d36829",
+        "w768-live.jpg": "a60af40ca06d04c2512d1ea4ec14ce3e50e1e96a452a52816a83a76445e0ebe5",
+        "w375-live.jpg": "0787419fc61dc7a12e55a7603f63a0ac14d2084781fb3e81bbc8760fed548966"
+    },
+    "widths": [
+        {
+            "width": 1440,
+            "mode": "compare",
+            "scale": 0.8995,
+            "frame": {
+                "width": 1333,
+                "height": 776
+            },
+            "clip": {
+                "x": 54,
+                "y": 40,
+                "width": 1371,
+                "height": 836
+            },
+            "masks": 1,
+            "diffRatio": 0.0802,
+            "comparedPixels": 1106226,
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "outer ring",
+                    "live": {
+                        "x": 472.2,
+                        "y": -15.1,
+                        "width": 805.3,
+                        "height": 805.3
+                    },
+                    "design": {
+                        "x": 471.3,
+                        "y": -15.3,
+                        "width": 806.8,
+                        "height": 805.9
+                    },
+                    "delta": {
+                        "x": 0.9,
+                        "y": 0.2,
+                        "width": -1.5,
+                        "height": -0.6
+                    }
+                },
+                {
+                    "name": "cta",
+                    "live": {
+                        "x": 31,
+                        "y": 639.4,
+                        "width": 326.1,
+                        "height": 51
+                    },
+                    "design": {
+                        "x": 30.6,
+                        "y": 639.5,
+                        "width": 325.6,
+                        "height": 52.2
+                    },
+                    "delta": {
+                        "x": 0.4,
+                        "y": -0.1,
+                        "width": 0.5,
+                        "height": -1.2
+                    }
+                },
+                {
+                    "name": "wordmark",
+                    "live": {
+                        "x": 31,
+                        "y": 204.9,
+                        "width": 431,
+                        "height": 80.8
+                    }
+                },
+                {
+                    "name": "descriptor",
+                    "live": {
+                        "x": 31,
+                        "y": 287.1,
+                        "width": 604.8,
+                        "height": 136.5
+                    }
+                }
+            ]
+        },
+        {
+            "width": 1024,
+            "mode": "capture",
+            "frame": {
+                "width": 917,
+                "height": 555.765625
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "outer ring",
+                    "live": {
+                        "x": 324.9,
+                        "y": 0.6,
+                        "width": 553.6,
+                        "height": 553.6
+                    }
+                },
+                {
+                    "name": "cta",
+                    "live": {
+                        "x": 23,
+                        "y": 462.6,
+                        "width": 238.5,
+                        "height": 51
+                    }
+                },
+                {
+                    "name": "wordmark",
+                    "live": {
+                        "x": 23,
+                        "y": 146.2,
+                        "width": 296.3,
+                        "height": 55.6
+                    }
+                },
+                {
+                    "name": "descriptor",
+                    "live": {
+                        "x": 23,
+                        "y": 202.7,
+                        "width": 425.7,
+                        "height": 93.8
+                    }
+                }
+            ]
+        },
+        {
+            "width": 768,
+            "mode": "capture",
+            "frame": {
+                "width": 721,
+                "height": 464.34375
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "outer ring",
+                    "live": {
+                        "x": 336.6,
+                        "y": 45.8,
+                        "width": 371.8,
+                        "height": 371.8
+                    }
+                },
+                {
+                    "name": "cta",
+                    "live": {
+                        "x": 18.3,
+                        "y": 380,
+                        "width": 236.8,
+                        "height": 51
+                    }
+                },
+                {
+                    "name": "wordmark",
+                    "live": {
+                        "x": 18.3,
+                        "y": 122.3,
+                        "width": 232.8,
+                        "height": 43.7
+                    }
+                },
+                {
+                    "name": "descriptor",
+                    "live": {
+                        "x": 18.3,
+                        "y": 166.7,
+                        "width": 289.5,
+                        "height": 61.3
+                    }
+                }
+            ]
+        },
+        {
+            "width": 375,
+            "mode": "capture",
+            "frame": {
+                "width": 328,
+                "height": 727
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "outer ring",
+                    "live": {
+                        "x": 28.5,
+                        "y": 357.8,
+                        "width": 271,
+                        "height": 271
+                    }
+                },
+                {
+                    "name": "cta",
+                    "live": {
+                        "x": 10,
+                        "y": 288.8,
+                        "width": 308,
+                        "height": 51
+                    }
+                },
+                {
+                    "name": "wordmark",
+                    "live": {
+                        "x": 10,
+                        "y": 64.6,
+                        "width": 214.8,
+                        "height": 40.3
+                    }
+                },
+                {
+                    "name": "descriptor",
+                    "live": {
+                        "x": 10,
+                        "y": 105.3,
+                        "width": 308,
+                        "height": 61.3
+                    }
+                }
+            ]
+        }
+    ],
+    "integrity": "509f8f2bafd21a30f957a557c726f5ddbb017455328df00a8601c07e745f2035"
+}

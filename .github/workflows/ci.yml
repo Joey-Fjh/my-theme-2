@@ -24,6 +24,7 @@ jobs:
 
             - run: npm ci
             - run: npm run lint:merchant
+            - run: npm run lint:fidelity
             - run: npm run build:tw
             - run: git diff --exit-code -- assets/tailwind.output.css
             - run: npm run lint

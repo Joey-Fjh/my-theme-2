@@ -1,0 +1,41 @@
+---
+name: design-fidelity
+description: Reproduce a design input (image, mockup, Figma or Stitch export) in theme code and prove the match. Use when a plan changes rendered UI (sections, blocks, snippets, layout, tailwind/, assets CSS) against a design, or the user asks how close the build is to the design. Runs a detail inventory, the fidelity tool loop and item-by-item acceptance.
+---
+
+# Design Fidelity
+
+Fidelity to the design input is required whatever its origin (AI image, designer file, Stitch export). The method is the same: an explicit target, the agent's own captures, a measured comparison, an "unmatched" list, then the user's eye. The harness enforces the evidence; you do the judging.
+
+## 1. Detail inventory (before the plan is accepted)
+
+1. Find the section's region on the design canvas. Record its frame box `[x0, y0, x1, y1]` in design pixels (measure with a script, never by eye).
+2. Crop the region at 3× and walk it in tiles. List every structural and decorative detail: lines, crosshairs, ticks, overshoots, arcs, dashes, type roles, sizes, spacing, alignment, colours, states, imagery. Number each item and give its position and size in design pixels.
+3. Mark each item as **intended** or **noise**: AI images carry artefacts. The user confirms the list before implementation. Write it to `docs/design/fidelity/<batch>/inventory.md` using [the template](references/inventory-template.md).
+4. The plan carries `**Fidelity:** \`docs/design/fidelity/<batch>/spec.json\`` and states the widths, which widths compare against the design (usually only the design's own width), and an optional `maxDiffRatio`. A visual batch that truly has no design target writes `**Fidelity:** n/a — <reason>` instead.
+
+## 2. Spec
+
+Write `spec.json` next to the inventory ([format](references/spec-format.md)). Map the live frame selector to the design frame box. Add masks for regions that cannot match (live header copy, merchant content), fills for slots the store has no content for yet (inject the design's own crop, browser only), measures for the elements the inventory pins, and every source file the evidence covers.
+
+## 3. Build, then loop
+
+1. Implement.
+2. Run `npm.cmd run fidelity -- docs/design/fidelity/<batch>/spec.json` with `shopify:dev` running. It exits 1 when the storefront is unreachable; never treat that as a pass.
+3. Open `w<width>-side.jpg`, `w<width>-overlay.jpg` and `w<width>-diff.jpg`. Check every inventory item on the overlay; read `report.md` for measured deltas and horizontal overflow at every width.
+4. Fix and re-run. Two or three rounds is normal. Models judge spatial differences poorly by eye: trust the measured deltas and the heat map over impressions.
+5. Things that commonly hide in a raster design: half-pixel line alignment, darker crosshair arms along a rule, overshoots past section edges (and neighbours painting over them), letter-spacing and weight, small type sizes, arcs and ticks at the edge of a shape.
+
+## 4. Acceptance
+
+- In `inventory.md`, tick each item with its evidence (overlay region, measured delta) or move it to **Unmatched** with the reason (platform limit, missing font weight, content not available). Never drop an item silently.
+- Hand the user the side-by-side and overlay with the unmatched list. The user's browser pass at the plan's widths stays the final gate.
+- The diff ratio is evidence, not a verdict. Fonts and antialiasing differ between a raster design and live rendering; a per-batch `maxDiffRatio` is a tripwire, not a goal.
+
+## What the harness checks
+
+- End of turn (every client with hooks): when `visual`-route files changed, the plan needs `**Fidelity:**`, and the named report's source hashes must match the current files.
+- `lint:records`: a `**Fidelity:**` spec path must exist.
+- `lint:fidelity` in CI (hook-independent): each commit that changes a visual file must also commit a `report.json` taken against exactly that commit's files, or carry a `Fidelity: <reason>` trailer.
+
+Verifiers re-run the tool themselves and inspect the overlays; they never inherit the implementer's report.

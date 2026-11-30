@@ -15,6 +15,13 @@ import {
     stylesheetOnly,
 } from './core.mjs';
 import { patchEdits } from '../../../.codex/codex-hook.mjs';
+import {
+    commitFailures,
+    planFidelity,
+    visualGlobs,
+    worktreeFailures,
+} from './fidelity-gate.mjs';
+import { TOOL_ID, reportIntegrity, sha256, sourceHash } from '../fidelity/fidelity-core.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '../../..');
@@ -858,5 +865,294 @@ test('codex apply_patch: every target is checked, asks become denies', () => {
         assert.match(prompt.hookSpecificOutput.additionalContext, /docs\/agent\/context\.md/);
     } finally {
         removeRepo(stateDir);
+    }
+});
+
+const FIDELITY_GLOBS = visualGlobs(
+    JSON.parse(fs.readFileSync(path.join(HERE, 'routes.json'), 'utf8')),
+    globToRegExp,
+);
+const SPEC = 'docs/design/fidelity/T/spec.json';
+const REPORT = 'docs/design/fidelity/T/report.json';
+const ARTIFACT = 'docs/design/fidelity/T/w1440-live.jpg';
+
+// What `npm.cmd run fidelity` writes, built from the given file contents.
+function toolReport(files) {
+    const report = {
+        tool: TOOL_ID,
+        spec: SPEC,
+        specHash: sourceHash(files[SPEC]),
+        sources: Object.fromEntries(
+            Object.keys(files)
+                .filter((relative) => relative.endsWith('.liquid'))
+                .map((relative) => [relative, sourceHash(files[relative])]),
+        ),
+        widths: [{ width: 1440, mode: 'compare', diffRatio: 0.05 }],
+        artifacts: { 'w1440-live.jpg': sha256(files[ARTIFACT] || 'img') },
+    };
+    report.integrity = reportIntegrity(report);
+    return JSON.stringify(report);
+}
+
+test('planFidelity reads the spec path, the exemption and malformed values', () => {
+    assert.deepEqual(planFidelity('# Context\n\nNo plan under execution.\n'), {
+        hasPlan: false,
+        field: null,
+    });
+    assert.deepEqual(planFidelity('## X\n\n**Status:** on.\n'), { hasPlan: true, field: null });
+    assert.deepEqual(planFidelity(`## X\n\n**Fidelity:** \`${SPEC}\`\n`).field, { spec: SPEC });
+    assert.deepEqual(planFidelity('## X\n\n**Fidelity:** n/a — schema labels only\n').field, {
+        exempt: 'schema labels only',
+    });
+    for (const value of ['n/a', 'n/a — —', 'n/a - .', 'later']) {
+        assert.ok(planFidelity(`## X\n\n**Fidelity:** ${value}\n`).field.invalid, value);
+    }
+});
+
+test('fidelity gate: visual edits need a plan field and a verified current run', () => {
+    const context = (field) =>
+        `# Context\n\nLast updated: ${DATE}\n\n## Batch T\n\n${PLAN_BODY}${field ? `**Fidelity:** ${field}\n` : ''}`;
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fidelity-gate-'));
+    const gate = (changed = ['sections/demo.liquid']) => worktreeFailures(root, changed, FIDELITY_GLOBS);
+    try {
+        const files = {
+            'sections/demo.liquid': '<div>v1</div>\n',
+            [SPEC]: '{"batch":"T"}',
+            [ARTIFACT]: 'img',
+        };
+        writeFiles(root, files);
+        assert.deepEqual(gate(['docs/readme.md']), []);
+        assert.deepEqual(gate(['assets/tailwind.output.css']), [], 'generated CSS is not a visual source');
+        assert.ok(gate(['assets/gift-card.css']).length > 0, 'gift-card.css is visual');
+
+        writeFiles(root, { 'docs/agent/context.md': '# Context\n\nNo plan under execution.\n' });
+        assert.match(gate()[0], /no plan/);
+        writeFiles(root, { 'docs/agent/context.md': context(null) });
+        assert.match(gate()[0], /needs a \*\*Fidelity:\*\* field/);
+        writeFiles(root, { 'docs/agent/context.md': context('n/a — —') });
+        assert.match(gate()[0], /names neither/);
+        writeFiles(root, { 'docs/agent/context.md': context('n/a — copy-only change') });
+        assert.deepEqual(gate(), []);
+
+        writeFiles(root, { 'docs/agent/context.md': context(`\`${SPEC}\``) });
+        assert.match(gate()[0], /no .*report\.json yet/);
+
+        // Hand-written report with only the matching source hash.
+        writeFiles(root, {
+            [REPORT]: JSON.stringify({
+                sources: { 'sections/demo.liquid': sourceHash(files['sections/demo.liquid']) },
+            }),
+        });
+        assert.match(gate()[0], /not written by the fidelity tool/);
+
+        writeFiles(root, { [REPORT]: toolReport(files) });
+        assert.deepEqual(gate(), []);
+        // CRLF in the working tree still matches.
+        writeFiles(root, { 'sections/demo.liquid': '<div>v1</div>\r\n' });
+        assert.deepEqual(gate(), []);
+
+        writeFiles(root, { [SPEC]: '{"batch":"T","pad":[1,1]}' });
+        assert.match(gate()[0], /spec changed/);
+        writeFiles(root, { [SPEC]: files[SPEC], [ARTIFACT]: 'other image' });
+        assert.match(gate()[0], /artifact w1440-live\.jpg does not match/);
+        writeFiles(root, { [ARTIFACT]: 'img', 'sections/demo.liquid': '<div>v2</div>\n' });
+        assert.match(gate()[0], /sources changed .*sections\/demo\.liquid/);
+
+        writeFiles(root, {
+            'sections/demo.liquid': files['sections/demo.liquid'],
+            'snippets/extra.liquid': 'x',
+        });
+        assert.ok(
+            gate(['sections/demo.liquid', 'snippets/extra.liquid']).some((line) =>
+                /extra\.liquid changed but .* does not list them/.test(line),
+            ),
+        );
+    } finally {
+        removeRepo(root);
+    }
+});
+
+test('fidelity gate: commits need a verified report for their own files, or a reasoned trailer', () => {
+    const files = {
+        'sections/demo.liquid': '<div>v1</div>\n',
+        'snippets/other.liquid': 'o1',
+        [SPEC]: '{"batch":"T"}',
+    };
+    files[REPORT] = toolReport(files);
+    const show = (map) => (relative) => (relative in map ? map[relative] : null);
+    const commit = (paths, map, trailer = '') =>
+        commitFailures(
+            { sha: 'abcdef1234567', subject: 's', paths, show: show(map), trailer },
+            FIDELITY_GLOBS,
+        );
+
+    assert.deepEqual(commit(['docs/notes.md'], { 'docs/notes.md': 'x' }), []);
+    assert.equal(commit(['sections/demo.liquid'], files).length, 1);
+    assert.deepEqual(commit(['sections/demo.liquid'], files, 'schema labels only'), []);
+    assert.equal(commit(['sections/demo.liquid'], files, '— —').length, 1, 'punctuation is not a reason');
+    assert.deepEqual(commit(['sections/demo.liquid', REPORT], files), []);
+    // A stale hash for any listed source fails, even when the changed file matches.
+    assert.equal(
+        commit(['sections/demo.liquid', REPORT], { ...files, 'snippets/other.liquid': 'o2' }).length,
+        1,
+    );
+    // A spec changed after the run fails.
+    assert.equal(commit(['sections/demo.liquid', REPORT], { ...files, [SPEC]: '{"batch":"T2"}' }).length, 1);
+    // A hand-written report fails.
+    const forged = {
+        ...files,
+        [REPORT]: JSON.stringify({
+            sources: { 'sections/demo.liquid': sourceHash(files['sections/demo.liquid']) },
+        }),
+    };
+    assert.equal(commit(['sections/demo.liquid', REPORT], forged).length, 1);
+    // Deleting a visual file needs a verified report in the commit or a trailer.
+    assert.equal(commit(['sections/gone.liquid'], files).length, 1);
+    assert.deepEqual(commit(['sections/gone.liquid', REPORT], files), []);
+    assert.deepEqual(commit(['sections/gone.liquid'], files, 'removed unused section'), []);
+});
+
+test('lint:fidelity walks real commits, including merge conflict resolutions', () => {
+    const files = records();
+    files['sections/demo.liquid'] = '<div>v1</div>\n';
+    const root = initRepo(files);
+    const guard = path.join(REPO, '.agents', 'tools', 'fidelity-guard.mjs');
+    const run = (range) =>
+        spawnSync(process.execPath, [guard, '--range', range], {
+            cwd: root,
+            encoding: 'utf8',
+            windowsHide: true,
+        });
+    const head = () =>
+        spawnSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).stdout.trim();
+    try {
+        git(root, ['branch', '-M', 'main']);
+        const base = head();
+        fs.writeFileSync(path.join(root, 'sections/demo.liquid'), '<div>v2</div>\n');
+        git(root, ['commit', '-am', 'visual without evidence']);
+        let result = run(`${base}..HEAD`);
+        assert.equal(result.status, 1, result.stdout);
+        assert.match(result.stderr, /sections\/demo\.liquid changed without fidelity evidence/);
+
+        git(root, ['reset', '--hard', base]);
+        fs.writeFileSync(path.join(root, 'sections/demo.liquid'), '<div>v2</div>\n');
+        git(root, ['commit', '-am', 'visual tweak\n\nFidelity: copy-only change, no design target']);
+        assert.equal(run(`${base}..HEAD`).status, 0);
+
+        // A merge whose conflict resolution edits a visual file is judged on that resolution.
+        git(root, ['checkout', '-b', 'side', base]);
+        fs.writeFileSync(path.join(root, 'sections/demo.liquid'), '<div>side</div>\n');
+        git(root, ['commit', '-am', 'side\n\nFidelity: side change for the merge test']);
+        git(root, ['checkout', 'main']);
+        spawnSync('git', ['merge', 'side', '-m', 'merge'], { cwd: root, encoding: 'utf8' });
+        fs.writeFileSync(path.join(root, 'sections/demo.liquid'), '<div>resolved differently</div>\n');
+        git(root, ['add', '-A']);
+        git(root, ['commit', '--no-edit']);
+        result = run(`${base}..HEAD`);
+        assert.equal(result.status, 1, result.stdout);
+        assert.match(result.stderr, /sections\/demo\.liquid changed without fidelity evidence/);
+    } finally {
+        removeRepo(root);
+    }
+});
+
+test('stop catches a second visual edit after a continuation, without looping', () => {
+    const files = records();
+    files['sections/demo.liquid'] = '<div class="demo">v1</div>\n';
+    const root = initRepo(files);
+    const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'harness-state-'));
+    try {
+        const payload = { cwd: root, session_id: 'fidelity' };
+        fs.writeFileSync(path.join(root, 'sections/demo.liquid'), '<div class="demo">v2</div>\n');
+        const first = output(runHook('stop', payload, stateDir));
+        assert.equal(first?.decision, 'block', JSON.stringify(first));
+        assert.match(first.reason, /fidelity: .*needs a \*\*Fidelity:\*\* field/);
+        // Continued turn, unchanged worktree: no repeat block.
+        const unchanged = output(runHook('stop', { ...payload, stop_hook_active: true }, stateDir));
+        assert.notEqual(unchanged?.decision, 'block');
+        // Continued turn, another visual edit, still no evidence: blocked again.
+        fs.writeFileSync(path.join(root, 'sections/demo.liquid'), '<div class="demo">v3</div>\n');
+        const again = output(runHook('stop', { ...payload, stop_hook_active: true }, stateDir));
+        assert.equal(again?.decision, 'block', JSON.stringify(again));
+    } finally {
+        removeRepo(root);
+        removeRepo(stateDir);
+    }
+});
+
+const GEMINI_HOOK = path.join(REPO, '.agents', 'gemini-hook.mjs');
+
+function runGemini(event, payload, stateDir) {
+    const result = spawnSync(process.execPath, [GEMINI_HOOK, event], {
+        input: payload === null ? '' : JSON.stringify(payload),
+        encoding: 'utf8',
+        env: { ...process.env, HARNESS_STATE_DIR: stateDir },
+        windowsHide: true,
+    });
+    assert.equal(result.status, 0, result.stderr);
+    return JSON.parse(result.stdout || '{}');
+}
+
+test('gemini adapter maps pre, session start, stop and errors onto Antigravity decisions', () => {
+    const hooks = JSON.parse(fs.readFileSync(path.join(REPO, '.agents', 'hooks.json'), 'utf8'));
+    for (const event of ['SessionStart', 'PreToolUse', 'Stop']) assert.ok(hooks.harness[event], event);
+    assert.equal(hooks.harness.PostToolUse, undefined, 'PostToolUse output cannot carry hints');
+    const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'harness-state-'));
+    const files = records();
+    files['sections/demo.liquid'] = '<div class="demo">v1</div>\n';
+    const root = initRepo(files);
+    try {
+        const base = { workspacePaths: [root], conversationId: 'gem' };
+        const pre = (toolCall) => runGemini('preToolUse', { ...base, toolCall }, stateDir).decision;
+        assert.equal(
+            pre({ name: 'write_to_file', args: { TargetFile: path.join(root, 'templates/index.json') } }),
+            'force_ask',
+        );
+        assert.equal(pre({ name: 'run_command', args: { CommandLine: 'git status' } }), 'allow');
+        assert.equal(pre({ name: 'view_file', args: { AbsolutePath: path.join(root, 'README.md') } }), 'allow');
+        assert.equal(pre({ name: 'write_to_file', args: {} }), 'deny', 'matched tool without a target');
+        assert.equal(pre({ name: 'run_command', args: {} }), 'deny', 'matched tool without a command');
+        assert.equal(runGemini('preToolUse', base, stateDir).decision, 'deny', 'no tool call');
+        assert.equal(runGemini('preToolUse', null, stateDir).decision, 'deny', 'empty stdin');
+
+        const started = runGemini('sessionStart', base, stateDir);
+        assert.equal(typeof started.injectSteps[0].systemMessage.systemMessage, 'string');
+
+        assert.equal(runGemini('stop', base, stateDir).decision, 'stop');
+        fs.writeFileSync(path.join(root, 'sections/demo.liquid'), '<div class="demo">v2</div>\n');
+        const blocked = runGemini('stop', base, stateDir);
+        assert.equal(blocked.decision, 'continue');
+        assert.match(blocked.reason, /fidelity:/);
+        assert.equal(runGemini('stop', base, stateDir).decision, 'stop', 'unchanged worktree does not loop');
+        fs.writeFileSync(path.join(root, 'sections/demo.liquid'), '<div class="demo">v3</div>\n');
+        assert.equal(runGemini('stop', base, stateDir).decision, 'continue', 'a further edit is caught again');
+    } finally {
+        removeRepo(root);
+        removeRepo(stateDir);
+    }
+});
+
+test('lint:records requires the report once a fidelity plan has execution entries', () => {
+    const plan = (log) =>
+        `# Context\n\nLast updated: ${DATE}\n\n## Batch T\n\n${PLAN_BODY}**Fidelity:** \`${SPEC}\`\n\n### Execution log\n\n${log}\n`;
+    for (const [log, ok] of [
+        ['Not started.', true],
+        ['- Built the section.', false],
+    ]) {
+        const files = records();
+        files[SPEC] = '{}';
+        files['docs/agent/context.md'] = plan(log);
+        const root = initRepo(files);
+        try {
+            const run = spawnSync(process.execPath, [RECORD_CHECK], {
+                cwd: root,
+                encoding: 'utf8',
+                windowsHide: true,
+            });
+            assert.equal(run.status, ok ? 0 : 1, `${log}: ${run.stdout}`);
+            if (!ok) assert.match(run.stdout, /has execution entries but no .*report\.json/);
+        } finally {
+            removeRepo(root);
+        }
     }
 });

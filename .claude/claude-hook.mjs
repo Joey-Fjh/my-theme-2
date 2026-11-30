@@ -70,16 +70,19 @@ function stop(input) {
         continued: Boolean(input.stop_hook_active),
     });
     if (!result) return null;
-    if (input.stop_hook_active) {
+    // A continued turn blocks only on fidelity-gate failures, which the core reports once per
+    // worktree state, so this cannot loop; other failures keep the one-continuation rule.
+    if (input.stop_hook_active && result.gateFailures.length === 0) {
         if (result.report) console.error(`harness: ${result.report.replace(/\n/g, ' | ')}`.slice(0, 500));
         return null;
     }
     // Only failures continue the turn; the notice reaches the user through systemMessage,
     // which costs no model turn.
     const output = {};
-    if (result.failures.length > 0) {
+    const blocking = input.stop_hook_active ? result.gateFailures : result.failures;
+    if (blocking.length > 0) {
         output.decision = 'block';
-        output.reason = cap(result.failures.join('\n'));
+        output.reason = cap(blocking.join('\n'));
     }
     if (result.notice) output.systemMessage = `harness: ${result.notice}`;
     return Object.keys(output).length ? output : null;

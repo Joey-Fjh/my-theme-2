@@ -57,7 +57,8 @@ Review: <full | correction of <findings>, checking the correction and its regres
 
 Verify:
 1. Each acceptance check in docs/agent/context.md, with fresh evidence, judged against the plan's Bar.
-2. <batch-specific risks: consumers of deleted or renamed items, moved text against its source, cited paths and symbols, recorded approval for rule changes>
+2. Visual batch: re-run `npm.cmd run fidelity -- <spec from the plan's **Fidelity:**> --out .tmp-fidelity-review` yourself against the running storefront (the `--out` folder is Git-ignored, so the committed evidence stays untouched), inspect the overlays item by item against the inventory, and report measured deltas. Do not inherit the implementer's report.
+3. <batch-specific risks: consumers of deleted or renamed items, moved text against its source, cited paths and symbols, recorded approval for rule changes>
 
 Run: <the plan's validators>, `npx prettier --check <changed files>`, `git diff --stat`.
 

@@ -1,0 +1,441 @@
+#!/usr/bin/env node
+/**
+ * Design fidelity tool. Captures a live section from `shopify theme dev` and compares it with
+ * the matching region of the design image.
+ *
+ *   npm.cmd run fidelity -- docs/design/fidelity/<batch>/spec.json [--out <dir>]
+ *
+ * Writes next to the spec (or into --out, for read-only reviews that must not touch the
+ * committed evidence): per compare width a live capture, the scaled design crop, a
+ * side-by-side, a 50% overlay and a difference heat map (JPEG); per capture-only width a live
+ * capture; plus report.json and report.md. The report records a hash of every spec source so
+ * the harness can tell when the evidence is stale. Exits non-zero when the storefront cannot
+ * be reached, a selector is missing, or (when the spec sets maxDiffRatio) a width exceeds it.
+ *
+ * Optional env: FIDELITY_BASE_URL (falls back to LAYOUT_BASE_URL, then the layout-check
+ * config), STOREFRONT_PASSWORD. Images are decoded and compared inside the browser, so the
+ * tool needs no image library beyond playwright-core.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright-core';
+import {
+    DEFAULT_DIFF_THRESHOLD,
+    captureRegions,
+    compareMeasure,
+    designScale,
+    designToLive,
+    diffPixels,
+    TOOL_ID,
+    reportIntegrity,
+    sha256,
+    sourceHash,
+    validateSpec,
+} from './fidelity-core.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.join(__dirname, '../../..');
+const ENV_PATH = path.join(REPO_ROOT, '.env');
+if (fs.existsSync(ENV_PATH)) process.loadEnvFile(ENV_PATH);
+const LAYOUT_CONFIG = path.join(REPO_ROOT, '.agents/tools/layout-check/layout-check.config.json');
+const VIEWPORT_HEIGHT = 1000;
+
+class FatalError extends Error {}
+
+function baseUrl() {
+    if (process.env.FIDELITY_BASE_URL) return process.env.FIDELITY_BASE_URL;
+    if (process.env.LAYOUT_BASE_URL) return process.env.LAYOUT_BASE_URL;
+    return JSON.parse(fs.readFileSync(LAYOUT_CONFIG, 'utf8')).baseUrl;
+}
+
+function repoPath(relative) {
+    return path.join(REPO_ROOT, relative);
+}
+
+function dataUrl(filePath) {
+    const ext = path.extname(filePath).toLowerCase();
+    const type = ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg';
+    return `data:${type};base64,${fs.readFileSync(filePath).toString('base64')}`;
+}
+
+// Every image the tool writes is hashed into the report, so the gate can tell a real run
+// from a hand-written report.
+const ARTIFACTS = {};
+
+function saveArtifact(filePath, buffer) {
+    fs.writeFileSync(filePath, buffer);
+    ARTIFACTS[path.basename(filePath)] = sha256(buffer);
+}
+
+function writeDataUrl(filePath, url) {
+    saveArtifact(filePath, Buffer.from(url.split(',')[1], 'base64'));
+}
+
+async function unlockPassword(page) {
+    if (!new URL(page.url()).pathname.includes('password')) return;
+    const password = process.env.STOREFRONT_PASSWORD;
+    if (!password)
+        throw new FatalError('Storefront password page detected. Set STOREFRONT_PASSWORD (never commit it).');
+    await page.fill('input[name="password"]', password);
+    await Promise.all([page.waitForNavigation(), page.press('input[name="password"]', 'Enter')]);
+}
+
+// One blank page does all image work: crop, scale, diff and compose, via canvas.
+async function imaging(browser) {
+    const page = await browser.newPage();
+    await page.setContent('<!doctype html><title>fidelity imaging</title>');
+    return page;
+}
+
+async function cropDesign(imagePage, designUrl, box, outWidth, outHeight) {
+    return imagePage.evaluate(
+        async ({ designUrl, box, outWidth, outHeight }) => {
+            const img = new Image();
+            img.src = designUrl;
+            await img.decode();
+            const canvas = document.createElement('canvas');
+            canvas.width = outWidth;
+            canvas.height = outHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(0, 0, outWidth, outHeight);
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(img, box[0], box[1], box[2] - box[0], box[3] - box[1], 0, 0, outWidth, outHeight);
+            return canvas.toDataURL('image/jpeg', 0.9);
+        },
+        { designUrl, box, outWidth, outHeight },
+    );
+}
+
+async function compose(imagePage, { liveUrl, designUrl, masks, threshold }) {
+    return imagePage.evaluate(
+        async ({ liveUrl, designUrl, masks, threshold, diffSource }) => {
+            const diff = new Function(`return (${diffSource})`)();
+            const load = async (src) => {
+                const img = new Image();
+                img.src = src;
+                await img.decode();
+                return img;
+            };
+            const [live, design] = await Promise.all([load(liveUrl), load(designUrl)]);
+            const w = live.naturalWidth;
+            const h = live.naturalHeight;
+            const canvas = (cw, ch) => {
+                const c = document.createElement('canvas');
+                c.width = cw;
+                c.height = ch;
+                return c;
+            };
+            const pixels = (img) => {
+                const c = canvas(w, h);
+                const ctx = c.getContext('2d');
+                ctx.drawImage(img, 0, 0, w, h);
+                return ctx.getImageData(0, 0, w, h).data;
+            };
+            const result = diff(pixels(design), pixels(live), w, h, masks, threshold);
+
+            const heat = canvas(w, h);
+            heat.getContext('2d').putImageData(new ImageData(result.heat, w, h), 0, 0);
+
+            const side = canvas(w * 2 + 12, h);
+            const sctx = side.getContext('2d');
+            sctx.fillStyle = '#e5484d';
+            sctx.fillRect(0, 0, side.width, h);
+            sctx.drawImage(design, 0, 0, w, h);
+            sctx.drawImage(live, w + 12, 0, w, h);
+
+            const overlay = canvas(w, h);
+            const octx = overlay.getContext('2d');
+            octx.drawImage(design, 0, 0, w, h);
+            octx.globalAlpha = 0.5;
+            octx.drawImage(live, 0, 0, w, h);
+
+            return {
+                compared: result.compared,
+                different: result.different,
+                ratio: result.ratio,
+                side: side.toDataURL('image/jpeg', 0.82),
+                overlay: overlay.toDataURL('image/jpeg', 0.82),
+                heat: heat.toDataURL('image/jpeg', 0.82),
+                live: (() => {
+                    const c = canvas(w, h);
+                    c.getContext('2d').drawImage(live, 0, 0);
+                    return c.toDataURL('image/jpeg', 0.85);
+                })(),
+            };
+        },
+        { liveUrl, designUrl, masks, threshold, diffSource: diffPixels.toString() },
+    );
+}
+
+async function openSection(browser, url, width, spec, imagePage, designUrl) {
+    const context = await browser.newContext({
+        viewport: { width, height: VIEWPORT_HEIGHT },
+        deviceScaleFactor: 1,
+    });
+    const page = await context.newPage();
+    try {
+        await page.goto(url, { waitUntil: 'load', timeout: 45000 });
+    } catch (error) {
+        await context.close();
+        throw new FatalError(`Cannot reach ${url} (${error.message.split('\n')[0]}). Is shopify:dev running?`);
+    }
+    await unlockPassword(page);
+    await page.addStyleTag({
+        content: '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}',
+    });
+    await page.evaluate(() => document.fonts.ready);
+    const frameCount = await page.locator(spec.frame.selector).count();
+    if (frameCount === 0) {
+        await context.close();
+        throw new FatalError(`frame.selector "${spec.frame.selector}" matched nothing at ${width}px`);
+    }
+    for (const fill of spec.fills || []) {
+        const box = fill.designBox;
+        const fillUrl = await cropDesign(imagePage, designUrl, box, box[2] - box[0], box[3] - box[1]);
+        const applied = await page.evaluate(
+            ({ selector, fillUrl }) => {
+                const nodes = [...document.querySelectorAll(selector)];
+                for (const node of nodes) {
+                    node.innerHTML = '';
+                    node.style.background = `url(${fillUrl}) center / cover no-repeat`;
+                }
+                return nodes.length;
+            },
+            { selector: fill.selector, fillUrl },
+        );
+        if (applied === 0)
+            throw new FatalError(`fills selector "${fill.selector}" matched nothing at ${width}px`);
+    }
+    await page.waitForTimeout(250);
+    return { context, page };
+}
+
+async function pageRect(page, selector) {
+    return page.evaluate((selector) => {
+        const node = document.querySelector(selector);
+        if (!node) return null;
+        const r = node.getBoundingClientRect();
+        return { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height };
+    }, selector);
+}
+
+async function runCompare(browser, spec, width, outDir, imagePage, designUrl) {
+    const { context, page } = await openSection(browser, spec.url, width, spec, imagePage, designUrl);
+    try {
+        const frameBox = spec.frame.designBox;
+        const frameRect = await pageRect(page, spec.frame.selector);
+        const scale = designScale(frameBox, frameRect.width);
+        const { design, live } = captureRegions(frameBox, frameRect, scale, spec.pad || [0, 0]);
+        const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+        const clip = {
+            x: Math.max(0, live.x),
+            y: Math.max(0, live.y),
+            width: Math.min(live.width, pageWidth - Math.max(0, live.x)),
+            height: live.height,
+        };
+        const capture = await page.screenshot({ clip, fullPage: true, type: 'png' });
+        const liveUrl = `data:image/png;base64,${capture.toString('base64')}`;
+        const designCrop = await cropDesign(imagePage, designUrl, design, clip.width, clip.height);
+
+        const masks = [];
+        for (const mask of spec.masks || []) {
+            if (mask.selector) {
+                const rects = await page.evaluate((selector) => {
+                    return [...document.querySelectorAll(selector)].map((n) => {
+                        const r = n.getBoundingClientRect();
+                        return { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height };
+                    });
+                }, mask.selector);
+                for (const r of rects) masks.push({ x: r.x - clip.x, y: r.y - clip.y, width: r.width, height: r.height });
+            } else {
+                const r = designToLive(mask.designBox, frameBox, frameRect, scale);
+                masks.push({ x: r.x - clip.x, y: r.y - clip.y, width: r.width, height: r.height });
+            }
+        }
+
+        const composed = await compose(imagePage, {
+            liveUrl,
+            designUrl: designCrop,
+            masks,
+            threshold: spec.diffThreshold ?? DEFAULT_DIFF_THRESHOLD,
+        });
+        const prefix = path.join(outDir, `w${width}`);
+        writeDataUrl(`${prefix}-live.jpg`, composed.live);
+        writeDataUrl(`${prefix}-design.jpg`, designCrop);
+        writeDataUrl(`${prefix}-side.jpg`, composed.side);
+        writeDataUrl(`${prefix}-overlay.jpg`, composed.overlay);
+        writeDataUrl(`${prefix}-diff.jpg`, composed.heat);
+
+        const measures = [];
+        for (const item of spec.measure || []) {
+            const rect = await pageRect(page, item.selector);
+            if (!rect) {
+                measures.push({ name: item.name, missing: true });
+                continue;
+            }
+            measures.push(compareMeasure(item, rect, frameRect, frameBox, scale));
+        }
+        const overflow = await page.evaluate(
+            () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+        );
+        return {
+            width,
+            mode: 'compare',
+            scale: +scale.toFixed(4),
+            frame: { width: frameRect.width, height: frameRect.height },
+            clip,
+            masks: masks.length,
+            diffRatio: +composed.ratio.toFixed(4),
+            comparedPixels: composed.compared,
+            horizontalOverflow: overflow,
+            measures,
+        };
+    } finally {
+        await context.close();
+    }
+}
+
+async function runCapture(browser, spec, width, outDir, imagePage, designUrl) {
+    const { context, page } = await openSection(browser, spec.url, width, spec, imagePage, designUrl);
+    try {
+        const rect = await pageRect(page, spec.frame.selector);
+        const pad = 24;
+        const clip = {
+            x: Math.max(0, Math.round(rect.x) - pad),
+            y: Math.max(0, Math.round(rect.y) - pad),
+            width: Math.min(Math.round(rect.width) + pad * 2, width),
+            height: Math.round(rect.height) + pad * 2,
+        };
+        const capture = await page.screenshot({ clip, fullPage: true, type: 'jpeg', quality: 85 });
+        saveArtifact(path.join(outDir, `w${width}-live.jpg`), capture);
+        const overflow = await page.evaluate(
+            () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+        );
+        const measures = [];
+        for (const item of spec.measure || []) {
+            const r = await pageRect(page, item.selector);
+            measures.push(
+                r
+                    ? { name: item.name, live: { x: +(r.x - rect.x).toFixed(1), y: +(r.y - rect.y).toFixed(1), width: +r.width.toFixed(1), height: +r.height.toFixed(1) } }
+                    : { name: item.name, missing: true },
+            );
+        }
+        return { width, mode: 'capture', frame: { width: rect.width, height: rect.height }, horizontalOverflow: overflow, measures };
+    } finally {
+        await context.close();
+    }
+}
+
+function writeMarkdown(file, report) {
+    const lines = [
+        `# Fidelity report — ${report.batch}`,
+        '',
+        `Generated ${report.generatedAt} from \`${report.spec}\` against \`${report.design}\` at ${report.baseUrl}${report.url}.`,
+        '',
+        '| Width | Mode | Diff ratio | Frame (CSS px) | Horizontal overflow |',
+        '| --- | --- | --- | --- | --- |',
+        ...report.widths.map(
+            (w) =>
+                `| ${w.width} | ${w.mode} | ${w.diffRatio ?? '—'} | ${Math.round(w.frame.width)}×${Math.round(w.frame.height)} | ${w.horizontalOverflow ? 'yes' : 'no'} |`,
+        ),
+        '',
+    ];
+    const compare = report.widths.filter((w) => w.mode === 'compare');
+    for (const w of compare) {
+        const rows = w.measures.filter((m) => m.delta);
+        if (!rows.length) continue;
+        lines.push(`## Measured against the design at ${w.width}`, '', '| Element | Δx | Δy | Δwidth | Δheight |', '| --- | --- | --- | --- | --- |');
+        for (const m of rows) lines.push(`| ${m.name} | ${m.delta.x} | ${m.delta.y} | ${m.delta.width} | ${m.delta.height} |`);
+        lines.push('');
+    }
+    if (report.maxDiffRatio !== undefined)
+        lines.push(`Threshold: maxDiffRatio ${report.maxDiffRatio} — ${report.withinThreshold ? 'within' : 'EXCEEDED'}.`, '');
+    lines.push(
+        'The diff ratio is evidence, not a verdict: an AI or raster design differs from live rendering in fonts and antialiasing. Judge the overlays item by item against the inventory, and list what could not be matched.',
+        '',
+    );
+    fs.writeFileSync(file, lines.join('\n'));
+}
+
+async function main() {
+    const args = process.argv.slice(2);
+    const outIndex = args.indexOf('--out');
+    const outArg = outIndex === -1 ? null : args[outIndex + 1];
+    if (outIndex !== -1 && !outArg) throw new FatalError('--out needs a directory');
+    const specArg = args.find(
+        (arg, index) => !arg.startsWith('--') && (outIndex === -1 || index !== outIndex + 1),
+    );
+    if (!specArg) throw new FatalError('Usage: npm.cmd run fidelity -- <path/to/spec.json> [--out <dir>]');
+    const specPath = path.resolve(REPO_ROOT, specArg);
+    if (!fs.existsSync(specPath)) throw new FatalError(`Spec not found: ${specArg}`);
+    const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
+    const errors = validateSpec(spec);
+    if (errors.length) throw new FatalError(`Invalid spec:\n- ${errors.join('\n- ')}`);
+    const designPath = repoPath(spec.design);
+    if (!fs.existsSync(designPath)) throw new FatalError(`Design image not found: ${spec.design}`);
+    const sources = {};
+    for (const relative of spec.sources) {
+        const file = repoPath(relative);
+        if (!fs.existsSync(file)) throw new FatalError(`Source not found: ${relative}`);
+        sources[relative] = sourceHash(fs.readFileSync(file, 'utf8'));
+    }
+
+    const outDir = outArg ? path.resolve(REPO_ROOT, outArg) : path.dirname(specPath);
+    fs.mkdirSync(outDir, { recursive: true });
+    const base = baseUrl().replace(/\/$/, '');
+    const url = `${base}${spec.url}`;
+    const designUrl = dataUrl(designPath);
+    try {
+        await fetch(url, { signal: AbortSignal.timeout(15000), redirect: 'manual' });
+    } catch (error) {
+        throw new FatalError(`Cannot reach ${url} (${error.cause?.code || error.message}). Is shopify:dev running?`);
+    }
+    const browser = await chromium.launch({ channel: 'chrome', headless: true });
+    try {
+        const imagePage = await imaging(browser);
+        const widths = [];
+        for (const width of spec.compareWidths) {
+            widths.push(await runCompare(browser, { ...spec, url }, width, outDir, imagePage, designUrl));
+            console.log(`compare ${width}: diff ${widths.at(-1).diffRatio}`);
+        }
+        for (const width of spec.captureWidths || []) {
+            widths.push(await runCapture(browser, { ...spec, url }, width, outDir, imagePage, designUrl));
+            console.log(`capture ${width}: overflow ${widths.at(-1).horizontalOverflow ? 'yes' : 'no'}`);
+        }
+        const compareRatios = widths.filter((w) => w.mode === 'compare').map((w) => w.diffRatio);
+        const report = {
+            tool: TOOL_ID,
+            batch: spec.batch,
+            generatedAt: new Date().toISOString(),
+            spec: path.relative(REPO_ROOT, specPath).replace(/\\/g, '/'),
+            design: spec.design,
+            baseUrl: base,
+            url: spec.url,
+            diffThreshold: spec.diffThreshold ?? DEFAULT_DIFF_THRESHOLD,
+            maxDiffRatio: spec.maxDiffRatio,
+            withinThreshold:
+                spec.maxDiffRatio === undefined ? undefined : compareRatios.every((r) => r <= spec.maxDiffRatio),
+            specHash: sourceHash(fs.readFileSync(specPath, 'utf8')),
+            sources,
+            artifacts: { ...ARTIFACTS },
+            widths,
+        };
+        report.integrity = reportIntegrity(report);
+        fs.writeFileSync(path.join(outDir, 'report.json'), `${JSON.stringify(report, null, 4)}\n`);
+        writeMarkdown(path.join(outDir, 'report.md'), report);
+        console.log(`Fidelity report written to ${path.relative(REPO_ROOT, outDir).replace(/\\/g, '/')}/report.md`);
+        if (report.withinThreshold === false) {
+            console.error(`Diff ratio exceeds maxDiffRatio ${spec.maxDiffRatio}.`);
+            process.exitCode = 3;
+        }
+    } finally {
+        await browser.close();
+    }
+}
+
+main().catch((error) => {
+    console.error(error instanceof FatalError ? error.message : error);
+    process.exitCode = 1;
+});

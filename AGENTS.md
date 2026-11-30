@@ -23,8 +23,8 @@ Third-party libraries are vendored files behind project adapters, not npm runtim
 
 - `.agents/skills/` is the single source of project skills and `.agents/roles/` holds the canonical Implementer and Verifier roles. `CLAUDE.md` and `.claude/skills` are symlinks to them.
 - The four files under `.claude/agents/` and `.codex/agents/` are per-client permission shims, not duplicates of the roles. Do not symlink them to the roles or merge them across clients.
-- Tool-specific configuration stays in `.claude/` or `.codex/`. Never copy rule or skill files into adapter paths. If an adapter appears as a plain file, that is a local setup problem: run `npm.cmd run doctor:agent` and follow `README.md`.
-- Hooks are project-level: each client keeps its hook config and a thin adapter in its own directory (`.claude/settings.json` + `.claude/claude-hook.mjs`, `.codex/config.toml` + `.codex/codex-hook.mjs`). Adapters only map events and outputs; decisions live in `.agents/tools/harness/core.mjs` and route data in `.agents/tools/harness/routes.json`.
+- Tool-specific configuration stays in `.claude/` or `.codex/`, except where a client mandates a location: Gemini (Antigravity) reads workspace hooks from `.agents/hooks.json` and MCP servers from `.agents/plugins/project-mcp/`. Never copy rule or skill files into adapter paths. If an adapter appears as a plain file, that is a local setup problem: run `npm.cmd run doctor:agent` and follow `README.md`.
+- Hooks are project-level: each client keeps its hook config and a thin adapter in its own directory (`.claude/settings.json` + `.claude/claude-hook.mjs`, `.codex/config.toml` + `.codex/codex-hook.mjs`, `.agents/hooks.json` + `.agents/gemini-hook.mjs`). Adapters only map events and outputs; decisions live in `.agents/tools/harness/core.mjs` and route data in `.agents/tools/harness/routes.json`.
 
 ## Core Rules
 
@@ -84,7 +84,7 @@ The coordinator does not spawn subagents on its own, because each one rebuilds c
 | --- | --- | --- | --- |
 | 1 | Coordinator | Read `docs/project.md`, `docs/agent/board.md`, and `docs/agent/backlog.md`, then `docs/agent/context.md` if continuing work. Read `docs/references/` only when task routing or the plan requires it. | Facts gathered; no implementation yet. |
 | 2 | Coordinator + user | Discuss on `board.md`, one topic per decision under `## Topics`, each with its status line (`Status: discussing` or `awaiting user` `· Opened: <date> · Updated: <date>`). One decision at a time. Write the topic's evidence, alternatives, disagreements, and current leaning as the discussion goes, and bump `Updated`; add accepted but unscheduled work as one line on `backlog.md`. Before a plan, give the scope options, each with an estimate and its expected payoff; the user picks. If the user asks for review, orientation, or a prompt only, do not implement unless they explicitly authorize implementation. | A single direction is ready for the user to accept or reject. |
-| 3 | Coordinator | When the user decides, the topic leaves the board in the same change (into the plan, one `backlog.md` line, a Pending migration line, or deletion). For an accepted direction, write the plan into `context.md` with outcome, dependencies, **implementation surface**, a **review tier** (below), acceptance checks written as verifiable checks, not claims, and three fields `lint:records` requires: `**Estimate:**`, `**Checkpoint:**` (where the implementer stops and reports) and `**Bar:**` (what is must-fix, what is accepted residue, and the input it is judged on, such as default settings). Detail scales with risk and uncertainty, not line count. Move the matching `backlog.md` line into the plan (the item leaves `backlog.md`). | Plan recorded. **Recording is not authorization.** |
+| 3 | Coordinator | When the user decides, the topic leaves the board in the same change (into the plan, one `backlog.md` line, a Pending migration line, or deletion). For an accepted direction, write the plan into `context.md` with outcome, dependencies, **implementation surface**, a **review tier** (below), acceptance checks written as verifiable checks, not claims, and three fields `lint:records` requires: `**Estimate:**`, `**Checkpoint:**` (where the implementer stops and reports) and `**Bar:**` (what is must-fix, what is accepted residue, and the input it is judged on, such as default settings). A **visual** batch (see step 8) also carries `**Fidelity:**`: the path of its fidelity spec (a `spec.json` in the batch folder under `docs/design/fidelity/`, per the `design-fidelity` skill), or `n/a — <reason>` when it has no design target. Detail scales with risk and uncertainty, not line count. Move the matching `backlog.md` line into the plan (the item leaves `backlog.md`). | Plan recorded. **Recording is not authorization.** |
 | 4 | User | Authorize the batch explicitly. Resolve every dependency listed in the plan first. | User grants execution authority for this batch only. |
 | 5 | Implementer (coordinator or delegated `.agents/roles/implementer.md`) | Execute inside the surface, following the working method in `.agents/roles/implementer.md`. Validate and correct until checks pass or a genuine blocker needs user authority; stop and report at the plan's checkpoint and whenever a fix needs a method the plan does not name. Deliver an external execution prompt (template in `.agents/roles/implementer.md`) only when the user requests it or work must run in another session or client. **Delivering a prompt is not completion.** | Implementation matches acceptance checks or a documented blocker remains. |
 | 6 | Implementer | Record progress, validation output, blockers, and material corrections in `context.md`, not only in chat. | `context.md` reflects current execution state. |
@@ -138,6 +138,7 @@ Project skills in `.agents/skills/`:
 - The vendored GreenSock documentation skills `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, and `gsap-performance` (MIT). These are agent documentation only, with no storefront payload.
 - The vendored Anthropic skill `frontend-design` (Apache 2.0), a design reference only (`.agents/skills/frontend-design/UPSTREAM.md`).
 - The vendored Emil Kowalski skill `review-animations` (MIT), a motion review aid only (`.agents/skills/review-animations/UPSTREAM.md`).
+- The project skill `design-fidelity`: detail inventory, the `npm.cmd run fidelity` loop and item-by-item acceptance against a design input.
 
 All vendored skills rank below Shopify's official sources and the project rules.
 
@@ -145,6 +146,7 @@ Triggers. A batch whose surface matches one of these uses the skill and records 
 
 - **`review-animations`:** the batch adds or changes motion: CSS `transition`, `animation` or `@keyframes`, motion tokens, reduced-motion handling, Alpine-driven visibility transitions, or GSAP. Read its `SKILL.md` and `STANDARDS.md` by path and review the motion diff before step 7. The motion reference wins on conflict.
 - **GSAP skills:** the work touches a GSAP consumer, or the motion reference classifies new work as complex choreography. Read `gsap-core`, plus `gsap-scrolltrigger`, `gsap-timeline`, or `gsap-performance` as the change needs.
+- **`design-fidelity`:** every visual batch built against a design input. Use it from the plan (inventory and spec) to acceptance (overlays and the unmatched list). The harness enforces its evidence: the end-of-turn check, `lint:records`, and `lint:fidelity` in CI (a commit changing a visual file carries a fresh report or a `Fidelity: <reason>` trailer).
 - **`frontend-design`:** a design or polish batch whose plan changes visual direction (typography, layout composition, colour composition). Read it at the start of the batch, and discuss its suggestions with the user before adopting them.
 
 Do not create, install, or approve skills during ordinary theme work. Discuss skill changes only when the user explicitly asks.
@@ -161,8 +163,10 @@ Run scripts through `npm.cmd` in this Windows PowerShell workspace. Default to t
 | `assets/*.js`, embedded Liquid blocks | `npm.cmd run lint:compat` + `npm.cmd run lint:theme` |
 | Strict Liquid output parsing (filter-arg guard) | `npm.cmd run lint:liquid-syntax` |
 | Agent rules, skills, roles, adapters, references | Link/syntax check on changed files + `npm.cmd run lint:doc-paths` + `npm.cmd run doctor:agent` |
-| `.agents/tools/harness/**` and the hook adapters (`.claude/claude-hook.mjs`, `.codex/codex-hook.mjs`) | `npm.cmd run test:harness` + `npm.cmd run lint:records` |
+| `.agents/tools/harness/**` and the hook adapters (`.claude/claude-hook.mjs`, `.codex/codex-hook.mjs`, `.agents/gemini-hook.mjs`) | `npm.cmd run test:harness` + `npm.cmd run lint:records` |
 | `.agents/tools/merchant-guard.mjs` | `npm.cmd run test:merchant` |
+| `.agents/tools/fidelity/**`, `.agents/tools/fidelity-guard.mjs` | `npm.cmd run test:fidelity` + `npm.cmd run test:harness` |
+| Visual batch against a design input (end of batch) | `npm.cmd run fidelity -- <spec>` with `npm.cmd run shopify:dev` running, and inspect the overlays; `npm.cmd run lint:fidelity -- --range <base>..HEAD` before push |
 | Liquid, CSS, or JS that can move layout (end of batch) | `npm.cmd run test:layout` with `npm.cmd run shopify:dev` running. |
 | Release / PR / Theme Store gate | `npm.cmd run lint` and `npm.cmd run test` |
 

@@ -27,6 +27,7 @@ for (const adapter of adapters) {
 const mcpConfigs = [
     { relative: '.mcp.json', format: 'json' },
     { relative: '.codex/config.toml', format: 'toml' },
+    { relative: '.agents/plugins/project-mcp/mcp_config.json', format: 'json' },
 ];
 
 function readMcpServerNames(config, parseToml) {
@@ -116,6 +117,27 @@ const mcpFailures = collectMcpFailures(parseToml);
 const { collectCiContractFailures } = await import('./ci-contract.mjs');
 const ciFailures = collectCiContractFailures(repoRoot);
 
+// Gemini (Antigravity) reads hooks from .agents/hooks.json; every command must run an existing adapter.
+const geminiFailures = [];
+try {
+    const hooks = JSON.parse(fs.readFileSync(path.join(repoRoot, '.agents', 'hooks.json'), 'utf8'));
+    const commands = Object.values(hooks).flatMap((group) =>
+        Object.values(group).flatMap((entries) =>
+            (Array.isArray(entries) ? entries : []).flatMap((entry) => (entry.hooks ? entry.hooks : [entry])),
+        ),
+    );
+    if (commands.length === 0) geminiFailures.push({ path: '.agents/hooks.json', reason: 'declares no hook commands' });
+    for (const { command } of commands) {
+        const script = String(command || '').match(/node\s+(\S+\.mjs)/)?.[1];
+        // Antigravity runs hook commands from .agents/ (the folder holding hooks.json).
+        if (!script || !fs.existsSync(path.join(repoRoot, '.agents', script))) {
+            geminiFailures.push({ path: '.agents/hooks.json', reason: `command "${command}" does not run an existing adapter` });
+        }
+    }
+} catch (error) {
+    geminiFailures.push({ path: '.agents/hooks.json', reason: error.code === 'ENOENT' ? 'missing' : `could not be parsed (${error.message})` });
+}
+
 if (failures.length > 0) console.error(buildCliRemediation());
 
 if (mcpFailures.length > 0) {
@@ -123,7 +145,7 @@ if (mcpFailures.length > 0) {
 
 ${formatFailures(mcpFailures)}
 
-Declare the same servers in .mcp.json and .codex/config.toml. See README.md ("MCP servers").
+Declare the same servers in .mcp.json, .codex/config.toml and .agents/plugins/project-mcp/mcp_config.json. See README.md ("MCP servers").
 `);
 }
 
@@ -136,4 +158,15 @@ A merge into the protected branch waits for every required check, so each one mu
 `);
 }
 
-process.exit(failures.length > 0 || mcpFailures.length > 0 || ciFailures.length > 0 ? 1 : 0);
+if (geminiFailures.length > 0) {
+    console.error(`Gemini (Antigravity) hook adapter check failed:
+
+${formatFailures(geminiFailures)}
+
+See README.md ("Hooks").
+`);
+}
+
+process.exit(
+    failures.length > 0 || mcpFailures.length > 0 || ciFailures.length > 0 || geminiFailures.length > 0 ? 1 : 0,
+);

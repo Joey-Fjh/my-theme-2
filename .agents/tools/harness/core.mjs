@@ -8,6 +8,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { boardTopics, checkRecords } from './record-check.mjs';
+import { visualGlobs, worktreeFailures } from './fidelity-gate.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const INSTALL_ROOT = path.resolve(HERE, '../../..');
@@ -180,7 +181,7 @@ function planPointer(root) {
     const contextPath = path.join(root, 'docs/agent/context.md');
     if (!fs.existsSync(contextPath)) return 'docs/agent/context.md has no plan under execution.';
     const text = fs.readFileSync(contextPath, 'utf8');
-    const heading = text.match(/^## (?:Batch|Plan) .+$/m);
+    const heading = text.match(/^## .+$/m);
     if (!heading) return 'docs/agent/context.md has no plan under execution.';
     const status = text.match(/^\*\*Status[:.]\*\*.+$/m);
     return ['Plan in docs/agent/context.md:', heading[0], status?.[0]].filter(Boolean).join('\n');
@@ -459,19 +460,24 @@ function highestTier(routes) {
 // `failures` should continue the turn, `notice` (record prompts, review tier, owed
 // validators) is for the user only, and `report` is both. `continued` marks a turn the
 // check itself already continued: validators are skipped so it cannot loop.
+// The fidelity gate runs on every stop, continued or not: it fails each new worktree state
+// once (the state records where it last failed), so an unfixed visual edit is caught again
+// after any further change, and an unchanged worktree never loops.
 export function stopCheck(root, sessionId, { continued = false } = {}) {
     const file = statePath(root, sessionId);
     const state = readState(file);
     const current = fingerprint(root);
-    if (state.fingerprint === current.fingerprint) return null;
-
     const changed = changedFiles(root);
+    const gate = worktreeFailures(root, changed, visualGlobs(loadRoutes(), globToRegExp));
+    const gateBlocks = gate.length > 0 && state.gateFailedAt !== current.fingerprint;
+    if (state.fingerprint === current.fingerprint && !gateBlocks) return null;
+
     const recordsChanged = changed.some((relative) => RECORD_PATHS.has(relative));
     const headMoved = Boolean(state.head && state.head !== current.head);
     const recordResult =
         recordsChanged || headMoved || !state.fingerprint ? checkRecords(root) : null;
 
-    const failures = [...(recordResult?.failures || [])];
+    const failures = [...(recordResult?.failures || []), ...(gateBlocks ? gate : [])];
     let owed = [];
     let tier = null;
     if (!continued) {
@@ -514,6 +520,7 @@ export function stopCheck(root, sessionId, { continued = false } = {}) {
 
     state.fingerprint = current.fingerprint;
     state.head = current.head;
+    if (gateBlocks) state.gateFailedAt = current.fingerprint;
     writeState(file, state);
 
     const notice = [
@@ -523,7 +530,9 @@ export function stopCheck(root, sessionId, { continued = false } = {}) {
         .filter(Boolean)
         .join('\n');
     const report = [...failures.map((line) => `fail: ${line}`), notice].filter(Boolean).join('\n');
-    return { failures, notice, report };
+    // gateFailures: the fidelity-gate part of failures. Adapters block on these even in a
+    // continued turn; other failures keep the one-continuation rule.
+    return { failures, gateFailures: gateBlocks ? gate : [], notice, report };
 }
 
 function swap16(buffer) {

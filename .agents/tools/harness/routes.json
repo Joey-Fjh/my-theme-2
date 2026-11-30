@@ -1,6 +1,7 @@
 {
     "merchant": ["config/settings_data.json", "templates/*.json", "sections/*-group.json"],
     "merchantGuardFrom": "63a049bcdb4273793723851a6c31c7d970a04835",
+    "fidelityGuardFrom": "1bdff34da46022899f125a6b0d1ed2c731eea613",
     "preapproved": [
         "lint:theme",
         "lint:liquid-syntax",
@@ -149,16 +150,43 @@
             "pointers": ["docs/references/code-review/browser-compatibility.md"]
         },
         {
+            "id": "visual",
+            "paths": [
+                "layout/**/*.liquid",
+                "sections/**/*.liquid",
+                "snippets/**/*.liquid",
+                "blocks/**/*.liquid",
+                "tailwind/**/*.css",
+                "assets/base.css",
+                "assets/gift-card.css"
+            ],
+            "validators": ["fidelity"],
+            "fast": [],
+            "tier": "Show",
+            "fidelity": true,
+            "pointers": [".agents/skills/design-fidelity/SKILL.md"]
+        },
+        {
             "id": "harness",
             "paths": [
                 ".agents/tools/harness/**",
                 ".claude/claude-hook.mjs",
-                ".codex/codex-hook.mjs"
+                ".codex/codex-hook.mjs",
+                ".agents/gemini-hook.mjs",
+                ".agents/hooks.json"
             ],
             "validators": ["test:harness", "lint:records"],
             "fast": ["lint:records"],
             "tier": "Ask",
             "pointers": [".agents/tools/harness/routes.json"]
+        },
+        {
+            "id": "fidelity-tool",
+            "paths": [".agents/tools/fidelity/**", ".agents/tools/fidelity-guard.mjs"],
+            "validators": ["test:fidelity", "test:harness", "lint:fidelity"],
+            "fast": [],
+            "tier": "Ask",
+            "pointers": [".agents/skills/design-fidelity/references/spec-format.md"]
         },
         {
             "id": "merchant",

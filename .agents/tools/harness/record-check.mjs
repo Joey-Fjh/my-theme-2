@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
+import { executionStarted, planFidelity } from './fidelity-gate.mjs';
 
 const RECORD_FILES = ['docs/agent/board.md', 'docs/agent/backlog.md', 'docs/agent/context.md'];
 const COMPLETION = /Done:|\*\*Done|done \(/;
@@ -84,7 +85,7 @@ export function checkRecords(root) {
         }
         if (relative.endsWith('board.md')) checkBoard(text, failures);
         if (relative.endsWith('backlog.md')) checkBacklog(text, failures);
-        if (relative.endsWith('context.md')) checkContext(text, failures);
+        if (relative.endsWith('context.md')) checkContext(text, failures, root);
     }
 
     const boardPath = path.join(root, 'docs/agent/board.md');
@@ -129,14 +130,35 @@ function checkBacklog(text, failures) {
     });
 }
 
-function checkContext(text, failures) {
-    const parts = text.split(/^## (?:Batch|Plan) /m).slice(1);
+function checkContext(text, failures, root) {
+    // Every level-2 heading in context.md is a plan.
+    const parts = text.split(/^## /m).slice(1);
     let active = 0;
     for (const part of parts) {
-        const title = part.split('\n', 1)[0].trim();
+        const title = part
+            .split('\n', 1)[0]
+            .trim()
+            .replace(/^(?:Batch|Plan)\s+/, '');
         for (const field of PLAN_FIELDS) {
             if (!new RegExp(`^\\*\\*${field}:\\*\\*[ \\t]*\\S`, 'm').test(part)) {
                 failures.push(`docs/agent/context.md: plan "${title}" needs **${field}:**`);
+            }
+        }
+        const { field } = planFidelity(`## ${part}`);
+        if (field?.invalid) {
+            failures.push(
+                `docs/agent/context.md: plan "${title}" **Fidelity:** names neither a spec.json path nor "n/a — reason"`,
+            );
+        } else if (field?.spec && !fs.existsSync(path.join(root, field.spec))) {
+            failures.push(
+                `docs/agent/context.md: plan "${title}" **Fidelity:** spec ${field.spec} does not exist`,
+            );
+        } else if (field?.spec && executionStarted(part)) {
+            const report = path.posix.join(path.posix.dirname(field.spec), 'report.json');
+            if (!fs.existsSync(path.join(root, report))) {
+                failures.push(
+                    `docs/agent/context.md: plan "${title}" has execution entries but no ${report} (run npm.cmd run fidelity)`,
+                );
             }
         }
         const status = part.match(/\*\*Status[:.]\*\*\s*(.+)/);
