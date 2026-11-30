@@ -181,8 +181,8 @@
 
         --font-heading-family: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
         --font-heading-style: {{ settings.type_header_font.style }};
-        --font-heading-weight: {{ settings.heading_weight }};
-        --font-heading-light-weight: {% if heading_font_light_italic %}300{% else %}{{ settings.heading_weight }}{% endif %};
+        --font-heading-weight: {% if heading_font_selected %}{{ heading_font_selected.weight }}{% else %}{{ settings.type_header_font.weight }}{% endif %};
+        --font-heading-light-weight: {% if heading_font_light_italic %}{{ heading_font_light_italic.weight }}{% elsif heading_font_selected %}{{ heading_font_selected.weight }}{% else %}{{ settings.type_header_font.weight }}{% endif %};
         --font-mono-family: ui-monospace, 'Courier New', monospace;
         --font-heading-line-height: {{ settings.heading_line_height }};
         --font-heading-letter-spacing: {{ settings.heading_letter_spacing }};
