@@ -1,0 +1,87 @@
+{% doc %}
+    Renders a decorative architectural crosshair (`+`) mark for section frames and media stages.
+    Always non-interactive (`aria-hidden="true"`). Positions via CSS custom properties relative
+    to the nearest positioned ancestor.
+
+    @param {string} [x] - Horizontal `inset-inline-start` position (default: `'50%'`).
+    @param {string} [y] - Vertical `inset-block-start` position (default: `'50%'`).
+    @param {string} [size] - `'sm'` (16px, quiet line); default is the inherited span (4rem) on the strong line.
+    @param {string} [axis] - `'h'` or `'v'` draws one arm only, for a tick crossing an existing line; omit for a full `+`.
+    @param {string} [class] - Optional extra CSS classes for section-specific visibility or overrides.
+
+    The span is read from `--crosshair-span` (inherited, default 4rem), so a section can set it on
+    an ancestor per breakpoint. Keep it a whole even number of pixels: the mark is centred with a
+    -50% translate, and an odd or fluid span puts the 1px arm on a fractional pixel, so it smears
+    across two device rows. Centre a mark on a 1px line with half-pixel offsets (for example `y:
+    '-0.5px'` for a border directly above the positioned box), or the arm lands beside the line and
+    reads as a double line.
+
+    @example
+    {% render 'crosshair', x: '0', y: '0' %}
+    {% render 'crosshair', x: 'var(--hero-split)', y: '50%', class: 'hero__divider-mark' %}
+{% enddoc %}
+
+{%- liquid
+    assign crosshair_class = 'crosshair'
+    if size == 'sm'
+        assign crosshair_class = crosshair_class | append: ' crosshair--sm'
+    endif
+    if axis == 'h' or axis == 'v'
+        assign crosshair_class = crosshair_class | append: ' crosshair--' | append: axis
+    endif
+    if class != blank
+        assign crosshair_class = crosshair_class | append: ' ' | append: class
+    endif
+
+    assign style_parts = ''
+    if x != blank
+        assign style_parts = style_parts | append: '--crosshair-x: ' | append: x | append: ';'
+    endif
+    if y != blank
+        assign style_parts = style_parts | append: ' --crosshair-y: ' | append: y | append: ';'
+    endif
+    assign style_attr = style_parts | strip
+-%}
+
+<span
+    class="{{ crosshair_class }}"
+    aria-hidden="true"
+    {% if style_attr != blank %}
+        style="{{ style_attr }}"
+    {% endif %}
+></span>
+
+{% stylesheet %}
+    .crosshair {
+        --crosshair-shift-x: -50%;
+        position: absolute;
+        z-index: 1;
+        inset-inline-start: var(--crosshair-x, 50%);
+        inset-block-start: var(--crosshair-y, 50%);
+        width: var(--crosshair-span, 4rem);
+        height: var(--crosshair-span, 4rem);
+        color: var(--color-line-strong);
+        pointer-events: none;
+        transform: translate(var(--crosshair-shift-x), -50%);
+        background:
+            linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+            linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+    }
+
+    .crosshair--sm {
+        --crosshair-span: 1.6rem;
+        color: var(--color-line);
+    }
+
+    .crosshair--h {
+        background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+    }
+
+    .crosshair--v {
+        background: linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+    }
+
+    [dir='rtl'] .crosshair {
+        --crosshair-shift-x: 50%;
+    }
+{% endstylesheet %}

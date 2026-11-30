@@ -12,6 +12,8 @@
         assign heading_font_bold = settings.type_header_font | font_modify: 'weight', 'bold'
         assign heading_font_italic = settings.type_header_font | font_modify: 'style', 'italic'
         assign heading_font_bold_italic = heading_font_bold | font_modify: 'style', 'italic'
+
+        assign mono_font_bold = settings.type_mono_font | font_modify: 'weight', 'bold'
     %}
 
     {{ settings.type_body_font | font_face: font_display: 'swap' }}
@@ -50,6 +52,13 @@
     {%- if heading_font_bold_italic -%}
         {{ heading_font_bold_italic | font_face: font_display: 'swap' }}
     {%- endif -%}
+
+    {%- unless settings.type_mono_font.system? -%}
+        {{ settings.type_mono_font | font_face: font_display: 'swap' }}
+        {%- if mono_font_bold -%}
+            {{ mono_font_bold | font_face: font_display: 'swap' }}
+        {%- endif -%}
+    {%- endunless -%}
 
     {% comment %} color schemes (last result: :root, .color-scheme-1{} .color-scheme-2{} ...) {% endcomment %}
     {% assign scheme_classes = '' %}
@@ -183,7 +192,9 @@
         --font-heading-style: {{ settings.type_header_font.style }};
         --font-heading-weight: {% if heading_font_selected %}{{ heading_font_selected.weight }}{% else %}{{ settings.type_header_font.weight }}{% endif %};
         --font-heading-light-weight: {% if heading_font_light_italic %}{{ heading_font_light_italic.weight }}{% elsif heading_font_selected %}{{ heading_font_selected.weight }}{% else %}{{ settings.type_header_font.weight }}{% endif %};
-        --font-mono-family: ui-monospace, 'Courier New', monospace;
+        --font-mono-family: {{ settings.type_mono_font.family }}, ui-monospace, Consolas, Menlo, monospace;
+        --font-mono-weight: {{ settings.type_mono_font.weight }};
+        --font-mono-weight-bold: {% if mono_font_bold %}{{ mono_font_bold.weight }}{% else %}{{ settings.type_mono_font.weight }}{% endif %};
         --font-heading-line-height: {{ settings.heading_line_height }};
         --font-heading-letter-spacing: {{ settings.heading_letter_spacing }};
         --font-heading-text-transform: {{ settings.heading_text_transform }};
@@ -323,9 +334,13 @@
                     when 'mono'
                         assign p_family_var = 'var(--font-mono-family)'
                         if p_weight == 'bold'
-                            assign p_weight_val = 700
+                            if mono_font_bold
+                                assign p_weight_val = mono_font_bold.weight
+                            else
+                                assign p_weight_val = settings.type_mono_font.weight
+                            endif
                         else
-                            assign p_weight_val = 400
+                            assign p_weight_val = settings.type_mono_font.weight
                         endif
                     else
                         assign p_family_var = 'var(--font-body-family)'

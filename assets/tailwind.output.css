@@ -12,6 +12,7 @@
     --color-faint: rgba(var(--color-foreground), var(--alpha-20));
     --color-line: rgba(var(--color-border), var(--alpha-20));
     --color-line-strong: rgba(var(--color-border), var(--alpha-35));
+    --color-line-accent: rgba(var(--color-accent-background), var(--alpha-20));
     --color-line-inverse: rgba(var(--color-background), var(--alpha-20));
     --color-surface-muted: rgba(var(--color-foreground), var(--alpha-5));
     --color-surface-strong: rgba(var(--color-foreground), var(--alpha-10));

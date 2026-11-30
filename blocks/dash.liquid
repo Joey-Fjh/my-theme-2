@@ -1,0 +1,23 @@
+<span class="block-dash" aria-hidden="true" {{ block.shopify_attributes }}></span>
+
+{% stylesheet %}
+    .block-dash {
+        display: block;
+        width: clamp(2.4rem, 2.4cqi, 3.4rem);
+        height: 1px;
+        background-color: rgb(var(--color-foreground));
+    }
+{% endstylesheet %}
+
+{% schema %}
+{
+    "name": "t:blocks.dash.name",
+    "tag": null,
+    "settings": [],
+    "presets": [
+        {
+            "name": "t:blocks.dash.presets.dash"
+        }
+    ]
+}
+{% endschema %}

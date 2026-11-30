@@ -231,11 +231,15 @@
 </header>
 
 {% stylesheet %}
-    .header {
+    /* Transparent so section line work that overshoots into the header band
+       (the Hero circle) stays visible. The header is not sticky, and dropdown
+       panels carry their own scheme background. */
+    .header.section {
         container-type: inline-size;
         container-name: header-frame;
         position: relative;
         z-index: var(--z-layer-dropdown);
+        background-color: transparent;
     }
 
     .header__frame {

@@ -12,15 +12,59 @@
     "sections": {
         "main": {
             "type": "hero",
+            "blocks": {
+                "kicker": {
+                    "type": "text",
+                    "settings": {
+                        "text": "<p>Experimental eyewear<br />Architectural acetate</p>",
+                        "preset": "mono"
+                    }
+                },
+                "dash": {
+                    "type": "dash",
+                    "settings": {}
+                },
+                "brand": {
+                    "type": "heading",
+                    "settings": {
+                        "heading": "AXIS / LAYR",
+                        "semantic_level": "h1",
+                        "preset": "wordmark"
+                    }
+                },
+                "descriptor": {
+                    "type": "text",
+                    "settings": {
+                        "text": "<p>Architectural eyewear</p>",
+                        "preset": "descriptor"
+                    }
+                },
+                "lede": {
+                    "type": "text",
+                    "settings": {
+                        "text": "<p>Sculptural frames for a higher optical perspective.</p>",
+                        "preset": "lede"
+                    }
+                },
+                "description": {
+                    "type": "text",
+                    "settings": {
+                        "text": "<p>A fusion of architectural form, advanced acetate, and optical precision — eyewear that redefines the structure of vision.</p>",
+                        "preset": "body"
+                    }
+                },
+                "cta": {
+                    "type": "button",
+                    "settings": {
+                        "label": "SHOP THE COLLECTION",
+                        "link": "/collections/all",
+                        "style": "outline"
+                    }
+                }
+            },
+            "block_order": ["kicker", "dash", "brand", "descriptor", "lede", "description", "cta"],
             "settings": {
                 "color_scheme": "scheme-1",
-                "kicker": "EXPERIMENTAL EYEWEAR\nARCHITECTURAL ACETATE",
-                "brand_heading": "AXIS / LAYR",
-                "descriptor_heading": "ARCHITECTURAL\nEYEWEAR",
-                "lede": "SCULPTURAL FRAMES FOR A HIGHER\nOPTICAL PERSPECTIVE.",
-                "description": "A fusion of architectural form, advanced acetate, and optical precision — eyewear that redefines the structure of vision.",
-                "cta_label": "SHOP THE COLLECTION",
-                "cta_link": "/collections/all",
                 "model_specs": "MODEL AL-03\nFRAME CLEAR\nLENS GREY",
                 "focus_specs": "[ FOCUS ]\nf 50.0 mm\nA f/2.8\nISO 100",
                 "diameter_label": "Ø 142.0 mm"

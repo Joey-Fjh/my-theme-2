@@ -72,6 +72,8 @@
     --color-faint: rgba(var(--color-foreground), var(--alpha-20));
     --color-line: rgba(var(--color-border), var(--alpha-20));
     --color-line-strong: rgba(var(--color-border), var(--alpha-35));
+    /* Accent-tinted instrument line (Hero ring) */
+    --color-line-accent: rgba(var(--color-accent-background), var(--alpha-20));
     /* Lines on an inverted fill (a foreground-coloured card or chip) */
     --color-line-inverse: rgba(var(--color-background), var(--alpha-20));
     --color-surface-muted: rgba(var(--color-foreground), var(--alpha-5));

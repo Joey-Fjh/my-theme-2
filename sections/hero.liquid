@@ -1,126 +1,163 @@
 {%- liquid
-    assign has_brand_heading = false
-    if section.settings.brand_heading != blank
-        assign has_brand_heading = true
+    assign portrait_alt = section.settings.image.alt | default: shop.name | escape
+    assign has_specs = false
+    if section.settings.model_specs != blank or section.settings.focus_specs != blank or section.settings.diameter_label != blank
+        assign has_specs = true
     endif
-    assign has_descriptor_heading = false
-    if section.settings.descriptor_heading != blank
-        assign has_descriptor_heading = true
-    endif
-    assign has_heading = false
-    if has_brand_heading or has_descriptor_heading
-        assign has_heading = true
-    endif
-    assign has_cta = false
-    if section.settings.cta_label != blank and section.settings.cta_link != blank
-        assign has_cta = true
-    endif
-    assign portrait_alt = section.settings.image.alt | default: section.settings.brand_heading | default: shop.name | escape
 -%}
 
 <section
     data-section-id="{{ section.id }}"
     class="section hero color-{{ section.settings.color_scheme }}"
     style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
-    {% if has_heading %}
-        aria-labelledby="HeroHeading-{{ section.id }}"
-    {% endif %}
 >
     <div class="hero__frame">
+        {%- comment -%}
+            Half-pixel offsets centre each mark on its 1px line: the header's bottom
+            border sits just above this box, the frame's side and bottom borders just
+            outside its padding box.
+        {%- endcomment -%}
+        {%- render 'crosshair',
+            x: '-0.5px',
+            y: '-0.5px',
+            class: 'hero__crosshair hero__corner--top-start'
+        -%}
+        {%- render 'crosshair',
+            x: 'calc(100% + 0.5px)',
+            y: '-0.5px',
+            class: 'hero__crosshair hero__corner--top-end'
+        -%}
+        {%- render 'crosshair',
+            x: '-0.5px',
+            y: 'calc(100% + 0.5px)',
+            class: 'hero__crosshair hero__corner--bottom-start'
+        -%}
+        {%- render 'crosshair',
+            x: 'calc(100% + 0.5px)',
+            y: 'calc(100% + 0.5px)',
+            class: 'hero__crosshair hero__corner--bottom-end'
+        -%}
+
         <div class="hero__grid">
             <div class="hero__copy">
-                {%- if section.settings.kicker != blank -%}
-                    <p class="hero__kicker">
-                        {{ section.settings.kicker | escape | newline_to_br }}
-                    </p>
-                    <span class="hero__dash" aria-hidden="true"></span>
-                {%- endif -%}
-
-                {%- if has_heading -%}
-                    <h1 id="HeroHeading-{{ section.id }}" class="hero__title">
-                        {%- if has_brand_heading -%}
-                            <span class="hero__brand">
-                                {{- section.settings.brand_heading | escape -}}
-                            </span>
-                        {%- endif -%}
-                        {%- if has_descriptor_heading -%}
-                            <span class="hero__descriptor">
-                                {{- section.settings.descriptor_heading | escape | newline_to_br -}}
-                            </span>
-                        {%- endif -%}
-                    </h1>
-                {%- endif -%}
-
-                {%- if section.settings.lede != blank -%}
-                    <p class="hero__lede">{{ section.settings.lede | escape | newline_to_br }}</p>
-                {%- endif -%}
-
-                {%- if section.settings.description != blank -%}
-                    <p class="hero__description copy-m">
-                        {{ section.settings.description | escape }}
-                    </p>
-                {%- endif -%}
-
-                {%- if has_cta -%}
-                    <a class="hero__cta" href="{{ section.settings.cta_link }}">
-                        <span>{{ section.settings.cta_label | escape }}</span>
-                        {% render 'icons', icon: 'icon-chevron-right', size: 'xs' %}
-                    </a>
-                {%- endif -%}
+                {% content_for 'blocks' %}
             </div>
 
             <div class="hero__visual">
-                <div class="hero__portrait-ring">
-                    {% render 'image',
-                        image: section.settings.image,
-                        aspect_ratio: 'square',
-                        mode: 'frame',
-                        fit: 'cover',
-                        loading: 'eager',
-                        decoding: 'sync',
-                        fetchpriority: 'high',
-                        alt: portrait_alt,
-                        widths: '360,540,720,960,1200,1440,1600',
-                        sizes: '(min-width: 1360px) 792px, (min-width: 620px) 58vw, (min-width: 420px) 340px, 85vw',
-                        placeholder_key: 'lifestyle-1',
-                        placeholder_style: 'plain',
-                        wrapper_class: 'hero__portrait-media'
-                    %}
+                <div class="hero__stage">
+                    <div class="hero__portrait-ring">
+                        {%- if section.settings.image != blank or request.design_mode -%}
+                            {% render 'image',
+                                image: section.settings.image,
+                                aspect_ratio: 'square',
+                                mode: 'frame',
+                                fit: 'cover',
+                                loading: 'eager',
+                                decoding: 'sync',
+                                fetchpriority: 'high',
+                                alt: portrait_alt,
+                                widths: '360,540,720,960,1200,1440,1600',
+                                sizes: '(min-width: 1360px) 792px, (min-width: 768px) 58vw, 88vw',
+                                placeholder_key: 'lifestyle-1',
+                                placeholder_style: 'plain',
+                                wrapper_class: 'hero__portrait-media'
+                            %}
+                        {%- else -%}
+                            <div class="hero__portrait-empty" aria-hidden="true"></div>
+                        {%- endif -%}
+
+                        <span class="hero__arcs" aria-hidden="true"></span>
+                    </div>
+
+                    <span class="hero__ring-scale hero__ring-scale--dots" aria-hidden="true"></span>
+                    <span
+                        class="hero__ring-scale hero__ring-scale--ticks"
+                        aria-hidden="true"
+                    ></span>
+
+                    {%- render 'crosshair',
+                        x: '50%',
+                        y: '0',
+                        axis: 'v',
+                        class: 'hero__crosshair hero__ring-mark--stage'
+                    -%}
+                    {%- render 'crosshair',
+                        x: '50%',
+                        y: '100%',
+                        axis: 'v',
+                        class: 'hero__crosshair hero__ring-mark--stage'
+                    -%}
+                    {%- render 'crosshair',
+                        x: '0',
+                        y: '50%',
+                        axis: 'h',
+                        class: 'hero__crosshair hero__ring-mark--side'
+                    -%}
+                    {%- render 'crosshair',
+                        x: '100%',
+                        y: '50%',
+                        axis: 'h',
+                        class: 'hero__crosshair hero__ring-mark--side'
+                    -%}
+                    {%- render 'crosshair',
+                        x: '50%',
+                        y: '50%',
+                        size: 'sm',
+                        class: 'hero__crosshair hero__ring-mark--center'
+                    -%}
                 </div>
 
-                <span class="hero__crosshair hero__crosshair--center" aria-hidden="true"></span>
-                <span class="hero__crosshair hero__crosshair--right" aria-hidden="true"></span>
-                <span class="hero__crosshair hero__crosshair--top" aria-hidden="true"></span>
-                <span class="hero__crosshair hero__crosshair--bottom" aria-hidden="true"></span>
+                {%- if has_specs -%}
+                    <div class="hero__specs">
+                        {%- if section.settings.model_specs != blank -%}
+                            <p class="hero__note hero__model">
+                                {{- section.settings.model_specs | escape | newline_to_br -}}
+                                <span class="hero__note-dash" aria-hidden="true"></span>
+                            </p>
+                        {%- endif -%}
 
-                {%- if section.settings.model_specs != blank -%}
-                    <p class="hero__note hero__model">
-                        {{- section.settings.model_specs | escape | newline_to_br -}}
-                        <span class="hero__dash hero__note-dash" aria-hidden="true"></span>
-                    </p>
-                {%- endif -%}
+                        {%- if section.settings.focus_specs != blank -%}
+                            <p class="hero__note hero__focus">
+                                {{- section.settings.focus_specs | escape | newline_to_br -}}
+                            </p>
+                        {%- endif -%}
 
-                {%- if section.settings.focus_specs != blank -%}
-                    <p class="hero__note hero__focus">
-                        {{- section.settings.focus_specs | escape | newline_to_br -}}
-                    </p>
-                {%- endif -%}
-
-                {%- if section.settings.diameter_label != blank -%}
-                    <p class="hero__note hero__diameter">
-                        {{- section.settings.diameter_label | escape -}}
-                    </p>
+                        {%- if section.settings.diameter_label != blank -%}
+                            <p class="hero__note hero__diameter">
+                                {{- section.settings.diameter_label | escape -}}
+                            </p>
+                        {%- endif -%}
+                    </div>
                 {%- endif -%}
             </div>
 
-            <span
-                class="hero__crosshair hero__junction hero__junction--top"
-                aria-hidden="true"
-            ></span>
-            <span
-                class="hero__crosshair hero__junction hero__junction--bottom"
-                aria-hidden="true"
-            ></span>
+            {%- render 'crosshair',
+                x: 'calc(var(--hero-split) + 0.5px)',
+                y: '-0.5px',
+                class: 'hero__crosshair hero__junction hero__junction--top'
+            -%}
+            {%- render 'crosshair',
+                x: 'calc(var(--hero-split) + 0.5px)',
+                y: '50%',
+                class: 'hero__crosshair hero__junction hero__junction--middle'
+            -%}
+            {%- render 'crosshair',
+                x: 'calc(var(--hero-split) + 0.5px)',
+                y: 'calc(100% + 0.5px)',
+                class: 'hero__crosshair hero__junction hero__junction--bottom'
+            -%}
+            {%- render 'crosshair',
+                x: 'var(--hero-ring-x)',
+                y: 'calc(-0.5px - var(--hero-tick-shift))',
+                axis: 'v',
+                class: 'hero__crosshair hero__ring-mark--rule hero__ring-tick--top'
+            -%}
+            {%- render 'crosshair',
+                x: 'var(--hero-ring-x)',
+                y: 'calc(100% + 0.5px + var(--hero-tick-shift))',
+                axis: 'v',
+                class: 'hero__crosshair hero__ring-mark--rule hero__ring-tick--bottom'
+            -%}
         </div>
     </div>
 </section>
@@ -135,163 +172,265 @@
         border-block-end: 1px solid var(--hero-line-color);
     }
 
-    .hero__grid {
-        --hero-portrait-w: clamp(28.6rem, 59.2cqi, 79.2rem);
-        --hero-pad-l: clamp(var(--spacing-step-m), 2.2cqi, var(--spacing-step-xl));
-        --hero-pad-r: clamp(var(--spacing-step-m), 3.1cqi, 4.4rem);
-        --hero-pad-y: clamp(0.2rem, 0.3cqi, 0.4rem);
-        --hero-gap: clamp(var(--spacing-step-xs), 0.9cqi, 1.2rem);
-        --hero-divider-x: calc(
-            100% - var(--hero-portrait-w) - var(--hero-pad-r) - var(--hero-gap) * 0.5
-        );
+    /* The outer circle overshoots the rules into the header band and the next
+       section, as in the design; the header is transparent and Hero sits one
+       layer above the following section so that overshoot stays visible. */
+    .section.hero {
+        position: relative;
+        z-index: 1;
+    }
 
+    /* Geometry measured on the 1642px design canvas (frame 1482 x 862):
+       divider at 37%; the photo circle equals the frame height (58.2cqi) and the
+       outer instrument circle is 1cqi larger on each side, centred at 66.2%. */
+    .hero__grid {
+        --hero-split: round(37%, 1px);
+        --hero-ring-x: 65.65%;
+        --hero-ring-size: 60.5cqi;
+        --hero-ring-gap: 1.15cqi;
+        --hero-tick-shift: 0.9rem;
         position: relative;
         isolation: isolate;
         display: grid;
-        grid-template-columns: minmax(0, 1fr) var(--hero-portrait-w);
-        align-items: center;
-        column-gap: var(--hero-gap);
-        padding-block: var(--hero-pad-y);
-        padding-inline: var(--hero-pad-l) var(--hero-pad-r);
+        grid-template-columns: minmax(0, var(--hero-split)) minmax(0, 1fr);
+        align-items: stretch;
+        min-height: round(58.2cqi, 1px);
     }
 
     .hero__grid::before {
         content: '';
         position: absolute;
         inset-block: 0;
-        inset-inline-start: var(--hero-divider-x);
+        inset-inline-start: var(--hero-split);
         width: 1px;
         background-color: var(--hero-line-color);
         pointer-events: none;
     }
 
     .hero__copy {
+        --hero-slot-gap: clamp(var(--spacing-step-m), 2.1cqi, 2.8rem);
         position: relative;
         z-index: 2;
         display: flex;
         flex-direction: column;
         align-items: flex-start;
+        justify-content: flex-start;
+        gap: var(--hero-slot-gap);
         min-width: 0;
-        padding-block: clamp(var(--spacing-step-l), 3.6cqi, var(--spacing-step-3xl));
+        padding-block: clamp(var(--spacing-step-xl), 6.1cqi, 8.1rem)
+            clamp(var(--spacing-step-l), 4.5cqi, 6rem);
+        padding-inline: clamp(var(--spacing-step-m), 2.4cqi, var(--spacing-step-xl));
     }
 
-    .hero__kicker,
-    .hero__lede,
-    .hero__note {
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-heading-weight);
-        line-height: var(--font-heading-line-height);
-        color: rgb(var(--color-foreground));
+    .hero__copy > * {
+        max-width: 100%;
+        min-width: 0;
     }
 
-    .hero__kicker {
-        font-size: calc(var(--type-step--1) * var(--font-body-scale));
-        text-transform: uppercase;
-        letter-spacing: 0.11em;
+    .hero__copy p {
+        margin: 0;
     }
 
-    .hero__dash {
-        display: block;
-        width: clamp(1.8rem, 2.5cqi, 3rem);
-        height: 1px;
-        margin-block-start: clamp(var(--spacing-step-s), 1.8cqi, var(--spacing-step-l));
-        background-color: var(--hero-line-color);
+    .hero__copy > .block-dash + * {
+        margin-block-start: clamp(var(--spacing-step-s), 1.9cqi, 2.5rem);
     }
 
-    .hero__title {
-        --font-hero-title-size: clamp(
-            calc(var(--font-heading-scale) * var(--font-heading-floor-2)),
-            calc(var(--font-heading-scale) * 4.95cqi),
-            calc(var(--font-heading-scale) * var(--type-step-7))
+    .hero__copy > .type-preset-wordmark {
+        --font-preset-wordmark-size: clamp(
+            calc(var(--font-heading-scale) * var(--font-heading-floor-5)),
+            calc(var(--font-heading-scale) * 6cqi),
+            calc(var(--font-heading-scale) * var(--type-step-8))
         );
+        --font-preset-wordmark-tracking: -0.02em;
+        --font-preset-wordmark-tracking-factor: 1;
         width: max-content;
-        max-width: 122%;
-        margin-block: clamp(var(--spacing-step-l), 4cqi, var(--spacing-step-3xl))
-            clamp(var(--spacing-step-m), 2.4cqi, var(--spacing-step-xl));
-        font-family: var(--font-heading-family);
-        font-style: italic;
-        font-weight: var(--font-heading-light-weight);
-        font-size: var(--font-hero-title-size);
-        line-height: max(0.92, calc(var(--font-heading-line-height) * 0.78));
-        letter-spacing: var(--font-heading-letter-spacing);
-        text-transform: uppercase;
-        color: rgb(var(--color-foreground));
+        max-width: 140%;
     }
 
-    .hero__brand,
-    .hero__descriptor {
-        display: block;
+    .hero__copy > .type-preset-descriptor {
+        --font-preset-descriptor-size: clamp(
+            calc(var(--font-heading-scale) * var(--font-heading-floor-4)),
+            calc(var(--font-heading-scale) * 5.55cqi),
+            calc(var(--font-heading-scale) * var(--type-step-8))
+        );
+        --font-preset-descriptor-tracking: -0.02em;
+        --font-preset-descriptor-tracking-factor: 1;
+        line-height: calc(var(--font-heading-line-height) * 0.84);
+        width: max-content;
+        max-width: 140%;
     }
 
-    .hero__brand {
-        font-size: 1.12em;
-        font-weight: var(--font-heading-weight);
-        margin-block-end: 0.02em;
+    .hero__copy > .type-preset-wordmark + .type-preset-descriptor {
+        margin-block-start: calc(var(--hero-slot-gap) * -0.95);
     }
 
-    .hero__lede {
-        font-size: calc(var(--type-step--1) * var(--font-body-scale));
-        text-transform: uppercase;
-        letter-spacing: 0.095em;
+    .hero__copy > .type-preset-descriptor + * {
+        margin-block-start: clamp(var(--spacing-step-xs), 0.7cqi, 0.9rem);
     }
 
-    .hero__description {
-        margin-block: clamp(var(--spacing-step-s), 1.8cqi, var(--spacing-step-l))
-            clamp(var(--spacing-step-m), 2.8cqi, var(--spacing-step-2xl));
-        max-width: min(100%, 34ch);
-        color: rgb(var(--color-foreground));
+    /* Copy-size roles measured on the design at 1440: kicker 15px,
+       lede 16px, body 16.5px, CTA label 16px. */
+    .hero__copy > .type-preset-mono {
+        --font-preset-mono-size: clamp(1.2rem, 1.13cqi, 1.5rem);
+        --font-preset-mono-weight: var(--font-mono-weight-bold);
     }
 
-    .hero__cta {
-        display: inline-flex;
-        align-items: center;
+    .hero__copy > .type-preset-lede {
+        --font-preset-lede-size: clamp(1.3rem, 1.2cqi, 1.6rem);
+        --font-preset-lede-weight: var(--font-mono-weight-bold);
+    }
+
+    .hero__copy > .type-preset-body {
+        --font-preset-body-size: clamp(1.4rem, 1.24cqi, 1.7rem);
+        max-width: min(100%, 24.5em);
+    }
+
+    .hero__copy > div:has(.block-button--outline) {
+        margin-block-start: clamp(var(--spacing-step-xs), 0.7cqi, 0.9rem);
+    }
+
+    .hero__copy .block-button--outline {
+        min-width: clamp(22rem, 24.5cqi, 33rem);
+        min-height: 5.1rem;
         justify-content: space-between;
-        gap: clamp(var(--spacing-step-s), 1.8cqi, var(--spacing-step-l));
-        min-height: 4.8rem;
-        padding: 0.55em 1.1em;
-        border: 1px solid rgb(var(--color-border));
-        background-color: rgb(var(--color-background));
-        color: rgb(var(--color-foreground));
-        font-family: var(--font-body-family);
-        font-size: calc(var(--type-step--1) * var(--font-body-scale));
+        padding: 0.75em 1.5em;
+        gap: var(--spacing-group);
+        font-size: calc(var(--font-body-scale) * clamp(1.3rem, 1.2cqi, 1.6rem));
         font-weight: var(--font-body-weight-bold);
         line-height: var(--font-heading-line-height);
-        letter-spacing: 0.06em;
+        letter-spacing: 0.02em;
         text-transform: uppercase;
-        text-decoration: none;
-        transition:
-            background-color var(--motion-duration-fast) var(--motion-ease-default),
-            color var(--motion-duration-fast) var(--motion-ease-default),
-            border-color var(--motion-duration-fast) var(--motion-ease-default);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-        .hero__cta:hover {
-            background-color: rgb(var(--color-foreground));
-            color: rgb(var(--color-background));
-            border-color: rgb(var(--color-foreground));
-        }
     }
 
     .hero__visual {
-        position: relative;
-        width: var(--hero-portrait-w);
+        position: static;
+        min-width: 0;
+    }
+
+    .hero__stage {
+        position: absolute;
+        z-index: 1;
+        inset-inline-start: calc(var(--hero-ring-x) - var(--hero-ring-size) / 2);
+        inset-block-start: 50%;
+        width: var(--hero-ring-size);
         aspect-ratio: 1 / 1;
-        justify-self: end;
+        transform: translateY(-50%);
     }
 
     .hero__portrait-ring {
         position: absolute;
         inset: 0;
         border-radius: 9999px;
-        padding: clamp(0.5rem, 0.68cqi, 0.8rem);
-        border: 1px solid var(--hero-line-color);
+        padding: var(--hero-ring-gap, 1cqi);
+        border: 1px solid var(--color-line-accent);
     }
 
-    .hero__portrait-ring::after {
+    .hero__ring-mark--stage,
+    .hero__junction--middle {
+        display: none;
+    }
+
+    /* Instrument ticks: a long vertical through the rule and the outer circle,
+       with a short stub along the rule (right at the top, left at the bottom). */
+    .hero__grid > .hero__ring-mark--rule {
+        --crosshair-span: 3.6rem;
+    }
+
+    .hero__ring-tick--top::after,
+    .hero__ring-tick--bottom::after {
         content: '';
         position: absolute;
-        inset: 1px;
+        width: 1rem;
+        height: 1px;
+        background-color: currentColor;
+    }
+
+    .hero__ring-tick--top::after {
+        inset-block-start: calc(50% + var(--hero-tick-shift) - 0.5px);
+        inset-inline-start: 50%;
+    }
+
+    .hero__ring-tick--bottom::after {
+        inset-block-start: calc(50% - var(--hero-tick-shift) - 0.5px);
+        inset-inline-end: 50%;
+    }
+
+    .hero__stage > .hero__ring-mark--side {
+        --crosshair-span: 4.4rem;
+    }
+
+    /* Perimeter scales: dotted arcs just outside the circle (upper right and
+       lower left) and a short ladder of ticks on the circle (lower right). */
+    .hero__ring-scale {
+        position: absolute;
+        border-radius: 9999px;
+        pointer-events: none;
+    }
+
+    .hero__ring-scale--dots {
+        inset: -0.5cqi;
+        border: 2px dotted var(--color-indicator-strong);
+        -webkit-mask-image: conic-gradient(
+            transparent 0 36deg,
+            currentColor 36deg 54deg,
+            transparent 54deg 206deg,
+            currentColor 206deg 230deg,
+            transparent 230deg
+        );
+        mask-image: conic-gradient(
+            transparent 0 36deg,
+            currentColor 36deg 54deg,
+            transparent 54deg 206deg,
+            currentColor 206deg 230deg,
+            transparent 230deg
+        );
+    }
+
+    .hero__ring-scale--ticks {
+        inset: 0;
+        background: conic-gradient(
+            transparent 0 116deg,
+            var(--color-line-strong) 116deg 116.3deg,
+            transparent 116.3deg 118.6deg,
+            var(--color-line-strong) 118.6deg 118.9deg,
+            transparent 118.9deg 121.2deg,
+            var(--color-line-strong) 121.2deg 121.5deg,
+            transparent 121.5deg 123.8deg,
+            var(--color-line-strong) 123.8deg 124.1deg,
+            transparent 124.1deg 126.4deg,
+            var(--color-line-strong) 126.4deg 126.7deg,
+            transparent 126.7deg
+        );
+        -webkit-mask-image: radial-gradient(
+            closest-side,
+            transparent calc(100% - 0.6cqi),
+            currentColor calc(100% - 0.6cqi + 0.5px),
+            currentColor calc(100% - 1px),
+            transparent 100%
+        );
+        mask-image: radial-gradient(
+            closest-side,
+            transparent calc(100% - 0.6cqi),
+            currentColor calc(100% - 0.6cqi + 0.5px),
+            currentColor calc(100% - 1px),
+            transparent 100%
+        );
+    }
+
+    /* Frame-edge marks overhang the frame by half their span; keep that
+       overhang inside the page margin so it never adds horizontal scroll. */
+    .hero__frame > .hero__corner--top-start,
+    .hero__frame > .hero__corner--top-end,
+    .hero__frame > .hero__corner--bottom-start,
+    .hero__frame > .hero__corner--bottom-end {
+        --crosshair-span: min(4rem, calc(var(--page-inset-end) * 2 - 0.2rem));
+    }
+
+    .hero__arcs {
+        --hero-arc-width: clamp(3.5px, 0.5cqi, 6.5px);
+        position: absolute;
+        /* Sits in the gap between the photo and the outer circle. */
+        inset: calc(var(--hero-ring-gap, 1cqi) - var(--hero-arc-width) - 1px);
         border-radius: 9999px;
         pointer-events: none;
         background: conic-gradient(
@@ -303,101 +442,153 @@
             transparent 330deg
         );
         -webkit-mask-image: radial-gradient(
-            transparent calc(70.71% - 3.5px),
-            currentColor calc(70.71% - 2.5px)
+            closest-side,
+            transparent calc(100% - var(--hero-arc-width)),
+            currentColor calc(100% - var(--hero-arc-width) + 0.5px)
         );
         mask-image: radial-gradient(
-            transparent calc(70.71% - 3.5px),
-            currentColor calc(70.71% - 2.5px)
+            closest-side,
+            transparent calc(100% - var(--hero-arc-width)),
+            currentColor calc(100% - var(--hero-arc-width) + 0.5px)
         );
     }
 
-    .hero__portrait-media {
+    .hero__portrait-media,
+    .hero__portrait-empty {
         width: 100%;
         height: 100%;
         border-radius: 9999px;
     }
 
+    .hero__portrait-empty {
+        background-color: var(--color-surface-muted);
+    }
+
+    .hero__specs {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+    }
+
     .hero__note {
         position: absolute;
         z-index: 2;
-        font-size: calc(var(--type-step--2) * var(--font-body-scale));
+        pointer-events: auto;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight-bold);
+        font-size: calc(var(--font-body-scale) * clamp(1.15rem, 1.05cqi, 1.4rem));
+        line-height: var(--font-heading-line-height);
         letter-spacing: 0.03em;
+        color: rgb(var(--color-foreground));
     }
 
     .hero__model {
-        inset-block-start: 1%;
-        inset-inline-end: -1%;
+        inset-block-start: 4.3%;
+        inset-inline-end: 3.2%;
         text-transform: uppercase;
     }
 
     .hero__note-dash {
+        display: block;
+        width: clamp(1.8rem, 2.5cqi, 3rem);
+        height: 1px;
         margin-block-start: 0.7em;
+        background-color: rgb(var(--color-foreground));
     }
 
     .hero__focus {
-        inset-inline-start: 3%;
-        inset-block-start: 58%;
+        inset-inline-start: 39.5%;
+        inset-block-start: 59%;
     }
 
     .hero__diameter {
-        inset-inline-end: 1%;
-        inset-block-start: 71%;
+        inset-inline-end: 4.3%;
+        inset-block-start: 72%;
     }
 
-    .hero__crosshair {
-        --hero-crosshair-x: -50%;
-        position: absolute;
-        pointer-events: none;
-        width: clamp(1.2rem, 1.9cqi, 2.4rem);
-        height: clamp(1.2rem, 1.9cqi, 2.4rem);
-        color: var(--hero-line-color);
-        transform: translate(var(--hero-crosshair-x), -50%);
-        background:
-            linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
-            linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+    @container hero-frame (max-width: 109.99rem) {
+        /* Whole even-pixel spans keep 1px arms on device pixels. */
+        .hero__grid {
+            --crosshair-span: 3.2rem;
+        }
+
+        .hero__grid > .hero__ring-mark--rule {
+            --crosshair-span: 3rem;
+        }
+
+        .hero__stage > .hero__ring-mark--side {
+            --crosshair-span: 3.6rem;
+        }
+
+        .hero__grid {
+            --hero-split: round(38%, 1px);
+        }
     }
 
-    [dir='rtl'] .hero__crosshair {
-        --hero-crosshair-x: 50%;
-    }
+    /* Below 820px the stage returns to the flow and centres in its column. */
+    @container hero-frame (max-width: 82rem) {
+        .hero__grid,
+        .hero__stage > .hero__ring-mark--side {
+            --crosshair-span: 2.4rem;
+        }
 
-    .hero__junction--top {
-        inset-inline-start: var(--hero-divider-x);
-        inset-block-start: -0.5px;
-        transform: translate(var(--hero-crosshair-x), -50%);
-    }
+        .hero__grid {
+            --hero-split: round(45%, 1px);
+            min-height: 0;
+        }
 
-    .hero__junction--bottom {
-        inset-inline-start: var(--hero-divider-x);
-        inset-block-end: -0.5px;
-        transform: translate(var(--hero-crosshair-x), 50%);
-    }
+        .hero__visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-inline: var(--spacing-step-m);
+        }
 
-    .hero__crosshair--center {
-        inset-inline-start: 50%;
-        inset-block-start: 50%;
-    }
+        .hero__stage {
+            position: relative;
+            inset: auto;
+            width: 100%;
+            transform: none;
+        }
 
-    .hero__crosshair--right {
-        inset-inline-start: 100%;
-        inset-block-start: 50%;
-    }
+        .hero__ring-mark--rule {
+            display: none;
+        }
 
-    .hero__crosshair--top {
-        inset-inline-start: 50%;
-        inset-block-start: 0;
-    }
+        .hero__ring-mark--stage,
+        .hero__junction--middle {
+            display: block;
+        }
 
-    .hero__crosshair--bottom {
-        inset-inline-start: 50%;
-        inset-block-start: 100%;
-    }
-
-    @container hero-frame (max-width: 75.99rem) {
         .hero__model {
-            inset-block-start: 1%;
-            inset-inline-end: -2%;
+            inset-block-start: 2.5%;
+            inset-inline-end: var(--spacing-step-s);
+        }
+
+        .hero__focus {
+            inset-inline-start: var(--spacing-step-m);
+            inset-block-start: 58%;
+        }
+
+        .hero__diameter {
+            inset-inline-end: var(--spacing-step-m);
+            inset-block-start: 71%;
+        }
+
+        .hero__copy > .type-preset-wordmark,
+        .hero__copy > .type-preset-descriptor {
+            width: auto;
+            max-width: 100%;
+        }
+
+        /* Keep ARCHITECTURAL on one line inside the 45% column. */
+        .hero__copy > .type-preset-descriptor {
+            --font-preset-descriptor-size: clamp(
+                calc(var(--font-heading-scale) * var(--font-heading-floor-4)),
+                calc(var(--font-heading-scale) * 4.6cqi),
+                calc(var(--font-heading-scale) * var(--type-step-7))
+            );
         }
     }
 
@@ -408,51 +599,59 @@
         }
 
         .hero__grid {
-            --hero-portrait-w: min(90%, 34rem);
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
             row-gap: var(--spacing-step-xl);
             padding-block: var(--spacing-step-l);
             padding-inline: var(--spacing-step-m);
         }
 
         .hero__copy {
-            padding-block: 0;
+            --hero-slot-gap: var(--spacing-group);
+            gap: var(--hero-slot-gap);
+            padding: 0;
         }
 
-        .hero__title {
-            --font-hero-title-size: clamp(
-                calc(var(--font-heading-scale) * var(--font-heading-floor-2)),
-                calc(var(--font-heading-scale) * 8.5cqi),
-                calc(var(--font-heading-scale) * var(--type-step-5))
-            );
-            width: auto;
-            max-width: 100%;
-            font-size: var(--font-hero-title-size);
+        .hero__copy > .block-dash + *,
+        .hero__copy > .type-preset-descriptor + *,
+        .hero__copy > div:has(.block-button--outline) {
+            margin-block-start: 0;
+        }
+
+        .hero__copy > div:has(.block-button--outline) {
+            width: 100%;
+        }
+
+        .hero__copy .block-button--outline {
+            min-width: 0;
+            width: 100%;
+            justify-content: space-between;
         }
 
         .hero__visual {
-            justify-self: center;
+            flex-direction: column;
+            gap: var(--spacing-group);
+            padding: 0;
         }
 
-        .hero__model {
-            inset-block-start: -2%;
-            inset-inline-end: -3%;
+        .hero__stage {
+            width: 88%;
         }
 
-        .hero__focus {
-            inset-inline-start: 0;
-            inset-block-start: 62%;
+        .hero__specs {
+            position: static;
+            inset: auto;
+            pointer-events: auto;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--spacing-related) var(--spacing-group);
+            width: 100%;
+            padding-block-start: var(--spacing-related);
+            border-block-start: 1px solid var(--hero-line-color);
         }
 
-        .hero__diameter {
-            inset-inline-end: 0;
-            inset-block-start: 73%;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .hero__cta {
-            transition-duration: 0.01ms;
+        .hero__note {
+            position: static;
+            inset: auto;
         }
     }
 {% endstylesheet %}
@@ -471,51 +670,6 @@
             "id": "color_scheme",
             "label": "t:sections.hero.settings.color_scheme",
             "default": "scheme-1"
-        },
-        {
-            "type": "header",
-            "content": "t:sections.hero.content.copy"
-        },
-        {
-            "type": "textarea",
-            "id": "kicker",
-            "label": "t:sections.hero.settings.kicker",
-            "default": "t:sections.hero.defaults.kicker"
-        },
-        {
-            "type": "text",
-            "id": "brand_heading",
-            "label": "t:sections.hero.settings.brand_heading",
-            "default": "t:sections.hero.defaults.brand_heading"
-        },
-        {
-            "type": "textarea",
-            "id": "descriptor_heading",
-            "label": "t:sections.hero.settings.descriptor_heading",
-            "default": "t:sections.hero.defaults.descriptor_heading"
-        },
-        {
-            "type": "textarea",
-            "id": "lede",
-            "label": "t:sections.hero.settings.lede",
-            "default": "t:sections.hero.defaults.lede"
-        },
-        {
-            "type": "textarea",
-            "id": "description",
-            "label": "t:sections.hero.settings.description",
-            "default": "t:sections.hero.defaults.description"
-        },
-        {
-            "type": "text",
-            "id": "cta_label",
-            "label": "t:sections.hero.settings.cta_label",
-            "default": "t:sections.hero.defaults.cta_label"
-        },
-        {
-            "type": "url",
-            "id": "cta_link",
-            "label": "t:sections.hero.settings.cta_link"
         },
         {
             "type": "header",
@@ -573,9 +727,63 @@
             "default": 0
         }
     ],
+    "blocks": [
+        {
+            "type": "@theme"
+        }
+    ],
     "presets": [
         {
-            "name": "t:sections.hero.presets.hero"
+            "name": "t:sections.hero.presets.hero",
+            "blocks": [
+                {
+                    "type": "text",
+                    "settings": {
+                        "text": "<p>Experimental eyewear<br />Architectural acetate</p>",
+                        "preset": "mono"
+                    }
+                },
+                {
+                    "type": "dash"
+                },
+                {
+                    "type": "heading",
+                    "settings": {
+                        "heading": "AXIS / LAYR",
+                        "semantic_level": "h1",
+                        "preset": "wordmark"
+                    }
+                },
+                {
+                    "type": "text",
+                    "settings": {
+                        "text": "<p>Architectural eyewear</p>",
+                        "preset": "descriptor"
+                    }
+                },
+                {
+                    "type": "text",
+                    "settings": {
+                        "text": "<p>Sculptural frames for a higher optical perspective.</p>",
+                        "preset": "lede"
+                    }
+                },
+                {
+                    "type": "text",
+                    "settings": {
+                        "text": "<p>A fusion of architectural form, advanced acetate, and optical precision — eyewear that redefines the structure of vision.</p>",
+                        "preset": "body"
+                    }
+                },
+                {
+                    "type": "button",
+                    "settings": {
+                        "label": "Shop the collection",
+                        "link": "/collections/all",
+                        "style": "outline"
+                    }
+                }
+            ]
         }
     ]
 }
