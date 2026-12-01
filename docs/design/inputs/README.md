@@ -14,4 +14,4 @@ The versioned visual source for this theme: the images that `DESIGN.md` is measu
 
 | File | Page / breakpoint | Canvas | Source | Upscaled | Added |
 | --- | --- | --- | --- | --- | --- |
-| `home-desktop.png` | Home, desktop | 1642 × 3832 | AI-generated homepage image, supplied by the user (file dated 2026-11-24) | Unconfirmed: original export or an upscale of the 548 × 1280 copy; treat 1 px detail as approximate until confirmed | 2026-12-01 |
+| `home-desktop.png` | Home, desktop | 1642 × 3832 | AI-generated homepage image, supplied by the user (file dated 2026-11-24) | No: original export (user confirmed 2026-12-01) | 2026-12-01 |

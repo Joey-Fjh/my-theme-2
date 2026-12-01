@@ -1,13 +1,13 @@
 {
     "tool": "fidelity/1",
     "batch": "AL-H1",
-    "generatedAt": "2026-11-30T17:31:59.787Z",
+    "generatedAt": "2026-12-01T10:19:54.545Z",
     "spec": "docs/design/fidelity/AL-H1/spec.json",
-    "design": "docs/design/axis-layr-homepage-design.jpg",
+    "design": "docs/design/inputs/home-desktop.png",
     "baseUrl": "http://127.0.0.1:9292",
     "url": "/",
     "diffThreshold": 48,
-    "specHash": "463060a50d995f384bb72300716ff41644ec19ba0426f86c7ffb04275c9ccb2d",
+    "specHash": "74fbfe5206789260b87d74ee616776e0fbea62b2d3b00a4d2c22d24e8a5aead9",
     "sources": {
         "sections/hero.liquid": "406fa2775bf70d1d12e05e7525371695001010541bf869733c859af3cdd334a6",
         "sections/header.liquid": "9103e32bc751e85adfa12313af6cd0ab8540210e91565b410ca673547f32270b",
@@ -255,5 +255,5 @@
             ]
         }
     ],
-    "integrity": "509f8f2bafd21a30f957a557c726f5ddbb017455328df00a8601c07e745f2035"
+    "integrity": "8559df2e7c38c3b09ee7b30a5c806ce63eaaf20f45eca637568812dbf7214df0"
 }

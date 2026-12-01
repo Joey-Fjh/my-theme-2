@@ -1,6 +1,6 @@
 # Fidelity report — AL-H1
 
-Generated 2026-11-30T17:31:59.787Z from `docs/design/fidelity/AL-H1/spec.json` against `docs/design/axis-layr-homepage-design.jpg` at http://127.0.0.1:9292/.
+Generated 2026-12-01T10:19:54.545Z from `docs/design/fidelity/AL-H1/spec.json` against `docs/design/inputs/home-desktop.png` at http://127.0.0.1:9292/.
 
 | Width | Mode | Diff ratio | Frame (CSS px) | Horizontal overflow |
 | --- | --- | --- | --- | --- |
