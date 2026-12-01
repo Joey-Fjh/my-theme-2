@@ -36,6 +36,13 @@ test('validateSpec accepts a minimal spec', () => {
     assert.deepEqual(validateSpec(validSpec()), []);
 });
 
+test('validateSpec rejects a width in both compareWidths and captureWidths', () => {
+    // Review 3 F4: both modes write w<width>-live.jpg.
+    const errors = validateSpec(validSpec({ compareWidths: [1440], captureWidths: [1440, 375] }));
+    assert.ok(errors.some((error) => /1440 are in both/.test(error)), errors.join('\n'));
+    assert.deepEqual(validateSpec(validSpec({ compareWidths: [1440], captureWidths: [375] })), []);
+});
+
 test('validateSpec rejects missing and malformed fields', () => {
     const errors = validateSpec({
         url: 'no-slash',
@@ -154,39 +161,57 @@ test('fidelity CLI fails fast on an invalid spec and when the storefront is unre
     assert.equal(invalid.status, 1);
     assert.match(invalid.stderr, /Invalid spec/);
 
-    const spec = path.join(dir, 'spec.json');
-    fs.writeFileSync(
-        spec,
-        JSON.stringify(
-            validSpec({
-                design: 'docs/design/axis-layr-homepage-design.jpg',
-                sources: ['package.json'],
-            }),
-        ),
-    );
-    const unreachable = spawnSync(process.execPath, ['.agents/tools/fidelity/fidelity.mjs', spec], {
-        cwd: REPO_ROOT,
-        encoding: 'utf8',
-        env: { ...process.env, FIDELITY_BASE_URL: 'http://127.0.0.1:9' },
-        timeout: 120000,
-    });
-    assert.equal(unreachable.status, 1);
-    assert.match(unreachable.stderr, /Cannot reach/);
-    assert.equal(fs.existsSync(path.join(dir, 'report.json')), false);
+    // Design images are Git-ignored, so the test brings its own: a repo-relative fixture under a
+    // `.tmp-*` folder (ignored by Git and Shopify), since the spec's design path is repo-relative.
+    const fixtureDir = fs.mkdtempSync(path.join(REPO_ROOT, '.tmp-fidelity-test-'));
+    try {
+        fs.writeFileSync(path.join(fixtureDir, 'design.jpg'), Buffer.from([0xff, 0xd8, 0xff, 0xd9]));
+        const spec = path.join(dir, 'spec.json');
+        fs.writeFileSync(
+            spec,
+            JSON.stringify(
+                validSpec({
+                    design: `${path.basename(fixtureDir)}/design.jpg`,
+                    sources: ['package.json'],
+                }),
+            ),
+        );
+        const unreachable = spawnSync(process.execPath, ['.agents/tools/fidelity/fidelity.mjs', spec], {
+            cwd: REPO_ROOT,
+            encoding: 'utf8',
+            env: { ...process.env, FIDELITY_BASE_URL: 'http://127.0.0.1:9' },
+            timeout: 120000,
+        });
+        assert.equal(unreachable.status, 1);
+        assert.match(unreachable.stderr, /Cannot reach/);
+        assert.equal(fs.existsSync(path.join(dir, 'report.json')), false);
+    } finally {
+        fs.rmSync(fixtureDir, { recursive: true, force: true });
+        fs.rmSync(dir, { recursive: true, force: true });
+    }
 });
 
 test('verifyReport accepts a real run and rejects forged, stale or edited evidence', async () => {
-    const { TOOL_ID, reportIntegrity, verifyReport, meaningfulReason } = await import('./fidelity-core.mjs');
-    const files = { 'spec.json': '{"x":1}', 'a.liquid': 'one', 'dir/w1440-live.jpg': Buffer.from('img') };
+    const { TOOL_ID, reportIntegrity, verifyReport, meaningfulReason, widthArtifacts } = await import(
+        './fidelity-core.mjs'
+    );
+    const jpeg = (tag) => Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.from(tag), Buffer.from([0xff, 0xd9])]);
+    const names = [...widthArtifacts(1440, 'compare'), ...widthArtifacts(375, 'capture')];
+    const files = { 'spec.json': '{"compareWidths":[1440],"captureWidths":[375]}', 'a.liquid': 'one' };
+    for (const name of names) files[`dir/${name}`] = jpeg(name);
     const read = (rel) => (rel in files && typeof files[rel] === 'string' ? files[rel] : null);
     const readBinary = (rel) => (Buffer.isBuffer(files[rel]) ? files[rel] : null);
+    const allArtifacts = Object.fromEntries(names.map((name) => [name, sha256(files[`dir/${name}`])]));
     const build = (overrides = {}) => {
         const report = {
             tool: TOOL_ID,
             specHash: sourceHash(files['spec.json']),
             sources: { 'a.liquid': sourceHash('one') },
-            widths: [{ width: 1440, mode: 'compare', diffRatio: 0.05 }],
-            artifacts: { 'w1440-live.jpg': sha256(files['dir/w1440-live.jpg']) },
+            widths: [
+                { width: 1440, mode: 'compare', diffRatio: 0.05 },
+                { width: 375, mode: 'capture' },
+            ],
+            artifacts: { ...allArtifacts },
             ...overrides,
         };
         report.integrity = reportIntegrity(report);
@@ -194,6 +219,24 @@ test('verifyReport accepts a real run and rejects forged, stale or edited eviden
     };
     const opts = { specText: files['spec.json'], read, readBinary, reportDir: 'dir', requireArtifacts: true };
     assert.deepEqual(verifyReport(build(), opts), []);
+    // Review 2 F1: a report trimmed to fewer widths than the spec asks for, in CI as well.
+    const oneWidth = build({ widths: [{ width: 1440, mode: 'compare', diffRatio: 0.05 }] });
+    assert.ok(verifyReport(oneWidth, opts).some((p) => /width 375 is missing/.test(p)));
+    assert.ok(verifyReport(oneWidth, { ...opts, requireArtifacts: false }).some((p) => /width 375 is missing/.test(p)));
+    // A width without its artifacts listed.
+    const { ['w1440-overlay.jpg']: _overlay, ...noOverlay } = allArtifacts;
+    assert.ok(verifyReport(build({ artifacts: noOverlay }), { ...opts, requireArtifacts: false }).some((p) => /w1440-overlay\.jpg/.test(p)));
+    // A text file named .jpg, even with a matching hash.
+    files['dir/w375-live.jpg'] = Buffer.from('plain text');
+    const textJpeg = build({ artifacts: { ...allArtifacts, 'w375-live.jpg': sha256(files['dir/w375-live.jpg']) } });
+    assert.ok(verifyReport(textJpeg, opts).some((p) => /w375-live\.jpg is not a JPEG/.test(p)));
+    files['dir/w375-live.jpg'] = jpeg('w375-live.jpg');
+    // Malformed shapes are problems, not exceptions.
+    for (const widths of [null, {}, 'x', [null]]) {
+        assert.ok(verifyReport(build({ widths }), opts).some((p) => /widths is not a list/.test(p)));
+    }
+    assert.ok(verifyReport(build({ sources: ['a.liquid'] }), opts).some((p) => /sources is not an object/.test(p)));
+    assert.ok(verifyReport(build({ artifacts: null }), opts).some((p) => /artifacts is not an object/.test(p)));
     // Hand-written: only a sources hash, no tool fields.
     assert.match(verifyReport({ sources: { 'a.liquid': sourceHash('one') } }, opts)[0], /not written by the fidelity tool/);
     // Edited after the run: integrity no longer matches.
@@ -201,7 +244,11 @@ test('verifyReport accepts a real run and rejects forged, stale or edited eviden
     edited.widths[0].diffRatio = 0.001;
     assert.ok(verifyReport(edited, opts).some((p) => /integrity/.test(p)));
     // No compare width.
-    assert.ok(verifyReport(build({ widths: [{ width: 375, mode: 'capture' }] }), opts).some((p) => /compare width/.test(p)));
+    assert.ok(
+        verifyReport(build({ widths: [{ width: 1440, mode: 'capture' }, { width: 375, mode: 'capture' }] }), opts).some(
+            (p) => /compare width/.test(p),
+        ),
+    );
     // Spec changed after the run.
     assert.ok(verifyReport(build(), { ...opts, specText: '{"x":2}' }).some((p) => /spec changed/.test(p)));
     // Any stale source, not just a changed one.
@@ -209,9 +256,14 @@ test('verifyReport accepts a real run and rejects forged, stale or edited eviden
     // Artifacts must exist and match locally; CI skips them.
     assert.ok(verifyReport(build({ artifacts: { 'w1440-live.jpg': sha256('other') } }), opts).some((p) => /does not match/.test(p)));
     assert.ok(verifyReport(build({ artifacts: { 'gone.jpg': 'x' } }), opts).some((p) => /missing/.test(p)));
-    assert.deepEqual(verifyReport(build({ artifacts: { 'gone.jpg': 'x' } }), { ...opts, requireArtifacts: false }), []);
+    assert.deepEqual(
+        verifyReport(build({ artifacts: { ...allArtifacts, 'gone.jpg': 'x' } }), { ...opts, requireArtifacts: false }),
+        [],
+    );
     // Exemption reasons need words.
     assert.equal(meaningfulReason('— —'), false);
+    assert.equal(meaningfulReason('。。。'), false);
+    assert.equal(meaningfulReason('、、、！！'), false);
     assert.equal(meaningfulReason('schema labels only'), true);
     assert.equal(meaningfulReason('仅改文案'), true);
 });

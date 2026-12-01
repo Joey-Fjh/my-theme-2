@@ -92,12 +92,10 @@ function postToolUse(input) {
 // Only failures continue the turn; Codex has no notice-only stop output, so the notice
 // rides along with failures.
 function stop(input) {
-    const continued = Boolean(input.stop_hook_active);
-    const result = stopCheck(root(input), input.session_id, { continued });
-    // A continued turn blocks only on fidelity-gate failures, which the core reports once per
-    // worktree state, so this cannot loop; other failures keep the one-continuation rule.
-    const blocking = continued ? result?.gateFailures || [] : result?.failures || [];
-    if (!result || blocking.length === 0) return null;
+    const result = stopCheck(root(input), input.session_id, { continued: Boolean(input.stop_hook_active) });
+    // The core decides what blocks (`blocking`); this maps it to Codex's output.
+    const blocking = result?.blocking || [];
+    if (blocking.length === 0) return null;
     const reason = [blocking.join('\n'), result.notice ? `harness: ${result.notice}` : '']
         .filter(Boolean)
         .join('\n');
@@ -120,5 +118,10 @@ if (invoked) {
         handlers,
         guardEvents: new Set(['preToolUse']),
         denyOutput: deny,
+        stop: {
+            event: 'stop',
+            continued: (input) => Boolean(input.stop_hook_active),
+            block: (reason) => ({ decision: 'block', reason }),
+        },
     });
 }

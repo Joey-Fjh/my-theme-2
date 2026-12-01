@@ -18,6 +18,7 @@ import { patchEdits } from '../../../.codex/codex-hook.mjs';
 import {
     commitFailures,
     planFidelity,
+    splitPlans,
     visualGlobs,
     worktreeFailures,
 } from './fidelity-gate.mjs';
@@ -516,8 +517,23 @@ test('context plans need estimate, checkpoint and bar fields', () => {
 
 test('plan headings and status lines also use the Plan and Status. forms', () => {
     const plan = PLAN_BODY.replace('**Status:**', '**Status.**');
-    const parked = '**Status.** Executed and reviewed; waiting for the commit.\n\n' + PLAN_BODY.replace(/\*\*Status:\*\*.*\n\n/, '');
+    const parked = '**Status:** Parked — executed and reviewed; waiting for the commit.\n\n' + PLAN_BODY.replace(/\*\*Status:\*\*.*\n\n/, '');
+    // Re-check F2: only a line starting `**Status:** Parked — ` (em dash) parks a plan.
+    const nearMisses = [
+        '**Status:** Parked - executed, waiting on review.',
+        '**Status:** Parked – executed, waiting on review.',
+        '**Status.** Parked — executed, waiting on review.',
+        'In prose: **Status:** Parked — executed, waiting on review.',
+    ].map((line) => `${line}\n\n${PLAN_BODY.replace(/\*\*Status:\*\*.*\n\n/, '')}`);
+    // Review 3 F2: free wording with "executed" and "waiting" does not park a plan.
+    const wording = '**Status:** Not yet executed, waiting for source data.\n\n' + PLAN_BODY.replace(/\*\*Status:\*\*.*\n\n/, '');
     const cases = [
+        ['executed/waiting wording without the marker', `## Plan Done\n\n${wording}\n## Plan Next\n\n${plan}`, /2 plans under execution/],
+        ...nearMisses.map((body, index) => [
+            `near-miss marker ${index}`,
+            `## Plan Done\n\n${body}\n## Plan Next\n\n${plan}`,
+            /2 plans under execution/,
+        ]),
         ['plan heading, all fields', `## Plan Test\n\n${plan}`, null],
         ['plan heading, no bar', `## Plan Test\n\n${plan.replace(/\*\*Bar:\*\*.*\n/, '')}`, /plan "Test" needs \*\*Bar:\*\*/],
         ['parked plan beside an active one', `## Plan Done\n\n${parked}\n## Plan Next\n\n${plan}`, null],
@@ -875,6 +891,10 @@ const FIDELITY_GLOBS = visualGlobs(
 const SPEC = 'docs/design/fidelity/T/spec.json';
 const REPORT = 'docs/design/fidelity/T/report.json';
 const ARTIFACT = 'docs/design/fidelity/T/w1440-live.jpg';
+const SPEC_TEXT = '{"batch":"T","compareWidths":[1440]}';
+// The other images a compare width writes; the live capture is ARTIFACT.
+const OTHER_ARTIFACTS = ['design', 'side', 'overlay', 'diff'].map((kind) => `docs/design/fidelity/T/w1440-${kind}.jpg`);
+const JPEG = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x69, 0x6d, 0x67, 0xff, 0xd9]);
 
 // What `npm.cmd run fidelity` writes, built from the given file contents.
 function toolReport(files) {
@@ -888,7 +908,10 @@ function toolReport(files) {
                 .map((relative) => [relative, sourceHash(files[relative])]),
         ),
         widths: [{ width: 1440, mode: 'compare', diffRatio: 0.05 }],
-        artifacts: { 'w1440-live.jpg': sha256(files[ARTIFACT] || 'img') },
+        artifacts: {
+            'w1440-live.jpg': sha256(files[ARTIFACT] || JPEG),
+            ...Object.fromEntries(OTHER_ARTIFACTS.map((file) => [path.posix.basename(file), sha256(JPEG)])),
+        },
     };
     report.integrity = reportIntegrity(report);
     return JSON.stringify(report);
@@ -917,13 +940,16 @@ test('fidelity gate: visual edits need a plan field and a verified current run',
     try {
         const files = {
             'sections/demo.liquid': '<div>v1</div>\n',
-            [SPEC]: '{"batch":"T"}',
-            [ARTIFACT]: 'img',
+            [SPEC]: SPEC_TEXT,
+            [ARTIFACT]: JPEG,
         };
         writeFiles(root, files);
+        writeFiles(root, Object.fromEntries(OTHER_ARTIFACTS.map((file) => [file, JPEG])));
         assert.deepEqual(gate(['docs/readme.md']), []);
         assert.deepEqual(gate(['assets/tailwind.output.css']), [], 'generated CSS is not a visual source');
+        assert.deepEqual(gate(['assets/vendor-swiper.min.css']), [], 'vendor CSS is not a visual source');
         assert.ok(gate(['assets/gift-card.css']).length > 0, 'gift-card.css is visual');
+        assert.ok(gate(['assets/new-section.css']).length > 0, 'a new authored stylesheet is visual');
 
         writeFiles(root, { 'docs/agent/context.md': '# Context\n\nNo plan under execution.\n' });
         assert.match(gate()[0], /no plan/);
@@ -955,7 +981,81 @@ test('fidelity gate: visual edits need a plan field and a verified current run',
         assert.match(gate()[0], /spec changed/);
         writeFiles(root, { [SPEC]: files[SPEC], [ARTIFACT]: 'other image' });
         assert.match(gate()[0], /artifact w1440-live\.jpg does not match/);
-        writeFiles(root, { [ARTIFACT]: 'img', 'sections/demo.liquid': '<div>v2</div>\n' });
+        // A text file named .jpg whose hash the report lists.
+        writeFiles(root, { [REPORT]: toolReport({ ...files, [ARTIFACT]: 'other image' }) });
+        assert.match(gate()[0], /w1440-live\.jpg is not a JPEG/);
+        writeFiles(root, { [REPORT]: toolReport(files), [ARTIFACT]: JPEG });
+        // Malformed widths are a failure, not an exception.
+        const malformed = JSON.parse(toolReport(files));
+        malformed.widths = null;
+        malformed.integrity = reportIntegrity(malformed);
+        writeFiles(root, { [REPORT]: JSON.stringify(malformed) });
+        assert.match(gate()[0], /widths is not a list/);
+        writeFiles(root, { [REPORT]: toolReport(files) });
+
+        // Review 2 F3: a parked, exempt plan ahead of the active spec plan does not exempt it.
+        const parked = `## Batch P\n\n**Status:** Parked — executed, waiting on the user's browser pass.\n\n**Estimate:** 1 hour.\n**Checkpoint:** after task 1.\n**Bar:** must-fix: a failing validator.\n**Fidelity:** n/a — copy-only change\n\n`;
+        const withParked = (activeField) =>
+            `# Context\n\nLast updated: ${DATE}\n\n${parked}## Batch T\n\n${PLAN_BODY}**Fidelity:** ${activeField}\n`;
+        writeFiles(root, { 'docs/agent/context.md': withParked(`\`${SPEC}\``), 'sections/demo.liquid': '<div>v2</div>\n' });
+        assert.match(gate()[0], /sources changed/);
+        // Every plan parked: one exemption does not cover the other plan's spec.
+        writeFiles(root, {
+            'docs/agent/context.md': withParked(`\`${SPEC}\``).replace(
+                '## Batch T\n\n**Status:** authorized.',
+                "## Batch T\n\n**Status:** Parked — executed, waiting on review.",
+            ),
+        });
+        assert.ok(gate().length > 0, 'all parked, one with a spec');
+        writeFiles(root, { 'sections/demo.liquid': files['sections/demo.liquid'] });
+        assert.deepEqual(gate(), [], 'all parked, the spec report verifies');
+        // Review 3 F2 inverse: a second, stale report listing the same file does not block when a
+        // verified report covers it.
+        const otherSpec = 'docs/design/fidelity/U/spec.json';
+        const staleOther = JSON.parse(toolReport(files));
+        staleOther.sources['sections/demo.liquid'] = sourceHash('old');
+        writeFiles(root, {
+            [otherSpec]: SPEC_TEXT,
+            'docs/design/fidelity/U/report.json': JSON.stringify(staleOther),
+            'docs/agent/context.md': withParked(`\`${SPEC}\``)
+                .replace('**Status:** authorized.', '**Status:** Parked — executed, waiting on review.')
+                .replace("**Fidelity:** n/a — copy-only change", `**Fidelity:** \`${otherSpec}\``),
+        });
+        assert.deepEqual(gate(), [], 'all parked, one verified report and one stale');
+        // Review 3 F2: "not yet executed, waiting" is not parked, so its exemption covers nothing.
+        writeFiles(root, {
+            'docs/agent/context.md': withParked(`\`${SPEC}\``).replace(
+                "Parked — executed, waiting on the user's browser pass.",
+                'Not yet executed, waiting for source data.',
+            ),
+            'sections/demo.liquid': '<div>v2</div>\n',
+        });
+        assert.match(gate()[0], /sources changed/, 'wording without the marker');
+        // Re-check F2: the spec plan with a near-miss marker stays active, so the other (active,
+        // exempt) plan's exemption does not cover the edit.
+        for (const marker of ['Parked - ', 'Parked – ', 'In prose: **Status:** Parked — ']) {
+            const exemptActive = withParked(`\`${SPEC}\``)
+                .replace("**Status:** Parked — executed, waiting on the user's browser pass.", '**Status:** authorized.')
+                .replace('## Batch T\n\n**Status:** authorized.', `## Batch T\n\n**Status:** ${marker}executed, waiting on review.`);
+            writeFiles(root, { 'docs/agent/context.md': exemptActive });
+            assert.match(gate()[0] || '', /sources changed/, `near-miss marker "${marker}"`);
+        }
+        writeFiles(root, { 'docs/agent/context.md': withParked('`x`') });
+        assert.ok(splitPlans(withParked('`x`'))[0].parked, 'the exact marker parks');
+        writeFiles(root, { 'sections/demo.liquid': files['sections/demo.liquid'] });
+        // Review 3 F3: a spec whose widths are not a list, and an exception inside the gate, are
+        // gate failures, not hook errors.
+        writeFiles(root, { 'docs/agent/context.md': context(`\`${SPEC}\``), [SPEC]: '{"compareWidths":"1440"}' });
+        assert.ok(gate().some((line) => /compareWidths is not a list/.test(line)));
+        writeFiles(root, { [SPEC]: SPEC_TEXT });
+        fs.rmSync(path.join(root, REPORT));
+        fs.mkdirSync(path.join(root, REPORT));
+        assert.match(gate()[0], /the gate could not check the evidence/);
+        fs.rmSync(path.join(root, REPORT), { recursive: true });
+        writeFiles(root, { [REPORT]: toolReport(files) });
+        writeFiles(root, { 'docs/agent/context.md': context(`\`${SPEC}\``) });
+
+        writeFiles(root, { [ARTIFACT]: JPEG, 'sections/demo.liquid': '<div>v2</div>\n' });
         assert.match(gate()[0], /sources changed .*sections\/demo\.liquid/);
 
         writeFiles(root, {
@@ -964,7 +1064,7 @@ test('fidelity gate: visual edits need a plan field and a verified current run',
         });
         assert.ok(
             gate(['sections/demo.liquid', 'snippets/extra.liquid']).some((line) =>
-                /extra\.liquid changed but .* does not list them/.test(line),
+                /extra\.liquid changed but no verified report lists them/.test(line),
             ),
         );
     } finally {
@@ -976,13 +1076,13 @@ test('fidelity gate: commits need a verified report for their own files, or a re
     const files = {
         'sections/demo.liquid': '<div>v1</div>\n',
         'snippets/other.liquid': 'o1',
-        [SPEC]: '{"batch":"T"}',
+        [SPEC]: SPEC_TEXT,
     };
     files[REPORT] = toolReport(files);
     const show = (map) => (relative) => (relative in map ? map[relative] : null);
-    const commit = (paths, map, trailer = '') =>
+    const commit = (paths, map, trailer = '', parent = {}) =>
         commitFailures(
-            { sha: 'abcdef1234567', subject: 's', paths, show: show(map), trailer },
+            { sha: 'abcdef1234567', subject: 's', paths, show: show(map), showParent: show(parent), trailer },
             FIDELITY_GLOBS,
         );
 
@@ -1006,10 +1106,32 @@ test('fidelity gate: commits need a verified report for their own files, or a re
         }),
     };
     assert.equal(commit(['sections/demo.liquid', REPORT], forged).length, 1);
-    // Deleting a visual file needs a verified report in the commit or a trailer.
+    // Deleting a visual file needs, in the commit, a verified report whose previous version
+    // listed that file (its batch's report, re-run without it), or a trailer.
     assert.equal(commit(['sections/gone.liquid'], files).length, 1);
-    assert.deepEqual(commit(['sections/gone.liquid', REPORT], files), []);
+    // The parent commit: the file still exists and the batch's report was a real run over it.
+    const parentFiles = { ...files, 'sections/gone.liquid': '<div>gone</div>\n' };
+    delete parentFiles[REPORT];
+    parentFiles[REPORT] = toolReport(parentFiles);
+    assert.deepEqual(commit(['sections/gone.liquid', REPORT], files, '', parentFiles), []);
+    // Review 3 F1 replay: a report-only parent commit slipped the path in with a bogus hash, and
+    // the deletion restores the report. The parent version must verify at the parent, so it fails.
+    const slipped = JSON.parse(files[REPORT]);
+    slipped.sources['sections/gone.liquid'] = sourceHash('bogus');
+    const replayParent = { ...parentFiles, [REPORT]: JSON.stringify(slipped) };
+    assert.equal(commit(['sections/gone.liquid', REPORT], files, '', replayParent).length, 1, 'deletion replay');
+    // Review 3 F3: a literal null report is a problem, not an exception.
+    assert.equal(commit(['sections/demo.liquid', REPORT], { ...files, [REPORT]: 'null' }).length, 1);
+    // A spec whose widths are not a list is a problem, not an exception.
+    const stringWidths = { ...files, [SPEC]: '{"batch":"T","compareWidths":"1440"}' };
+    assert.equal(commit(['sections/demo.liquid', REPORT], stringWidths).length, 1);
+    // Review 2 F2: an unrelated report (it never listed the deleted file) does not cover it.
+    assert.equal(commit(['sections/gone.liquid', REPORT], files, '', { [REPORT]: files[REPORT] }).length, 1);
+    assert.equal(commit(['sections/gone.liquid', REPORT], files).length, 1, 'new report, no parent version');
     assert.deepEqual(commit(['sections/gone.liquid'], files, 'removed unused section'), []);
+    assert.equal(commit(['sections/gone.liquid'], files, '。。。').length, 1, 'CJK punctuation is not a reason');
+    // A new authored stylesheet is a visual source.
+    assert.equal(commit(['assets/new-section.css'], { 'assets/new-section.css': 'a{}' }).length, 1);
 });
 
 test('lint:fidelity walks real commits, including merge conflict resolutions', () => {
@@ -1108,6 +1230,22 @@ test('gemini adapter maps pre, session start, stop and errors onto Antigravity d
             pre({ name: 'write_to_file', args: { TargetFile: path.join(root, 'templates/index.json') } }),
             'force_ask',
         );
+        // Tool names and argument observed in the Antigravity session on Windows (2026-12-01).
+        for (const name of ['write_file', 'edit_file']) {
+            assert.equal(
+                pre({ name, args: { Path: path.join(root, 'templates/index.json') } }),
+                'force_ask',
+                `${name} with Path to a merchant file`,
+            );
+            assert.equal(pre({ name, args: {} }), 'deny', `${name} without a target`);
+        }
+        const matcher = new RegExp(`^(?:${hooks.harness.PreToolUse[0].matcher})$`);
+        for (const name of ['run_command', 'write_file', 'edit_file']) assert.match(name, matcher);
+        // Antigravity runs hook commands from .agents/, so commands name the adapter relative to it.
+        for (const event of ['SessionStart', 'PreToolUse', 'Stop']) {
+            const entries = hooks.harness[event].flatMap((entry) => entry.hooks || [entry]);
+            for (const { command } of entries) assert.match(command, /^node gemini-hook\.mjs \w+$/, event);
+        }
         assert.equal(pre({ name: 'run_command', args: { CommandLine: 'git status' } }), 'allow');
         assert.equal(pre({ name: 'view_file', args: { AbsolutePath: path.join(root, 'README.md') } }), 'allow');
         assert.equal(pre({ name: 'write_to_file', args: {} }), 'deny', 'matched tool without a target');
@@ -1126,6 +1264,22 @@ test('gemini adapter maps pre, session start, stop and errors onto Antigravity d
         assert.equal(runGemini('stop', base, stateDir).decision, 'stop', 'unchanged worktree does not loop');
         fs.writeFileSync(path.join(root, 'sections/demo.liquid'), '<div class="demo">v3</div>\n');
         assert.equal(runGemini('stop', base, stateDir).decision, 'continue', 'a further edit is caught again');
+
+        // Review 2 F5: continuationActive maps like stop_hook_active. A continued turn with only
+        // a record failure stops; a further visual edit in it still continues.
+        fs.writeFileSync(path.join(root, 'sections/demo.liquid'), '<div class="demo">v1</div>\n');
+        fs.writeFileSync(path.join(root, 'docs/agent/context.md'), '# Context\n\n## Batch Broken\n\nNo fields.\n');
+        const continued = { ...base, continuationActive: true };
+        assert.equal(runGemini('stop', continued, stateDir).decision, 'stop', 'record failure only');
+        fs.writeFileSync(path.join(root, 'sections/demo.liquid'), '<div class="demo">v4</div>\n');
+        assert.equal(runGemini('stop', continued, stateDir).decision, 'continue', 'gate failure in a continued turn');
+
+        // A Stop that cannot run its checks continues the turn, but not a continued one.
+        assert.equal(runGemini('stop', { conversationId: 'gem', workspacePaths: [] }, stateDir).decision, 'continue');
+        assert.equal(
+            runGemini('stop', { conversationId: 'gem', workspacePaths: [], continuationActive: true }, stateDir).decision,
+            'stop',
+        );
     } finally {
         removeRepo(root);
         removeRepo(stateDir);
@@ -1154,5 +1308,23 @@ test('lint:records requires the report once a fidelity plan has execution entrie
         } finally {
             removeRepo(root);
         }
+    }
+});
+
+test('a Stop that cannot run its checks continues the turn once in Claude and Codex', () => {
+    const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'harness-state-'));
+    try {
+        for (const script of [HOOK, CODEX_HOOK]) {
+            const blocked = output(runAdapter(script, 'stop', '{', stateDir));
+            assert.equal(blocked?.decision, 'block', `${path.basename(script)} malformed stdin`);
+            assert.match(blocked.reason, /malformed stdin/);
+        }
+        // In a continued turn an error lets the turn stop, so it cannot loop.
+        const continued = output(
+            runAdapter(CODEX_HOOK, 'stop', { stop_hook_active: true, session_id: 's' }, stateDir),
+        );
+        assert.equal(continued, null);
+    } finally {
+        removeRepo(stateDir);
     }
 });

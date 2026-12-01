@@ -66,23 +66,20 @@ function post(input) {
 }
 
 function stop(input) {
-    const result = stopCheck(root(input), input.session_id, {
-        continued: Boolean(input.stop_hook_active),
-    });
+    const continued = Boolean(input.stop_hook_active);
+    const result = stopCheck(root(input), input.session_id, { continued });
     if (!result) return null;
-    // A continued turn blocks only on fidelity-gate failures, which the core reports once per
-    // worktree state, so this cannot loop; other failures keep the one-continuation rule.
-    if (input.stop_hook_active && result.gateFailures.length === 0) {
+    // The core decides what blocks (`blocking`); this maps it to Claude's output. In a
+    // continued turn with nothing blocking, the summary goes to stderr only.
+    if (continued && result.blocking.length === 0) {
         if (result.report) console.error(`harness: ${result.report.replace(/\n/g, ' | ')}`.slice(0, 500));
         return null;
     }
-    // Only failures continue the turn; the notice reaches the user through systemMessage,
-    // which costs no model turn.
+    // The notice reaches the user through systemMessage, which costs no model turn.
     const output = {};
-    const blocking = input.stop_hook_active ? result.gateFailures : result.failures;
-    if (blocking.length > 0) {
+    if (result.blocking.length > 0) {
         output.decision = 'block';
-        output.reason = cap(blocking.join('\n'));
+        output.reason = cap(result.blocking.join('\n'));
     }
     if (result.notice) output.systemMessage = `harness: ${result.notice}`;
     return Object.keys(output).length ? output : null;
@@ -97,4 +94,14 @@ const handlers = {
 
 const invoked =
     process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
-if (invoked) runHook({ label: 'harness', handlers });
+if (invoked) {
+    runHook({
+        label: 'harness',
+        handlers,
+        stop: {
+            event: 'stop',
+            continued: (input) => Boolean(input.stop_hook_active),
+            block: (reason) => ({ decision: 'block', reason }),
+        },
+    });
+}

@@ -34,8 +34,9 @@ Write `spec.json` next to the inventory ([format](references/spec-format.md)). M
 
 ## What the harness checks
 
-- End of turn (every client with hooks): when `visual`-route files changed, the plan needs `**Fidelity:**`, and the named report's source hashes must match the current files.
-- `lint:records`: a `**Fidelity:**` spec path must exist.
-- `lint:fidelity` in CI (hook-independent): each commit that changes a visual file must also commit a `report.json` taken against exactly that commit's files, or carry a `Fidelity: <reason>` trailer.
+- End of turn (every client with hooks): when `visual`-route files changed (layout, section, snippet and block Liquid, `tailwind/` and authored `assets/*.css`), the plan under execution needs `**Fidelity:**`. The named report must verify: written by the tool, every spec width with its images (real JPEGs), and spec and source hashes matching the current files. A parked plan's exemption never covers the active plan.
+- `lint:records`: a `**Fidelity:**` spec path must exist, and its report once execution has started.
+- `lint:fidelity` in CI (hook-independent): each commit that changes a visual file must also commit a `report.json` taken against exactly that commit's files, or carry a `Fidelity: <reason>` trailer. A deleted visual file is covered only by the re-run report of the batch whose spec listed it.
+- The checks stop skipped, partial, stale and hand-edited evidence. They cannot stop a deliberate forgery that re-implements the tool, so the overlays and the user's browser pass still decide.
 
 Verifiers re-run the tool themselves and inspect the overlays; they never inherit the implementer's report.

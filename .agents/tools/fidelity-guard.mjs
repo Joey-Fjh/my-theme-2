@@ -80,6 +80,9 @@ export function collectFidelityViolations(root, range) {
     const failures = [];
     for (const commit of listCommits(root, range, routes.fidelityGuardFrom)) {
         const show = (relative) => runGit(root, ['show', `${commit.sha}:${relative}`], undefined, { allowFail: true });
+        // First parent (null for a root commit); used to tie a deleted file to its batch's report.
+        const showParent = (relative) =>
+            runGit(root, ['show', `${commit.sha}^:${relative}`], undefined, { allowFail: true });
         failures.push(
             ...commitFailures(
                 {
@@ -87,6 +90,7 @@ export function collectFidelityViolations(root, range) {
                     subject: commit.subject,
                     paths: listPaths(root, commit.sha),
                     show,
+                    showParent,
                     trailer: trailerReason(root, commit.body),
                 },
                 globs,

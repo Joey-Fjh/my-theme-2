@@ -148,6 +148,7 @@ export function writesMerchant(command, merchant) {
 function matchRoutes(routes, relative, addedText) {
     return routes.filter((route) => {
         if (!(route.paths || []).some((pattern) => matchesGlob(relative, pattern))) return false;
+        if ((route.exclude || []).some((pattern) => matchesGlob(relative, pattern))) return false;
         if (!route.diff) return true;
         if (addedText == null) return false;
         return new RegExp(route.diff).test(addedText);
@@ -530,9 +531,11 @@ export function stopCheck(root, sessionId, { continued = false } = {}) {
         .filter(Boolean)
         .join('\n');
     const report = [...failures.map((line) => `fail: ${line}`), notice].filter(Boolean).join('\n');
-    // gateFailures: the fidelity-gate part of failures. Adapters block on these even in a
-    // continued turn; other failures keep the one-continuation rule.
-    return { failures, gateFailures: gateBlocks ? gate : [], notice, report };
+    // blocking: what continues the turn. A continued turn blocks only on fidelity-gate failures,
+    // which are reported once per worktree state, so it cannot loop; other failures keep the
+    // one-continuation rule. Adapters map `blocking` to their output and decide nothing.
+    const gateFailures = gateBlocks ? gate : [];
+    return { failures, gateFailures, blocking: continued ? gateFailures : failures, notice, report };
 }
 
 function swap16(buffer) {
@@ -584,13 +587,19 @@ export function parseInput(buffer) {
 // exit code 0. On any error the message goes to stderr under `label`; for an event in
 // `guardEvents`, `denyOutput(reason)` is written as well, so a guard fails closed. With a
 // `denyOutput`, an empty payload on a guard event is an error too.
-export function runHook({ label, handlers, guardEvents = new Set(), denyOutput = null }) {
+// `stop` maps the client's Stop event: { event, continued(input), block(reason), allow() }.
+// The policy lives here: a Stop that cannot run its checks blocks (continues the turn) unless
+// the turn is already continued, so an error never loops; `input` is {} when stdin could not
+// be read. The adapter only says how its client spells "continued", "block" and "allow".
+export function runHook({ label, handlers, guardEvents = new Set(), denyOutput = null, stop = null }) {
     const event = process.argv[2];
-    const fail = (message) => {
+    const fail = (message, input = {}) => {
         console.error(`${label}: ${message}`);
-        if (denyOutput && guardEvents.has(event)) {
-            process.stdout.write(JSON.stringify(denyOutput(`${label}: ${message}`)));
-        }
+        const reason = `${label}: ${message}`;
+        let output = null;
+        if (denyOutput && guardEvents.has(event)) output = denyOutput(reason);
+        else if (stop && event === stop.event) output = stop.continued(input) ? stop.allow?.() : stop.block(reason);
+        if (output) process.stdout.write(JSON.stringify(output));
     };
     const handler = handlers[event];
     if (!handler) return fail(`unknown event ${event || '(none)'}`);
@@ -607,6 +616,6 @@ export function runHook({ label, handlers, guardEvents = new Set(), denyOutput =
         const output = handler(input);
         if (output) process.stdout.write(JSON.stringify(output));
     } catch (error) {
-        fail(error.message);
+        fail(error.message, input);
     }
 }

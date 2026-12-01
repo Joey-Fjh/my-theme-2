@@ -6,8 +6,8 @@
 // JSON with `conversationId`, `workspacePaths`, and per event `toolCall { name, args }` or
 // Stop fields. PreToolUse fails closed (errors answer deny); a PreToolUse reply must name a
 // decision explicitly, so the adapter always prints one. Stop continues the turn with
-// {"decision":"continue","reason"}; any other decision lets it stop. Antigravity has no
-// stop_hook_active flag: the core's fingerprint makes an unchanged worktree stop quietly.
+// {"decision":"continue","reason"}; any other decision lets it stop. Its `continuationActive`
+// field maps like the other clients' stop_hook_active (see stop below).
 // Antigravity runs workspace hook commands with .agents/ (the folder holding hooks.json) as the
 // working directory (observed 2026-12-01, Windows), so hooks.json calls `node gemini-hook.mjs`.
 // The repository root comes from the payload, never from the working directory.
@@ -79,10 +79,13 @@ function sessionStart(input) {
     return text ? { injectSteps: [{ systemMessage: { systemMessage: text } }] } : {};
 }
 
+// `continuationActive` is Antigravity's spelling of a turn a Stop hook already continued; the
+// core decides what blocks (`blocking`), and this maps it to Antigravity's output.
 function stop(input) {
-    const result = stopCheck(root(input), input.conversationId);
-    if (result && result.failures.length > 0) {
-        return { decision: 'continue', reason: cap(result.failures.join('\n')) };
+    const result = stopCheck(root(input), input.conversationId, { continued: Boolean(input.continuationActive) });
+    const blocking = result?.blocking || [];
+    if (blocking.length > 0) {
+        return { decision: 'continue', reason: cap(blocking.join('\n')) };
     }
     if (result?.report) console.error(`harness: ${result.report.replace(/\n/g, ' | ')}`.slice(0, 500));
     return { decision: 'stop' };
@@ -104,5 +107,11 @@ if (invoked) {
         handlers,
         guardEvents: new Set(['preToolUse']),
         denyOutput: (reason) => ({ decision: 'deny', reason }),
+        stop: {
+            event: 'stop',
+            continued: (input) => Boolean(input.continuationActive),
+            block: (reason) => ({ decision: 'continue', reason }),
+            allow: () => ({ decision: 'stop' }),
+        },
     });
 }

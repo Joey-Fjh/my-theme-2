@@ -46,6 +46,11 @@ export function validateSpec(spec) {
         errors.push('compareWidths must list at least one width between 280 and 3840');
     if (spec.captureWidths !== undefined && !isWidthList(spec.captureWidths))
         errors.push('captureWidths must list widths between 280 and 3840');
+    else if (isWidthList(spec.compareWidths) && Array.isArray(spec.captureWidths)) {
+        const both = spec.captureWidths.filter((width) => spec.compareWidths.includes(width));
+        // Both modes write w<width>-live.jpg, so one width cannot be in both lists.
+        if (both.length) errors.push(`widths ${both.join(', ')} are in both compareWidths and captureWidths`);
+    }
     if (
         spec.pad !== undefined &&
         !(Array.isArray(spec.pad) && spec.pad.length === 2 && spec.pad.every((n) => n >= 0))
@@ -222,9 +227,10 @@ export function reportIntegrity(report) {
     );
 }
 
-const REASON = /[A-Za-zÀ-￿]{3,}/;
+// Letters only (Unicode \p{L}), so punctuation such as "—" or "。" never counts.
+const REASON = /\p{L}{3,}|\p{Script=Han}{2,}/u;
 
-/** An exemption reason must say something: at least one word of three letters. */
+/** An exemption reason must say something: a word of three letters, or two Han characters. */
 export function meaningfulReason(text) {
     return REASON.test(String(text || ''));
 }
@@ -237,24 +243,83 @@ export function meaningfulReason(text) {
  * Returns a list of problems (empty when the report proves a current run).
  */
 export function verifyReport(report, { specText, read, readBinary, reportDir, requireArtifacts }) {
+    if (!isPlainObject(report) || report.tool !== TOOL_ID) return ['report was not written by the fidelity tool'];
+    const shape = [];
+    if (!Array.isArray(report.widths) || !report.widths.every(isPlainObject)) shape.push('widths is not a list of results');
+    if (!isPlainObject(report.sources)) shape.push('sources is not an object');
+    if (!isPlainObject(report.artifacts)) shape.push('artifacts is not an object');
+    if (shape.length) return shape.map((problem) => `report ${problem}`);
+
     const problems = [];
-    if (!report || report.tool !== TOOL_ID) return ['report was not written by the fidelity tool'];
     if (report.integrity !== reportIntegrity(report)) problems.push('report integrity does not verify (edited by hand?)');
-    const compare = (report.widths || []).filter((w) => w.mode === 'compare');
+    let spec = null;
+    if (specText === null || specText === undefined) problems.push('spec is missing');
+    else {
+        if (report.specHash !== sourceHash(specText)) problems.push('spec changed after the report was taken');
+        try {
+            spec = JSON.parse(specText);
+        } catch {
+            problems.push('spec is not valid JSON');
+        }
+    }
+    const compare = report.widths.filter((w) => w.mode === 'compare');
     if (compare.length === 0 || compare.some((w) => typeof w.diffRatio !== 'number'))
         problems.push('report has no compare width with a measured diff ratio');
-    if (specText === null || specText === undefined) problems.push('spec is missing');
-    else if (report.specHash !== sourceHash(specText)) problems.push('spec changed after the report was taken');
+    if (spec) problems.push(...widthProblems(report, spec));
     const stale = staleSources(report, read);
     if (stale.length) problems.push(`sources changed after the report was taken: ${stale.join(', ')}`);
     if (requireArtifacts) {
-        const artifacts = Object.entries(report.artifacts || {});
+        const artifacts = Object.entries(report.artifacts);
         if (artifacts.length === 0) problems.push('report lists no artifacts');
         for (const [name, hash] of artifacts) {
             const buffer = readBinary(`${reportDir}/${name}`);
             if (!buffer) problems.push(`artifact ${name} is missing`);
             else if (sha256(buffer) !== hash) problems.push(`artifact ${name} does not match the report`);
+            else if (!isJpeg(buffer)) problems.push(`artifact ${name} is not a JPEG`);
         }
+    }
+    return problems;
+}
+
+function isPlainObject(value) {
+    return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
+/** A JPEG starts with the SOI marker (FF D8 FF) and ends with EOI (FF D9). */
+export function isJpeg(buffer) {
+    const n = buffer.length;
+    return n >= 5 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff && buffer[n - 2] === 0xff && buffer[n - 1] === 0xd9;
+}
+
+/** Artifact names the tool writes for one width (see fidelity.mjs). */
+export function widthArtifacts(width, mode) {
+    const kinds = mode === 'compare' ? ['live', 'design', 'side', 'overlay', 'diff'] : ['live'];
+    return kinds.map((kind) => `w${width}-${kind}.jpg`);
+}
+
+// Every width the spec asks for must be in the report with its mode and its artifacts listed,
+// so a run cut short, or a report trimmed to one width, does not verify.
+function widthProblems(report, spec) {
+    const problems = [];
+    if (!isPlainObject(spec)) return ['spec is not an object'];
+    if (!Array.isArray(spec.compareWidths)) problems.push('spec compareWidths is not a list');
+    if (spec.captureWidths !== undefined && !Array.isArray(spec.captureWidths))
+        problems.push('spec captureWidths is not a list');
+    if (problems.length) return problems;
+    const wanted = [
+        ...(spec.compareWidths || []).map((width) => [width, 'compare']),
+        ...(spec.captureWidths || []).map((width) => [width, 'capture']),
+    ];
+    for (const [width, mode] of wanted) {
+        const result = report.widths.find((w) => w.width === width);
+        if (!result) {
+            problems.push(`width ${width} is missing from the report`);
+            continue;
+        }
+        if (result.mode !== mode) problems.push(`width ${width} was run as ${result.mode}, the spec asks for ${mode}`);
+        if (mode === 'compare' && typeof result.diffRatio !== 'number') problems.push(`width ${width} has no diff ratio`);
+        const missing = widthArtifacts(width, mode).filter((name) => !(name in report.artifacts));
+        if (missing.length) problems.push(`width ${width} lists no ${missing.join(', ')}`);
     }
     return problems;
 }

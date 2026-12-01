@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
-import { executionStarted, planFidelity } from './fidelity-gate.mjs';
+import { executionStarted, planFidelity, splitPlans } from './fidelity-gate.mjs';
 
 const RECORD_FILES = ['docs/agent/board.md', 'docs/agent/backlog.md', 'docs/agent/context.md'];
 const COMPLETION = /Done:|\*\*Done|done \(/;
@@ -132,13 +132,10 @@ function checkBacklog(text, failures) {
 
 function checkContext(text, failures, root) {
     // Every level-2 heading in context.md is a plan.
-    const parts = text.split(/^## /m).slice(1);
     let active = 0;
-    for (const part of parts) {
-        const title = part
-            .split('\n', 1)[0]
-            .trim()
-            .replace(/^(?:Batch|Plan)\s+/, '');
+    for (const plan of splitPlans(text)) {
+        const part = plan.text.slice(3);
+        const title = plan.title.replace(/^(?:Batch|Plan)\s+/, '');
         for (const field of PLAN_FIELDS) {
             if (!new RegExp(`^\\*\\*${field}:\\*\\*[ \\t]*\\S`, 'm').test(part)) {
                 failures.push(`docs/agent/context.md: plan "${title}" needs **${field}:**`);
@@ -161,10 +158,7 @@ function checkContext(text, failures, root) {
                 );
             }
         }
-        const status = part.match(/\*\*Status[:.]\*\*\s*(.+)/);
-        const value = status ? status[1] : '';
-        const parked = /executed/i.test(value) && /waiting/i.test(value);
-        if (!parked) active += 1;
+        if (!plan.parked) active += 1;
     }
     if (active > 1) {
         failures.push(`docs/agent/context.md: ${active} plans under execution`);

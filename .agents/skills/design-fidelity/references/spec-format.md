@@ -10,7 +10,7 @@
 | `frame.selector` | yes | Live element whose border box maps to the design frame. |
 | `frame.designBox` | yes | `[x0, y0, x1, y1]` of that frame on the design canvas, in design pixels. |
 | `compareWidths` | yes | Viewport widths compared against the design (usually the design's own width). |
-| `captureWidths` | no | Extra widths captured without a design comparison (responsive evidence). |
+| `captureWidths` | no | Extra widths captured without a design comparison (responsive evidence). A width cannot be in both lists. |
 | `pad` | no | `[x, y]` design pixels added around the frame, to include overshoots and edge marks. |
 | `fills` | no | `{ selector, designBox }`: inject the design crop into empty content slots (browser only). |
 | `masks` | no | `{ selector }` or `{ designBox }`: regions excluded from the diff ratio. |

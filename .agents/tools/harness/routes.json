@@ -157,9 +157,9 @@
                 "snippets/**/*.liquid",
                 "blocks/**/*.liquid",
                 "tailwind/**/*.css",
-                "assets/base.css",
-                "assets/gift-card.css"
+                "assets/*.css"
             ],
+            "exclude": ["assets/tailwind.output.css", "assets/vendor-*.css"],
             "validators": ["fidelity"],
             "fast": [],
             "tier": "Show",

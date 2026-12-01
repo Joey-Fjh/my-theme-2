@@ -96,7 +96,7 @@ Each client keeps its hook config and a thin adapter in its own directory: `.cla
 
 ### Design fidelity
 
-Visual batches built against a design follow the `design-fidelity` skill: a confirmed detail inventory, then `npm.cmd run fidelity -- docs/design/fidelity/AL-H1/spec.json` (the AL-H1 Hero spec as the worked example) with `shopify theme dev` running. It writes side-by-side, overlay and diff images plus `report.md` next to the spec. Changing a section, block, snippet, layout or `tailwind/` stylesheet then needs a fresh report named by the plan, or a `Fidelity: <reason>` commit trailer when there is no design target; the end-of-turn check and `npm.cmd run lint:fidelity` in CI enforce it.
+Visual batches built against a design follow the `design-fidelity` skill: a confirmed detail inventory, then `npm.cmd run fidelity -- docs/design/fidelity/AL-H1/spec.json` (the AL-H1 Hero spec as the worked example) with `shopify theme dev` running. It writes side-by-side, overlay and diff images plus `report.md` next to the spec. Changing a section, block, snippet, layout, `tailwind/` stylesheet or authored `assets/*.css` file then needs a fresh report named by the plan, or a `Fidelity: <reason>` commit trailer when there is no design target; the end-of-turn check and `npm.cmd run lint:fidelity` in CI enforce it.
 
 ### MCP servers
 
