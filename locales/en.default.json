@@ -77,6 +77,11 @@
             "placeholders": {
                 "empty": "Add button label and link"
             }
+        },
+        "_fit-option": {
+            "placeholders": {
+                "label": "Fit option"
+            }
         }
     },
     "contact": {
@@ -258,22 +263,22 @@
         "frame-geometry": {
             "accessibility": {
                 "region": "Frame geometry and fit",
-                "product_selector": "Select frame"
+                "size_info": "About frame measurements"
             },
             "labels": {
                 "front_view": "Front view",
                 "side_view": "Side view",
-                "front_view_for": "{{ title }} — Front view",
-                "side_view_for": "{{ title }} — Side view",
-                "fit_option": "Fit {{ index }}",
                 "select_fit": "Select fit",
                 "unit_mm": "mm",
+                "empty_value": "—",
                 "frame_width": "Frame width",
                 "lens_width": "Lens width",
                 "bridge_width": "Bridge width",
-                "lens_height": "Lens height",
+                "lens_height_line_1": "Lens",
+                "lens_height_line_2": "height",
                 "temple_length": "Temple length",
-                "frame_size": "Frame size (mm)"
+                "frame_size": "FRAME SIZE (mm)",
+                "info_icon": "i"
             },
             "metrics": {
                 "frame_short": "F",
@@ -281,25 +286,8 @@
                 "bridge_short": "B",
                 "temple_short": "T"
             },
-            "preview": {
-                "section_number": "02",
-                "heading": "Frame geometry & fit",
-                "note": "Precision measurements for a tailored fit.",
-                "frame_width": "144.0 mm",
-                "lens_width": "51.0 mm",
-                "bridge_width": "21.0 mm",
-                "lens_height": "38.0 mm",
-                "temple_length": "145.0 mm",
-                "fit_narrow": "Narrow",
-                "code_narrow": "48–20–140",
-                "fit_standard": "Standard",
-                "code_standard": "51–21–145",
-                "fit_wide": "Wide",
-                "code_wide": "54–22–150",
-                "metric_f": "144.0",
-                "metric_l": "51.0",
-                "metric_b": "21.0",
-                "metric_t": "145.0"
+            "placeholders": {
+                "empty": "Add at least one fit option block to display Frame Geometry & Fit."
             }
         },
         "material-detail": {

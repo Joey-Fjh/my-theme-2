@@ -317,6 +317,32 @@
             "presets": {
                 "dash": "Dash"
             }
+        },
+        "_fit-option": {
+            "name": "Fit option",
+            "content": {
+                "dimensions": "Frame dimensions (mm)",
+                "overrides": "Optional overrides"
+            },
+            "settings": {
+                "label": "Label",
+                "code": "Size code",
+                "default_selected": "Selected by default",
+                "frame_width": "Frame width (mm)",
+                "lens_width": "Lens width (mm)",
+                "bridge_width": "Bridge width (mm)",
+                "lens_height": "Lens height (mm)",
+                "temple_length": "Temple length (mm)",
+                "product": "Linked product",
+                "front_image": "Front view image override",
+                "side_image": "Side view image override"
+            },
+            "defaults": {
+                "label": "Standard"
+            },
+            "presets": {
+                "fit_option": "Fit option"
+            }
         }
     },
     "sections": {
@@ -524,8 +550,7 @@
             "content": {
                 "heading": "Heading",
                 "media": "Technical views",
-                "dimensions": "Frame dimensions",
-                "padding": "Padding"
+                "fit_bar": "Fit bar"
             },
             "settings": {
                 "color_scheme": "Color scheme",
@@ -534,37 +559,14 @@
                 "note": "Side note",
                 "front_image": "Front view image",
                 "side_image": "Side view image",
-                "fit_label": "Fit label",
-                "size_code": "Size summary code",
-                "fit_note": "Specification note",
-                "frame_width": "Frame width",
-                "lens_width": "Lens width",
-                "bridge_width": "Bridge width",
-                "lens_height": "Lens height",
-                "temple_length": "Temple length",
-                "padding_top": "Padding top",
-                "padding_bottom": "Padding bottom"
+                "select_fit_label": "Fit selector label",
+                "info_text": "Measurement guide note"
             },
-            "blocks": {
-                "product_fit": {
-                    "name": "Product fit",
-                    "content": {
-                        "media": "Technical views",
-                        "dimensions": "Frame dimensions (mm)"
-                    },
-                    "settings": {
-                        "product": "Product",
-                        "label": "Button label",
-                        "default_selected": "Selected by default",
-                        "front_image": "Front view image",
-                        "side_image": "Side view image",
-                        "frame_width": "Frame width (mm)",
-                        "lens_width": "Lens width (mm)",
-                        "bridge_width": "Bridge width (mm)",
-                        "lens_height": "Lens height (mm)",
-                        "temple_length": "Temple length (mm)"
-                    }
-                }
+            "defaults": {
+                "heading": "FRAME GEOMETRY & FIT",
+                "note": "PRECISION MEASUREMENTS FOR A TAILORED FIT.",
+                "select_fit_label": "SELECT FIT",
+                "info_text": "Measurements in millimetres: Frame width (F), Lens width (L), Bridge width (B), and Temple length (T)."
             },
             "presets": {
                 "frame_geometry": "Frame geometry & fit"

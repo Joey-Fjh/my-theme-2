@@ -1,1393 +1,1175 @@
 {%- liquid
-    assign section_number_raw = section.settings.section_number | strip
-    assign heading_raw = section.settings.heading | strip
-    assign note_raw = section.settings.note | strip
-
-    assign section_number_val = section_number_raw | escape
-    assign heading_val = heading_raw | escape
-    assign note_val = note_raw | escape
-
-    if request.design_mode
-        if section_number_raw == blank
-            assign section_number_val = 'sections.frame-geometry.preview.section_number' | t
-        endif
-        if heading_raw == blank
-            assign heading_val = 'sections.frame-geometry.preview.heading' | t
-        endif
-        if note_raw == blank
-            assign note_val = 'sections.frame-geometry.preview.note' | t
-        endif
-    endif
-
-    assign header_text = section_number_val | append: heading_val | append: note_val | strip
-    assign has_header = false
-    if header_text != blank
-        assign has_header = true
-    endif
-
-    assign valid_product_blocks_count = 0
-    assign explicit_initial_index = -1
-    assign standard_fallback_index = -1
+    assign fit_count = section.blocks.size
+    assign initial_block = null
     for block in section.blocks
-        if block.type == 'product_fit'
-            assign b_check_text = block.settings.label | append: block.settings.frame_width | append: block.settings.lens_width | append: block.settings.bridge_width | append: block.settings.lens_height | append: block.settings.temple_length | strip
-            if block.settings.product != blank or b_check_text != blank or block.settings.front_image != blank or block.settings.side_image != blank
-                if block.settings.default_selected and explicit_initial_index == -1
-                    assign explicit_initial_index = valid_product_blocks_count
-                endif
-                assign b_label_dc = block.settings.label | strip | downcase
-                if b_label_dc == 'standard' and standard_fallback_index == -1
-                    assign standard_fallback_index = valid_product_blocks_count
-                endif
-                assign valid_product_blocks_count = valid_product_blocks_count | plus: 1
-            endif
+        if block.settings.default_selected and initial_block == null
+            assign initial_block = block
         endif
     endfor
-
-    assign initial_fit_index = 0
-    if explicit_initial_index >= 0
-        assign initial_fit_index = explicit_initial_index
-    elsif standard_fallback_index >= 0
-        assign initial_fit_index = standard_fallback_index
+    if initial_block == null and fit_count > 0
+        assign initial_block = section.blocks.first
     endif
 
-    assign has_product_blocks = false
-    if valid_product_blocks_count > 0
-        assign has_product_blocks = true
+    assign section_number = section.settings.section_number | strip
+    assign heading_text = section.settings.heading | strip
+    assign note_text = section.settings.note | strip
+    assign select_fit_label = section.settings.select_fit_label | strip
+    if select_fit_label == blank
+        assign select_fit_label = 'sections.frame-geometry.labels.select_fit' | t
     endif
-    assign has_multi_products = false
-    if valid_product_blocks_count > 1
-        assign has_multi_products = true
-    endif
+    assign info_text = section.settings.info_text | strip
 
-    assign legacy_front_text = section.settings.frame_width | append: section.settings.lens_width | append: section.settings.bridge_width | append: section.settings.lens_height | strip
-    assign legacy_metrics_text = section.settings.frame_width | append: section.settings.lens_width | append: section.settings.bridge_width | append: section.settings.temple_length | strip
-    assign legacy_summary_text = section.settings.fit_label | append: section.settings.size_code | append: section.settings.fit_note | strip
-
-    assign use_editor_sample_dims = false
-    if request.design_mode and has_product_blocks == false and legacy_front_text == blank and section.settings.temple_length == blank and legacy_summary_text == blank
-        assign use_editor_sample_dims = true
-    endif
-
-    assign disp_fw = section.settings.frame_width | strip
-    assign disp_lw = section.settings.lens_width | strip
-    assign disp_bw = section.settings.bridge_width | strip
-    assign disp_lh = section.settings.lens_height | strip
-    assign disp_tl = section.settings.temple_length | strip
-    assign disp_f_num = disp_fw
-    assign disp_l_num = disp_lw
-    assign disp_b_num = disp_bw
-    assign disp_t_num = disp_tl
-
-    if use_editor_sample_dims
-        assign disp_fw = 'sections.frame-geometry.preview.frame_width' | t
-        assign disp_lw = 'sections.frame-geometry.preview.lens_width' | t
-        assign disp_bw = 'sections.frame-geometry.preview.bridge_width' | t
-        assign disp_lh = 'sections.frame-geometry.preview.lens_height' | t
-        assign disp_tl = 'sections.frame-geometry.preview.temple_length' | t
-        assign disp_f_num = 'sections.frame-geometry.preview.metric_f' | t
-        assign disp_l_num = 'sections.frame-geometry.preview.metric_l' | t
-        assign disp_b_num = 'sections.frame-geometry.preview.metric_b' | t
-        assign disp_t_num = 'sections.frame-geometry.preview.metric_t' | t
-    endif
-
-    assign has_front_view = false
-    if section.settings.front_image != blank or legacy_front_text != blank or request.design_mode
-        assign has_front_view = true
-    endif
-    assign has_side_view = false
-    if section.settings.side_image != blank or section.settings.temple_length != blank or request.design_mode
-        assign has_side_view = true
-    endif
-    assign has_metrics = false
-    if legacy_metrics_text != blank or use_editor_sample_dims
-        assign has_metrics = true
-    endif
-    assign has_spec_bar = false
-    if legacy_summary_text != blank or has_metrics or use_editor_sample_dims
-        assign has_spec_bar = true
-    endif
-
-    assign has_any_content = false
-    if has_header or has_product_blocks or has_spec_bar or section.settings.front_image != blank or section.settings.side_image != blank or section.settings.lens_height != blank
-        assign has_any_content = true
-    endif
-
-    assign front_alt_fallback = 'sections.frame-geometry.labels.front_view' | t
-    assign front_alt = section.settings.front_image.alt | default: front_alt_fallback | escape
-    assign side_alt_fallback = 'sections.frame-geometry.labels.side_view' | t
-    assign side_alt = section.settings.side_image.alt | default: side_alt_fallback | escape
     assign unit_mm = 'sections.frame-geometry.labels.unit_mm' | t
-    assign label_frame_width = 'sections.frame-geometry.labels.frame_width' | t
-    assign label_lens_width = 'sections.frame-geometry.labels.lens_width' | t
-    assign label_bridge_width = 'sections.frame-geometry.labels.bridge_width' | t
-    assign label_lens_height = 'sections.frame-geometry.labels.lens_height' | t
-    assign label_temple_length = 'sections.frame-geometry.labels.temple_length' | t
-    assign label_frame_size = 'sections.frame-geometry.labels.frame_size' | t
-    assign metric_f = 'sections.frame-geometry.metrics.frame_short' | t
-    assign metric_l = 'sections.frame-geometry.metrics.lens_short' | t
-    assign metric_b = 'sections.frame-geometry.metrics.bridge_short' | t
-    assign metric_t = 'sections.frame-geometry.metrics.temple_short' | t
+    assign empty_val = 'sections.frame-geometry.labels.empty_value' | t
+    assign front_alt_fallback = 'sections.frame-geometry.labels.front_view' | t
+    assign side_alt_fallback = 'sections.frame-geometry.labels.side_view' | t
+
+    assign init_fw = ''
+    assign init_lw = ''
+    assign init_bw = ''
+    assign init_lh = ''
+    assign init_tl = ''
+    assign init_front_img = section.settings.front_image
+    assign init_side_img = section.settings.side_image
+
+    if initial_block != null
+        assign init_fw = initial_block.settings.frame_width | strip
+        assign init_lw = initial_block.settings.lens_width | strip
+        assign init_bw = initial_block.settings.bridge_width | strip
+        assign init_lh = initial_block.settings.lens_height | strip
+        assign init_tl = initial_block.settings.temple_length | strip
+        if initial_block.settings.front_image != blank
+            assign init_front_img = initial_block.settings.front_image
+        endif
+        if initial_block.settings.side_image != blank
+            assign init_side_img = initial_block.settings.side_image
+        endif
+    endif
+
+    assign front_alt = init_front_img.alt | default: front_alt_fallback | escape
+    assign side_alt = init_side_img.alt | default: side_alt_fallback | escape
+
+    assign shared_front_url = ''
+    assign shared_front_srcset = ''
+    assign shared_front_alt = ''
+    if section.settings.front_image != blank
+        assign shared_front_url = section.settings.front_image | image_url: width: 1200
+        assign sf_360 = section.settings.front_image | image_url: width: 360
+        assign sf_720 = section.settings.front_image | image_url: width: 720
+        assign sf_1200 = section.settings.front_image | image_url: width: 1200
+        assign shared_front_srcset = sf_360 | append: ' 360w, ' | append: sf_720 | append: ' 720w, ' | append: sf_1200 | append: ' 1200w'
+        assign shared_front_alt = section.settings.front_image.alt | default: front_alt_fallback | escape
+    endif
+
+    assign shared_side_url = ''
+    assign shared_side_srcset = ''
+    assign shared_side_alt = ''
+    if section.settings.side_image != blank
+        assign shared_side_url = section.settings.side_image | image_url: width: 1200
+        assign ss_360 = section.settings.side_image | image_url: width: 360
+        assign ss_720 = section.settings.side_image | image_url: width: 720
+        assign ss_1200 = section.settings.side_image | image_url: width: 1200
+        assign shared_side_srcset = ss_360 | append: ' 360w, ' | append: ss_720 | append: ' 720w, ' | append: ss_1200 | append: ' 1200w'
+        assign shared_side_alt = section.settings.side_image.alt | default: side_alt_fallback | escape
+    endif
 -%}
 
-{%- if has_product_blocks -%}
-    {%- assign any_block_has_views = false -%}
-    {%- assign any_block_dual_views = false -%}
-    {%- assign panels_html = '' -%}
-    {%- assign controls_html = '' -%}
-    {%- assign first_static_pill_html = '' -%}
-    {%- assign tables_html = '' -%}
-    {%- assign p_idx = 0 -%}
-
-    {%- for block in section.blocks -%}
-        {%- liquid
-            assign b_eligible = false
-            if block.type == 'product_fit'
-                assign b_check_text = block.settings.label | append: block.settings.frame_width | append: block.settings.lens_width | append: block.settings.bridge_width | append: block.settings.lens_height | append: block.settings.temple_length | strip
-                if block.settings.product != blank or b_check_text != blank or block.settings.front_image != blank or block.settings.side_image != blank
-                    assign b_eligible = true
-                endif
-            endif
-        -%}
-        {%- if b_eligible -%}
-            {%- liquid
-                assign block_product = block.settings.product
-                assign fit_num = p_idx | plus: 1
-                assign b_label_raw = block.settings.label | strip
-                if b_label_raw == blank and block_product != blank
-                    assign b_label_raw = block_product.title | strip
-                endif
-                if b_label_raw != blank
-                    assign b_label = b_label_raw | escape
-                else
-                    assign b_label = 'sections.frame-geometry.labels.fit_option' | t: index: fit_num
-                endif
-                assign b_alt_title = block_product.title | default: b_label_raw | default: fit_num
-
-                assign b_fw = block.settings.frame_width | strip
-                assign b_lw = block.settings.lens_width | strip
-                assign b_bw = block.settings.bridge_width | strip
-                assign b_lh = block.settings.lens_height | strip
-                assign b_tl = block.settings.temple_length | strip
-
-                assign b_fw_ok = 0
-                assign b_lw_ok = 0
-                assign b_bw_ok = 0
-                assign b_lh_ok = 0
-                assign b_tl_ok = 0
-                assign b_lw_n = 0
-                assign b_bw_n = 0
-                assign b_tl_n = 0
-
-                assign b_dim_keys = 'frame_width,lens_width,bridge_width,lens_height,temple_length' | split: ','
-                for dim_key in b_dim_keys
-                    assign dim_raw = block.settings[dim_key] | strip
-                    assign dim_rem = dim_raw | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4' | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9'
-                    assign dim_first = dim_raw | slice: 0
-                    assign dim_last = dim_raw | slice: -1
-                    assign dim_n = dim_raw | plus: 0
-                    assign dim_valid = false
-                    if dim_raw != blank and dim_first != '.' and dim_last != '.' and dim_n > 0
-                        if dim_rem == '' or dim_rem == '.'
-                            assign dim_valid = true
-                        endif
-                    endif
-                    if dim_valid
-                        case dim_key
-                            when 'frame_width'
-                                assign b_fw_ok = 1
-                            when 'lens_width'
-                                assign b_lw_ok = 1
-                                assign b_lw_n = dim_n
-                            when 'bridge_width'
-                                assign b_bw_ok = 1
-                                assign b_bw_n = dim_n
-                            when 'lens_height'
-                                assign b_lh_ok = 1
-                            when 'temple_length'
-                                assign b_tl_ok = 1
-                                assign b_tl_n = dim_n
-                        endcase
-                    endif
-                endfor
-
-                assign b_metrics_count = b_fw_ok | plus: b_lw_ok | plus: b_bw_ok | plus: b_tl_ok
-                assign b_front = true
-                assign b_side = true
-                assign any_block_has_views = true
-                assign any_block_dual_views = true
-
-                assign b_size_code = ''
-                assign b_code_parts = b_lw_ok | plus: b_bw_ok | plus: b_tl_ok
-                if b_code_parts == 3
-                    assign lw_int = b_lw_n | floor
-                    assign lw_c = b_lw_n
-                    if lw_int == b_lw_n
-                        assign lw_c = lw_int
-                    endif
-                    assign bw_int = b_bw_n | floor
-                    assign bw_c = b_bw_n
-                    if bw_int == b_bw_n
-                        assign bw_c = bw_int
-                    endif
-                    assign tl_int = b_tl_n | floor
-                    assign tl_c = b_tl_n
-                    if tl_int == b_tl_n
-                        assign tl_c = tl_int
-                    endif
-                    assign b_size_code = lw_c | append: '–' | append: bw_c | append: '–' | append: tl_c
-                endif
-
-                assign b_front_alt_fb = 'sections.frame-geometry.labels.front_view_for' | t: title: b_alt_title
-                if block.settings.front_image.alt != blank
-                    assign b_front_alt = block.settings.front_image.alt | escape
-                else
-                    assign b_front_alt = b_front_alt_fb
-                endif
-                assign b_side_alt_fb = 'sections.frame-geometry.labels.side_view_for' | t: title: b_alt_title
-                if block.settings.side_image.alt != blank
-                    assign b_side_alt = block.settings.side_image.alt | escape
-                else
-                    assign b_side_alt = b_side_alt_fb
-                endif
-            -%}
-
-            {%- capture panel_chunk -%}
-                <div
-                    id="GeometryPanel-{{ section.id }}-{{ block.id }}"
-                    class="geometry__views{% unless b_front and b_side %} geometry__views--single{% endunless %}"
-                    data-panel-index="{{ p_idx }}"
-                    {% if has_multi_products %}
-                        role="tabpanel"
-                        aria-labelledby="GeometryTab-{{ section.id }}-{{ block.id }}"
-                        :hidden="!isSelected($el.dataset.panelIndex)"
-                    {% endif %}
-                    {% if p_idx != initial_fit_index %}
-                        hidden
-                    {% endif %}
-                >
-                    {%- if b_front -%}
-                        <figure class="geometry__view geometry__view--front{% if b_lh_ok == 1 %} geometry__view--with-height{% endif %}">
-                            {%- if b_fw_ok == 1 -%}
-                                <div class="geometry__callout geometry__callout--top">
-                                    <p class="geometry__callout-text">
-                                        <span>{{ label_frame_width }}</span>
-                                        <span class="geometry__callout-value">
-                                            {{- b_fw | escape }}
-                                            {{ unit_mm -}}
-                                        </span>
-                                    </p>
-                                    <span
-                                        class="geometry__dim-line geometry__dim-line--h"
-                                        aria-hidden="true"
-                                    ></span>
-                                </div>
-                            {%- endif -%}
-
-                            {%- if block.settings.front_image != blank -%}
-                                {% render 'image',
-                                    image: block.settings.front_image,
-                                    aspect_ratio: 'adapt',
-                                    placeholder_aspect_ratio: 'wide',
-                                    mode: 'natural',
-                                    fit: 'contain',
-                                    loading: 'lazy',
-                                    alt: b_front_alt,
-                                    widths: '360,540,720,960,1200',
-                                    sizes: '(min-width: 1024px) 52vw, 94vw',
-                                    wrapper_class: 'geometry__media'
-                                %}
-                            {%- else -%}
-                                <div class="geometry__media" aria-hidden="true">
-                                    {% render 'image',
-                                        aspect_ratio: 'wide',
-                                        mode: 'frame',
-                                        placeholder_key: 'lifestyle-1',
-                                        placeholder_style: 'framed'
-                                    %}
-                                </div>
-                            {%- endif -%}
-
-                            {%- if b_lh_ok == 1 -%}
-                                <div class="geometry__callout geometry__callout--side">
-                                    <span
-                                        class="geometry__dim-line geometry__dim-line--v"
-                                        aria-hidden="true"
-                                    ></span>
-                                    <p class="geometry__callout-text">
-                                        <span>{{ label_lens_height }}</span>
-                                        <span class="geometry__callout-value">
-                                            {{- b_lh | escape }}
-                                            {{ unit_mm -}}
-                                        </span>
-                                    </p>
-                                </div>
-                            {%- endif -%}
-
-                            {%- assign b_bottom_dims = b_lw_ok | plus: b_bw_ok -%}
-                            {%- if b_bottom_dims > 0 -%}
-                                <div class="geometry__callouts-bottom">
-                                    {%- if b_lw_ok == 1 -%}
-                                        <div class="geometry__callout geometry__callout--lens">
-                                            <span
-                                                class="geometry__dim-line geometry__dim-line--h"
-                                                aria-hidden="true"
-                                            ></span>
-                                            <p class="geometry__callout-text">
-                                                <span>{{ label_lens_width }}</span>
-                                                <span class="geometry__callout-value">
-                                                    {{- b_lw | escape }}
-                                                    {{ unit_mm -}}
-                                                </span>
-                                            </p>
-                                        </div>
-                                    {%- endif -%}
-
-                                    {%- if b_bw_ok == 1 -%}
-                                        <div class="geometry__callout geometry__callout--bridge">
-                                            <span
-                                                class="geometry__dim-line geometry__dim-line--h"
-                                                aria-hidden="true"
-                                            ></span>
-                                            <p class="geometry__callout-text">
-                                                <span>{{ label_bridge_width }}</span>
-                                                <span class="geometry__callout-value">
-                                                    {{- b_bw | escape }}
-                                                    {{ unit_mm -}}
-                                                </span>
-                                            </p>
-                                        </div>
-                                    {%- endif -%}
-                                </div>
-                            {%- endif -%}
-                        </figure>
-                    {%- endif -%}
-
-                    {%- if b_side -%}
-                        <figure class="geometry__view geometry__view--side">
-                            <div class="geometry__stage--side">
-                                {%- if block.settings.side_image != blank -%}
-                                    {% render 'image',
-                                        image: block.settings.side_image,
-                                        aspect_ratio: 'adapt',
-                                        placeholder_aspect_ratio: 'wide',
-                                        mode: 'natural',
-                                        fit: 'contain',
-                                        loading: 'lazy',
-                                        alt: b_side_alt,
-                                        widths: '360,540,720,960,1200',
-                                        sizes: '(min-width: 1024px) 44vw, 94vw',
-                                        wrapper_class: 'geometry__media'
-                                    %}
-                                {%- else -%}
-                                    <div class="geometry__media" aria-hidden="true">
-                                        {% render 'image',
-                                            aspect_ratio: 'wide',
-                                            mode: 'frame',
-                                            placeholder_key: 'lifestyle-2',
-                                            placeholder_style: 'framed'
-                                        %}
-                                    </div>
-                                {%- endif -%}
-                            </div>
-
-                            {%- if b_tl_ok == 1 -%}
-                                <div class="geometry__callout geometry__callout--bottom">
-                                    <span
-                                        class="geometry__dim-line geometry__dim-line--h"
-                                        aria-hidden="true"
-                                    ></span>
-                                    <p class="geometry__callout-text">
-                                        <span>{{ label_temple_length }}</span>
-                                        <span class="geometry__callout-value">
-                                            {{- b_tl | escape }}
-                                            {{ unit_mm -}}
-                                        </span>
-                                    </p>
-                                </div>
-                            {%- endif -%}
-                        </figure>
-                    {%- endif -%}
-                </div>
-            {%- endcapture -%}
-            {%- assign panels_html = panels_html | append: panel_chunk -%}
-
-            {%- if p_idx == initial_fit_index -%}
-                {%- capture first_static_pill_html -%}
-                    <span class="geometry__spec-pill" {{ block.shopify_attributes }}>
-                        <span>{{ b_label }}</span>
-                        {%- if b_size_code != blank -%}
-                            <span class="geometry__fit-code">{{ b_size_code | escape }}</span>
-                        {%- endif -%}
-                    </span>
-                {%- endcapture -%}
-            {%- endif -%}
-
-            {%- capture control_chunk -%}
-                <button
-                    type="button"
-                    role="tab"
-                    class="geometry__fit-btn"
-                    id="GeometryTab-{{ section.id }}-{{ block.id }}"
-                    data-panel-index="{{ p_idx }}"
-                    data-block-id="{{ block.id }}"
-                    aria-controls="GeometryPanel-{{ section.id }}-{{ block.id }}"
-                    aria-selected="{% if p_idx == initial_fit_index %}true{% else %}false{% endif %}"
-                    :aria-selected="isSelected($el.dataset.panelIndex)"
-                    :tabindex="isSelected($el.dataset.panelIndex) ? 0 : -1"
-                    @click="select($el.dataset.panelIndex)"
-                    @keydown="onKeydown($event)"
-                    {{ block.shopify_attributes }}
-                >
-                    <span>{{ b_label }}</span>
-                    {%- if b_size_code != blank -%}
-                        <span class="geometry__fit-code">{{ b_size_code | escape }}</span>
-                    {%- endif -%}
-                </button>
-            {%- endcapture -%}
-            {%- assign controls_html = controls_html | append: control_chunk -%}
-
-            {%- if b_metrics_count > 0 -%}
-                {%- capture table_chunk -%}
-                    <div
-                        class="geometry__table-wrap"
-                        data-panel-index="{{ p_idx }}"
-                        {% if has_multi_products %}
-                            :hidden="!isSelected($el.dataset.panelIndex)"
-                        {% endif %}
-                        {% if p_idx != initial_fit_index %}
-                            hidden
-                        {% endif %}
-                    >
-                        <p class="geometry__table-heading">{{ label_frame_size }}</p>
-                        <dl class="geometry__metrics">
-                            {%- if b_fw_ok == 1 -%}
-                                <div class="geometry__metric">
-                                    <dt>{{ metric_f }}</dt>
-                                    <dd>{{ b_fw | escape }}</dd>
-                                </div>
-                            {%- endif -%}
-                            {%- if b_lw_ok == 1 -%}
-                                <div class="geometry__metric">
-                                    <dt>{{ metric_l }}</dt>
-                                    <dd>{{ b_lw | escape }}</dd>
-                                </div>
-                            {%- endif -%}
-                            {%- if b_bw_ok == 1 -%}
-                                <div class="geometry__metric">
-                                    <dt>{{ metric_b }}</dt>
-                                    <dd>{{ b_bw | escape }}</dd>
-                                </div>
-                            {%- endif -%}
-                            {%- if b_tl_ok == 1 -%}
-                                <div class="geometry__metric">
-                                    <dt>{{ metric_t }}</dt>
-                                    <dd>{{ b_tl | escape }}</dd>
-                                </div>
-                            {%- endif -%}
-                        </dl>
-                    </div>
-                {%- endcapture -%}
-                {%- assign tables_html = tables_html | append: table_chunk -%}
-            {%- endif -%}
-
-            {%- assign p_idx = p_idx | plus: 1 -%}
-        {%- endif -%}
-    {%- endfor -%}
-
-    {%- assign has_interactive_switcher = false -%}
-    {%- if has_multi_products and any_block_has_views -%}
-        {%- assign has_interactive_switcher = true -%}
-    {%- endif -%}
-{%- endif -%}
-
-{%- if has_any_content or request.design_mode -%}
+{%- if fit_count > 0 -%}
     <section
         data-section-id="{{ section.id }}"
-        class="section geometry color-{{ section.settings.color_scheme }}"
-        style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
-        {% if heading_val != blank %}
+        class="section frame-geometry color-{{ section.settings.color_scheme }}"
+        {% if heading_text != blank %}
             aria-labelledby="FrameGeometryHeading-{{ section.id }}"
         {% else %}
             aria-label="{{ 'sections.frame-geometry.accessibility.region' | t }}"
         {% endif %}
     >
         <div
-            class="geometry__frame"
-            {% if has_interactive_switcher %}
-                x-data="frameGeometry"
-                data-module-id="frame-geometry"
-                data-initial-index="{{ initial_fit_index }}"
-            {% endif %}
+            class="frame-geometry__frame"
+            x-data="frameGeometry"
+            data-module-id="frame-geometry"
+            data-unit-mm="{{ unit_mm | escape }}"
+            data-empty-value="{{ empty_val | escape }}"
+            {%- if shared_front_url != blank %}
+                data-shared-front-url="{{ shared_front_url }}"
+                data-shared-front-srcset="{{ shared_front_srcset }}"
+                data-shared-front-alt="{{ shared_front_alt }}"
+            {%- endif %}
+            {%- if shared_side_url != blank %}
+                data-shared-side-url="{{ shared_side_url }}"
+                data-shared-side-srcset="{{ shared_side_srcset }}"
+                data-shared-side-alt="{{ shared_side_alt }}"
+            {%- endif %}
         >
-            {%- if has_header -%}
-                <div class="geometry__head">
-                    {%- assign title_text = section_number_val | append: heading_val | strip -%}
-                    {%- if title_text != blank -%}
-                        <h2 id="FrameGeometryHeading-{{ section.id }}" class="geometry__title">
-                            {%- if section_number_val != blank -%}
-                                <span class="geometry__num">
-                                    {{- section_number_val -}}
-                                </span>
-                                {%- if heading_val != blank -%}
-                                    <span class="geometry__slash" aria-hidden="true">/</span>
-                                {%- endif -%}
-                            {%- endif -%}
-                            {%- if heading_val != blank -%}
-                                <span>{{ heading_val }}</span>
-                            {%- endif -%}
-                        </h2>
-                    {%- endif -%}
-
-                    {%- if note_val != blank -%}
-                        <p class="geometry__note">
-                            {{- note_val -}}
-                        </p>
-                    {%- endif -%}
-                </div>
-            {%- endif -%}
-
-            {%- if has_product_blocks -%}
-                {%- if any_block_has_views -%}
-                    <div class="geometry__box">
-                        <span
-                            class="geometry__crosshair geometry__crosshair--top-start"
-                            aria-hidden="true"
-                        ></span>
-                        <span
-                            class="geometry__crosshair geometry__crosshair--top-end"
-                            aria-hidden="true"
-                        ></span>
-                        <span
-                            class="geometry__crosshair geometry__crosshair--bottom-start"
-                            aria-hidden="true"
-                        ></span>
-                        <span
-                            class="geometry__crosshair geometry__crosshair--bottom-end"
-                            aria-hidden="true"
-                        ></span>
-                        {%- if any_block_dual_views -%}
-                            <span
-                                class="geometry__crosshair geometry__crosshair--center"
-                                aria-hidden="true"
-                            ></span>
+            <div class="frame-geometry__head">
+                <h2 id="FrameGeometryHeading-{{ section.id }}" class="frame-geometry__heading">
+                    {%- if section_number != blank -%}
+                        <span class="frame-geometry__num">{{ section_number | escape }}</span>
+                        {%- if heading_text != blank -%}
+                            <span class="frame-geometry__slash" aria-hidden="true">/</span>
                         {%- endif -%}
-                        {{ panels_html }}
-                    </div>
+                    {%- endif -%}
+                    {%- if heading_text != blank -%}
+                        <span class="frame-geometry__title type-preset-h3">
+                            {{- heading_text | escape -}}
+                        </span>
+                    {%- endif -%}
+                </h2>
+
+                {%- if note_text != blank -%}
+                    <p class="frame-geometry__note">{{ note_text | escape }}</p>
                 {%- endif -%}
 
-                <div class="geometry__spec-bar">
-                    <div class="geometry__spec-summary">
-                        <span class="geometry__spec-label">
-                            {{- 'sections.frame-geometry.labels.select_fit' | t -}}
-                        </span>
+                {%- render 'crosshair',
+                    x: '-0.5px',
+                    y: 'calc(100% + 0.5px)',
+                    class: 'frame-geometry__crosshair frame-geometry__corner'
+                -%}
+                {%- render 'crosshair',
+                    x: 'calc(100% + 0.5px)',
+                    y: 'calc(100% + 0.5px)',
+                    class: 'frame-geometry__crosshair frame-geometry__corner'
+                -%}
+                {%- render 'crosshair',
+                    x: '49.055%',
+                    y: 'calc(100% + 0.5px)',
+                    class: 'frame-geometry__crosshair frame-geometry__mid'
+                -%}
+            </div>
 
-                        {%- if has_interactive_switcher -%}
-                            <span class="geometry__spec-fallback" :hidden="ready">
-                                {{ first_static_pill_html }}
-                            </span>
-                            <div
-                                class="geometry__fit-list"
-                                role="tablist"
-                                aria-label="{{ 'sections.frame-geometry.accessibility.product_selector' | t }}"
-                                :hidden="!ready"
-                                hidden
-                            >
-                                {{ controls_html }}
-                            </div>
+            <div class="frame-geometry__diagram">
+                <div class="frame-geometry__stage frame-geometry__stage--front">
+                    <div class="frame-geometry__view frame-geometry__view--front">
+                        {%- if section.settings.front_image != blank -%}
+                            {%- assign shared_alt = section.settings.front_image.alt
+                                | default: front_alt_fallback
+                            -%}
+                            {%- capture shared_image -%}
+                                {% render 'image',
+                                    image: section.settings.front_image,
+                                    mode: 'frame',
+                                    fit: 'contain',
+                                    alt: shared_alt,
+                                    widths: '360,540,720,960,1200',
+                                    sizes: '(min-width: 1024px) 42vw, 90vw'
+                                %}
+                            {%- endcapture -%}
+                            <template data-fit-shared="front">{{ shared_image }}</template>
                         {%- else -%}
-                            {{ first_static_pill_html }}
+                            {%- assign shared_image = '' -%}
                         {%- endif -%}
-                    </div>
-                    {{ tables_html }}
-                </div>
-            {%- else -%}
-                {%- if has_front_view or has_side_view -%}
-                    <div class="geometry__box">
-                        <span
-                            class="geometry__crosshair geometry__crosshair--top-start"
-                            aria-hidden="true"
-                        ></span>
-                        <span
-                            class="geometry__crosshair geometry__crosshair--top-end"
-                            aria-hidden="true"
-                        ></span>
-                        <span
-                            class="geometry__crosshair geometry__crosshair--bottom-start"
-                            aria-hidden="true"
-                        ></span>
-                        <span
-                            class="geometry__crosshair geometry__crosshair--bottom-end"
-                            aria-hidden="true"
-                        ></span>
-                        {%- if has_front_view and has_side_view -%}
-                            <span
-                                class="geometry__crosshair geometry__crosshair--center"
-                                aria-hidden="true"
-                            ></span>
-                        {%- endif -%}
-                        <div class="geometry__views{% unless has_front_view and has_side_view %} geometry__views--single{% endunless %}">
-                            {%- if has_front_view -%}
-                                <figure class="geometry__view geometry__view--front{% if disp_lh != blank %} geometry__view--with-height{% endif %}">
-                                    {%- if disp_fw != blank -%}
-                                        <div class="geometry__callout geometry__callout--top">
-                                            <p class="geometry__callout-text">
-                                                <span>{{ label_frame_width }}</span>
-                                                <span class="geometry__callout-value">
-                                                    {{- disp_fw | escape -}}
-                                                </span>
-                                            </p>
-                                            <span
-                                                class="geometry__dim-line geometry__dim-line--h"
-                                                aria-hidden="true"
-                                            ></span>
-                                        </div>
-                                    {%- endif -%}
-
-                                    {%- if section.settings.front_image != blank -%}
-                                        {% render 'image',
-                                            image: section.settings.front_image,
-                                            aspect_ratio: 'adapt',
-                                            placeholder_aspect_ratio: 'wide',
-                                            mode: 'natural',
-                                            fit: 'contain',
-                                            loading: 'lazy',
-                                            alt: front_alt,
-                                            widths: '360,540,720,960,1200',
-                                            sizes: '(min-width: 1024px) 52vw, 94vw',
-                                            wrapper_class: 'geometry__media'
-                                        %}
-                                    {%- elsif request.design_mode -%}
-                                        <div class="geometry__media" aria-hidden="true">
-                                            {% render 'image',
-                                                aspect_ratio: 'wide',
-                                                mode: 'frame',
-                                                placeholder_key: 'lifestyle-1',
-                                                placeholder_style: 'framed'
-                                            %}
-                                        </div>
-                                    {%- endif -%}
-
-                                    {%- if disp_lh != blank -%}
-                                        <div class="geometry__callout geometry__callout--side">
-                                            <span
-                                                class="geometry__dim-line geometry__dim-line--v"
-                                                aria-hidden="true"
-                                            ></span>
-                                            <p class="geometry__callout-text">
-                                                <span>{{ label_lens_height }}</span>
-                                                <span class="geometry__callout-value">
-                                                    {{- disp_lh | escape -}}
-                                                </span>
-                                            </p>
-                                        </div>
-                                    {%- endif -%}
-
-                                    {%- assign legacy_bottom_text = disp_lw
-                                        | append: disp_bw
-                                        | strip
-                                    -%}
-                                    {%- if legacy_bottom_text != blank -%}
-                                        <div class="geometry__callouts-bottom">
-                                            {%- if disp_lw != blank -%}
-                                                <div class="geometry__callout geometry__callout--lens">
-                                                    <span
-                                                        class="geometry__dim-line geometry__dim-line--h"
-                                                        aria-hidden="true"
-                                                    ></span>
-                                                    <p class="geometry__callout-text">
-                                                        <span>{{ label_lens_width }}</span>
-                                                        <span class="geometry__callout-value">
-                                                            {{- disp_lw | escape -}}
-                                                        </span>
-                                                    </p>
-                                                </div>
-                                            {%- endif -%}
-
-                                            {%- if disp_bw != blank -%}
-                                                <div class="geometry__callout geometry__callout--bridge">
-                                                    <span
-                                                        class="geometry__dim-line geometry__dim-line--h"
-                                                        aria-hidden="true"
-                                                    ></span>
-                                                    <p class="geometry__callout-text">
-                                                        <span>{{ label_bridge_width }}</span>
-                                                        <span class="geometry__callout-value">
-                                                            {{- disp_bw | escape -}}
-                                                        </span>
-                                                    </p>
-                                                </div>
-                                            {%- endif -%}
-                                        </div>
-                                    {%- endif -%}
-                                </figure>
-                            {%- endif -%}
-
-                            {%- if has_side_view -%}
-                                <figure class="geometry__view geometry__view--side">
-                                    <div class="geometry__stage--side">
-                                        {%- if section.settings.side_image != blank -%}
-                                            {% render 'image',
-                                                image: section.settings.side_image,
-                                                aspect_ratio: 'adapt',
-                                                placeholder_aspect_ratio: 'wide',
-                                                mode: 'natural',
-                                                fit: 'contain',
-                                                loading: 'lazy',
-                                                alt: side_alt,
-                                                widths: '360,540,720,960,1200',
-                                                sizes: '(min-width: 1024px) 44vw, 94vw',
-                                                wrapper_class: 'geometry__media'
-                                            %}
-                                        {%- elsif request.design_mode -%}
-                                            <div class="geometry__media" aria-hidden="true">
-                                                {% render 'image',
-                                                    aspect_ratio: 'wide',
-                                                    mode: 'frame',
-                                                    placeholder_key: 'lifestyle-2',
-                                                    placeholder_style: 'framed'
-                                                %}
-                                            </div>
-                                        {%- endif -%}
-                                    </div>
-
-                                    {%- if disp_tl != blank -%}
-                                        <div class="geometry__callout geometry__callout--bottom">
-                                            <span
-                                                class="geometry__dim-line geometry__dim-line--h"
-                                                aria-hidden="true"
-                                            ></span>
-                                            <p class="geometry__callout-text">
-                                                <span>{{ label_temple_length }}</span>
-                                                <span class="geometry__callout-value">
-                                                    {{- disp_tl | escape -}}
-                                                </span>
-                                            </p>
-                                        </div>
-                                    {%- endif -%}
-                                </figure>
+                        <div
+                            class="frame-geometry__media"
+                            data-fit-media="front"
+                            data-fit-fallback-alt="{{ front_alt_fallback | escape }}"
+                            {%- if initial_block.settings.front_image != blank %}
+                                data-fit-override="{{ init_front_img | image_url: width: 1200 | escape }}"
+                            {%- endif %}
+                        >
+                            {%- if initial_block.settings.front_image != blank -%}
+                                {% render 'image',
+                                    image: init_front_img,
+                                    mode: 'frame',
+                                    fit: 'contain',
+                                    alt: front_alt,
+                                    widths: '360,540,720,960,1200',
+                                    sizes: '(min-width: 1024px) 42vw, 90vw'
+                                %}
+                            {%- else -%}
+                                {{ shared_image }}
                             {%- endif -%}
                         </div>
                     </div>
-                {%- endif -%}
 
-                {%- if has_spec_bar -%}
-                    <div class="geometry__spec-bar">
-                        {%- if use_editor_sample_dims -%}
-                            <div class="geometry__spec-summary">
-                                <span class="geometry__spec-label">
-                                    {{- 'sections.frame-geometry.labels.select_fit' | t -}}
-                                </span>
-                                <div class="geometry__fit-list">
-                                    <span class="geometry__fit-pill">
-                                        <span>
-                                            {{- 'sections.frame-geometry.preview.fit_narrow' | t -}}
-                                        </span>
-                                        <span class="geometry__fit-code">
-                                            {{-
-                                                'sections.frame-geometry.preview.code_narrow'
-                                                | t
-                                            -}}
-                                        </span>
-                                    </span>
-                                    <span class="geometry__spec-pill">
-                                        <span>
-                                            {{-
-                                                'sections.frame-geometry.preview.fit_standard'
-                                                | t
-                                            -}}
-                                        </span>
-                                        <span class="geometry__fit-code">
-                                            {{-
-                                                'sections.frame-geometry.preview.code_standard'
-                                                | t
-                                            -}}
-                                        </span>
-                                    </span>
-                                    <span class="geometry__fit-pill">
-                                        <span>
-                                            {{- 'sections.frame-geometry.preview.fit_wide' | t -}}
-                                        </span>
-                                        <span class="geometry__fit-code">
-                                            {{- 'sections.frame-geometry.preview.code_wide' | t -}}
-                                        </span>
-                                    </span>
-                                </div>
-                            </div>
-                        {%- elsif legacy_summary_text != blank -%}
-                            <div class="geometry__spec-summary">
-                                {%- if section.settings.fit_label != blank -%}
-                                    <span class="geometry__spec-label">
-                                        {{- section.settings.fit_label | escape -}}
-                                    </span>
-                                {%- endif -%}
-                                {%- if section.settings.size_code != blank -%}
-                                    <span class="geometry__spec-pill">
-                                        {{- section.settings.size_code | escape -}}
-                                    </span>
-                                {%- endif -%}
-                                {%- if section.settings.fit_note != blank -%}
-                                    <p class="geometry__spec-note">
-                                        {{- section.settings.fit_note | escape -}}
-                                    </p>
-                                {%- endif -%}
-                            </div>
-                        {%- endif -%}
+                    <span class="frame-geometry__centerline" aria-hidden="true"></span>
 
-                        {%- if has_metrics -%}
-                            <div class="geometry__table-wrap">
-                                <p class="geometry__table-heading">{{ label_frame_size }}</p>
-                                <dl class="geometry__metrics">
-                                    {%- if disp_f_num != blank -%}
-                                        <div class="geometry__metric">
-                                            <dt>{{ metric_f }}</dt>
-                                            <dd>{{ disp_f_num | escape }}</dd>
-                                        </div>
-                                    {%- endif -%}
-                                    {%- if disp_l_num != blank -%}
-                                        <div class="geometry__metric">
-                                            <dt>{{ metric_l }}</dt>
-                                            <dd>{{ disp_l_num | escape }}</dd>
-                                        </div>
-                                    {%- endif -%}
-                                    {%- if disp_b_num != blank -%}
-                                        <div class="geometry__metric">
-                                            <dt>{{ metric_b }}</dt>
-                                            <dd>{{ disp_b_num | escape }}</dd>
-                                        </div>
-                                    {%- endif -%}
-                                    {%- if disp_t_num != blank -%}
-                                        <div class="geometry__metric">
-                                            <dt>{{ metric_t }}</dt>
-                                            <dd>{{ disp_t_num | escape }}</dd>
-                                        </div>
-                                    {%- endif -%}
-                                </dl>
-                            </div>
+                    <span
+                        class="frame-geometry__dim frame-geometry__dim--h frame-geometry__dim--frame-width"
+                        aria-hidden="true"
+                    ></span>
+                    <p class="frame-geometry__dim-label frame-geometry__dim-label--frame-width">
+                        <span class="frame-geometry__dim-name">
+                            {{- 'sections.frame-geometry.labels.frame_width' | t -}}
+                        </span>
+                        <strong data-dim-value="frame_width">
+                            {%- if init_fw != blank -%}
+                                {{- init_fw | escape }}
+                                {{ unit_mm -}}
+                            {%- else -%}
+                                {{- empty_val -}}
+                            {%- endif -%}
+                        </strong>
+                    </p>
+
+                    <span
+                        class="frame-geometry__dim frame-geometry__dim--v frame-geometry__dim--lens-height"
+                        aria-hidden="true"
+                    ></span>
+                    <p class="frame-geometry__dim-label frame-geometry__dim-label--lens-height">
+                        <span class="frame-geometry__dim-name">
+                            {{- 'sections.frame-geometry.labels.lens_height_line_1' | t -}}
+                        </span>
+                        <span class="frame-geometry__dim-name">
+                            {{- 'sections.frame-geometry.labels.lens_height_line_2' | t -}}
+                        </span>
+                        <strong data-dim-value="lens_height">
+                            {%- if init_lh != blank -%}
+                                {{- init_lh | escape }}
+                                {{ unit_mm -}}
+                            {%- else -%}
+                                {{- empty_val -}}
+                            {%- endif -%}
+                        </strong>
+                    </p>
+
+                    <span
+                        class="frame-geometry__dim frame-geometry__dim--h frame-geometry__dim--lens-width"
+                        aria-hidden="true"
+                    ></span>
+                    <p class="frame-geometry__dim-label frame-geometry__dim-label--lens-width">
+                        <span class="frame-geometry__dim-name">
+                            {{- 'sections.frame-geometry.labels.lens_width' | t -}}
+                        </span>
+                        <strong data-dim-value="lens_width">
+                            {%- if init_lw != blank -%}
+                                {{- init_lw | escape }}
+                                {{ unit_mm -}}
+                            {%- else -%}
+                                {{- empty_val -}}
+                            {%- endif -%}
+                        </strong>
+                    </p>
+
+                    <span
+                        class="frame-geometry__dim frame-geometry__dim--h frame-geometry__dim--bridge-width"
+                        aria-hidden="true"
+                    ></span>
+                    <p class="frame-geometry__dim-label frame-geometry__dim-label--bridge-width">
+                        <span class="frame-geometry__dim-name">
+                            {{- 'sections.frame-geometry.labels.bridge_width' | t -}}
+                        </span>
+                        <strong data-dim-value="bridge_width">
+                            {%- if init_bw != blank -%}
+                                {{- init_bw | escape }}
+                                {{ unit_mm -}}
+                            {%- else -%}
+                                {{- empty_val -}}
+                            {%- endif -%}
+                        </strong>
+                    </p>
+                </div>
+
+                <div class="frame-geometry__stage frame-geometry__stage--side">
+                    <div class="frame-geometry__view frame-geometry__view--side">
+                        {%- if section.settings.side_image != blank -%}
+                            {%- assign shared_alt = section.settings.side_image.alt
+                                | default: side_alt_fallback
+                            -%}
+                            {%- capture shared_image -%}
+                                {% render 'image',
+                                    image: section.settings.side_image,
+                                    mode: 'frame',
+                                    fit: 'contain',
+                                    alt: shared_alt,
+                                    widths: '360,540,720,960,1200',
+                                    sizes: '(min-width: 1024px) 42vw, 90vw'
+                                %}
+                            {%- endcapture -%}
+                            <template data-fit-shared="side">{{ shared_image }}</template>
+                        {%- else -%}
+                            {%- assign shared_image = '' -%}
                         {%- endif -%}
+                        <div
+                            class="frame-geometry__media"
+                            data-fit-media="side"
+                            data-fit-fallback-alt="{{ side_alt_fallback | escape }}"
+                            {%- if initial_block.settings.side_image != blank %}
+                                data-fit-override="{{ init_side_img | image_url: width: 1200 | escape }}"
+                            {%- endif %}
+                        >
+                            {%- if initial_block.settings.side_image != blank -%}
+                                {% render 'image',
+                                    image: init_side_img,
+                                    mode: 'frame',
+                                    fit: 'contain',
+                                    alt: side_alt,
+                                    widths: '360,540,720,960,1200',
+                                    sizes: '(min-width: 1024px) 42vw, 90vw'
+                                %}
+                            {%- else -%}
+                                {{ shared_image }}
+                            {%- endif -%}
+                        </div>
                     </div>
-                {%- endif -%}
-            {%- endif -%}
+
+                    <span
+                        class="frame-geometry__dim frame-geometry__dim--h frame-geometry__dim--temple-length"
+                        aria-hidden="true"
+                    ></span>
+                    <p class="frame-geometry__dim-label frame-geometry__dim-label--temple-length">
+                        <span class="frame-geometry__dim-name">
+                            {{- 'sections.frame-geometry.labels.temple_length' | t -}}
+                        </span>
+                        <strong data-dim-value="temple_length">
+                            {%- if init_tl != blank -%}
+                                {{- init_tl | escape }}
+                                {{ unit_mm -}}
+                            {%- else -%}
+                                {{- empty_val -}}
+                            {%- endif -%}
+                        </strong>
+                    </p>
+                </div>
+
+                {%- render 'crosshair',
+                    x: '-0.5px',
+                    y: 'calc(100% + 0.5px)',
+                    class: 'frame-geometry__crosshair frame-geometry__corner'
+                -%}
+                {%- render 'crosshair',
+                    x: 'calc(100% + 0.5px)',
+                    y: 'calc(100% + 0.5px)',
+                    class: 'frame-geometry__crosshair frame-geometry__corner'
+                -%}
+                {%- render 'crosshair',
+                    x: '49.055%',
+                    y: 'calc(100% + 0.5px)',
+                    axis: 'v',
+                    size: 'sm',
+                    class: 'frame-geometry__crosshair frame-geometry__mid-tick'
+                -%}
+            </div>
+
+            <div class="frame-geometry__bar">
+                <span
+                    id="FrameGeometryFitLabel-{{ section.id }}"
+                    class="frame-geometry__fit-heading"
+                >
+                    {{- select_fit_label | escape -}}
+                </span>
+
+                <div
+                    class="frame-geometry__fits"
+                    role="radiogroup"
+                    aria-labelledby="FrameGeometryFitLabel-{{ section.id }}"
+                >
+                    {% content_for 'blocks' %}
+                </div>
+
+                <span class="frame-geometry__bar-divider" aria-hidden="true"></span>
+
+                <div class="frame-geometry__readout-panel">
+                    <p class="frame-geometry__readout-heading">
+                        {{- 'sections.frame-geometry.labels.frame_size' | t -}}
+                    </p>
+
+                    <dl class="frame-geometry__readout-values">
+                        <div class="frame-geometry__metric">
+                            <dt>{{ 'sections.frame-geometry.metrics.frame_short' | t }}</dt>
+                            <dd data-readout-value="frame_width">
+                                {{- init_fw | default: empty_val | escape -}}
+                            </dd>
+                        </div>
+                        <div class="frame-geometry__metric">
+                            <dt>{{ 'sections.frame-geometry.metrics.lens_short' | t }}</dt>
+                            <dd data-readout-value="lens_width">
+                                {{- init_lw | default: empty_val | escape -}}
+                            </dd>
+                        </div>
+                        <div class="frame-geometry__metric">
+                            <dt>{{ 'sections.frame-geometry.metrics.bridge_short' | t }}</dt>
+                            <dd data-readout-value="bridge_width">
+                                {{- init_bw | default: empty_val | escape -}}
+                            </dd>
+                        </div>
+                        <div class="frame-geometry__metric">
+                            <dt>{{ 'sections.frame-geometry.metrics.temple_short' | t }}</dt>
+                            <dd data-readout-value="temple_length">
+                                {{- init_tl | default: empty_val | escape -}}
+                            </dd>
+                        </div>
+                    </dl>
+
+                    {%- if info_text != blank -%}
+                        <button
+                            type="button"
+                            class="frame-geometry__info-btn"
+                            aria-label="{{ 'sections.frame-geometry.accessibility.size_info' | t }}"
+                            aria-expanded="false"
+                            :aria-expanded="infoOpen ? 'true' : 'false'"
+                            aria-controls="FrameGeometryInfo-{{ section.id }}"
+                            @click="toggleInfo()"
+                            @keydown.escape="closeInfo()"
+                        >
+                            <span aria-hidden="true">
+                                {{- 'sections.frame-geometry.labels.info_icon' | t -}}
+                            </span>
+                        </button>
+                        <div
+                            id="FrameGeometryInfo-{{ section.id }}"
+                            class="frame-geometry__info-panel"
+                            :hidden="!infoOpen"
+                            hidden
+                        >
+                            {{- info_text | escape -}}
+                        </div>
+                    {%- endif -%}
+                </div>
+
+                <span
+                    class="sr-only"
+                    role="status"
+                    aria-live="polite"
+                    aria-atomic="true"
+                    data-fit-live
+                ></span>
+
+                {%- render 'crosshair',
+                    x: '-0.5px',
+                    y: 'calc(100% + 0.5px)',
+                    class: 'frame-geometry__crosshair frame-geometry__corner'
+                -%}
+                {%- render 'crosshair',
+                    x: 'calc(100% + 0.5px)',
+                    y: 'calc(100% + 0.5px)',
+                    class: 'frame-geometry__crosshair frame-geometry__corner'
+                -%}
+            </div>
+        </div>
+    </section>
+{%- elsif request.design_mode -%}
+    <section
+        data-section-id="{{ section.id }}"
+        class="section frame-geometry color-{{ section.settings.color_scheme }}"
+    >
+        <div class="frame-geometry__frame frame-geometry__empty">
+            <p class="copy-m">{{ 'sections.frame-geometry.placeholders.empty' | t }}</p>
         </div>
     </section>
 {%- endif -%}
 
 {% stylesheet %}
-    .geometry__frame {
-        --geometry-line-color: var(--color-line);
-        container-type: inline-size;
-        container-name: geometry-frame;
+    .section.frame-geometry {
+        --fg-line: var(--color-line);
+        --fg-accent: rgb(var(--color-accent-background));
+        --fg-accent-fg: rgb(var(--color-accent-foreground));
         position: relative;
+        padding-block: 0;
     }
 
-    .geometry__head {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: var(--spacing-step-xs) var(--spacing-step-l);
-        margin-block-end: var(--spacing-step-m);
-    }
-
-    .geometry__title {
-        --font-geometry-title-size: clamp(
-            calc(var(--font-heading-scale) * var(--font-heading-floor-1)),
-            calc(var(--font-heading-scale) * 2.2cqi),
-            calc(var(--font-heading-scale) * var(--type-step-2))
-        );
-        display: inline-flex;
-        align-items: baseline;
-        gap: 0.45em;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight);
-        font-size: var(--font-geometry-title-size);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        color: rgb(var(--color-foreground));
-    }
-
-    .geometry__num {
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-heading-weight);
-        white-space: nowrap;
-        flex-shrink: 0;
-    }
-
-    .geometry__slash {
-        font-weight: var(--font-heading-weight);
-        color: rgb(var(--color-accent-background));
-        flex-shrink: 0;
-    }
-
-    .geometry__note {
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--type-step--2) * var(--font-body-scale));
-        font-weight: var(--font-heading-weight);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.07em;
-        text-transform: uppercase;
-        color: var(--color-subtle);
-    }
-
-    .geometry__box {
-        --geometry-pad-x: clamp(var(--spacing-step-m), 2.4cqi, var(--spacing-step-2xl));
-        --geometry-views-gap: clamp(var(--spacing-step-l), 3cqi, var(--spacing-step-3xl));
-        --geometry-split-x: calc(
-            56% - 0.12 * var(--geometry-pad-x) - 0.06 * var(--geometry-views-gap)
-        );
-        position: relative;
-        border: 1px solid var(--geometry-line-color);
-        background-color: rgb(var(--color-background));
-        padding-block: clamp(var(--spacing-step-l), 2.6cqi, var(--spacing-step-2xl));
-        padding-inline: var(--geometry-pad-x);
-    }
-
-    .geometry__crosshair {
-        --geometry-crosshair-x: -50%;
-        --geometry-crosshair-y: -50%;
-        position: absolute;
-        width: clamp(1.2rem, 1.8cqi, 2rem);
-        height: clamp(1.2rem, 1.8cqi, 2rem);
-        color: var(--geometry-line-color);
-        transform: translate(var(--geometry-crosshair-x), var(--geometry-crosshair-y));
-        pointer-events: none;
-        background:
-            linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
-            linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
-    }
-
-    .geometry__crosshair--top-start {
-        inset-block-start: -0.5px;
-        inset-inline-start: -0.5px;
-    }
-
-    .geometry__crosshair--top-end {
-        --geometry-crosshair-x: 50%;
-        inset-block-start: -0.5px;
-        inset-inline-end: -0.5px;
-    }
-
-    .geometry__crosshair--bottom-start {
-        --geometry-crosshair-y: 50%;
-        inset-block-end: -0.5px;
-        inset-inline-start: -0.5px;
-    }
-
-    .geometry__crosshair--bottom-end {
-        --geometry-crosshair-x: 50%;
-        --geometry-crosshair-y: 50%;
-        inset-block-end: -0.5px;
-        inset-inline-end: -0.5px;
-    }
-
-    .geometry__crosshair--center {
-        inset-block-start: -0.5px;
-        inset-inline-start: var(--geometry-split-x);
-    }
-
-    [dir='rtl'] .geometry__crosshair--top-start,
-    [dir='rtl'] .geometry__crosshair--bottom-start,
-    [dir='rtl'] .geometry__crosshair--center {
-        --geometry-crosshair-x: 50%;
-    }
-
-    [dir='rtl'] .geometry__crosshair--top-end,
-    [dir='rtl'] .geometry__crosshair--bottom-end {
-        --geometry-crosshair-x: -50%;
-    }
-
-    .geometry__views {
-        display: grid;
-        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-        align-items: center;
-        gap: var(--geometry-views-gap);
-    }
-
-    .geometry__views[hidden] {
-        display: none;
-    }
-
-    .geometry__views--single {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .geometry__view {
-        display: flex;
-        flex-direction: column;
-        gap: var(--spacing-step-s);
-        min-width: 0;
-    }
-
-    .geometry__view--front {
+    .frame-geometry__frame {
         container-type: inline-size;
-        container-name: geometry-front;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-areas:
-            'top'
-            'media'
-            'bottom';
-        align-items: center;
+        container-name: frame-geometry;
+        position: relative;
+        border-inline: 1px solid var(--fg-line);
+        border-block-end: 1px solid var(--fg-line);
     }
 
-    .geometry__view--with-height {
-        grid-template-columns: minmax(0, 1fr) auto;
-        grid-template-areas:
-            'top .'
-            'media side'
-            'bottom .';
-    }
-
-    .geometry__view--front .geometry__callout--top {
-        grid-area: top;
-    }
-
-    .geometry__view--front .geometry__media {
-        grid-area: media;
-    }
-
-    .geometry__view--front .geometry__callout--side {
-        grid-area: side;
-    }
-
-    .geometry__view--front .geometry__callouts-bottom {
-        grid-area: bottom;
-    }
-
-    .geometry__stage--side {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        align-items: center;
-        min-width: 0;
-    }
-
-    .geometry__media {
-        width: 100%;
-        min-width: 0;
-    }
-
-    .geometry__callout {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: var(--spacing-step-2xs);
-        min-width: 0;
+    .frame-geometry__empty {
+        padding: var(--spacing-section);
         text-align: center;
     }
 
-    .geometry__callout--side {
-        flex-direction: row;
-        align-items: center;
-        gap: var(--spacing-step-xs);
-        text-align: start;
-        align-self: stretch;
+    .frame-geometry__frame .frame-geometry__corner {
+        --crosshair-span: min(3.4rem, calc(var(--page-inset-end) * 2 - 0.2rem));
     }
 
-    .geometry__callout-text {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: center;
-        gap: var(--spacing-step-3xs) var(--spacing-step-2xs);
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--type-step--2) * var(--font-body-scale));
-        font-weight: var(--font-heading-weight);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
+    .frame-geometry__frame .frame-geometry__mid {
+        --crosshair-span: 3.4rem;
+    }
+
+    /* Row 1: Header (124 / 1482 = 8.3671cqi) */
+    .frame-geometry__head {
+        position: relative;
+        height: 8.3671cqi;
+        border-block-end: 1px solid var(--fg-line);
+    }
+
+    .frame-geometry__heading {
+        position: static;
+        margin: 0;
+    }
+
+    .frame-geometry__num {
+        position: absolute;
+        inset-inline-start: 0.3374%;
+        inset-block-start: 4.5884cqi;
+        font-family: var(--font-heading-family);
+        font-size: calc(var(--font-heading-scale) * clamp(1.2rem, 1.55cqi, 2.4rem));
+        font-weight: var(--font-heading-weight-regular);
+        line-height: calc(var(--font-heading-line-height) * 0.91);
+        letter-spacing: 0.02em;
         color: rgb(var(--color-foreground));
     }
 
-    .geometry__callout--side .geometry__callout-text {
+    .frame-geometry__slash {
+        position: absolute;
+        inset-inline-start: 2.834%;
+        inset-block-start: 4.6559cqi;
+        font-family: var(--font-heading-family);
+        font-size: calc(var(--font-heading-scale) * clamp(1.2rem, 1.55cqi, 2.4rem));
+        font-weight: var(--font-heading-weight-regular);
+        line-height: calc(var(--font-heading-line-height) * 0.91);
+        color: var(--fg-accent);
+    }
+
+    .frame-geometry__title {
+        --font-preset-h3-size: calc(var(--font-heading-scale) * clamp(1.6rem, 2.02cqi, 3.2rem));
+        --font-preset-h3-tracking: 0.12em;
+        --font-preset-h3-tracking-factor: 1;
+        position: absolute;
+        inset-inline-start: 4.6559%;
+        inset-block-start: 4.5884cqi;
+        line-height: calc(var(--font-heading-line-height) * 0.67);
+        white-space: nowrap;
+    }
+
+    .frame-geometry__note {
+        position: absolute;
+        inset-inline-end: 1.8893%;
+        inset-block-start: 4.9258cqi;
+        margin: 0;
+        font-family: var(--font-mono-family);
+        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.04cqi, 1.6rem));
+        font-weight: var(--font-mono-weight-bold);
+        line-height: calc(var(--font-heading-line-height) * 0.71);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: rgb(var(--color-foreground));
+    }
+
+    /* Row 2: Technical diagram (390 / 1482 = 26.3158cqi) */
+    .frame-geometry__diagram {
+        position: relative;
+        height: 26.3158cqi;
+        border-block-end: 1px solid var(--fg-line);
+    }
+
+    .frame-geometry__stage,
+    .frame-geometry__readout-panel {
+        position: static;
+    }
+
+    .frame-geometry__view {
+        position: absolute;
+        margin: 0;
+    }
+
+    .frame-geometry__view--front {
+        inset-inline-start: 2.9015%;
+        inset-block-start: 23.5897%;
+        width: 41.9028%;
+        height: 46.9231%;
+    }
+
+    .frame-geometry__view--side {
+        inset-inline-start: 56.4777%;
+        inset-block-start: 21.0256%;
+        width: 41.2955%;
+        height: 44.8718%;
+    }
+
+    .frame-geometry__media {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .frame-geometry__media img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .frame-geometry__centerline {
+        position: absolute;
+        inset-inline-start: 23.8866%;
+        inset-block-start: 12.3077%;
+        width: 1px;
+        height: 57.6923%;
+        border-inline-start: 1px dashed var(--fg-accent);
+        pointer-events: none;
+    }
+
+    .frame-geometry__dim {
+        position: absolute;
+        pointer-events: none;
+    }
+
+    .frame-geometry__dim--h {
+        background:
+            linear-gradient(var(--fg-accent), var(--fg-accent)) center / 100% 1px no-repeat,
+            linear-gradient(var(--fg-accent), var(--fg-accent)) left center / 1px 100% no-repeat,
+            linear-gradient(var(--fg-accent), var(--fg-accent)) right center / 1px 100% no-repeat;
+    }
+
+    .frame-geometry__dim--v {
+        background:
+            linear-gradient(var(--fg-accent), var(--fg-accent)) center / 1px 100% no-repeat,
+            linear-gradient(var(--fg-accent), var(--fg-accent)) center top / 100% 1px no-repeat,
+            linear-gradient(var(--fg-accent), var(--fg-accent)) center bottom / 100% 1px no-repeat;
+    }
+
+    .frame-geometry__dim--frame-width {
+        inset-inline-start: 2.5641%;
+        inset-block-start: 10.2564%;
+        width: 42.3077%;
+        height: 6.4103%;
+    }
+
+    .frame-geometry__dim--lens-height {
+        inset-inline-start: 46.2213%;
+        inset-block-start: 23.0769%;
+        width: 1.4845%;
+        height: 47.1795%;
+    }
+
+    .frame-geometry__dim--lens-width {
+        inset-inline-start: 6.4103%;
+        inset-block-start: 74.8718%;
+        width: 13.9676%;
+        height: 6.1538%;
+    }
+
+    .frame-geometry__dim--bridge-width {
+        inset-inline-start: 23.8192%;
+        inset-block-start: 74.8718%;
+        width: 3.5762%;
+        height: 5.641%;
+    }
+
+    .frame-geometry__dim--temple-length {
+        inset-inline-start: 60.5263%;
+        inset-block-start: 71.2821%;
+        width: 37.3819%;
+        height: 6.4103%;
+    }
+
+    .frame-geometry__dim-label {
+        position: absolute;
+        margin: 0;
+        font-family: var(--font-mono-family);
+        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.12cqi, 1.7rem));
+        font-weight: var(--font-mono-weight-bold);
+        line-height: calc(var(--font-body-line-height) * 0.88);
+        letter-spacing: 0.055em;
+        color: rgb(var(--color-foreground));
+        white-space: nowrap;
+    }
+
+    .frame-geometry__dim-name {
+        font-weight: var(--font-mono-weight-bold);
+        text-transform: uppercase;
+    }
+
+    .frame-geometry__dim-label strong {
+        font-weight: var(--font-mono-weight-bold);
+    }
+
+    .frame-geometry__dim-label--frame-width {
+        inset-inline-start: 23.988%;
+        inset-block-start: 5.6%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 0.5em;
+    }
+
+    .frame-geometry__dim-label--lens-height {
+        inset-inline-start: 48.448%;
+        inset-block-start: 39.5%;
+        display: flex;
         flex-direction: column;
         align-items: flex-start;
-        justify-content: center;
     }
 
-    .geometry__callout-value {
-        white-space: nowrap;
-        text-transform: none;
+    .frame-geometry__dim-label--lens-width {
+        inset-inline-start: 13.3941%;
+        inset-block-start: 82.5641%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
     }
 
-    .geometry__dim-line {
+    .frame-geometry__dim-label--bridge-width {
+        inset-inline-start: 25.6073%;
+        inset-block-start: 82.5641%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .frame-geometry__dim-label--temple-length {
+        inset-inline-start: 80.128%;
+        inset-block-start: 79.4872%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 0.5em;
+    }
+
+    /* Row 3: Fit bar (159 / 1482 = 10.7287cqi) */
+    .frame-geometry__bar {
         position: relative;
-        display: block;
-        flex-shrink: 0;
-        color: rgb(var(--color-accent-background));
+        height: 10.7287cqi;
     }
 
-    .geometry__dim-line--h {
-        width: 100%;
-        height: 0.7rem;
-        background:
-            linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
-            linear-gradient(currentColor, currentColor) left center / 1px 100% no-repeat,
-            linear-gradient(currentColor, currentColor) right center / 1px 100% no-repeat;
-    }
-
-    .geometry__dim-line--v {
-        width: 0.7rem;
-        min-height: 5.6rem;
-        height: 100%;
-        background:
-            linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat,
-            linear-gradient(currentColor, currentColor) top center / 100% 1px no-repeat,
-            linear-gradient(currentColor, currentColor) bottom center / 100% 1px no-repeat;
-    }
-
-    .geometry__callouts-bottom {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 0.44fr) minmax(0, 1fr);
-        column-gap: var(--spacing-step-s);
-        row-gap: var(--spacing-step-m);
-    }
-
-    .geometry__callout--lens {
-        grid-column: 1;
-    }
-
-    .geometry__callout--bridge {
-        grid-column: 2;
-    }
-
-    .geometry__spec-bar {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: center;
-        gap: var(--spacing-step-m) var(--spacing-step-xl);
-        margin-block-start: var(--spacing-step-m);
-        padding-block: var(--spacing-step-m);
-        border-block-end: 1px solid var(--geometry-line-color);
-    }
-
-    .geometry__spec-summary {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: var(--spacing-step-s) var(--spacing-step-m);
-        min-width: 0;
-    }
-
-    .geometry__spec-label {
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--type-step--2) * var(--font-body-scale));
-        font-weight: var(--font-heading-weight);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.08em;
+    .frame-geometry__fit-heading {
+        position: absolute;
+        inset-inline-start: 1.0796%;
+        inset-block-start: 38.3648%;
+        font-family: var(--font-heading-family);
+        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.05cqi, 1.6rem));
+        font-weight: var(--font-heading-weight-bold);
+        line-height: calc(var(--font-heading-line-height) * 0.91);
+        letter-spacing: 0.04em;
         text-transform: uppercase;
-        color: var(--color-subtle);
+        color: rgb(var(--color-foreground));
+        white-space: nowrap;
     }
 
-    .geometry__fit-list {
+    .frame-geometry__fits {
+        position: absolute;
+        inset-inline-start: 9.72%;
+        inset-block-start: 23.8994%;
+        width: 54.45%;
+        height: 3.8462cqi;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.8097cqi;
+    }
+
+    .frame-geometry__fit {
         display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: var(--spacing-step-xs);
-        min-width: 0;
-    }
-
-    .geometry__fit-list[hidden] {
-        display: none;
-    }
-
-    .geometry__fit-btn {
-        display: inline-flex;
-        flex-wrap: wrap;
         align-items: center;
         justify-content: center;
-        gap: var(--spacing-step-xs);
-        min-height: 3.6rem;
-        padding: 0.55em 1.1em;
-        border: 1px solid var(--color-line-strong);
-        background-color: rgb(var(--color-background));
+        gap: 2.09cqi;
+        width: 100%;
+        height: 100%;
+        padding-inline: 0.9cqi 0.3cqi;
+        border: 1px solid var(--fg-line);
+        border-radius: 0;
+        background-color: transparent;
         color: rgb(var(--color-foreground));
         font-family: var(--font-mono-family);
-        font-size: calc(var(--type-step--2) * var(--font-body-scale));
-        font-weight: var(--font-heading-weight);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.08em;
+        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.04cqi, 1.6rem));
+        font-weight: var(--font-mono-weight-bold);
+        line-height: calc(var(--font-heading-line-height) * 0.91);
         text-transform: uppercase;
+        white-space: nowrap;
         cursor: pointer;
     }
 
-    .geometry__fit-btn[aria-selected='true'] {
-        border-color: rgb(var(--color-accent-background));
-        background-color: rgb(var(--color-accent-background));
-        color: rgb(var(--color-accent-foreground));
+    .frame-geometry__fit-label {
+        letter-spacing: 0.04em;
     }
 
-    .geometry__fit-code {
-        font-weight: var(--font-body-weight);
-        text-transform: none;
+    .frame-geometry__fit-code {
+        letter-spacing: 0.01em;
+        word-spacing: -0.26em;
     }
 
-    .geometry__fit-pill {
+    .frame-geometry__fit[aria-checked='true'] {
+        background-color: var(--fg-accent);
+        border-color: var(--fg-accent);
+        color: var(--fg-accent-fg);
+    }
+
+    .frame-geometry__fit:focus-visible,
+    .frame-geometry__info-btn:focus-visible {
+        outline: 2px solid var(--fg-accent);
+        outline-offset: 2px;
+    }
+
+    .frame-geometry__bar-divider {
+        position: absolute;
+        inset-inline-start: 67.3414%;
+        inset-block-start: 15.7233%;
+        width: 1px;
+        height: 57.8616%;
+        background-color: var(--fg-line);
+        pointer-events: none;
+    }
+
+    .frame-geometry__readout-heading {
+        position: absolute;
+        inset-inline-start: 71.1201%;
+        inset-block-start: 17.6101%;
+        margin: 0;
+        font-family: var(--font-mono-family);
+        font-size: calc(var(--font-body-scale) * clamp(1rem, 0.96cqi, 1.6rem));
+        font-weight: var(--font-mono-weight-bold);
+        line-height: calc(var(--font-heading-line-height) * 0.91);
+        letter-spacing: 0.03em;
+        color: rgb(var(--color-foreground));
+        white-space: nowrap;
+    }
+
+    .frame-geometry__readout-values {
+        position: absolute;
+        inset-inline-start: 72.3347%;
+        inset-block-start: 38.9937%;
+        width: 22.4022%;
+        height: 22.6415%;
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        align-items: center;
+        font-family: var(--font-mono-family);
+        color: rgb(var(--color-foreground));
+    }
+
+    .frame-geometry__metric {
+        position: relative;
+        inset-inline-start: var(--fg-metric-offset, 0);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        height: 100%;
+    }
+
+    /* Align the glyph centers to the design while retaining the readout's measured box. */
+    .frame-geometry__metric:nth-child(1) {
+        --fg-metric-offset: -1.43cqi;
+    }
+
+    .frame-geometry__metric:nth-child(2) {
+        --fg-metric-offset: -0.68cqi;
+    }
+
+    .frame-geometry__metric:nth-child(3) {
+        --fg-metric-offset: 0.08cqi;
+    }
+
+    .frame-geometry__metric:nth-child(4) {
+        --fg-metric-offset: 0.94cqi;
+    }
+
+    .frame-geometry__metric dt {
+        position: relative;
+        inset-block-start: -0.19cqi;
+        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.2cqi, 1.8rem));
+        font-weight: var(--font-mono-weight-bold);
+        line-height: calc(var(--font-heading-line-height) * 0.91);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    .frame-geometry__metric dd {
+        position: relative;
+        inset-block-start: 0.3cqi;
+        margin: 0;
+        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.14cqi, 1.8rem));
+        font-weight: var(--font-mono-weight-bold);
+        line-height: calc(var(--font-heading-line-height) * 0.91);
+        letter-spacing: 0.02em;
+    }
+
+    .frame-geometry__info-btn {
+        position: absolute;
+        inset-inline-start: 98.0432%;
+        inset-block-start: 37.7358%;
+        width: 1.6194cqi;
+        height: 1.6194cqi;
+        padding: 0;
         display: inline-flex;
-        flex-wrap: wrap;
         align-items: center;
         justify-content: center;
-        gap: var(--spacing-step-xs);
-        min-height: 3.6rem;
-        padding: 0.55em 1.1em;
-        border: 1px solid var(--color-line);
+        border: 1px solid var(--fg-accent);
+        border-radius: 9999px;
+        background-color: transparent;
+        color: var(--fg-accent);
+        font-family: var(--font-mono-family);
+        font-size: calc(var(--font-body-scale) * clamp(0.9rem, 0.85cqi, 1.4rem));
+        font-weight: var(--font-mono-weight-bold);
+        line-height: calc(var(--font-heading-line-height) * 0.91);
+        cursor: pointer;
+    }
+
+    .frame-geometry__info-panel {
+        position: absolute;
+        z-index: var(--z-layer-popover);
+        inset-inline-end: 0.34cqi;
+        inset-block-end: calc(100% - 32%);
+        max-width: min(32rem, 90%);
+        padding: var(--spacing-related) var(--spacing-group);
+        border: 1px solid var(--fg-line);
         background-color: rgb(var(--color-background));
         color: rgb(var(--color-foreground));
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--type-step--2) * var(--font-body-scale));
-        font-weight: var(--font-heading-weight);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-    }
-
-    .geometry__spec-pill {
-        display: inline-flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: var(--spacing-step-xs);
-        padding: 0.55em 1.1em;
-        border: 1px solid rgb(var(--color-accent-background));
-        background-color: rgb(var(--color-accent-background));
-        color: rgb(var(--color-accent-foreground));
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--type-step--2) * var(--font-body-scale));
-        font-weight: var(--font-heading-weight);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-    }
-
-    .geometry__spec-note {
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--type-step--2) * var(--font-body-scale));
+        box-shadow: var(--shadow-sm);
+        font-family: var(--font-body-family);
+        font-size: calc(var(--font-body-scale) * var(--type-step--1));
         line-height: var(--font-body-line-height);
-        color: var(--color-subtle);
     }
 
-    .geometry__table-wrap {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: var(--spacing-step-2xs);
-        min-width: 0;
-    }
-
-    .geometry__table-wrap[hidden] {
-        display: none;
-    }
-
-    .geometry__spec-summary + .geometry__table-wrap,
-    .geometry__spec-summary ~ .geometry__table-wrap {
-        border-inline-start: 1px solid var(--geometry-line-color);
-        padding-inline-start: var(--spacing-step-xl);
-    }
-
-    .geometry__table-heading {
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--type-step--2) * var(--font-body-scale));
-        font-weight: var(--font-heading-weight);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.04em;
-        color: rgb(var(--color-foreground));
-    }
-
-    .geometry__metrics {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: flex-start;
-        gap: var(--spacing-step-s) var(--spacing-step-xl);
-    }
-
-    .geometry__metric {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: var(--spacing-step-3xs);
-        font-family: var(--font-mono-family);
-    }
-
-    .geometry__metric dt {
-        font-size: calc(var(--type-step--2) * var(--font-body-scale));
-        line-height: var(--font-heading-line-height);
-        color: var(--color-subtle);
-    }
-
-    .geometry__metric dd {
-        font-size: calc(var(--type-step--1) * var(--font-body-scale));
-        font-weight: var(--font-heading-weight);
-        line-height: var(--font-heading-line-height);
-        color: rgb(var(--color-foreground));
-    }
-
-    @container geometry-frame (max-width: 78rem) {
-        .geometry__spec-bar {
-            grid-template-columns: minmax(0, 1fr);
-        }
-
-        .geometry__spec-summary + .geometry__table-wrap,
-        .geometry__spec-summary ~ .geometry__table-wrap {
-            border-inline-start: 0;
-            padding-inline-start: 0;
-            border-block-start: 1px solid var(--geometry-line-color);
-            padding-block-start: var(--spacing-step-m);
-        }
-
-        .geometry__metrics {
-            width: 100%;
-        }
-
-        .geometry__metric {
-            align-items: flex-start;
-        }
-    }
-
-    @container geometry-frame (max-width: 54rem) {
-        .geometry__crosshair--center {
+    /* Tablet & mobile: follow home-mobile/02.png and D2 (below 820px container width) */
+    @container frame-geometry (max-width: 82rem) {
+        .frame-geometry__frame .frame-geometry__mid,
+        .frame-geometry__frame .frame-geometry__mid-tick,
+        .frame-geometry__bar-divider {
             display: none;
         }
 
-        .geometry__views {
-            grid-template-columns: minmax(0, 1fr);
-            gap: var(--spacing-step-l);
+        .frame-geometry__head {
+            height: auto;
+            display: flex;
+            flex-direction: column;
         }
 
-        .geometry__view + .geometry__view {
-            padding-block-start: var(--spacing-step-l);
-            border-block-start: 1px solid var(--geometry-line-color);
+        .frame-geometry__heading {
+            display: flex;
+            align-items: baseline;
+            gap: 0.45em;
+            padding: var(--spacing-group);
+            border-block-end: 1px solid var(--fg-line);
         }
 
-        .geometry__box {
-            padding: var(--spacing-step-m);
+        .frame-geometry__num,
+        .frame-geometry__slash,
+        .frame-geometry__title,
+        .frame-geometry__note {
+            position: static;
+            inset: auto;
+            white-space: normal;
+        }
+
+        .frame-geometry__num,
+        .frame-geometry__slash {
+            font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 3.8cqi, 2rem));
+        }
+
+        .frame-geometry__title {
+            --font-preset-h3-size: calc(var(--font-heading-scale) * clamp(1.6rem, 4.4cqi, 2.4rem));
+            --font-preset-h3-tracking: 0.08em;
+            line-height: var(--font-heading-line-height);
+        }
+
+        .frame-geometry__note {
+            padding: var(--spacing-related) var(--spacing-group);
+            font-size: calc(var(--font-body-scale) * clamp(1.1rem, 2.6cqi, 1.3rem));
+            line-height: var(--font-body-line-height);
+            letter-spacing: 0.05em;
+        }
+
+        .frame-geometry__diagram {
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-group);
+            padding: var(--spacing-group);
+        }
+
+        .frame-geometry__stage {
+            display: block;
+            position: relative;
+            width: 100%;
+        }
+
+        .frame-geometry__stage--front {
+            aspect-ratio: 100 / 60;
+        }
+
+        .frame-geometry__stage--side {
+            aspect-ratio: 100 / 42;
+        }
+
+        .frame-geometry__view--front {
+            inset-inline-start: 2%;
+            inset-block-start: 25%;
+            width: 78%;
+            height: 39%;
+        }
+
+        .frame-geometry__centerline {
+            inset-inline-start: 41%;
+            inset-block-start: 16%;
+            height: 52%;
+        }
+
+        .frame-geometry__dim--frame-width {
+            inset-inline-start: 2%;
+            inset-block-start: 11%;
+            width: 78%;
+            height: 8%;
+        }
+
+        .frame-geometry__dim-label--frame-width {
+            inset-inline-start: 41%;
+            inset-block-start: 0;
+        }
+
+        .frame-geometry__dim--lens-height {
+            inset-inline-start: 82%;
+            inset-block-start: 25%;
+            width: 3%;
+            height: 39%;
+        }
+
+        .frame-geometry__dim-label--lens-height {
+            inset-inline-start: 86.5%;
+            inset-block-start: 33%;
+        }
+
+        .frame-geometry__dim--lens-width {
+            inset-inline-start: 9%;
+            inset-block-start: 69%;
+            width: 26%;
+            height: 8%;
+        }
+
+        .frame-geometry__dim-label--lens-width {
+            inset-inline-start: 22%;
+            inset-block-start: 79%;
+        }
+
+        .frame-geometry__dim--bridge-width {
+            inset-inline-start: 39%;
+            inset-block-start: 69%;
+            width: 8%;
+            height: 8%;
+        }
+
+        .frame-geometry__dim-label--bridge-width {
+            inset-inline-start: 47%;
+            inset-block-start: 79%;
+        }
+
+        .frame-geometry__view--side {
+            inset-inline-start: 4%;
+            inset-block-start: 4%;
+            width: 92%;
+            height: 62%;
+        }
+
+        .frame-geometry__dim--temple-length {
+            inset-inline-start: 12%;
+            inset-block-start: 71%;
+            width: 82%;
+            height: 11%;
+        }
+
+        .frame-geometry__dim-label--temple-length {
+            inset-inline-start: 53%;
+            inset-block-start: 84%;
+        }
+
+        .frame-geometry__dim-label {
+            font-size: calc(var(--font-body-scale) * clamp(1rem, 2.5cqi, 1.3rem));
+            letter-spacing: 0.02em;
+        }
+
+        .frame-geometry__bar {
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-group);
+            padding: var(--spacing-group);
+        }
+
+        .frame-geometry__fit-heading {
+            position: static;
+            inset: auto;
+            font-size: calc(var(--font-body-scale) * clamp(1.2rem, 3cqi, 1.4rem));
+        }
+
+        .frame-geometry__fits {
+            position: static;
+            inset: auto;
+            width: 100%;
+            height: auto;
+            gap: 0;
+        }
+
+        .frame-geometry__fit {
+            flex-direction: column;
+            gap: var(--spacing-step-2xs);
+            min-height: 5.4rem;
+            padding: var(--spacing-related) 0;
+            font-size: calc(var(--font-body-scale) * clamp(1.1rem, 2.8cqi, 1.3rem));
+            line-height: var(--font-heading-line-height);
+        }
+
+        .frame-geometry__fit + .frame-geometry__fit {
+            border-inline-start: 0;
+        }
+
+        .frame-geometry__fit-code {
+            word-spacing: -0.25em;
+        }
+
+        .frame-geometry__readout-panel {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            row-gap: var(--spacing-group);
+            position: relative;
+            padding: var(--spacing-group);
+            border: 1px solid var(--fg-line);
+        }
+
+        .frame-geometry__readout-heading {
+            position: static;
+            inset: auto;
+            grid-column: 1;
+            grid-row: 1;
+            font-size: calc(var(--font-body-scale) * clamp(1.1rem, 2.8cqi, 1.3rem));
+        }
+
+        .frame-geometry__info-btn {
+            position: relative;
+            inset: auto;
+            grid-column: 2;
+            grid-row: 1;
+            width: 2.4rem;
+            height: 2.4rem;
+            font-size: calc(var(--font-body-scale) * var(--type-step--1));
+        }
+
+        .frame-geometry__info-btn::after {
+            position: absolute;
+            inset: -1.3rem;
+            content: '';
+        }
+
+        .frame-geometry__readout-values {
+            position: static;
+            inset: auto;
+            grid-column: 1 / -1;
+            grid-row: 2;
+            width: 100%;
+            height: auto;
+        }
+
+        .frame-geometry__metric {
+            inset-inline-start: auto;
+            gap: var(--spacing-step-xs);
+        }
+
+        .frame-geometry__metric dt,
+        .frame-geometry__metric dd {
+            inset-block-start: auto;
+            font-size: calc(var(--font-body-scale) * clamp(1.2rem, 3cqi, 1.4rem));
+        }
+
+        .frame-geometry__info-panel {
+            inset-inline-end: var(--spacing-group);
+            inset-block-end: calc(100% + var(--spacing-step-xs));
         }
     }
 
-    @container geometry-front (max-width: 34rem) {
-        .geometry__callouts-bottom {
+    /* Three 76.25px codes, at most 2px of borders per button, and 20px of bar insets. */
+    @container frame-geometry (width < 25.5rem) {
+        .frame-geometry__fits {
             grid-template-columns: minmax(0, 1fr);
+            gap: var(--spacing-step-xs);
         }
 
-        .geometry__callout--lens {
-            grid-column: 1;
-            align-items: flex-start;
-        }
-
-        .geometry__callout--lens .geometry__dim-line--h {
-            width: 42%;
-        }
-
-        .geometry__callout--lens .geometry__callout-text {
-            width: 42%;
-        }
-
-        .geometry__callout--bridge {
-            grid-column: 1;
-            align-items: center;
-        }
-
-        .geometry__callout--bridge .geometry__dim-line--h {
-            width: 20%;
+        .frame-geometry__fit + .frame-geometry__fit {
+            border-inline-start: 1px solid var(--fg-line);
         }
     }
 {% endstylesheet %}
@@ -1397,7 +1179,6 @@
     "name": "t:sections.frame-geometry.name",
     "tag": "section",
     "class": "section-frame-geometry",
-    "max_blocks": 3,
     "disabled_on": {
         "groups": ["header", "footer"]
     },
@@ -1415,17 +1196,20 @@
         {
             "type": "text",
             "id": "section_number",
-            "label": "t:sections.frame-geometry.settings.section_number"
+            "label": "t:sections.frame-geometry.settings.section_number",
+            "default": "02"
         },
         {
             "type": "text",
             "id": "heading",
-            "label": "t:sections.frame-geometry.settings.heading"
+            "label": "t:sections.frame-geometry.settings.heading",
+            "default": "t:sections.frame-geometry.defaults.heading"
         },
         {
             "type": "text",
             "id": "note",
-            "label": "t:sections.frame-geometry.settings.note"
+            "label": "t:sections.frame-geometry.settings.note",
+            "default": "t:sections.frame-geometry.defaults.note"
         },
         {
             "type": "header",
@@ -1443,138 +1227,24 @@
         },
         {
             "type": "header",
-            "content": "t:sections.frame-geometry.content.dimensions"
+            "content": "t:sections.frame-geometry.content.fit_bar"
         },
         {
             "type": "text",
-            "id": "fit_label",
-            "label": "t:sections.frame-geometry.settings.fit_label"
+            "id": "select_fit_label",
+            "label": "t:sections.frame-geometry.settings.select_fit_label",
+            "default": "t:sections.frame-geometry.defaults.select_fit_label"
         },
         {
-            "type": "text",
-            "id": "size_code",
-            "label": "t:sections.frame-geometry.settings.size_code"
-        },
-        {
-            "type": "text",
-            "id": "fit_note",
-            "label": "t:sections.frame-geometry.settings.fit_note"
-        },
-        {
-            "type": "text",
-            "id": "frame_width",
-            "label": "t:sections.frame-geometry.settings.frame_width"
-        },
-        {
-            "type": "text",
-            "id": "lens_width",
-            "label": "t:sections.frame-geometry.settings.lens_width"
-        },
-        {
-            "type": "text",
-            "id": "bridge_width",
-            "label": "t:sections.frame-geometry.settings.bridge_width"
-        },
-        {
-            "type": "text",
-            "id": "lens_height",
-            "label": "t:sections.frame-geometry.settings.lens_height"
-        },
-        {
-            "type": "text",
-            "id": "temple_length",
-            "label": "t:sections.frame-geometry.settings.temple_length"
-        },
-        {
-            "type": "header",
-            "content": "t:sections.frame-geometry.content.padding"
-        },
-        {
-            "type": "range",
-            "id": "padding_top",
-            "min": 0,
-            "max": 100,
-            "step": 4,
-            "unit": "px",
-            "label": "t:sections.frame-geometry.settings.padding_top",
-            "default": 32
-        },
-        {
-            "type": "range",
-            "id": "padding_bottom",
-            "min": 0,
-            "max": 100,
-            "step": 4,
-            "unit": "px",
-            "label": "t:sections.frame-geometry.settings.padding_bottom",
-            "default": 32
+            "type": "textarea",
+            "id": "info_text",
+            "label": "t:sections.frame-geometry.settings.info_text",
+            "default": "t:sections.frame-geometry.defaults.info_text"
         }
     ],
     "blocks": [
         {
-            "type": "product_fit",
-            "name": "t:sections.frame-geometry.blocks.product_fit.name",
-            "settings": [
-                {
-                    "type": "product",
-                    "id": "product",
-                    "label": "t:sections.frame-geometry.blocks.product_fit.settings.product"
-                },
-                {
-                    "type": "text",
-                    "id": "label",
-                    "label": "t:sections.frame-geometry.blocks.product_fit.settings.label"
-                },
-                {
-                    "type": "checkbox",
-                    "id": "default_selected",
-                    "label": "t:sections.frame-geometry.blocks.product_fit.settings.default_selected",
-                    "default": false
-                },
-                {
-                    "type": "header",
-                    "content": "t:sections.frame-geometry.blocks.product_fit.content.media"
-                },
-                {
-                    "type": "image_picker",
-                    "id": "front_image",
-                    "label": "t:sections.frame-geometry.blocks.product_fit.settings.front_image"
-                },
-                {
-                    "type": "image_picker",
-                    "id": "side_image",
-                    "label": "t:sections.frame-geometry.blocks.product_fit.settings.side_image"
-                },
-                {
-                    "type": "header",
-                    "content": "t:sections.frame-geometry.blocks.product_fit.content.dimensions"
-                },
-                {
-                    "type": "text",
-                    "id": "frame_width",
-                    "label": "t:sections.frame-geometry.blocks.product_fit.settings.frame_width"
-                },
-                {
-                    "type": "text",
-                    "id": "lens_width",
-                    "label": "t:sections.frame-geometry.blocks.product_fit.settings.lens_width"
-                },
-                {
-                    "type": "text",
-                    "id": "bridge_width",
-                    "label": "t:sections.frame-geometry.blocks.product_fit.settings.bridge_width"
-                },
-                {
-                    "type": "text",
-                    "id": "lens_height",
-                    "label": "t:sections.frame-geometry.blocks.product_fit.settings.lens_height"
-                },
-                {
-                    "type": "text",
-                    "id": "temple_length",
-                    "label": "t:sections.frame-geometry.blocks.product_fit.settings.temple_length"
-                }
-            ]
+            "type": "_fit-option"
         }
     ],
     "presets": [
@@ -1583,30 +1253,46 @@
             "settings": {
                 "section_number": "02",
                 "heading": "FRAME GEOMETRY & FIT",
-                "note": "PRECISION MEASUREMENTS FOR A TAILORED FIT.",
-                "padding_top": 32,
-                "padding_bottom": 32
+                "note": "PRECISION MEASUREMENTS FOR A TAILORED FIT."
             },
             "blocks": [
                 {
-                    "type": "product_fit",
+                    "type": "_fit-option",
                     "settings": {
                         "label": "NARROW",
-                        "default_selected": false
+                        "code": "48-20-140",
+                        "default_selected": false,
+                        "frame_width": "138.0",
+                        "lens_width": "48.0",
+                        "bridge_width": "20.0",
+                        "lens_height": "34.0",
+                        "temple_length": "140.0"
                     }
                 },
                 {
-                    "type": "product_fit",
+                    "type": "_fit-option",
                     "settings": {
                         "label": "STANDARD",
-                        "default_selected": true
+                        "code": "51-21-145",
+                        "default_selected": true,
+                        "frame_width": "144.0",
+                        "lens_width": "51.0",
+                        "bridge_width": "21.0",
+                        "lens_height": "36.0",
+                        "temple_length": "145.0"
                     }
                 },
                 {
-                    "type": "product_fit",
+                    "type": "_fit-option",
                     "settings": {
                         "label": "WIDE",
-                        "default_selected": false
+                        "code": "54-22-150",
+                        "default_selected": false,
+                        "frame_width": "150.0",
+                        "lens_width": "54.0",
+                        "bridge_width": "22.0",
+                        "lens_height": "38.0",
+                        "temple_length": "150.0"
                     }
                 }
             ]

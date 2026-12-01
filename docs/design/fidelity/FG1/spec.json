@@ -1,0 +1,45 @@
+{
+    "batch": "FG1",
+    "url": "/",
+    "design": "docs/design/inputs/home-desktop.png",
+    "frame": {
+        "selector": ".frame-geometry__frame",
+        "designBox": [135, 953, 1617, 1626]
+    },
+    "pad": [24, 20],
+    "compareWidths": [1440],
+    "captureWidths": [1024, 768, 375],
+    "fills": [
+        {
+            "selector": ".frame-geometry__view--front .frame-geometry__media",
+            "designBox": [178, 1169, 799, 1352]
+        },
+        {
+            "selector": ".frame-geometry__view--side .frame-geometry__media",
+            "designBox": [972, 1159, 1584, 1334]
+        }
+    ],
+    "measure": [
+        { "name": "title", "selector": ".frame-geometry__title", "designBox": [204, 1021, 621, 1043] },
+        { "name": "note", "selector": ".frame-geometry__note", "designBox": [1149, 1026, 1589, 1038] },
+        { "name": "frame width line", "selector": ".frame-geometry__dim--frame-width", "designBox": [173, 1117, 800, 1142] },
+        { "name": "temple length line", "selector": ".frame-geometry__dim--temple-length", "designBox": [1032, 1355, 1586, 1380] },
+        { "name": "frame width label", "selector": ".frame-geometry__dim-label--frame-width", "designBox": [384, 1103, 597, 1116] },
+        { "name": "temple length label", "selector": ".frame-geometry__dim-label--temple-length", "designBox": [1205, 1387, 1440, 1400] },
+        { "name": "narrow fit label", "selector": ".frame-geometry__fit:first-child .frame-geometry__fit-label", "designBox": [315, 1529, 374, 1540] },
+        { "name": "narrow fit code", "selector": ".frame-geometry__fit:first-child .frame-geometry__fit-code", "designBox": [405, 1529, 511, 1540] },
+        { "name": "selected fit", "selector": ".frame-geometry__fit[aria-checked=\"true\"]", "designBox": [552, 1505, 813, 1562] },
+        { "name": "readout", "selector": ".frame-geometry__readout-values", "designBox": [1207, 1529, 1539, 1565] }
+    ],
+    "sources": [
+        "sections/frame-geometry.liquid",
+        "blocks/_fit-option.liquid",
+        "snippets/crosshair.liquid",
+        "snippets/css-variables.liquid",
+        "config/settings_schema.json",
+        "templates/index.json",
+        "tailwind/tailwind.typography.css",
+        "assets/tailwind.output.css",
+        "locales/en.default.schema.json"
+    ]
+}

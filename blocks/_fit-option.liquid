@@ -1,0 +1,168 @@
+{%- liquid
+    assign fit_label = block.settings.label | strip
+    if fit_label == blank and block.settings.product != blank
+        assign fit_label = block.settings.product.title | strip
+    endif
+    assign fit_code = block.settings.code | strip
+    assign fit_code_display = fit_code | replace: ' - ', '-' | replace: '-', ' - '
+    assign fw = block.settings.frame_width | strip
+    assign lw = block.settings.lens_width | strip
+    assign bw = block.settings.bridge_width | strip
+    assign lh = block.settings.lens_height | strip
+    assign tl = block.settings.temple_length | strip
+
+    assign is_default = false
+    if block.settings.default_selected
+        assign is_default = true
+    endif
+
+    assign front_url = ''
+    assign front_srcset = ''
+    assign front_alt = ''
+    if block.settings.front_image != blank
+        assign front_url = block.settings.front_image | image_url: width: 1200
+        assign front_w360 = block.settings.front_image | image_url: width: 360
+        assign front_w720 = block.settings.front_image | image_url: width: 720
+        assign front_w1200 = block.settings.front_image | image_url: width: 1200
+        assign front_srcset = front_w360 | append: ' 360w, ' | append: front_w720 | append: ' 720w, ' | append: front_w1200 | append: ' 1200w'
+        assign front_alt_fallback = 'sections.frame-geometry.labels.front_view' | t
+        assign front_alt = block.settings.front_image.alt | default: fit_label | default: front_alt_fallback | escape
+    endif
+
+    assign side_url = ''
+    assign side_srcset = ''
+    assign side_alt = ''
+    if block.settings.side_image != blank
+        assign side_url = block.settings.side_image | image_url: width: 1200
+        assign side_w360 = block.settings.side_image | image_url: width: 360
+        assign side_w720 = block.settings.side_image | image_url: width: 720
+        assign side_w1200 = block.settings.side_image | image_url: width: 1200
+        assign side_srcset = side_w360 | append: ' 360w, ' | append: side_w720 | append: ' 720w, ' | append: side_w1200 | append: ' 1200w'
+        assign side_alt_fallback = 'sections.frame-geometry.labels.side_view' | t
+        assign side_alt = block.settings.side_image.alt | default: fit_label | default: side_alt_fallback | escape
+    endif
+-%}
+
+{%- if fit_label != blank or fit_code != blank or request.design_mode -%}
+    <button
+        type="button"
+        role="radio"
+        class="frame-geometry__fit"
+        id="FrameGeometryFit-{{ section.id }}-{{ block.id }}"
+        aria-checked="{% if is_default %}true{% else %}false{% endif %}"
+        tabindex="{% if is_default %}0{% else %}-1{% endif %}"
+        data-fit-option
+        data-block-id="{{ block.id }}"
+        data-default-selected="{{ is_default }}"
+        data-label="{{ fit_label | escape }}"
+        data-code="{{ fit_code | escape }}"
+        data-frame-width="{{ fw | escape }}"
+        data-lens-width="{{ lw | escape }}"
+        data-bridge-width="{{ bw | escape }}"
+        data-lens-height="{{ lh | escape }}"
+        data-temple-length="{{ tl | escape }}"
+        {%- if front_url != blank %}
+            data-front-image-url="{{ front_url }}"
+            data-front-image-srcset="{{ front_srcset }}"
+            data-front-image-alt="{{ front_alt }}"
+        {%- endif %}
+        {%- if side_url != blank %}
+            data-side-image-url="{{ side_url }}"
+            data-side-image-srcset="{{ side_srcset }}"
+            data-side-image-alt="{{ side_alt }}"
+        {%- endif %}
+        @click="selectRadio($el)"
+        @keydown="onKeydown($event)"
+        {{ block.shopify_attributes }}
+    >
+        <span class="frame-geometry__fit-label">
+            {%- if fit_label != blank -%}
+                {{- fit_label | escape -}}
+            {%- else -%}
+                {{- 'blocks._fit-option.placeholders.label' | t -}}
+            {%- endif -%}
+        </span>
+        {%- if fit_code != blank -%}
+            <span class="frame-geometry__fit-code">{{ fit_code_display | escape }}</span>
+        {%- endif -%}
+    </button>
+{%- endif -%}
+
+{% schema %}
+{
+    "name": "t:blocks._fit-option.name",
+    "tag": null,
+    "settings": [
+        {
+            "type": "text",
+            "id": "label",
+            "label": "t:blocks._fit-option.settings.label",
+            "default": "t:blocks._fit-option.defaults.label"
+        },
+        {
+            "type": "text",
+            "id": "code",
+            "label": "t:blocks._fit-option.settings.code"
+        },
+        {
+            "type": "checkbox",
+            "id": "default_selected",
+            "label": "t:blocks._fit-option.settings.default_selected",
+            "default": false
+        },
+        {
+            "type": "header",
+            "content": "t:blocks._fit-option.content.dimensions"
+        },
+        {
+            "type": "text",
+            "id": "frame_width",
+            "label": "t:blocks._fit-option.settings.frame_width"
+        },
+        {
+            "type": "text",
+            "id": "lens_width",
+            "label": "t:blocks._fit-option.settings.lens_width"
+        },
+        {
+            "type": "text",
+            "id": "bridge_width",
+            "label": "t:blocks._fit-option.settings.bridge_width"
+        },
+        {
+            "type": "text",
+            "id": "lens_height",
+            "label": "t:blocks._fit-option.settings.lens_height"
+        },
+        {
+            "type": "text",
+            "id": "temple_length",
+            "label": "t:blocks._fit-option.settings.temple_length"
+        },
+        {
+            "type": "header",
+            "content": "t:blocks._fit-option.content.overrides"
+        },
+        {
+            "type": "product",
+            "id": "product",
+            "label": "t:blocks._fit-option.settings.product"
+        },
+        {
+            "type": "image_picker",
+            "id": "front_image",
+            "label": "t:blocks._fit-option.settings.front_image"
+        },
+        {
+            "type": "image_picker",
+            "id": "side_image",
+            "label": "t:blocks._fit-option.settings.side_image"
+        }
+    ],
+    "presets": [
+        {
+            "name": "t:blocks._fit-option.presets.fit_option"
+        }
+    ]
+}
+{% endschema %}

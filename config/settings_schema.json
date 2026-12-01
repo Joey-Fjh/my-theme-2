@@ -796,7 +796,7 @@
                         "label": "t:config.typography_presets.options.weight.bold"
                     }
                 ],
-                "default": "bold"
+                "default": "regular"
             },
             {
                 "type": "checkbox",
@@ -828,7 +828,7 @@
                 "max": 14,
                 "step": 1,
                 "unit": "%",
-                "default": -2
+                "default": 8
             },
             {
                 "type": "header",

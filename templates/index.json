@@ -74,24 +74,42 @@
             "type": "frame-geometry",
             "blocks": {
                 "fit_narrow": {
-                    "type": "product_fit",
+                    "type": "_fit-option",
                     "settings": {
                         "label": "NARROW",
-                        "default_selected": false
+                        "code": "48-20-140",
+                        "default_selected": false,
+                        "frame_width": "138.0",
+                        "lens_width": "48.0",
+                        "bridge_width": "20.0",
+                        "lens_height": "34.0",
+                        "temple_length": "140.0"
                     }
                 },
                 "fit_standard": {
-                    "type": "product_fit",
+                    "type": "_fit-option",
                     "settings": {
                         "label": "STANDARD",
-                        "default_selected": true
+                        "code": "51-21-145",
+                        "default_selected": true,
+                        "frame_width": "144.0",
+                        "lens_width": "51.0",
+                        "bridge_width": "21.0",
+                        "lens_height": "36.0",
+                        "temple_length": "145.0"
                     }
                 },
                 "fit_wide": {
-                    "type": "product_fit",
+                    "type": "_fit-option",
                     "settings": {
                         "label": "WIDE",
-                        "default_selected": false
+                        "code": "54-22-150",
+                        "default_selected": false,
+                        "frame_width": "150.0",
+                        "lens_width": "54.0",
+                        "bridge_width": "22.0",
+                        "lens_height": "38.0",
+                        "temple_length": "150.0"
                     }
                 }
             },
@@ -100,9 +118,7 @@
                 "color_scheme": "scheme-1",
                 "section_number": "02",
                 "heading": "FRAME GEOMETRY & FIT",
-                "note": "PRECISION MEASUREMENTS FOR A TAILORED FIT.",
-                "padding_top": 32,
-                "padding_bottom": 32
+                "note": "PRECISION MEASUREMENTS FOR A TAILORED FIT."
             }
         },
         "material_detail": {
