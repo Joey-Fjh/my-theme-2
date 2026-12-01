@@ -51,7 +51,7 @@ spacing:
 
 AXIS / LAYR is an eyewear storefront for sculptural acetate frames, optical precision, and tailored fit. The homepage reads as an architectural specification sheet paired with editorial studio photography: fine structural hairlines, corner crosshairs, and a left millimeter ruler frame the page; oversized slanted display type anchors the Hero; small monospaced notes label models, dimensions, and materials; electric cobalt marks selected states, links, dimension callouts, and two arcs around the Hero portrait.
 
-**DESIGN.md v0 (provisional)** for merchant-storefront delivery (Theme Store submission out of scope). Single visual source: desktop homepage image (`docs/design/axis-layr-homepage-design.jpg`, `1642px × 3832px`); measurements from it are `approx.`. Narrow, tablet, and desktop-compact rules (`375px`, `768px`, `1024px`) and non-homepage guidance are `provisional, browser-judged` per the 2026-11-29 provisional design input decision. Unseen brand values are logged as explicit gaps, never invented.
+**DESIGN.md v0 (provisional)** for merchant-storefront delivery (Theme Store submission out of scope). Single visual source: desktop homepage image (`docs/design/inputs/home-desktop.png`, `1642px × 3832px`; provenance in `docs/design/inputs/README.md`); measurements from it are `approx.`. Narrow, tablet, and desktop-compact rules (`375px`, `768px`, `1024px`) and non-homepage guidance are `provisional, browser-judged` per the 2026-11-29 provisional design input decision. Unseen brand values are logged as explicit gaps, never invented.
 
 ## Colors
 

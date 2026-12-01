@@ -44,3 +44,6 @@ docs/design/**/*.jpeg
 docs/design/**/*.webp
 docs/design/**/*.gif
 docs/design/**/*.mp4
+# Except design inputs: the versioned visual source for the fidelity loop
+# (docs/design/inputs/README.md). Fidelity captures under docs/design/fidelity/ stay local.
+!docs/design/inputs/**

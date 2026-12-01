@@ -45,7 +45,7 @@ Do not redesign sections, rename schema identifiers, change business logic while
 - Never edit minified vendor files, `assets/tailwind.output.css`, or optimized `assets/icon-*.svg` directly.
 - Prefer minimal diffs; separate structural refactors from behavior changes.
 - `.shopifyignore` controls Shopify CLI upload scope.
-- `.gitignore` controls version-control scope.
+- `.gitignore` controls version-control scope. Images under `docs/design/` stay local, except design inputs in `docs/design/inputs/`, which are versioned as the fidelity loop's visual source; fidelity captures are never committed.
 - `.prettierignore` controls formatting scope only.
 
 Tracked governance files remain in Git. Root `AGENTS.md` and `DESIGN.md` are supported Shopify theme context files and are exceptions to the internal-document upload exclusion: keep their exact root names available for transfer. Each accepts free-form Markdown up to 50 KB. Shopify CLI 4.8.4+ includes them in theme pull, push and package operations; the GitHub integration syncs both files in both directions. Source: [Agentic workflows for themes](https://shopify.dev/docs/storefronts/themes/agentic-workflows).

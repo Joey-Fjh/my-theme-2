@@ -35,7 +35,7 @@ Assemble this pack **before** generating a design draft. The user chooses how to
 | **Comparable storefronts** | Live or screenshot references for navigation, cards, media, and page rhythm. |
 | **Generation gate** | The checklist in [Generation gate](#generation-gate); the user judges pass or fail before mapping. |
 
-Use `docs/design/` when brief notes, links or previews need a local home. <!-- doc-paths: ignore -->
+Use `docs/design/` when brief notes, links or previews need a local home. Design images that `DESIGN.md` or a fidelity spec measures go to `docs/design/inputs/` (versioned; rules in its `README.md`). <!-- doc-paths: ignore -->
 
 The repository ignore file ignores design screenshots and reference images in that optional directory: png, jpg, jpeg, webp, gif, and mp4. HTML exports and other extensions there are not in that ignore list.
 

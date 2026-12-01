@@ -19,6 +19,6 @@
 | `diffThreshold` | no | Luminance delta (0–255) that counts as different; default 48. |
 | `maxDiffRatio` | no | Per-batch tripwire: the tool exits 3 when a compare width exceeds it. |
 
-Design inputs and image outputs stay local: `.gitignore` excludes `docs/design/**/*.jpg` (and other image types), as the mother template decided. Commit `spec.json`, `report.json` and `report.md`; the report's source hashes are what `lint:fidelity` checks in CI.
+Design inputs are versioned under `docs/design/inputs/` (naming, canvas and provenance rules in its `README.md`); `design` points there. Image outputs stay local: `.gitignore` excludes every other image under `docs/design/`. Commit `spec.json`, `report.json` and `report.md`; the report's source hashes are what `lint:fidelity` checks in CI.
 
 Outputs, next to the spec: `w<width>-live.jpg` for every width; for compare widths also `-design.jpg`, `-side.jpg`, `-overlay.jpg` and `-diff.jpg`; `report.json` (source hashes, diff ratio, frame, overflow, measures) and `report.md`.
