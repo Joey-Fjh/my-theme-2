@@ -176,6 +176,7 @@
         --font-body-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
         --font-body-style: {{ settings.type_body_font.style }};
         --font-body-weight: {{ settings.type_body_font.weight }};
+        --font-body-weight-light: {% if body_font_light %}{{ body_font_light.weight }}{% else %}{{ settings.type_body_font.weight }}{% endif %};
         --font-body-weight-bold: {% if body_font_bold %}{{ body_font_bold.weight }}{% else %}{{ settings.type_body_font.weight }}{% endif %};
         {%- liquid
             assign theme_body_font_size = settings.body_font_size | default: 16
@@ -191,6 +192,9 @@
         --font-heading-family: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
         --font-heading-style: {{ settings.type_header_font.style }};
         --font-heading-weight: {% if heading_font_selected %}{{ heading_font_selected.weight }}{% else %}{{ settings.type_header_font.weight }}{% endif %};
+        --font-heading-weight-light: {% if heading_font_light %}{{ heading_font_light.weight }}{% else %}{{ settings.type_header_font.weight }}{% endif %};
+        --font-heading-weight-regular: {{ settings.type_header_font.weight }};
+        --font-heading-weight-bold: {% if heading_font_bold %}{{ heading_font_bold.weight }}{% else %}{{ settings.type_header_font.weight }}{% endif %};
         --font-heading-light-weight: {% if heading_font_light_italic %}{{ heading_font_light_italic.weight }}{% elsif heading_font_selected %}{{ heading_font_selected.weight }}{% else %}{{ settings.type_header_font.weight }}{% endif %};
         --font-mono-family: {{ settings.type_mono_font.family }}, ui-monospace, Consolas, Menlo, monospace;
         --font-mono-weight: {{ settings.type_mono_font.weight }};
@@ -257,60 +261,60 @@
         {%- endfor -%}
 
         {%- comment -%} Global typography presets {%- endcomment -%}
-        {%- assign type_preset_names = 'wordmark,descriptor,section_title,subtitle,body,lede,mono' | split: ',' -%}
+        {%- assign type_preset_names = 'paragraph,h1,h2,h3,h4,h5,h6' | split: ',' -%}
         {%- for preset_name in type_preset_names -%}
             {%- liquid
-                assign preset_css_name = preset_name | replace: '_', '-'
+                assign preset_css_name = preset_name
                 case preset_name
-                    when 'wordmark'
-                        assign p_family = settings.type_preset_wordmark_family
-                        assign p_size = settings.type_preset_wordmark_size
-                        assign p_weight = settings.type_preset_wordmark_weight
-                        assign p_italic = settings.type_preset_wordmark_italic
-                        assign p_case = settings.type_preset_wordmark_case
-                        assign p_tracking = settings.type_preset_wordmark_letter_spacing
-                    when 'descriptor'
-                        assign p_family = settings.type_preset_descriptor_family
-                        assign p_size = settings.type_preset_descriptor_size
-                        assign p_weight = settings.type_preset_descriptor_weight
-                        assign p_italic = settings.type_preset_descriptor_italic
-                        assign p_case = settings.type_preset_descriptor_case
-                        assign p_tracking = settings.type_preset_descriptor_letter_spacing
-                    when 'section_title'
-                        assign p_family = settings.type_preset_section_title_family
-                        assign p_size = settings.type_preset_section_title_size
-                        assign p_weight = settings.type_preset_section_title_weight
-                        assign p_italic = settings.type_preset_section_title_italic
-                        assign p_case = settings.type_preset_section_title_case
-                        assign p_tracking = settings.type_preset_section_title_letter_spacing
-                    when 'subtitle'
-                        assign p_family = settings.type_preset_subtitle_family
-                        assign p_size = settings.type_preset_subtitle_size
-                        assign p_weight = settings.type_preset_subtitle_weight
-                        assign p_italic = settings.type_preset_subtitle_italic
-                        assign p_case = settings.type_preset_subtitle_case
-                        assign p_tracking = settings.type_preset_subtitle_letter_spacing
-                    when 'body'
-                        assign p_family = settings.type_preset_body_family
-                        assign p_size = settings.type_preset_body_size
-                        assign p_weight = settings.type_preset_body_weight
-                        assign p_italic = settings.type_preset_body_italic
-                        assign p_case = settings.type_preset_body_case
-                        assign p_tracking = settings.type_preset_body_letter_spacing
-                    when 'lede'
-                        assign p_family = settings.type_preset_lede_family
-                        assign p_size = settings.type_preset_lede_size
-                        assign p_weight = settings.type_preset_lede_weight
-                        assign p_italic = settings.type_preset_lede_italic
-                        assign p_case = settings.type_preset_lede_case
-                        assign p_tracking = settings.type_preset_lede_letter_spacing
-                    when 'mono'
-                        assign p_family = settings.type_preset_mono_family
-                        assign p_size = settings.type_preset_mono_size
-                        assign p_weight = settings.type_preset_mono_weight
-                        assign p_italic = settings.type_preset_mono_italic
-                        assign p_case = settings.type_preset_mono_case
-                        assign p_tracking = settings.type_preset_mono_letter_spacing
+                    when 'paragraph'
+                        assign p_family = settings.type_preset_paragraph_family
+                        assign p_size = settings.type_preset_paragraph_size
+                        assign p_weight = settings.type_preset_paragraph_weight
+                        assign p_italic = settings.type_preset_paragraph_italic
+                        assign p_case = settings.type_preset_paragraph_case
+                        assign p_tracking = settings.type_preset_paragraph_letter_spacing
+                    when 'h1'
+                        assign p_family = settings.type_preset_h1_family
+                        assign p_size = settings.type_preset_h1_size
+                        assign p_weight = settings.type_preset_h1_weight
+                        assign p_italic = settings.type_preset_h1_italic
+                        assign p_case = settings.type_preset_h1_case
+                        assign p_tracking = settings.type_preset_h1_letter_spacing
+                    when 'h2'
+                        assign p_family = settings.type_preset_h2_family
+                        assign p_size = settings.type_preset_h2_size
+                        assign p_weight = settings.type_preset_h2_weight
+                        assign p_italic = settings.type_preset_h2_italic
+                        assign p_case = settings.type_preset_h2_case
+                        assign p_tracking = settings.type_preset_h2_letter_spacing
+                    when 'h3'
+                        assign p_family = settings.type_preset_h3_family
+                        assign p_size = settings.type_preset_h3_size
+                        assign p_weight = settings.type_preset_h3_weight
+                        assign p_italic = settings.type_preset_h3_italic
+                        assign p_case = settings.type_preset_h3_case
+                        assign p_tracking = settings.type_preset_h3_letter_spacing
+                    when 'h4'
+                        assign p_family = settings.type_preset_h4_family
+                        assign p_size = settings.type_preset_h4_size
+                        assign p_weight = settings.type_preset_h4_weight
+                        assign p_italic = settings.type_preset_h4_italic
+                        assign p_case = settings.type_preset_h4_case
+                        assign p_tracking = settings.type_preset_h4_letter_spacing
+                    when 'h5'
+                        assign p_family = settings.type_preset_h5_family
+                        assign p_size = settings.type_preset_h5_size
+                        assign p_weight = settings.type_preset_h5_weight
+                        assign p_italic = settings.type_preset_h5_italic
+                        assign p_case = settings.type_preset_h5_case
+                        assign p_tracking = settings.type_preset_h5_letter_spacing
+                    when 'h6'
+                        assign p_family = settings.type_preset_h6_family
+                        assign p_size = settings.type_preset_h6_size
+                        assign p_weight = settings.type_preset_h6_weight
+                        assign p_italic = settings.type_preset_h6_italic
+                        assign p_case = settings.type_preset_h6_case
+                        assign p_tracking = settings.type_preset_h6_letter_spacing
                 endcase
 
                 case p_family

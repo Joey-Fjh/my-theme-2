@@ -5,27 +5,156 @@
     endunless
 
     case block.settings.preset
-        when 'wordmark'
-            assign heading_class = 'type-preset-wordmark'
-        when 'descriptor'
-            assign heading_class = 'type-preset-descriptor'
-        when 'section_title'
-            assign heading_class = 'type-preset-section-title'
-        when 'subtitle'
-            assign heading_class = 'type-preset-subtitle'
-        when 'body'
-            assign heading_class = 'type-preset-body'
-        when 'lede'
-            assign heading_class = 'type-preset-lede'
-        when 'mono'
-            assign heading_class = 'type-preset-mono'
+        when 'paragraph'
+            assign heading_class = 'type-preset-paragraph'
+        when 'h1'
+            assign heading_class = 'type-preset-h1'
+        when 'h2'
+            assign heading_class = 'type-preset-h2'
+        when 'h3'
+            assign heading_class = 'type-preset-h3'
+        when 'h4'
+            assign heading_class = 'type-preset-h4'
+        when 'h5'
+            assign heading_class = 'type-preset-h5'
+        when 'h6'
+            assign heading_class = 'type-preset-h6'
+        when 'custom'
+            assign heading_class = 'type-preset-custom'
         else
             assign heading_class = 'title-m'
     endcase
+
+    assign custom_style = ''
+    if block.settings.preset == 'custom'
+        case block.settings.custom_family
+            when 'heading'
+                assign custom_family_var = 'var(--font-heading-family)'
+                case block.settings.custom_weight
+                    when 'light'
+                        assign custom_weight_var = 'var(--font-heading-weight-light)'
+                    when 'bold'
+                        assign custom_weight_var = 'var(--font-heading-weight-bold)'
+                    else
+                        assign custom_weight_var = 'var(--font-heading-weight-regular)'
+                endcase
+            when 'mono'
+                assign custom_family_var = 'var(--font-mono-family)'
+                if block.settings.custom_weight == 'bold'
+                    assign custom_weight_var = 'var(--font-mono-weight-bold)'
+                else
+                    assign custom_weight_var = 'var(--font-mono-weight)'
+                endif
+            else
+                assign custom_family_var = 'var(--font-body-family)'
+                case block.settings.custom_weight
+                    when 'light'
+                        assign custom_weight_var = 'var(--font-body-weight-light)'
+                    when 'bold'
+                        assign custom_weight_var = 'var(--font-body-weight-bold)'
+                    else
+                        assign custom_weight_var = 'var(--font-body-weight)'
+                endcase
+        endcase
+
+        if block.settings.custom_italic
+            assign custom_style_val = 'italic'
+        else
+            assign custom_style_val = 'normal'
+        endif
+
+        if block.settings.custom_case == 'uppercase'
+            assign custom_case_val = 'uppercase'
+        else
+            assign custom_case_val = 'none'
+        endif
+
+        case block.settings.custom_wrap
+            when 'balance'
+                assign custom_wrap_val = 'balance'
+            when 'pretty'
+                assign custom_wrap_val = 'pretty'
+            else
+                assign custom_wrap_val = 'wrap'
+        endcase
+
+        assign custom_line_height_val = block.settings.custom_line_height | default: 1.1
+        assign custom_tracking_num = block.settings.custom_letter_spacing | default: 0 | divided_by: 100.0
+
+        assign custom_is_display_tier = false
+        assign custom_step_var = 'var(--type-step-2)'
+        assign custom_floor_var = ''
+        assign custom_cap_var = ''
+        case block.settings.custom_size
+            when 'title_4xl'
+                assign custom_is_display_tier = true
+                assign custom_step_var = 'var(--type-step-8)'
+                assign custom_floor_var = 'var(--font-heading-floor-4)'
+                assign custom_cap_var = 'var(--font-heading-cap-8)'
+            when 'title_3xl'
+                assign custom_is_display_tier = true
+                assign custom_step_var = 'var(--type-step-7)'
+                assign custom_floor_var = 'var(--font-heading-floor-3)'
+                assign custom_cap_var = 'var(--font-heading-cap-7)'
+            when 'title_2xl'
+                assign custom_is_display_tier = true
+                assign custom_step_var = 'var(--type-step-6)'
+                assign custom_floor_var = 'var(--font-heading-floor-2)'
+                assign custom_cap_var = 'var(--font-heading-cap-6)'
+            when 'title_xl'
+                assign custom_is_display_tier = true
+                assign custom_step_var = 'var(--type-step-5)'
+                assign custom_floor_var = 'var(--font-heading-floor-1)'
+                assign custom_cap_var = 'var(--font-heading-cap-5)'
+            when 'title_l'
+                assign custom_is_display_tier = true
+                assign custom_step_var = 'var(--type-step-4)'
+                assign custom_floor_var = 'var(--font-heading-floor-0)'
+                assign custom_cap_var = 'var(--font-heading-cap-4)'
+            when 'title_m'
+                assign custom_is_display_tier = true
+                assign custom_step_var = 'var(--type-step-2)'
+                assign custom_floor_var = 'var(--font-heading-floor-0)'
+                assign custom_cap_var = 'var(--font-heading-cap-2)'
+            when 'title_s'
+                assign custom_is_display_tier = true
+                assign custom_step_var = 'var(--type-step-1)'
+                assign custom_floor_var = 'var(--font-heading-floor-0)'
+                assign custom_cap_var = 'var(--font-heading-cap-1)'
+            when 'title_xs'
+                assign custom_is_display_tier = true
+                assign custom_step_var = 'var(--type-step-0)'
+                assign custom_floor_var = 'var(--font-heading-floor-0)'
+                assign custom_cap_var = 'var(--font-heading-cap-0)'
+            when 'copy_xl'
+                assign custom_step_var = 'var(--type-step-2)'
+            when 'copy_l'
+                assign custom_step_var = 'var(--type-step-1)'
+            when 'copy_m'
+                assign custom_step_var = 'var(--type-step-0)'
+            when 'copy_s'
+                assign custom_step_var = 'var(--type-step--1)'
+            when 'step_n2'
+                assign custom_step_var = 'var(--type-step--2)'
+        endcase
+    endif
 -%}
 
+{%- if block.settings.preset == 'custom' -%}
+    {%- capture custom_style -%}
+        --font-preset-custom-family: {{ custom_family_var }}; --font-preset-custom-weight: {{ custom_weight_var }}; --font-preset-custom-style: {{ custom_style_val }}; --font-preset-custom-case: {{ custom_case_val }}; --font-preset-custom-wrap: {{ custom_wrap_val }}; --font-preset-custom-line-height: {{ custom_line_height_val }}; --font-preset-custom-line-factor: 1; --font-preset-custom-tracking: {{ custom_tracking_num }}em; --font-preset-custom-tracking-factor: 1;{%- if custom_is_display_tier %} --font-preset-custom-scale: var(--font-heading-scale); --font-preset-custom-step: {{ custom_step_var }}; --font-preset-custom-floor: {{ custom_floor_var }}; --font-preset-custom-cap: {{ custom_cap_var }};{%- else %} --font-preset-custom-size: calc(var(--font-body-scale) * {{ custom_step_var }});{%- endif -%}
+    {%- endcapture -%}
+    {%- assign custom_style = custom_style | strip -%}
+{%- endif -%}
+
 {%- if block.settings.heading != blank -%}
-    <{{ heading_tag }} class="{{ heading_class }}" {{ block.shopify_attributes }}>
+    <{{ heading_tag }}
+        class="{{ heading_class }}"
+        {%- if custom_style != blank %}
+            style="{{ custom_style }}"
+        {% endif %}
+        {{ block.shopify_attributes }}
+    >
         {{ block.settings.heading }}
     </{{ heading_tag }}>
 {%- elsif request.design_mode -%}
@@ -65,21 +194,137 @@
             "label": "t:blocks.heading.settings.preset",
             "options": [
                 { "value": "default", "label": "t:blocks.heading.options.preset.default" },
-                { "value": "wordmark", "label": "t:config.typography_presets.presets.wordmark" },
-                {
-                    "value": "descriptor",
-                    "label": "t:config.typography_presets.presets.descriptor"
-                },
-                {
-                    "value": "section_title",
-                    "label": "t:config.typography_presets.presets.section_title"
-                },
-                { "value": "subtitle", "label": "t:config.typography_presets.presets.subtitle" },
-                { "value": "body", "label": "t:config.typography_presets.presets.body" },
-                { "value": "lede", "label": "t:config.typography_presets.presets.lede" },
-                { "value": "mono", "label": "t:config.typography_presets.presets.mono" }
+                { "value": "paragraph", "label": "t:config.typography_presets.presets.paragraph" },
+                { "value": "h1", "label": "t:config.typography_presets.presets.h1" },
+                { "value": "h2", "label": "t:config.typography_presets.presets.h2" },
+                { "value": "h3", "label": "t:config.typography_presets.presets.h3" },
+                { "value": "h4", "label": "t:config.typography_presets.presets.h4" },
+                { "value": "h5", "label": "t:config.typography_presets.presets.h5" },
+                { "value": "h6", "label": "t:config.typography_presets.presets.h6" },
+                { "value": "custom", "label": "t:config.typography_presets.presets.custom" }
             ],
             "default": "default"
+        },
+        {
+            "type": "select",
+            "id": "custom_family",
+            "label": "t:config.typography_presets.labels.family",
+            "options": [
+                {
+                    "value": "heading",
+                    "label": "t:config.typography_presets.options.family.heading"
+                },
+                { "value": "body", "label": "t:config.typography_presets.options.family.body" },
+                { "value": "mono", "label": "t:config.typography_presets.options.family.mono" }
+            ],
+            "default": "heading",
+            "visible_if": "{{ block.settings.preset == 'custom' }}"
+        },
+        {
+            "type": "select",
+            "id": "custom_size",
+            "label": "t:config.typography_presets.labels.size",
+            "options": [
+                {
+                    "value": "title_4xl",
+                    "label": "t:config.typography_presets.options.size.title_4xl"
+                },
+                {
+                    "value": "title_3xl",
+                    "label": "t:config.typography_presets.options.size.title_3xl"
+                },
+                {
+                    "value": "title_2xl",
+                    "label": "t:config.typography_presets.options.size.title_2xl"
+                },
+                {
+                    "value": "title_xl",
+                    "label": "t:config.typography_presets.options.size.title_xl"
+                },
+                { "value": "title_l", "label": "t:config.typography_presets.options.size.title_l" },
+                { "value": "title_m", "label": "t:config.typography_presets.options.size.title_m" },
+                { "value": "title_s", "label": "t:config.typography_presets.options.size.title_s" },
+                {
+                    "value": "title_xs",
+                    "label": "t:config.typography_presets.options.size.title_xs"
+                },
+                { "value": "copy_xl", "label": "t:config.typography_presets.options.size.copy_xl" },
+                { "value": "copy_l", "label": "t:config.typography_presets.options.size.copy_l" },
+                { "value": "copy_m", "label": "t:config.typography_presets.options.size.copy_m" },
+                { "value": "copy_s", "label": "t:config.typography_presets.options.size.copy_s" },
+                { "value": "step_n2", "label": "t:config.typography_presets.options.size.step_n2" }
+            ],
+            "default": "title_m",
+            "visible_if": "{{ block.settings.preset == 'custom' }}"
+        },
+        {
+            "type": "select",
+            "id": "custom_weight",
+            "label": "t:config.typography_presets.labels.weight",
+            "options": [
+                { "value": "light", "label": "t:config.typography_presets.options.weight.light" },
+                {
+                    "value": "regular",
+                    "label": "t:config.typography_presets.options.weight.regular"
+                },
+                { "value": "bold", "label": "t:config.typography_presets.options.weight.bold" }
+            ],
+            "default": "bold",
+            "visible_if": "{{ block.settings.preset == 'custom' }}"
+        },
+        {
+            "type": "checkbox",
+            "id": "custom_italic",
+            "label": "t:config.typography_presets.labels.italic",
+            "default": false,
+            "visible_if": "{{ block.settings.preset == 'custom' }}"
+        },
+        {
+            "type": "range",
+            "id": "custom_line_height",
+            "label": "t:config.typography_presets.labels.line_height",
+            "min": 1,
+            "max": 2,
+            "step": 0.1,
+            "default": 1.1,
+            "visible_if": "{{ block.settings.preset == 'custom' }}"
+        },
+        {
+            "type": "range",
+            "id": "custom_letter_spacing",
+            "label": "t:config.typography_presets.labels.letter_spacing",
+            "min": -6,
+            "max": 14,
+            "step": 1,
+            "unit": "%",
+            "default": 0,
+            "visible_if": "{{ block.settings.preset == 'custom' }}"
+        },
+        {
+            "type": "select",
+            "id": "custom_case",
+            "label": "t:config.typography_presets.labels.case",
+            "options": [
+                { "value": "none", "label": "t:config.typography_presets.options.case.none" },
+                {
+                    "value": "uppercase",
+                    "label": "t:config.typography_presets.options.case.uppercase"
+                }
+            ],
+            "default": "none",
+            "visible_if": "{{ block.settings.preset == 'custom' }}"
+        },
+        {
+            "type": "select",
+            "id": "custom_wrap",
+            "label": "t:config.typography_presets.labels.wrap",
+            "options": [
+                { "value": "normal", "label": "t:config.typography_presets.options.wrap.normal" },
+                { "value": "balance", "label": "t:config.typography_presets.options.wrap.balance" },
+                { "value": "pretty", "label": "t:config.typography_presets.options.wrap.pretty" }
+            ],
+            "default": "balance",
+            "visible_if": "{{ block.settings.preset == 'custom' }}"
         }
     ],
     "presets": [

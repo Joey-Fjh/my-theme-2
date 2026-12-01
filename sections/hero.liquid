@@ -235,53 +235,53 @@
         margin-block-start: clamp(var(--spacing-step-s), 1.9cqi, 2.5rem);
     }
 
-    .hero__copy > .type-preset-wordmark {
-        --font-preset-wordmark-size: clamp(
+    .hero__copy > .type-preset-h1 {
+        --font-preset-h1-size: clamp(
             calc(var(--font-heading-scale) * var(--font-heading-floor-5)),
             calc(var(--font-heading-scale) * 6cqi),
             calc(var(--font-heading-scale) * var(--type-step-8))
         );
-        --font-preset-wordmark-tracking: -0.02em;
-        --font-preset-wordmark-tracking-factor: 1;
+        --font-preset-h1-tracking: -0.02em;
+        --font-preset-h1-tracking-factor: 1;
         width: max-content;
         max-width: 140%;
     }
 
-    .hero__copy > .type-preset-descriptor {
-        --font-preset-descriptor-size: clamp(
+    .hero__copy > .type-preset-h2 {
+        --font-preset-h2-size: clamp(
             calc(var(--font-heading-scale) * var(--font-heading-floor-4)),
             calc(var(--font-heading-scale) * 5.55cqi),
             calc(var(--font-heading-scale) * var(--type-step-8))
         );
-        --font-preset-descriptor-tracking: -0.02em;
-        --font-preset-descriptor-tracking-factor: 1;
+        --font-preset-h2-tracking: -0.02em;
+        --font-preset-h2-tracking-factor: 1;
         line-height: calc(var(--font-heading-line-height) * 0.84);
         width: max-content;
         max-width: 140%;
     }
 
-    .hero__copy > .type-preset-wordmark + .type-preset-descriptor {
+    .hero__copy > .type-preset-h1 + .type-preset-h2 {
         margin-block-start: calc(var(--hero-slot-gap) * -0.95);
     }
 
-    .hero__copy > .type-preset-descriptor + * {
+    .hero__copy > .type-preset-h2 + * {
         margin-block-start: clamp(var(--spacing-step-xs), 0.7cqi, 0.9rem);
     }
 
     /* Copy-size roles measured on the design at 1440: kicker 15px,
        lede 16px, body 16.5px, CTA label 16px. */
-    .hero__copy > .type-preset-mono {
-        --font-preset-mono-size: clamp(1.2rem, 1.13cqi, 1.5rem);
-        --font-preset-mono-weight: var(--font-mono-weight-bold);
+    .hero__copy > .type-preset-h6 {
+        --font-preset-h6-size: clamp(1.2rem, 1.13cqi, 1.5rem);
+        --font-preset-h6-weight: var(--font-mono-weight-bold);
     }
 
-    .hero__copy > .type-preset-lede {
-        --font-preset-lede-size: clamp(1.3rem, 1.2cqi, 1.6rem);
-        --font-preset-lede-weight: var(--font-mono-weight-bold);
+    .hero__copy > .type-preset-h4 {
+        --font-preset-h4-size: clamp(1.3rem, 1.2cqi, 1.6rem);
+        --font-preset-h4-weight: var(--font-mono-weight-bold);
     }
 
-    .hero__copy > .type-preset-body {
-        --font-preset-body-size: clamp(1.4rem, 1.24cqi, 1.7rem);
+    .hero__copy > .type-preset-paragraph {
+        --font-preset-paragraph-size: clamp(1.4rem, 1.24cqi, 1.7rem);
         max-width: min(100%, 24.5em);
     }
 
@@ -576,15 +576,15 @@
             inset-block-start: 71%;
         }
 
-        .hero__copy > .type-preset-wordmark,
-        .hero__copy > .type-preset-descriptor {
+        .hero__copy > .type-preset-h1,
+        .hero__copy > .type-preset-h2 {
             width: auto;
             max-width: 100%;
         }
 
         /* Keep ARCHITECTURAL on one line inside the 45% column. */
-        .hero__copy > .type-preset-descriptor {
-            --font-preset-descriptor-size: clamp(
+        .hero__copy > .type-preset-h2 {
+            --font-preset-h2-size: clamp(
                 calc(var(--font-heading-scale) * var(--font-heading-floor-4)),
                 calc(var(--font-heading-scale) * 4.6cqi),
                 calc(var(--font-heading-scale) * var(--type-step-7))
@@ -612,7 +612,7 @@
         }
 
         .hero__copy > .block-dash + *,
-        .hero__copy > .type-preset-descriptor + *,
+        .hero__copy > .type-preset-h2 + *,
         .hero__copy > div:has(.block-button--outline) {
             margin-block-start: 0;
         }
@@ -740,7 +740,7 @@
                     "type": "text",
                     "settings": {
                         "text": "<p>Experimental eyewear<br />Architectural acetate</p>",
-                        "preset": "mono"
+                        "preset": "h6"
                     }
                 },
                 {
@@ -751,28 +751,28 @@
                     "settings": {
                         "heading": "AXIS / LAYR",
                         "semantic_level": "h1",
-                        "preset": "wordmark"
+                        "preset": "h1"
                     }
                 },
                 {
                     "type": "text",
                     "settings": {
                         "text": "<p>Architectural eyewear</p>",
-                        "preset": "descriptor"
+                        "preset": "h2"
                     }
                 },
                 {
                     "type": "text",
                     "settings": {
                         "text": "<p>Sculptural frames for a higher optical perspective.</p>",
-                        "preset": "lede"
+                        "preset": "h4"
                     }
                 },
                 {
                     "type": "text",
                     "settings": {
                         "text": "<p>A fusion of architectural form, advanced acetate, and optical precision — eyewear that redefines the structure of vision.</p>",
-                        "preset": "body"
+                        "preset": "paragraph"
                     }
                 },
                 {

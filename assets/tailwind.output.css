@@ -747,117 +747,133 @@
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
-  .type-preset-body {
-    --font-preset-family: var(--font-preset-body-family);
-    --font-preset-style: var(--font-preset-body-style);
-    --font-preset-weight: var(--font-preset-body-weight);
-    --font-preset-case: var(--font-preset-body-case);
-    --font-preset-wrap: var(--font-preset-body-wrap);
-    --font-preset-size: var(--font-preset-body-size);
-    --font-preset-scale: var(--font-preset-body-scale);
-    --font-preset-step: var(--font-preset-body-step);
-    --font-preset-floor: var(--font-preset-body-floor);
-    --font-preset-cap: var(--font-preset-body-cap);
-    --font-preset-line-height: var(--font-preset-body-line-height);
-    --font-preset-line-factor: var(--font-preset-body-line-factor);
-    --font-preset-tracking: var(--font-preset-body-tracking);
-    --font-preset-tracking-factor: var(--font-preset-body-tracking-factor);
+  .type-preset-custom {
+    --font-preset-family: var(--font-preset-custom-family, var(--font-body-family));
+    --font-preset-style: var(--font-preset-custom-style, normal);
+    --font-preset-weight: var(--font-preset-custom-weight, var(--font-body-weight));
+    --font-preset-case: var(--font-preset-custom-case, none);
+    --font-preset-wrap: var(--font-preset-custom-wrap, wrap);
+    --font-preset-size: var(--font-preset-custom-size);
+    --font-preset-scale: var(--font-preset-custom-scale, 1);
+    --font-preset-step: var(--font-preset-custom-step, var(--type-step-0));
+    --font-preset-floor: var(--font-preset-custom-floor, var(--font-heading-floor-0));
+    --font-preset-cap: var(--font-preset-custom-cap, var(--font-heading-cap-0));
+    --font-preset-line-height: var(--font-preset-custom-line-height, var(--font-body-line-height));
+    --font-preset-line-factor: var(--font-preset-custom-line-factor, 1);
+    --font-preset-tracking: var(--font-preset-custom-tracking, 0em);
+    --font-preset-tracking-factor: var(--font-preset-custom-tracking-factor, 1);
   }
-  .type-preset-descriptor {
-    --font-preset-family: var(--font-preset-descriptor-family);
-    --font-preset-style: var(--font-preset-descriptor-style);
-    --font-preset-weight: var(--font-preset-descriptor-weight);
-    --font-preset-case: var(--font-preset-descriptor-case);
-    --font-preset-wrap: var(--font-preset-descriptor-wrap);
-    --font-preset-size: var(--font-preset-descriptor-size);
-    --font-preset-scale: var(--font-preset-descriptor-scale);
-    --font-preset-step: var(--font-preset-descriptor-step);
-    --font-preset-floor: var(--font-preset-descriptor-floor);
-    --font-preset-cap: var(--font-preset-descriptor-cap);
-    --font-preset-line-height: var(--font-preset-descriptor-line-height);
-    --font-preset-line-factor: var(--font-preset-descriptor-line-factor);
-    --font-preset-tracking: var(--font-preset-descriptor-tracking);
-    --font-preset-tracking-factor: var(--font-preset-descriptor-tracking-factor);
+  .type-preset-h1 {
+    --font-preset-family: var(--font-preset-h1-family);
+    --font-preset-style: var(--font-preset-h1-style);
+    --font-preset-weight: var(--font-preset-h1-weight);
+    --font-preset-case: var(--font-preset-h1-case);
+    --font-preset-wrap: var(--font-preset-h1-wrap);
+    --font-preset-size: var(--font-preset-h1-size);
+    --font-preset-scale: var(--font-preset-h1-scale);
+    --font-preset-step: var(--font-preset-h1-step);
+    --font-preset-floor: var(--font-preset-h1-floor);
+    --font-preset-cap: var(--font-preset-h1-cap);
+    --font-preset-line-height: var(--font-preset-h1-line-height);
+    --font-preset-line-factor: var(--font-preset-h1-line-factor);
+    --font-preset-tracking: var(--font-preset-h1-tracking);
+    --font-preset-tracking-factor: var(--font-preset-h1-tracking-factor);
   }
-  .type-preset-lede {
-    --font-preset-family: var(--font-preset-lede-family);
-    --font-preset-style: var(--font-preset-lede-style);
-    --font-preset-weight: var(--font-preset-lede-weight);
-    --font-preset-case: var(--font-preset-lede-case);
-    --font-preset-wrap: var(--font-preset-lede-wrap);
-    --font-preset-size: var(--font-preset-lede-size);
-    --font-preset-scale: var(--font-preset-lede-scale);
-    --font-preset-step: var(--font-preset-lede-step);
-    --font-preset-floor: var(--font-preset-lede-floor);
-    --font-preset-cap: var(--font-preset-lede-cap);
-    --font-preset-line-height: var(--font-preset-lede-line-height);
-    --font-preset-line-factor: var(--font-preset-lede-line-factor);
-    --font-preset-tracking: var(--font-preset-lede-tracking);
-    --font-preset-tracking-factor: var(--font-preset-lede-tracking-factor);
+  .type-preset-h2 {
+    --font-preset-family: var(--font-preset-h2-family);
+    --font-preset-style: var(--font-preset-h2-style);
+    --font-preset-weight: var(--font-preset-h2-weight);
+    --font-preset-case: var(--font-preset-h2-case);
+    --font-preset-wrap: var(--font-preset-h2-wrap);
+    --font-preset-size: var(--font-preset-h2-size);
+    --font-preset-scale: var(--font-preset-h2-scale);
+    --font-preset-step: var(--font-preset-h2-step);
+    --font-preset-floor: var(--font-preset-h2-floor);
+    --font-preset-cap: var(--font-preset-h2-cap);
+    --font-preset-line-height: var(--font-preset-h2-line-height);
+    --font-preset-line-factor: var(--font-preset-h2-line-factor);
+    --font-preset-tracking: var(--font-preset-h2-tracking);
+    --font-preset-tracking-factor: var(--font-preset-h2-tracking-factor);
   }
-  .type-preset-mono {
-    --font-preset-family: var(--font-preset-mono-family);
-    --font-preset-style: var(--font-preset-mono-style);
-    --font-preset-weight: var(--font-preset-mono-weight);
-    --font-preset-case: var(--font-preset-mono-case);
-    --font-preset-wrap: var(--font-preset-mono-wrap);
-    --font-preset-size: var(--font-preset-mono-size);
-    --font-preset-scale: var(--font-preset-mono-scale);
-    --font-preset-step: var(--font-preset-mono-step);
-    --font-preset-floor: var(--font-preset-mono-floor);
-    --font-preset-cap: var(--font-preset-mono-cap);
-    --font-preset-line-height: var(--font-preset-mono-line-height);
-    --font-preset-line-factor: var(--font-preset-mono-line-factor);
-    --font-preset-tracking: var(--font-preset-mono-tracking);
-    --font-preset-tracking-factor: var(--font-preset-mono-tracking-factor);
+  .type-preset-h3 {
+    --font-preset-family: var(--font-preset-h3-family);
+    --font-preset-style: var(--font-preset-h3-style);
+    --font-preset-weight: var(--font-preset-h3-weight);
+    --font-preset-case: var(--font-preset-h3-case);
+    --font-preset-wrap: var(--font-preset-h3-wrap);
+    --font-preset-size: var(--font-preset-h3-size);
+    --font-preset-scale: var(--font-preset-h3-scale);
+    --font-preset-step: var(--font-preset-h3-step);
+    --font-preset-floor: var(--font-preset-h3-floor);
+    --font-preset-cap: var(--font-preset-h3-cap);
+    --font-preset-line-height: var(--font-preset-h3-line-height);
+    --font-preset-line-factor: var(--font-preset-h3-line-factor);
+    --font-preset-tracking: var(--font-preset-h3-tracking);
+    --font-preset-tracking-factor: var(--font-preset-h3-tracking-factor);
   }
-  .type-preset-section-title {
-    --font-preset-family: var(--font-preset-section-title-family);
-    --font-preset-style: var(--font-preset-section-title-style);
-    --font-preset-weight: var(--font-preset-section-title-weight);
-    --font-preset-case: var(--font-preset-section-title-case);
-    --font-preset-wrap: var(--font-preset-section-title-wrap);
-    --font-preset-size: var(--font-preset-section-title-size);
-    --font-preset-scale: var(--font-preset-section-title-scale);
-    --font-preset-step: var(--font-preset-section-title-step);
-    --font-preset-floor: var(--font-preset-section-title-floor);
-    --font-preset-cap: var(--font-preset-section-title-cap);
-    --font-preset-line-height: var(--font-preset-section-title-line-height);
-    --font-preset-line-factor: var(--font-preset-section-title-line-factor);
-    --font-preset-tracking: var(--font-preset-section-title-tracking);
-    --font-preset-tracking-factor: var(--font-preset-section-title-tracking-factor);
+  .type-preset-h4 {
+    --font-preset-family: var(--font-preset-h4-family);
+    --font-preset-style: var(--font-preset-h4-style);
+    --font-preset-weight: var(--font-preset-h4-weight);
+    --font-preset-case: var(--font-preset-h4-case);
+    --font-preset-wrap: var(--font-preset-h4-wrap);
+    --font-preset-size: var(--font-preset-h4-size);
+    --font-preset-scale: var(--font-preset-h4-scale);
+    --font-preset-step: var(--font-preset-h4-step);
+    --font-preset-floor: var(--font-preset-h4-floor);
+    --font-preset-cap: var(--font-preset-h4-cap);
+    --font-preset-line-height: var(--font-preset-h4-line-height);
+    --font-preset-line-factor: var(--font-preset-h4-line-factor);
+    --font-preset-tracking: var(--font-preset-h4-tracking);
+    --font-preset-tracking-factor: var(--font-preset-h4-tracking-factor);
   }
-  .type-preset-subtitle {
-    --font-preset-family: var(--font-preset-subtitle-family);
-    --font-preset-style: var(--font-preset-subtitle-style);
-    --font-preset-weight: var(--font-preset-subtitle-weight);
-    --font-preset-case: var(--font-preset-subtitle-case);
-    --font-preset-wrap: var(--font-preset-subtitle-wrap);
-    --font-preset-size: var(--font-preset-subtitle-size);
-    --font-preset-scale: var(--font-preset-subtitle-scale);
-    --font-preset-step: var(--font-preset-subtitle-step);
-    --font-preset-floor: var(--font-preset-subtitle-floor);
-    --font-preset-cap: var(--font-preset-subtitle-cap);
-    --font-preset-line-height: var(--font-preset-subtitle-line-height);
-    --font-preset-line-factor: var(--font-preset-subtitle-line-factor);
-    --font-preset-tracking: var(--font-preset-subtitle-tracking);
-    --font-preset-tracking-factor: var(--font-preset-subtitle-tracking-factor);
+  .type-preset-h5 {
+    --font-preset-family: var(--font-preset-h5-family);
+    --font-preset-style: var(--font-preset-h5-style);
+    --font-preset-weight: var(--font-preset-h5-weight);
+    --font-preset-case: var(--font-preset-h5-case);
+    --font-preset-wrap: var(--font-preset-h5-wrap);
+    --font-preset-size: var(--font-preset-h5-size);
+    --font-preset-scale: var(--font-preset-h5-scale);
+    --font-preset-step: var(--font-preset-h5-step);
+    --font-preset-floor: var(--font-preset-h5-floor);
+    --font-preset-cap: var(--font-preset-h5-cap);
+    --font-preset-line-height: var(--font-preset-h5-line-height);
+    --font-preset-line-factor: var(--font-preset-h5-line-factor);
+    --font-preset-tracking: var(--font-preset-h5-tracking);
+    --font-preset-tracking-factor: var(--font-preset-h5-tracking-factor);
   }
-  .type-preset-wordmark {
-    --font-preset-family: var(--font-preset-wordmark-family);
-    --font-preset-style: var(--font-preset-wordmark-style);
-    --font-preset-weight: var(--font-preset-wordmark-weight);
-    --font-preset-case: var(--font-preset-wordmark-case);
-    --font-preset-wrap: var(--font-preset-wordmark-wrap);
-    --font-preset-size: var(--font-preset-wordmark-size);
-    --font-preset-scale: var(--font-preset-wordmark-scale);
-    --font-preset-step: var(--font-preset-wordmark-step);
-    --font-preset-floor: var(--font-preset-wordmark-floor);
-    --font-preset-cap: var(--font-preset-wordmark-cap);
-    --font-preset-line-height: var(--font-preset-wordmark-line-height);
-    --font-preset-line-factor: var(--font-preset-wordmark-line-factor);
-    --font-preset-tracking: var(--font-preset-wordmark-tracking);
-    --font-preset-tracking-factor: var(--font-preset-wordmark-tracking-factor);
+  .type-preset-h6 {
+    --font-preset-family: var(--font-preset-h6-family);
+    --font-preset-style: var(--font-preset-h6-style);
+    --font-preset-weight: var(--font-preset-h6-weight);
+    --font-preset-case: var(--font-preset-h6-case);
+    --font-preset-wrap: var(--font-preset-h6-wrap);
+    --font-preset-size: var(--font-preset-h6-size);
+    --font-preset-scale: var(--font-preset-h6-scale);
+    --font-preset-step: var(--font-preset-h6-step);
+    --font-preset-floor: var(--font-preset-h6-floor);
+    --font-preset-cap: var(--font-preset-h6-cap);
+    --font-preset-line-height: var(--font-preset-h6-line-height);
+    --font-preset-line-factor: var(--font-preset-h6-line-factor);
+    --font-preset-tracking: var(--font-preset-h6-tracking);
+    --font-preset-tracking-factor: var(--font-preset-h6-tracking-factor);
+  }
+  .type-preset-paragraph {
+    --font-preset-family: var(--font-preset-paragraph-family);
+    --font-preset-style: var(--font-preset-paragraph-style);
+    --font-preset-weight: var(--font-preset-paragraph-weight);
+    --font-preset-case: var(--font-preset-paragraph-case);
+    --font-preset-wrap: var(--font-preset-paragraph-wrap);
+    --font-preset-size: var(--font-preset-paragraph-size);
+    --font-preset-scale: var(--font-preset-paragraph-scale);
+    --font-preset-step: var(--font-preset-paragraph-step);
+    --font-preset-floor: var(--font-preset-paragraph-floor);
+    --font-preset-cap: var(--font-preset-paragraph-cap);
+    --font-preset-line-height: var(--font-preset-paragraph-line-height);
+    --font-preset-line-factor: var(--font-preset-paragraph-line-factor);
+    --font-preset-tracking: var(--font-preset-paragraph-tracking);
+    --font-preset-tracking-factor: var(--font-preset-paragraph-tracking-factor);
   }
   .empty\:hidden {
     &:empty {
@@ -1098,7 +1114,7 @@
   }
 }
 @layer utilities {
-  .type-preset-wordmark, .type-preset-descriptor, .type-preset-section-title, .type-preset-subtitle, .type-preset-body, .type-preset-lede, .type-preset-mono {
+  .type-preset-paragraph, .type-preset-h1, .type-preset-h2, .type-preset-h3, .type-preset-h4, .type-preset-h5, .type-preset-h6, .type-preset-custom {
     font-family: var(--font-preset-family);
     font-style: var(--font-preset-style);
     font-weight: var(--font-preset-weight);
@@ -1127,25 +1143,28 @@
     letter-spacing: var(--font-preset-tier-tracking);
   }
 }
+.type-preset-custom p {
+  text-wrap: inherit;
+}
 :lang(ar), :lang(fa), :lang(ur) {
   --font-body-letter-spacing: 0em;
   --font-heading-letter-spacing: 0em;
   --font-body-text-transform: none;
   --font-heading-text-transform: none;
-  --font-preset-wordmark-tracking: 0em;
-  --font-preset-descriptor-tracking: 0em;
-  --font-preset-section-title-tracking: 0em;
-  --font-preset-subtitle-tracking: 0em;
-  --font-preset-body-tracking: 0em;
-  --font-preset-lede-tracking: 0em;
-  --font-preset-mono-tracking: 0em;
-  --font-preset-wordmark-case: none;
-  --font-preset-descriptor-case: none;
-  --font-preset-section-title-case: none;
-  --font-preset-subtitle-case: none;
-  --font-preset-body-case: none;
-  --font-preset-lede-case: none;
-  --font-preset-mono-case: none;
+  --font-preset-paragraph-tracking: 0em;
+  --font-preset-h1-tracking: 0em;
+  --font-preset-h2-tracking: 0em;
+  --font-preset-h3-tracking: 0em;
+  --font-preset-h4-tracking: 0em;
+  --font-preset-h5-tracking: 0em;
+  --font-preset-h6-tracking: 0em;
+  --font-preset-paragraph-case: none;
+  --font-preset-h1-case: none;
+  --font-preset-h2-case: none;
+  --font-preset-h3-case: none;
+  --font-preset-h4-case: none;
+  --font-preset-h5-case: none;
+  --font-preset-h6-case: none;
 }
 @layer components {
   .dropdown {

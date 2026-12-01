@@ -61,21 +61,24 @@
         "typography_presets": {
             "name": "Typography presets",
             "presets": {
-                "wordmark": "Wordmark",
-                "descriptor": "Descriptor",
-                "section_title": "Section title",
-                "subtitle": "Subtitle",
-                "body": "Body",
-                "lede": "Lede",
-                "mono": "Mono technical note"
+                "paragraph": "Paragraph",
+                "h1": "H1",
+                "h2": "H2",
+                "h3": "H3",
+                "h4": "H4",
+                "h5": "H5",
+                "h6": "H6",
+                "custom": "Custom"
             },
             "labels": {
                 "family": "Font family",
                 "size": "Size",
                 "weight": "Weight",
                 "italic": "Italic",
+                "line_height": "Line height",
                 "case": "Text case",
-                "letter_spacing": "Letter spacing"
+                "letter_spacing": "Letter spacing",
+                "wrap": "Text wrap"
             },
             "options": {
                 "family": {
@@ -106,6 +109,11 @@
                 "case": {
                     "none": "None",
                     "uppercase": "Uppercase"
+                },
+                "wrap": {
+                    "normal": "Normal",
+                    "balance": "Balance",
+                    "pretty": "Pretty"
                 }
             }
         },
