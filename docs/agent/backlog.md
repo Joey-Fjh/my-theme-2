@@ -2,7 +2,7 @@
 
 Accepted work that no batch has taken yet. One line per item: `- <item>. Source: <batch or date>. Surface: <files, sections or pages>.`, plus the governing decision when there is one. An item leaves this file when a batch plan takes it into `docs/agent/context.md`; finished work leaves no record here (history is in Git). Undecided matters stay on `docs/agent/board.md`.
 
-Last updated: 2026-12-01.
+Last updated: 2026-12-02.
 
 - Defer carousel to a future batch. Source: 2026-11-24 user decision. Surface: homepage sections and `templates/index.json`.
 - Teach `lint:theme` colour-role-sync that roles built on `--color-accent-background` (and the other scheme colours) are scheme-dependent. Then re-declare `--color-line-accent` in the `snippets/css-variables.liquid` scheme loop. Today the lint's `SCHEME_DEPENDENT_RE` only knows foreground, border and background, so the accent line role lives in `tailwind/tailwind.input.css` alone and resolves against the `:root` scheme. That is correct while the theme has one scheme. Validator wiring, Ask tier. Source: AL-H1 round 3 (2026-12-01). Surface: `.agents/skills/check-theme-architecture/scripts/lib/raw-colour-lint.js`, `snippets/css-variables.liquid`.
