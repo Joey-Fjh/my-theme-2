@@ -150,7 +150,7 @@ test('compareMeasure reports deltas against the scaled design box', () => {
     });
 });
 
-test('fidelity CLI fails fast on an invalid spec and when the storefront is unreachable', () => {
+test('fidelity CLI fails fast on an invalid spec and when the storefront is unreachable', async () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fidelity-'));
     const bad = path.join(dir, 'bad.json');
     fs.writeFileSync(bad, JSON.stringify({ batch: 'x' }));
@@ -185,6 +185,23 @@ test('fidelity CLI fails fast on an invalid spec and when the storefront is unre
         assert.equal(unreachable.status, 1);
         assert.match(unreachable.stderr, /Cannot reach/);
         assert.equal(fs.existsSync(path.join(dir, 'report.json')), false);
+
+        // FL1: --lock prints the plan line without reaching the storefront or opening a browser.
+        const { specLock, lockMatches } = await import('./fidelity-core.mjs');
+        const locked = spawnSync(process.execPath, ['.agents/tools/fidelity/fidelity.mjs', spec, '--lock'], {
+            cwd: REPO_ROOT,
+            encoding: 'utf8',
+            env: { ...process.env, FIDELITY_BASE_URL: 'http://127.0.0.1:9' },
+        });
+        assert.equal(locked.status, 0, locked.stderr);
+        const lock = specLock(fs.readFileSync(spec, 'utf8'));
+        assert.match(locked.stdout, new RegExp(`^\\*\\*Fidelity:\\*\\* \`[^\`]+spec\\.json\` · lock \`${lock}\`\\s*$`));
+        assert.equal(lock.length, 16);
+        assert.equal(lockMatches(lock, sourceHash(fs.readFileSync(spec, 'utf8'))), true);
+        assert.equal(lockMatches(lock.toUpperCase(), sourceHash(fs.readFileSync(spec, 'utf8'))), true);
+        assert.equal(lockMatches(lock, sourceHash('{"other":1}')), false);
+        assert.equal(lockMatches(lock.slice(0, 8), sourceHash(fs.readFileSync(spec, 'utf8'))), false, 'too short');
+        assert.equal(fs.existsSync(path.join(dir, 'report.json')), false);
     } finally {
         fs.rmSync(fixtureDir, { recursive: true, force: true });
         fs.rmSync(dir, { recursive: true, force: true });
@@ -197,7 +214,11 @@ test('verifyReport accepts a real run and rejects forged, stale or edited eviden
     );
     const jpeg = (tag) => Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.from(tag), Buffer.from([0xff, 0xd9])]);
     const names = [...widthArtifacts(1440, 'compare'), ...widthArtifacts(375, 'capture')];
-    const files = { 'spec.json': '{"compareWidths":[1440],"captureWidths":[375]}', 'a.liquid': 'one' };
+    const files = {
+        'spec.json': '{"design":"d.png","compareWidths":[1440],"captureWidths":[375]}',
+        'a.liquid': 'one',
+        'd.png': Buffer.from('design image bytes'),
+    };
     for (const name of names) files[`dir/${name}`] = jpeg(name);
     const read = (rel) => (rel in files && typeof files[rel] === 'string' ? files[rel] : null);
     const readBinary = (rel) => (Buffer.isBuffer(files[rel]) ? files[rel] : null);
@@ -206,6 +227,8 @@ test('verifyReport accepts a real run and rejects forged, stale or edited eviden
         const report = {
             tool: TOOL_ID,
             specHash: sourceHash(files['spec.json']),
+            design: 'd.png',
+            designHash: files['d.png'] ? sha256(files['d.png']) : undefined,
             sources: { 'a.liquid': sourceHash('one') },
             widths: [
                 { width: 1440, mode: 'compare', diffRatio: 0.05 },
@@ -260,6 +283,30 @@ test('verifyReport accepts a real run and rejects forged, stale or edited eviden
         verifyReport(build({ artifacts: { ...allArtifacts, 'gone.jpg': 'x' } }), { ...opts, requireArtifacts: false }),
         [],
     );
+    // FL1: the design image is part of the evidence.
+    const { designHash: _hash, ...noDesignHash } = build();
+    noDesignHash.integrity = reportIntegrity(noDesignHash);
+    assert.ok(verifyReport(noDesignHash, opts).some((p) => /no design image hash/.test(p)), 'missing design hash');
+    assert.ok(
+        verifyReport(noDesignHash, { ...opts, readBinary: undefined, requireArtifacts: false }).some((p) => /no design image hash/.test(p)),
+        'missing design hash without a binary reader',
+    );
+    const designBytes = files['d.png'];
+    files['d.png'] = Buffer.from('design image bytes, edited');
+    assert.ok(verifyReport(build({ designHash: sha256(designBytes) }), opts).some((p) => /d\.png changed after the report/.test(p)), 'changed design image');
+    delete files['d.png'];
+    assert.ok(verifyReport(build({ designHash: sha256(designBytes) }), opts).some((p) => /d\.png is missing/.test(p)), 'missing design image');
+    files['d.png'] = designBytes;
+    // The spec renamed its design after the run, or the report names another image.
+    const renamed = '{"design":"other.png","compareWidths":[1440],"captureWidths":[375]}';
+    assert.ok(verifyReport(build({ specHash: sourceHash(renamed) }), { ...opts, specText: renamed }).some((p) => /spec names other\.png/.test(p)), 'renamed design');
+    assert.ok(verifyReport(build({ design: 'x.png' }), opts).some((p) => /report compares x\.png/.test(p)), 'report names another image');
+    const noDesign = '{"compareWidths":[1440],"captureWidths":[375]}';
+    assert.ok(verifyReport(build({ specHash: sourceHash(noDesign) }), { ...opts, specText: noDesign }).some((p) => /spec names no design/.test(p)));
+    // The integrity hash covers the design hash.
+    const swapped = build();
+    swapped.designHash = sha256('other');
+    assert.ok(verifyReport(swapped, opts).some((p) => /integrity/.test(p)));
     // Exemption reasons need words.
     assert.equal(meaningfulReason('— —'), false);
     assert.equal(meaningfulReason('。。。'), false);

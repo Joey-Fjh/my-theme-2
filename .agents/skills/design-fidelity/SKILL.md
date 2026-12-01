@@ -12,7 +12,7 @@ Fidelity to the design input is required whatever its origin (AI image, designer
 1. Find the section's region on the design canvas. Record its frame box `[x0, y0, x1, y1]` in design pixels (measure with a script, never by eye).
 2. Crop the region at 3× and walk it in tiles. List every structural and decorative detail: lines, crosshairs, ticks, overshoots, arcs, dashes, type roles, sizes, spacing, alignment, colours, states, imagery. Number each item and give its position and size in design pixels.
 3. Mark each item as **intended** or **noise**: AI images carry artefacts. The user confirms the list before implementation. Write it to `docs/design/fidelity/<batch>/inventory.md` using [the template](references/inventory-template.md).
-4. The plan carries `**Fidelity:** \`docs/design/fidelity/<batch>/spec.json\`` and states the widths, which widths compare against the design (usually only the design's own width), and an optional `maxDiffRatio`. A visual batch that truly has no design target writes `**Fidelity:** n/a — <reason>` instead.
+4. The plan carries ``**Fidelity:** `docs/design/fidelity/<batch>/spec.json` · lock `<hex>` ``, the line printed by `npm.cmd run fidelity -- <spec> --lock` once the coordinator has written the spec (section 2). The lock fixes the spec for the batch; a spec change during execution goes back to the coordinator, who re-locks the plan. The plan also states the widths, which widths compare against the design (usually only the design's own width), and an optional `maxDiffRatio`. A visual batch that truly has no design target writes `**Fidelity:** n/a — <reason>` instead.
 
 ## 2. Spec
 
@@ -34,9 +34,9 @@ Write `spec.json` next to the inventory ([format](references/spec-format.md)). M
 
 ## What the harness checks
 
-- End of turn (every client with hooks): when `visual`-route files changed (layout, section, snippet and block Liquid, `tailwind/` and authored `assets/*.css`), the plan under execution needs `**Fidelity:**`. The named report must verify: written by the tool, every spec width with its images (real JPEGs), and spec and source hashes matching the current files. A parked plan's exemption never covers the active plan.
-- `lint:records`: a `**Fidelity:**` spec path must exist, and its report once execution has started.
-- `lint:fidelity` in CI (hook-independent): each commit that changes a visual file must also commit a `report.json` taken against exactly that commit's files, or carry a `Fidelity: <reason>` trailer. A deleted visual file is covered only by the re-run report of the batch whose spec listed it.
-- The checks stop skipped, partial, stale and hand-edited evidence. They cannot stop a deliberate forgery that re-implements the tool, so the overlays and the user's browser pass still decide.
+- End of turn (every client with hooks): when `visual`-route files changed (layout, section, snippet and block Liquid, `tailwind/` and authored `assets/*.css`), the plan under execution needs `**Fidelity:**`. The named report must verify: written by the tool, every spec width with its images (real JPEGs), spec, source and design image hashes matching the current files, and the spec still matching the plan's lock. A parked plan's exemption never covers the active plan.
+- `lint:records`: a `**Fidelity:**` spec path must exist and carry a lock that still matches it, and its report must exist once execution has started.
+- `lint:fidelity` in CI (hook-independent): each commit that changes a visual file must also commit a `report.json` taken against exactly that commit's files and committed design image, or carry a `Fidelity: <reason>` trailer. When that commit's `context.md` locks the spec, the report's spec must match the lock. A deleted visual file is covered only by the re-run report of the batch whose spec listed it.
+- The checks stop skipped, partial, stale and hand-edited evidence, a swapped design image, and a spec loosened during the batch. They cannot stop a deliberate forgery that re-implements the tool, or an edit to the lock in `context.md` (it shows in the diff). The overlays, the reviewer and the user's browser pass still decide.
 
 Verifiers re-run the tool themselves and inspect the overlays; they never inherit the implementer's report.

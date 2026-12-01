@@ -4,6 +4,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { executionStarted, planFidelity, splitPlans } from './fidelity-gate.mjs';
+import { lockMatches, sourceHash } from '../fidelity/fidelity-core.mjs';
 
 const RECORD_FILES = ['docs/agent/board.md', 'docs/agent/backlog.md', 'docs/agent/context.md'];
 const COMPLETION = /Done:|\*\*Done|done \(/;
@@ -150,9 +151,18 @@ function checkContext(text, failures, root) {
             failures.push(
                 `docs/agent/context.md: plan "${title}" **Fidelity:** spec ${field.spec} does not exist`,
             );
-        } else if (field?.spec && executionStarted(part)) {
+        } else if (field?.spec) {
+            if (!field.lock) {
+                failures.push(
+                    `docs/agent/context.md: plan "${title}" **Fidelity:** spec ${field.spec} has no lock (record the line from npm.cmd run fidelity -- ${field.spec} --lock)`,
+                );
+            } else if (!lockMatches(field.lock, sourceHash(fs.readFileSync(path.join(root, field.spec), 'utf8')))) {
+                failures.push(
+                    `docs/agent/context.md: plan "${title}" **Fidelity:** spec ${field.spec} changed after the plan locked it (lock ${field.lock})`,
+                );
+            }
             const report = path.posix.join(path.posix.dirname(field.spec), 'report.json');
-            if (!fs.existsSync(path.join(root, report))) {
+            if (executionStarted(part) && !fs.existsSync(path.join(root, report))) {
                 failures.push(
                     `docs/agent/context.md: plan "${title}" has execution entries but no ${report} (run npm.cmd run fidelity)`,
                 );

@@ -1,7 +1,8 @@
 // Design fidelity gate. Visual source changes (routes.json routes with `fidelity: true`)
 // need fidelity evidence: a report written by `npm.cmd run fidelity` that verifies against the
-// current spec, every listed source and (locally) its image artifacts, or an explicit
-// exemption with a reason.
+// current spec, every listed source, the committed design image and (locally) its image
+// artifacts, or an explicit exemption with a reason. The plan's `**Fidelity:**` field locks the
+// spec (`lock <hex>`, a prefix of its source hash), so a spec loosened during the batch fails.
 //
 // Two entry points share these rules:
 // - `worktreeFailures` (the end-of-turn check in core.mjs, every client): the plan in
@@ -13,12 +14,21 @@
 // do not stop someone deliberately re-implementing the tool.
 import fs from 'node:fs';
 import path from 'node:path';
-import { meaningfulReason, verifyReport } from '../fidelity/fidelity-core.mjs';
+import { lockMatches, meaningfulReason, sourceHash, verifyReport } from '../fidelity/fidelity-core.mjs';
 
 export const REPORT_GLOB = /^docs\/design\/fidelity\/[^/]+\/report\.json$/;
 const FIELD = /^\*\*Fidelity:\*\*\s*(.+)$/m;
 const EXEMPT = /^n\/?a\b\s*[—–-]*\s*(.*)$/i;
 const SPEC_PATH = /`([^`]+\.json)`|(\S+\/spec\.json)/;
+// `lock <hex>` after the spec path: a prefix of the spec's source hash (npm.cmd run fidelity -- <spec> --lock).
+// The whole token must be hex: `abc…zz` or abc…zz is no lock, never its valid prefix.
+// A bare lock ends at whitespace, the line end, or closing punctuation followed by either.
+const LOCK = /\block\s+(?:`([0-9a-f]{12,64})`|([0-9a-f]{12,64})(?=$|\s|[.,;:)](?:\s|$)))/im;
+
+/** Repository path in one spelling: forward slashes, no leading `./`, no `..` or `.` segments. */
+export function normalizeRepoPath(relative) {
+    return path.posix.normalize(String(relative).replace(/\\/g, '/')).replace(/^(?:\.\/)+/, '');
+}
 // Exactly the AGENTS.md form: a line that starts `**Status:** Parked — ` (em dash). Other
 // dashes, the `**Status.**` form, or the marker inside prose do not park a plan.
 export const PARKED = /^\*\*Status:\*\* Parked — /m;
@@ -74,7 +84,12 @@ export function planFidelity(contextText) {
         return { hasPlan, field: meaningfulReason(reason) ? { exempt: reason } : { invalid: value } };
     }
     const spec = value.match(SPEC_PATH);
-    if (spec) return { hasPlan, field: { spec: (spec[1] || spec[2]).replace(/\\/g, '/') } };
+    if (spec) {
+        const field = { spec: normalizeRepoPath(spec[1] || spec[2]) };
+        const lock = value.match(LOCK);
+        if (lock) field.lock = (lock[1] || lock[2]).toLowerCase();
+        return { hasPlan, field };
+    }
     return { hasPlan, field: { invalid: value } };
 }
 
@@ -138,6 +153,21 @@ function checkWorktree(root, visual) {
     if (failures.length) return failures;
     const specs = targets.filter(({ field }) => field.spec).map(({ field }) => field.spec);
     if (specs.length === 0) return [];
+    // The spec is fixed when the plan is accepted: a spec edited during the batch (a looser mask,
+    // a dropped measure) no longer matches the plan's lock. Reported after the evidence problems.
+    const lockFailures = [];
+    for (const { title, field } of targets.filter(({ field }) => field.spec)) {
+        const specText = read(field.spec);
+        if (!field.lock) {
+            lockFailures.push(
+                `fidelity: plan "${title}" **Fidelity:** names ${field.spec} without a lock. The coordinator records the line printed by npm.cmd run fidelity -- ${field.spec} --lock.`,
+            );
+        } else if (specText !== null && !lockMatches(field.lock, sourceHash(specText))) {
+            lockFailures.push(
+                `fidelity: ${field.spec} changed after plan "${title}" locked it (lock ${field.lock}). A spec change goes back to the coordinator, who re-locks the plan.`,
+            );
+        }
+    }
 
     const covered = new Set();
     const evidence = specs.map((spec) => ({ spec, ...specEvidence(spec, { read, readBinary }) }));
@@ -146,7 +176,7 @@ function checkWorktree(root, visual) {
     }
     const uncovered = visual.filter((relative) => !covered.has(relative));
     // One verified report covering every changed file is enough; other reports do not block.
-    if (uncovered.length === 0) return [];
+    if (uncovered.length === 0) return lockFailures;
     for (const { spec, sources, problems } of evidence) {
         const relevant = specs.length === 1 || uncovered.some((relative) => sources.includes(relative));
         if (problems.length && relevant) {
@@ -156,7 +186,7 @@ function checkWorktree(root, visual) {
     failures.push(
         `fidelity: ${uncovered.join(', ')} changed but no verified report lists them in "sources" (${specs.join(', ')}).`,
     );
-    return failures;
+    return [...failures, ...lockFailures];
 }
 
 // Reads one spec's report and verifies it with its local artifacts.
@@ -182,20 +212,27 @@ function specEvidence(spec, { read, readBinary }) {
 /**
  * CI rule for one commit. `paths` are the commit's changed paths (merges: paths that differ
  * from every parent), `show(path)` returns the file text at the commit or null when it does not
- * exist there, `trailer` is the Fidelity trailer value ('' when absent).
+ * exist there, `trailer` is the Fidelity trailer value ('' when absent). `showBinary` and
+ * `showParentBinary` return a file's bytes (the committed design image); when given, the image
+ * must still hash to the report's `designHash`. A report whose spec a plan in that commit's
+ * context.md locks must match the lock.
  */
-export function commitFailures({ sha, subject, paths, show, showParent = () => null, trailer }, globs) {
+export function commitFailures(
+    { sha, subject, paths, show, showParent = () => null, showBinary, showParentBinary, trailer },
+    globs,
+) {
     const visual = paths.filter((relative) => isVisual(relative, globs));
     if (visual.length === 0) return [];
     const label = `${sha.slice(0, 10)} ${subject}`;
     if (trailer) {
         return meaningfulReason(trailer) ? [] : [`${label}: Fidelity trailer "${trailer}" gives no reason.`];
     }
+    const locks = planLocks(show('docs/agent/context.md'));
     const covered = new Set();
     const coveredDeleted = new Set();
     const problems = [];
     for (const reportPath of paths.filter((relative) => REPORT_GLOB.test(relative))) {
-        const result = verifiedSources(reportPath, show);
+        const result = verifiedSources(reportPath, show, showBinary, locks);
         if (result.problem) {
             problems.push(result.problem);
             continue;
@@ -203,7 +240,9 @@ export function commitFailures({ sha, subject, paths, show, showParent = () => n
         for (const relative of Object.keys(result.sources)) covered.add(relative);
         // A deleted file cannot be hashed. It is covered by the batch that listed it: the report's
         // previous version must itself verify at the parent commit and name the file.
-        const previous = verifiedSources(reportPath, showParent);
+        // The parent report was written under the rules of its own commit: a pre-FL1 report has
+        // no design hash, and that alone does not void its coverage of a deleted file.
+        const previous = verifiedSources(reportPath, showParent, showParentBinary, new Map(), { legacyDesign: true });
         if (!previous.problem) for (const relative of Object.keys(previous.sources)) coveredDeleted.add(relative);
     }
     const missing = visual.filter((relative) =>
@@ -216,9 +255,22 @@ export function commitFailures({ sha, subject, paths, show, showParent = () => n
     ];
 }
 
+// Normalized spec path -> lock for every plan in a context.md text that names a locked spec.
+// While any plan locks a spec, every report in the commit must have run a locked spec, wherever
+// the report was written (--out) and whatever name an alternate spec has.
+function planLocks(contextText) {
+    const locks = new Map();
+    if (!contextText) return locks;
+    for (const plan of splitPlans(contextText)) {
+        const { field } = planFidelity(plan.text);
+        if (field?.spec && field.lock) locks.set(field.spec, field.lock);
+    }
+    return locks;
+}
+
 // Verifies the report at reportPath with `read` (one commit's file reader) and returns
 // { sources } when it proves a run at that commit, or { problem }.
-function verifiedSources(reportPath, read) {
+function verifiedSources(reportPath, read, readBinary, locks = new Map(), { legacyDesign = false } = {}) {
     let report;
     try {
         report = JSON.parse(read(reportPath) || '');
@@ -228,7 +280,20 @@ function verifiedSources(reportPath, read) {
     if (!report || typeof report !== 'object' || Array.isArray(report)) {
         return { problem: `${reportPath}: report was not written by the fidelity tool` };
     }
-    const specPath = typeof report.spec === 'string' ? report.spec : `${path.posix.dirname(reportPath)}/spec.json`;
-    const issues = verifyReport(report, { specText: read(specPath), read, requireArtifacts: false });
+    const specPath = normalizeRepoPath(
+        typeof report.spec === 'string' ? report.spec : `${path.posix.dirname(reportPath)}/spec.json`,
+    );
+    const issues = verifyReport(report, {
+        specText: read(specPath),
+        read,
+        readBinary,
+        requireArtifacts: false,
+        legacyDesign,
+    });
+    if (locks.size > 0) {
+        const lock = locks.get(normalizeRepoPath(specPath));
+        if (lock === undefined) issues.push(`report ran ${specPath}, the plan locks ${[...locks.keys()].join(', ')}`);
+        else if (!lockMatches(lock, report.specHash)) issues.push(`spec does not match the plan's lock ${lock}`);
+    }
     return issues.length ? { problem: `${reportPath}: ${issues.join('; ')}` } : { sources: report.sources };
 }

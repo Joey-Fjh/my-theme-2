@@ -4,6 +4,10 @@
  * the matching region of the design image.
  *
  *   npm.cmd run fidelity -- docs/design/fidelity/<batch>/spec.json [--out <dir>]
+ *   npm.cmd run fidelity -- docs/design/fidelity/<batch>/spec.json --lock
+ *
+ * `--lock` prints the plan's `**Fidelity:**` line with the spec's lock and exits without a
+ * browser; the gates fail once the spec no longer matches that lock.
  *
  * Writes next to the spec (or into --out, for read-only reviews that must not touch the
  * committed evidence): per compare width a live capture, the scaled design crop, a
@@ -31,6 +35,7 @@ import {
     reportIntegrity,
     sha256,
     sourceHash,
+    specLock,
     validateSpec,
 } from './fidelity-core.mjs';
 
@@ -53,10 +58,10 @@ function repoPath(relative) {
     return path.join(REPO_ROOT, relative);
 }
 
-function dataUrl(filePath) {
+function dataUrl(filePath, bytes = fs.readFileSync(filePath)) {
     const ext = path.extname(filePath).toLowerCase();
     const type = ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg';
-    return `data:${type};base64,${fs.readFileSync(filePath).toString('base64')}`;
+    return `data:${type};base64,${bytes.toString('base64')}`;
 }
 
 // Every image the tool writes is hashed into the report, so the gate can tell a real run
@@ -334,6 +339,8 @@ function writeMarkdown(file, report) {
         '',
         `Generated ${report.generatedAt} from \`${report.spec}\` against \`${report.design}\` at ${report.baseUrl}${report.url}.`,
         '',
+        `Spec hash \`${report.specHash}\`. Design image hash \`${report.designHash}\`.`,
+        '',
         '| Width | Mode | Diff ratio | Frame (CSS px) | Horizontal overflow |',
         '| --- | --- | --- | --- | --- |',
         ...report.widths.map(
@@ -367,26 +374,36 @@ async function main() {
     const specArg = args.find(
         (arg, index) => !arg.startsWith('--') && (outIndex === -1 || index !== outIndex + 1),
     );
-    if (!specArg) throw new FatalError('Usage: npm.cmd run fidelity -- <path/to/spec.json> [--out <dir>]');
+    if (!specArg) throw new FatalError('Usage: npm.cmd run fidelity -- <path/to/spec.json> [--out <dir>] [--lock]');
     const specPath = path.resolve(REPO_ROOT, specArg);
     if (!fs.existsSync(specPath)) throw new FatalError(`Spec not found: ${specArg}`);
-    const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
+    // The spec and the design image are read once: the run uses these bytes and the report
+    // hashes the same bytes, so a file swapped mid-run cannot be certified.
+    const specText = fs.readFileSync(specPath, 'utf8');
+    const spec = JSON.parse(specText);
     const errors = validateSpec(spec);
     if (errors.length) throw new FatalError(`Invalid spec:\n- ${errors.join('\n- ')}`);
     const designPath = repoPath(spec.design);
     if (!fs.existsSync(designPath)) throw new FatalError(`Design image not found: ${spec.design}`);
+    const designBytes = fs.readFileSync(designPath);
     const sources = {};
     for (const relative of spec.sources) {
         const file = repoPath(relative);
         if (!fs.existsSync(file)) throw new FatalError(`Source not found: ${relative}`);
         sources[relative] = sourceHash(fs.readFileSync(file, 'utf8'));
     }
+    const specRelative = path.relative(REPO_ROOT, specPath).replace(/\\/g, '/');
+    if (args.includes('--lock')) {
+        // The plan's field line: the coordinator records it when the spec is accepted.
+        console.log(`**Fidelity:** \`${specRelative}\` · lock \`${specLock(specText)}\``);
+        return;
+    }
 
     const outDir = outArg ? path.resolve(REPO_ROOT, outArg) : path.dirname(specPath);
     fs.mkdirSync(outDir, { recursive: true });
     const base = baseUrl().replace(/\/$/, '');
     const url = `${base}${spec.url}`;
-    const designUrl = dataUrl(designPath);
+    const designUrl = dataUrl(designPath, designBytes);
     try {
         await fetch(url, { signal: AbortSignal.timeout(15000), redirect: 'manual' });
     } catch (error) {
@@ -409,15 +426,16 @@ async function main() {
             tool: TOOL_ID,
             batch: spec.batch,
             generatedAt: new Date().toISOString(),
-            spec: path.relative(REPO_ROOT, specPath).replace(/\\/g, '/'),
+            spec: specRelative,
             design: spec.design,
+            designHash: sha256(designBytes),
             baseUrl: base,
             url: spec.url,
             diffThreshold: spec.diffThreshold ?? DEFAULT_DIFF_THRESHOLD,
             maxDiffRatio: spec.maxDiffRatio,
             withinThreshold:
                 spec.maxDiffRatio === undefined ? undefined : compareRatios.every((r) => r <= spec.maxDiffRatio),
-            specHash: sourceHash(fs.readFileSync(specPath, 'utf8')),
+            specHash: sourceHash(specText),
             sources,
             artifacts: { ...ARTIFACTS },
             widths,

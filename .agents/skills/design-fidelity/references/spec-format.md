@@ -19,6 +19,8 @@
 | `diffThreshold` | no | Luminance delta (0–255) that counts as different; default 48. |
 | `maxDiffRatio` | no | Per-batch tripwire: the tool exits 3 when a compare width exceeds it. |
 
-Design inputs are versioned under `docs/design/inputs/` (naming, canvas and provenance rules in its `README.md`); `design` points there. Image outputs stay local: `.gitignore` excludes every other image under `docs/design/`. Commit `spec.json`, `report.json` and `report.md`; the report's source hashes are what `lint:fidelity` checks in CI.
+Design inputs are versioned under `docs/design/inputs/` (naming, canvas and provenance rules in its `README.md`); `design` points there. Image outputs stay local: `.gitignore` excludes every other image under `docs/design/`. Commit `spec.json`, `report.json` and `report.md`; the report's spec, source and design image hashes are what `lint:fidelity` checks in CI.
 
-Outputs, next to the spec: `w<width>-live.jpg` for every width; for compare widths also `-design.jpg`, `-side.jpg`, `-overlay.jpg` and `-diff.jpg`; `report.json` (source hashes, diff ratio, frame, overflow, measures) and `report.md`.
+Outputs, next to the spec: `w<width>-live.jpg` for every width; for compare widths also `-design.jpg`, `-side.jpg`, `-overlay.jpg` and `-diff.jpg`; `report.json` (spec, source and design image hashes, diff ratio, frame, overflow, measures) and `report.md`.
+
+`npm.cmd run fidelity -- <spec> --lock` prints the plan's `**Fidelity:**` line with the spec's lock (the first 16 hex characters of its source hash) and opens no browser. The gates fail once the spec no longer matches the plan's lock.

@@ -197,6 +197,43 @@ export function staleSources(report, readFile) {
 
 export const TOOL_ID = 'fidelity/1';
 
+/** Hex characters of the spec's source hash that a plan records as its lock. */
+export const LOCK_LENGTH = 16;
+
+/** The lock a plan records for a spec: a prefix of the spec's source hash. */
+export function specLock(specText) {
+    return sourceHash(specText).slice(0, LOCK_LENGTH);
+}
+
+/** True when `lock` (12 to 64 hex characters) is a prefix of `specHash`. */
+export function lockMatches(lock, specHash) {
+    return (
+        typeof lock === 'string' &&
+        typeof specHash === 'string' &&
+        /^[0-9a-f]{12,64}$/i.test(lock) &&
+        specHash.startsWith(lock.toLowerCase())
+    );
+}
+
+// The report must compare the design image the spec names, and that image must still be the
+// one the run read. `readBinary` is optional: without it only the recorded fields are checked.
+function designProblems(report, spec, readBinary) {
+    if (!isPlainObject(spec)) return [];
+    if (typeof spec.design !== 'string' || !spec.design.trim()) return ['spec names no design image'];
+    const problems = [];
+    if (report.design !== spec.design)
+        problems.push(`report compares ${report.design || 'no design image'}, the spec names ${spec.design}`);
+    if (typeof report.designHash !== 'string') {
+        problems.push('report has no design image hash (re-run npm.cmd run fidelity)');
+    } else if (readBinary && report.design === spec.design) {
+        const buffer = readBinary(spec.design);
+        if (!buffer) problems.push(`design image ${spec.design} is missing`);
+        else if (sha256(buffer) !== report.designHash)
+            problems.push(`design image ${spec.design} changed after the report was taken`);
+    }
+    return problems;
+}
+
 function canonical(value) {
     if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
     if (value && typeof value === 'object') {
@@ -220,6 +257,9 @@ export function reportIntegrity(report) {
         canonical({
             tool: report.tool,
             specHash: report.specHash,
+            // Covered together; a pre-FL1 report (no designHash) keeps its original integrity hash.
+            design: report.designHash === undefined ? undefined : report.design,
+            designHash: report.designHash,
             sources: report.sources,
             widths: report.widths,
             artifacts: report.artifacts,
@@ -239,10 +279,12 @@ export function meaningfulReason(text) {
  * Verifies a report against the current spec and sources. `read(relative)` returns text or
  * null; `readBinary(relative)` returns a Buffer or null (artifacts, relative to the report
  * directory `reportDir`). With `requireArtifacts`, every listed artifact must exist and match
- * (local runs; CI has no images because docs/design images stay out of Git).
+ * (local runs; CI has no captures because they stay out of Git). The design image is committed
+ * under docs/design/inputs/, so whenever `readBinary` is given (locally and in CI) it must still
+ * hash to the report's `designHash`.
  * Returns a list of problems (empty when the report proves a current run).
  */
-export function verifyReport(report, { specText, read, readBinary, reportDir, requireArtifacts }) {
+export function verifyReport(report, { specText, read, readBinary, reportDir, requireArtifacts, legacyDesign = false }) {
     if (!isPlainObject(report) || report.tool !== TOOL_ID) return ['report was not written by the fidelity tool'];
     const shape = [];
     if (!Array.isArray(report.widths) || !report.widths.every(isPlainObject)) shape.push('widths is not a list of results');
@@ -265,7 +307,10 @@ export function verifyReport(report, { specText, read, readBinary, reportDir, re
     const compare = report.widths.filter((w) => w.mode === 'compare');
     if (compare.length === 0 || compare.some((w) => typeof w.diffRatio !== 'number'))
         problems.push('report has no compare width with a measured diff ratio');
-    if (spec) problems.push(...widthProblems(report, spec));
+    // `legacyDesign` (only for a parent commit's report in the deletion rule) accepts a report
+    // written before design hashing; a report that carries the fields is still checked.
+    const legacy = legacyDesign && report.designHash === undefined;
+    if (spec) problems.push(...widthProblems(report, spec), ...(legacy ? [] : designProblems(report, spec, readBinary)));
     const stale = staleSources(report, read);
     if (stale.length) problems.push(`sources changed after the report was taken: ${stale.join(', ')}`);
     if (requireArtifacts) {

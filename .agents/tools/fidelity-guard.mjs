@@ -40,6 +40,17 @@ function runGit(root, args, input, { allowFail = false } = {}) {
     return result.stdout;
 }
 
+// `git show <rev>` as bytes (the committed design image); null when the path does not exist.
+function showBinary(root, rev) {
+    const env = { ...process.env };
+    delete env.GIT_DIR;
+    delete env.GIT_WORK_TREE;
+    delete env.GIT_INDEX_FILE;
+    const result = spawnSync('git', ['show', rev], { cwd: root, windowsHide: true, env, maxBuffer: 256 * 1024 * 1024 });
+    if (result.error) throw new Error(`git show failed to start (${result.error.message})`);
+    return result.status === 0 ? result.stdout : null;
+}
+
 function hasCommit(root, sha) {
     return runGit(root, ['cat-file', '-e', `${sha}^{commit}`], undefined, { allowFail: true }) !== null;
 }
@@ -91,6 +102,8 @@ export function collectFidelityViolations(root, range) {
                     paths: listPaths(root, commit.sha),
                     show,
                     showParent,
+                    showBinary: (relative) => showBinary(root, `${commit.sha}:${relative}`),
+                    showParentBinary: (relative) => showBinary(root, `${commit.sha}^:${relative}`),
                     trailer: trailerReason(root, commit.body),
                 },
                 globs,

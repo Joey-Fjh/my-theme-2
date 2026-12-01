@@ -22,7 +22,7 @@ import {
     visualGlobs,
     worktreeFailures,
 } from './fidelity-gate.mjs';
-import { TOOL_ID, reportIntegrity, sha256, sourceHash } from '../fidelity/fidelity-core.mjs';
+import { TOOL_ID, reportIntegrity, sha256, sourceHash, specLock } from '../fidelity/fidelity-core.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '../../..');
@@ -891,7 +891,11 @@ const FIDELITY_GLOBS = visualGlobs(
 const SPEC = 'docs/design/fidelity/T/spec.json';
 const REPORT = 'docs/design/fidelity/T/report.json';
 const ARTIFACT = 'docs/design/fidelity/T/w1440-live.jpg';
-const SPEC_TEXT = '{"batch":"T","compareWidths":[1440]}';
+const DESIGN = 'docs/design/inputs/t.png';
+const DESIGN_BYTES = Buffer.from('design image bytes');
+const SPEC_TEXT = `{"batch":"T","design":"${DESIGN}","compareWidths":[1440]}`;
+// The plan's field value for a spec, as npm.cmd run fidelity -- <spec> --lock prints it.
+const LOCKED = (spec = SPEC, text = SPEC_TEXT) => `\`${spec}\` · lock \`${specLock(text)}\``;
 // The other images a compare width writes; the live capture is ARTIFACT.
 const OTHER_ARTIFACTS = ['design', 'side', 'overlay', 'diff'].map((kind) => `docs/design/fidelity/T/w1440-${kind}.jpg`);
 const JPEG = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x69, 0x6d, 0x67, 0xff, 0xd9]);
@@ -902,6 +906,8 @@ function toolReport(files) {
         tool: TOOL_ID,
         spec: SPEC,
         specHash: sourceHash(files[SPEC]),
+        design: DESIGN,
+        designHash: sha256(files[DESIGN] || DESIGN_BYTES),
         sources: Object.fromEntries(
             Object.keys(files)
                 .filter((relative) => relative.endsWith('.liquid'))
@@ -924,6 +930,28 @@ test('planFidelity reads the spec path, the exemption and malformed values', () 
     });
     assert.deepEqual(planFidelity('## X\n\n**Status:** on.\n'), { hasPlan: true, field: null });
     assert.deepEqual(planFidelity(`## X\n\n**Fidelity:** \`${SPEC}\`\n`).field, { spec: SPEC });
+    assert.deepEqual(planFidelity(`## X\n\n**Fidelity:** ${LOCKED()}\n`).field, { spec: SPEC, lock: specLock(SPEC_TEXT) });
+    assert.deepEqual(planFidelity(`## X\n\n**Fidelity:** \`${SPEC}\` · lock ABCDEF0123456789\n`).field, {
+        spec: SPEC,
+        lock: 'abcdef0123456789',
+    });
+    // Too short to be a lock: the spec is read, the lock is not.
+    assert.deepEqual(planFidelity(`## X\n\n**Fidelity:** \`${SPEC}\` · lock \`abc123\`\n`).field, { spec: SPEC });
+    // Review F4: a malformed token is no lock, never its valid prefix.
+    const lock = specLock(SPEC_TEXT);
+    assert.deepEqual(planFidelity(`## X\n\n**Fidelity:** \`${SPEC}\` · lock \`${lock}zz\`\n`).field, { spec: SPEC });
+    assert.deepEqual(planFidelity(`## X\n\n**Fidelity:** \`${SPEC}\` · lock ${lock}zz\n`).field, { spec: SPEC });
+    assert.deepEqual(planFidelity(`## X\n\n**Fidelity:** \`${SPEC}\` · lock ${lock}.\n`).field, { spec: SPEC, lock });
+    // Review 2 F4: any trailing token characters void a bare lock.
+    for (const tail of ['_zz', '-zz', '.zz', 'g', '/x']) {
+        assert.deepEqual(planFidelity(`## X\n\n**Fidelity:** \`${SPEC}\` · lock ${lock}${tail}\n`).field, { spec: SPEC }, tail);
+        assert.deepEqual(planFidelity(`## X\n\n**Fidelity:** \`${SPEC}\` · lock \`${lock}${tail}\`\n`).field, { spec: SPEC }, `\`${tail}\``);
+    }
+    for (const end of ['', ' ', '. Re-locked after review.', ')', ';']) {
+        assert.deepEqual(planFidelity(`## X\n\n**Fidelity:** \`${SPEC}\` · lock ${lock}${end}\n`).field, { spec: SPEC, lock }, JSON.stringify(end));
+    }
+    // A "./" spelling names the same spec.
+    assert.deepEqual(planFidelity(`## X\n\n**Fidelity:** \`./${SPEC}\` · lock \`${lock}\`\n`).field, { spec: SPEC, lock });
     assert.deepEqual(planFidelity('## X\n\n**Fidelity:** n/a — schema labels only\n').field, {
         exempt: 'schema labels only',
     });
@@ -942,6 +970,7 @@ test('fidelity gate: visual edits need a plan field and a verified current run',
             'sections/demo.liquid': '<div>v1</div>\n',
             [SPEC]: SPEC_TEXT,
             [ARTIFACT]: JPEG,
+            [DESIGN]: DESIGN_BYTES,
         };
         writeFiles(root, files);
         writeFiles(root, Object.fromEntries(OTHER_ARTIFACTS.map((file) => [file, JPEG])));
@@ -960,7 +989,7 @@ test('fidelity gate: visual edits need a plan field and a verified current run',
         writeFiles(root, { 'docs/agent/context.md': context('n/a — copy-only change') });
         assert.deepEqual(gate(), []);
 
-        writeFiles(root, { 'docs/agent/context.md': context(`\`${SPEC}\``) });
+        writeFiles(root, { 'docs/agent/context.md': context(LOCKED()) });
         assert.match(gate()[0], /no .*report\.json yet/);
 
         // Hand-written report with only the matching source hash.
@@ -997,11 +1026,11 @@ test('fidelity gate: visual edits need a plan field and a verified current run',
         const parked = `## Batch P\n\n**Status:** Parked — executed, waiting on the user's browser pass.\n\n**Estimate:** 1 hour.\n**Checkpoint:** after task 1.\n**Bar:** must-fix: a failing validator.\n**Fidelity:** n/a — copy-only change\n\n`;
         const withParked = (activeField) =>
             `# Context\n\nLast updated: ${DATE}\n\n${parked}## Batch T\n\n${PLAN_BODY}**Fidelity:** ${activeField}\n`;
-        writeFiles(root, { 'docs/agent/context.md': withParked(`\`${SPEC}\``), 'sections/demo.liquid': '<div>v2</div>\n' });
+        writeFiles(root, { 'docs/agent/context.md': withParked(LOCKED()), 'sections/demo.liquid': '<div>v2</div>\n' });
         assert.match(gate()[0], /sources changed/);
         // Every plan parked: one exemption does not cover the other plan's spec.
         writeFiles(root, {
-            'docs/agent/context.md': withParked(`\`${SPEC}\``).replace(
+            'docs/agent/context.md': withParked(LOCKED()).replace(
                 '## Batch T\n\n**Status:** authorized.',
                 "## Batch T\n\n**Status:** Parked — executed, waiting on review.",
             ),
@@ -1017,14 +1046,14 @@ test('fidelity gate: visual edits need a plan field and a verified current run',
         writeFiles(root, {
             [otherSpec]: SPEC_TEXT,
             'docs/design/fidelity/U/report.json': JSON.stringify(staleOther),
-            'docs/agent/context.md': withParked(`\`${SPEC}\``)
+            'docs/agent/context.md': withParked(LOCKED())
                 .replace('**Status:** authorized.', '**Status:** Parked — executed, waiting on review.')
-                .replace("**Fidelity:** n/a — copy-only change", `**Fidelity:** \`${otherSpec}\``),
+                .replace("**Fidelity:** n/a — copy-only change", `**Fidelity:** ${LOCKED(otherSpec)}`),
         });
         assert.deepEqual(gate(), [], 'all parked, one verified report and one stale');
         // Review 3 F2: "not yet executed, waiting" is not parked, so its exemption covers nothing.
         writeFiles(root, {
-            'docs/agent/context.md': withParked(`\`${SPEC}\``).replace(
+            'docs/agent/context.md': withParked(LOCKED()).replace(
                 "Parked — executed, waiting on the user's browser pass.",
                 'Not yet executed, waiting for source data.',
             ),
@@ -1034,7 +1063,7 @@ test('fidelity gate: visual edits need a plan field and a verified current run',
         // Re-check F2: the spec plan with a near-miss marker stays active, so the other (active,
         // exempt) plan's exemption does not cover the edit.
         for (const marker of ['Parked - ', 'Parked – ', 'In prose: **Status:** Parked — ']) {
-            const exemptActive = withParked(`\`${SPEC}\``)
+            const exemptActive = withParked(LOCKED())
                 .replace("**Status:** Parked — executed, waiting on the user's browser pass.", '**Status:** authorized.')
                 .replace('## Batch T\n\n**Status:** authorized.', `## Batch T\n\n**Status:** ${marker}executed, waiting on review.`);
             writeFiles(root, { 'docs/agent/context.md': exemptActive });
@@ -1045,7 +1074,7 @@ test('fidelity gate: visual edits need a plan field and a verified current run',
         writeFiles(root, { 'sections/demo.liquid': files['sections/demo.liquid'] });
         // Review 3 F3: a spec whose widths are not a list, and an exception inside the gate, are
         // gate failures, not hook errors.
-        writeFiles(root, { 'docs/agent/context.md': context(`\`${SPEC}\``), [SPEC]: '{"compareWidths":"1440"}' });
+        writeFiles(root, { 'docs/agent/context.md': context(LOCKED()), [SPEC]: '{"compareWidths":"1440"}' });
         assert.ok(gate().some((line) => /compareWidths is not a list/.test(line)));
         writeFiles(root, { [SPEC]: SPEC_TEXT });
         fs.rmSync(path.join(root, REPORT));
@@ -1053,7 +1082,7 @@ test('fidelity gate: visual edits need a plan field and a verified current run',
         assert.match(gate()[0], /the gate could not check the evidence/);
         fs.rmSync(path.join(root, REPORT), { recursive: true });
         writeFiles(root, { [REPORT]: toolReport(files) });
-        writeFiles(root, { 'docs/agent/context.md': context(`\`${SPEC}\``) });
+        writeFiles(root, { 'docs/agent/context.md': context(LOCKED()) });
 
         writeFiles(root, { [ARTIFACT]: JPEG, 'sections/demo.liquid': '<div>v2</div>\n' });
         assert.match(gate()[0], /sources changed .*sections\/demo\.liquid/);
@@ -1067,6 +1096,29 @@ test('fidelity gate: visual edits need a plan field and a verified current run',
                 /extra\.liquid changed but no verified report lists them/.test(line),
             ),
         );
+
+        // FL1: a verified run still fails without a lock, or once the spec moves off the lock.
+        assert.deepEqual(gate(), []);
+        writeFiles(root, { 'docs/agent/context.md': context(`\`${SPEC}\``) });
+        assert.ok(gate().some((line) => /without a lock/.test(line)), 'missing lock');
+        writeFiles(root, { 'docs/agent/context.md': context(LOCKED(SPEC, '{"batch":"T","masks":[]}')) });
+        assert.ok(gate().some((line) => /changed after plan "Batch T" locked it/.test(line)), 'mismatched lock');
+        // The executor loosens the spec and re-runs: the report verifies, the lock still fails.
+        const loosened = `{"batch":"T","design":"${DESIGN}","compareWidths":[1440],"masks":[{"selector":"body"}]}`;
+        writeFiles(root, { 'docs/agent/context.md': context(LOCKED()), [SPEC]: loosened });
+        writeFiles(root, { [REPORT]: toolReport({ ...files, [SPEC]: loosened }) });
+        const loosenedGate = gate();
+        assert.equal(loosenedGate.length, 1, loosenedGate.join('\n'));
+        assert.match(loosenedGate[0], /changed after plan "Batch T" locked it/);
+        writeFiles(root, { [SPEC]: SPEC_TEXT, [REPORT]: toolReport(files) });
+        assert.deepEqual(gate(), []);
+        // A swapped design image makes the report stale.
+        writeFiles(root, { [DESIGN]: Buffer.from('another design') });
+        assert.match(gate()[0], /design image docs\/design\/inputs\/t\.png changed after the report/);
+        fs.rmSync(path.join(root, DESIGN));
+        assert.match(gate()[0], /design image docs\/design\/inputs\/t\.png is missing/);
+        writeFiles(root, { [DESIGN]: DESIGN_BYTES });
+        assert.deepEqual(gate(), []);
     } finally {
         removeRepo(root);
     }
@@ -1132,6 +1184,141 @@ test('fidelity gate: commits need a verified report for their own files, or a re
     assert.equal(commit(['sections/gone.liquid'], files, '。。。').length, 1, 'CJK punctuation is not a reason');
     // A new authored stylesheet is a visual source.
     assert.equal(commit(['assets/new-section.css'], { 'assets/new-section.css': 'a{}' }).length, 1);
+
+    // FL1: the committed design image must be the one the run read.
+    const withImage = (bytes) =>
+        commitFailures(
+            {
+                sha: 'abcdef1234567',
+                subject: 's',
+                paths: ['sections/demo.liquid', REPORT],
+                show: show(files),
+                showBinary: (relative) => (relative === DESIGN ? bytes : null),
+                trailer: '',
+            },
+            FIDELITY_GLOBS,
+        );
+    assert.deepEqual(withImage(DESIGN_BYTES), []);
+    assert.match(withImage(Buffer.from('another design'))[0] || '', /design image .* changed after the report/);
+    assert.match(withImage(null)[0] || '', /design image .* is missing/);
+    // A report without a design hash fails in CI too.
+    const unhashed = JSON.parse(files[REPORT]);
+    delete unhashed.designHash;
+    unhashed.integrity = reportIntegrity(unhashed);
+    assert.equal(commit(['sections/demo.liquid', REPORT], { ...files, [REPORT]: JSON.stringify(unhashed) }).length, 1);
+    // The commit's context.md locks the spec: a matching lock passes, a loosened spec fails.
+    const planWith = (field) => `# Context\n\n## Batch T\n\n${PLAN_BODY}**Fidelity:** ${field}\n`;
+    assert.deepEqual(commit(['sections/demo.liquid', REPORT], { ...files, 'docs/agent/context.md': planWith(LOCKED()) }), []);
+    const loosened = { ...files, [SPEC]: `{"batch":"T","design":"${DESIGN}","compareWidths":[1440],"masks":[{"selector":"body"}]}` };
+    loosened[REPORT] = toolReport(loosened);
+    assert.deepEqual(commit(['sections/demo.liquid', REPORT], loosened), [], 'no plan lock: the report alone verifies');
+    const lockFail = commit(['sections/demo.liquid', REPORT], { ...loosened, 'docs/agent/context.md': planWith(LOCKED()) });
+    assert.equal(lockFail.length, 1);
+    assert.match(lockFail[0], /does not match the plan's lock/);
+    // FL1 review F2: a looser spec under another name in the same batch folder, with the locked
+    // spec left untouched, does not escape the lock.
+    const LOOSER = 'docs/design/fidelity/T/looser.json';
+    const sideSpec = { ...files, [LOOSER]: loosened[SPEC], 'docs/agent/context.md': planWith(LOCKED()) };
+    const sideReport = JSON.parse(toolReport({ ...files, [SPEC]: loosened[SPEC] }));
+    sideReport.spec = LOOSER;
+    sideReport.integrity = reportIntegrity(sideReport);
+    sideSpec[REPORT] = JSON.stringify(sideReport);
+    const sideFail = commit(['sections/demo.liquid', REPORT, LOOSER], sideSpec);
+    assert.equal(sideFail.length, 1, 'alternate spec in the locked folder');
+    assert.match(sideFail[0], /report ran docs\/design\/fidelity\/T\/looser\.json, the plan locks docs\/design\/fidelity\/T\/spec\.json/);
+    // Review 2 F2: the lock follows the spec, not the report's folder. A report written elsewhere
+    // (--out) that ran the loosened locked spec, and a plan spelling the path with "./".
+    const OUT_REPORT = 'docs/design/fidelity/AL-OUT/report.json';
+    const outReport = JSON.parse(toolReport(loosened));
+    const outFail = commit(['sections/demo.liquid', OUT_REPORT], {
+        ...loosened,
+        [OUT_REPORT]: JSON.stringify(outReport),
+        'docs/agent/context.md': planWith(LOCKED()),
+    });
+    assert.equal(outFail.length, 1, 'report written outside the locked folder');
+    assert.match(outFail[0], /does not match the plan's lock/);
+    const dotPlan = planWith(LOCKED(`./${SPEC}`));
+    assert.match(commit(['sections/demo.liquid', REPORT, LOOSER], { ...sideSpec, 'docs/agent/context.md': dotPlan })[0] || '', /the plan locks docs\/design\/fidelity\/T\/spec\.json/);
+    assert.match(commit(['sections/demo.liquid', REPORT], { ...loosened, 'docs/agent/context.md': dotPlan })[0] || '', /does not match the plan's lock/);
+    assert.deepEqual(commit(['sections/demo.liquid', REPORT], { ...files, 'docs/agent/context.md': dotPlan }), [], './ spelling of a matching lock');
+    // A report from another folder that ran an unlocked spec fails too.
+    const otherOut = JSON.parse(toolReport(files));
+    otherOut.spec = 'docs/design/fidelity/AL-OUT/spec.json';
+    otherOut.integrity = reportIntegrity(otherOut);
+    assert.match(
+        commit(['sections/demo.liquid', OUT_REPORT], {
+            ...files,
+            'docs/design/fidelity/AL-OUT/spec.json': SPEC_TEXT,
+            [OUT_REPORT]: JSON.stringify(otherOut),
+            'docs/agent/context.md': planWith(LOCKED()),
+        })[0] || '',
+        /report ran docs\/design\/fidelity\/AL-OUT\/spec\.json, the plan locks/,
+    );
+    // Without a plan lock the same alternate-spec report still verifies on its own terms.
+    assert.deepEqual(commit(['sections/demo.liquid', REPORT, LOOSER], { ...sideSpec, 'docs/agent/context.md': '# Context\n\nNo plan under execution.\n' }), []);
+});
+
+test('fidelity gate: a pre-FL1 parent report still covers a deleted file (review F3)', () => {
+    const files = { 'sections/demo.liquid': '<div>v1</div>\n', [SPEC]: SPEC_TEXT };
+    files[REPORT] = toolReport(files);
+    const show = (map) => (relative) => (relative in map ? map[relative] : null);
+    const parentFiles = { ...files, 'sections/gone.liquid': '<div>gone</div>\n' };
+    // What the tool wrote before FL1: `design` without `designHash`, integrity over the old fields.
+    const legacy = JSON.parse(toolReport(parentFiles));
+    delete legacy.designHash;
+    legacy.integrity = reportIntegrity(legacy);
+    parentFiles[REPORT] = JSON.stringify(legacy);
+    const run = (parent) =>
+        commitFailures(
+            {
+                sha: 'abcdef1234567',
+                subject: 's',
+                paths: ['sections/gone.liquid', REPORT],
+                show: show(files),
+                showParent: show(parent),
+                showBinary: (relative) => (relative === DESIGN ? DESIGN_BYTES : null),
+                showParentBinary: (relative) => (relative === DESIGN ? DESIGN_BYTES : null),
+                trailer: '',
+            },
+            FIDELITY_GLOBS,
+        );
+    assert.deepEqual(run(parentFiles), [], 'legacy parent report');
+    // The current commit's own report still needs the design hash.
+    const unhashedNow = JSON.parse(files[REPORT]);
+    delete unhashedNow.designHash;
+    unhashedNow.integrity = reportIntegrity(unhashedNow);
+    assert.equal(
+        commitFailures(
+            {
+                sha: 'abcdef1234567',
+                subject: 's',
+                paths: ['sections/gone.liquid', REPORT],
+                show: show({ ...files, [REPORT]: JSON.stringify(unhashedNow) }),
+                showParent: show(parentFiles),
+                trailer: '',
+            },
+            FIDELITY_GLOBS,
+        ).length,
+        1,
+        'legacy is accepted for the parent only',
+    );
+    // A parent report that does carry a design hash is still checked against the parent image.
+    const hashedParent = { ...parentFiles, [REPORT]: toolReport({ ...files, 'sections/gone.liquid': '<div>gone</div>\n' }) };
+    assert.deepEqual(run(hashedParent), []);
+    const swappedParent = commitFailures(
+        {
+            sha: 'abcdef1234567',
+            subject: 's',
+            paths: ['sections/gone.liquid', REPORT],
+            show: show(files),
+            showParent: show(hashedParent),
+            showBinary: (relative) => (relative === DESIGN ? DESIGN_BYTES : null),
+            showParentBinary: (relative) => (relative === DESIGN ? Buffer.from('another design') : null),
+            trailer: '',
+        },
+        FIDELITY_GLOBS,
+    );
+    assert.equal(swappedParent.length, 1);
 });
 
 test('lint:fidelity walks real commits, including merge conflict resolutions', () => {
@@ -1173,6 +1360,24 @@ test('lint:fidelity walks real commits, including merge conflict resolutions', (
         result = run(`${base}..HEAD`);
         assert.equal(result.status, 1, result.stdout);
         assert.match(result.stderr, /sections\/demo\.liquid changed without fidelity evidence/);
+
+        // FL1: the guard reads the committed design image as bytes.
+        git(root, ['reset', '--hard', base]);
+        const evidence = { 'sections/demo.liquid': '<div>v3</div>\n', [SPEC]: SPEC_TEXT, [DESIGN]: DESIGN_BYTES };
+        writeFiles(root, { ...evidence, [REPORT]: toolReport(evidence) });
+        git(root, ['add', '-A']);
+        git(root, ['commit', '-m', 'visual with evidence']);
+        result = run(`${base}..HEAD`);
+        assert.equal(result.status, 0, result.stderr);
+        // The design image is replaced while the report still names the old one.
+        const mark = head();
+        writeFiles(root, { [DESIGN]: Buffer.from('another design'), 'sections/demo.liquid': '<div>v4</div>\n' });
+        writeFiles(root, { [REPORT]: toolReport({ ...evidence, 'sections/demo.liquid': '<div>v4</div>\n' }) });
+        git(root, ['add', '-A']);
+        git(root, ['commit', '-m', 'visual after a design swap']);
+        result = run(`${mark}..HEAD`);
+        assert.equal(result.status, 1, result.stdout);
+        assert.match(result.stderr, /design image docs\/design\/inputs\/t\.png changed after the report/);
     } finally {
         removeRepo(root);
     }
@@ -1287,8 +1492,8 @@ test('gemini adapter maps pre, session start, stop and errors onto Antigravity d
 });
 
 test('lint:records requires the report once a fidelity plan has execution entries', () => {
-    const plan = (log) =>
-        `# Context\n\nLast updated: ${DATE}\n\n## Batch T\n\n${PLAN_BODY}**Fidelity:** \`${SPEC}\`\n\n### Execution log\n\n${log}\n`;
+    const plan = (log, field = LOCKED(SPEC, '{}')) =>
+        `# Context\n\nLast updated: ${DATE}\n\n## Batch T\n\n${PLAN_BODY}**Fidelity:** ${field}\n\n### Execution log\n\n${log}\n`;
     for (const [log, ok] of [
         ['Not started.', true],
         ['- Built the section.', false],
@@ -1305,6 +1510,23 @@ test('lint:records requires the report once a fidelity plan has execution entrie
             });
             assert.equal(run.status, ok ? 0 : 1, `${log}: ${run.stdout}`);
             if (!ok) assert.match(run.stdout, /has execution entries but no .*report\.json/);
+        } finally {
+            removeRepo(root);
+        }
+    }
+    // FL1: a spec field needs a lock, and the spec must still match it.
+    for (const [field, pattern] of [
+        [`\`${SPEC}\``, /has no lock/],
+        [LOCKED(SPEC, '{"loosened":true}'), /changed after the plan locked it/],
+    ]) {
+        const files = records();
+        files[SPEC] = '{}';
+        files['docs/agent/context.md'] = plan('Not started.', field);
+        const root = initRepo(files);
+        try {
+            const run = spawnSync(process.execPath, [RECORD_CHECK], { cwd: root, encoding: 'utf8', windowsHide: true });
+            assert.equal(run.status, 1, run.stdout);
+            assert.match(run.stdout, pattern);
         } finally {
             removeRepo(root);
         }
