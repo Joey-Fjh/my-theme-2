@@ -1,0 +1,574 @@
+{
+    "tool": "fidelity/1",
+    "batch": "FF1",
+    "generatedAt": "2026-12-01T17:11:06.327Z",
+    "spec": "docs/design/fidelity/FF1/spec.json",
+    "design": "docs/design/inputs/home-desktop.png",
+    "designHash": "186f8d3c712a715f7dd624f174ea165b57298a85145562c9de692ab93958145d",
+    "baseUrl": "http://127.0.0.1:9292",
+    "url": "/",
+    "diffThreshold": 48,
+    "specHash": "073872803747d29ef4a744bbd6f900677ff9ffaca7bd762754b9a453eabdc64f",
+    "sources": {
+        "sections/featured-frames.liquid": "0bca14901b509082e4eee21db51c18f2cba111e8248004023e8cef7f3c5847c5",
+        "blocks/_product-card.liquid": "91eceaa0e6ee6b324a88057a4b6cbecfe58eb4e8bd633914cb82b16874c690e6",
+        "snippets/product-card.liquid": "40df4d2e66cb79c5381d60245852aa652f205ec210d6977bc91921764c7a92e4",
+        "snippets/section-header.liquid": "eb4842a68e8cad3bfe3f1aadb84ed3773d01fc8c5ff27a7349f1d3e66a7ae0e8",
+        "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
+        "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
+        "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
+        "config/settings_schema.json": "9473f54cafa157d2bc11219cb8dae811698b013d0e9ae2fb9e8c1170cff2017c",
+        "templates/index.json": "25710f379923a7fdf579fa2f20de3e84ccde2b84be95acac1f19eee932db9d55",
+        "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
+        "assets/tailwind.output.css": "92265e5e7dfd5c2f0af46058dde71cb85c0d84f66d531f10d3ac3cb6ed934b5e",
+        "locales/en.default.json": "c8b1fd9b25de5583d6bc98bfa3ef122bb690a44be0023cf30a0ee8039cc6af6f",
+        "locales/en.default.schema.json": "5c05193f505d0d1855bb77f7c942bcaa9800424e08eb03ad45605b6e9f49b601"
+    },
+    "artifacts": {
+        "w1440-live.jpg": "6e241e60a4600a77fe05ab2327f756ad54cac775ae69cadde3bc08b90027f858",
+        "w1440-design.jpg": "995f3b07ed8a022ea44ae3d50ca47872ce9bee535cbdc99db9bcb68cd313d320",
+        "w1440-side.jpg": "580fa30a92a0844c8a12ff932713a31aed491e65444838f0f424b6861ce5e2fd",
+        "w1440-overlay.jpg": "ad78c6751bf11864e93566c47292527735c438885d813311d2137d4b6e17efdd",
+        "w1440-diff.jpg": "31df5a4067d6dcf53263be382f9f377d5f42463f5d358f595b8d9c5fa49fd0d3",
+        "w1024-live.jpg": "b3dae3038cb5c1be3e9c186b09ef882f6f739fffe01aeb88dc5ec68d17aabf62",
+        "w768-live.jpg": "1a9d505fed58cd754052be29a8295271eb6e612e2a4bf2d7936db4d2a043fef0",
+        "w375-live.jpg": "87654fa724a99028d893feca3f4ae9f40ac50a4a4693ad58fb76bac4eb14640e"
+    },
+    "widths": [
+        {
+            "width": 1440,
+            "mode": "compare",
+            "scale": 0.8995,
+            "frame": {
+                "width": 1333,
+                "height": 538.953125
+            },
+            "clip": {
+                "x": 54,
+                "y": 2078,
+                "width": 1371,
+                "height": 575
+            },
+            "masks": 0,
+            "diffRatio": 0.0367,
+            "comparedPixels": 788325,
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "number",
+                    "live": {
+                        "x": 1.9,
+                        "y": 61.1,
+                        "width": 26.8,
+                        "height": 20.6
+                    },
+                    "design": {
+                        "x": 0.9,
+                        "y": 61.2,
+                        "width": 26.1,
+                        "height": 16.2
+                    },
+                    "delta": {
+                        "x": 1,
+                        "y": -0.1,
+                        "width": 0.7,
+                        "height": 4.4
+                    }
+                },
+                {
+                    "name": "title",
+                    "live": {
+                        "x": 63.9,
+                        "y": 56.6,
+                        "width": 388.2,
+                        "height": 20.2
+                    },
+                    "design": {
+                        "x": 63,
+                        "y": 56.7,
+                        "width": 387.7,
+                        "height": 20.7
+                    },
+                    "delta": {
+                        "x": 0.9,
+                        "y": -0.1,
+                        "width": 0.5,
+                        "height": -0.5
+                    }
+                },
+                {
+                    "name": "note",
+                    "live": {
+                        "x": 1121.5,
+                        "y": 56.6,
+                        "width": 186.3,
+                        "height": 28.5
+                    },
+                    "design": {
+                        "x": 1121.6,
+                        "y": 56.7,
+                        "width": 187.1,
+                        "height": 28.8
+                    },
+                    "delta": {
+                        "x": -0.1,
+                        "y": -0.1,
+                        "width": -0.8,
+                        "height": -0.3
+                    }
+                },
+                {
+                    "name": "card 1",
+                    "live": {
+                        "x": 3.7,
+                        "y": 116.8,
+                        "width": 439.8,
+                        "height": 421.2
+                    },
+                    "design": {
+                        "x": 2.7,
+                        "y": 116.9,
+                        "width": 440.7,
+                        "height": 421.8
+                    },
+                    "delta": {
+                        "x": 1,
+                        "y": -0.1,
+                        "width": -0.9,
+                        "height": -0.6
+                    }
+                },
+                {
+                    "name": "card 2",
+                    "live": {
+                        "x": 453.3,
+                        "y": 116.8,
+                        "width": 435.3,
+                        "height": 421.2
+                    },
+                    "design": {
+                        "x": 453.3,
+                        "y": 116.9,
+                        "width": 436.2,
+                        "height": 421.8
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": -0.1,
+                        "width": -0.9,
+                        "height": -0.6
+                    }
+                },
+                {
+                    "name": "card 3",
+                    "live": {
+                        "x": 898.5,
+                        "y": 116.8,
+                        "width": 433.5,
+                        "height": 421.2
+                    },
+                    "design": {
+                        "x": 899.5,
+                        "y": 116.9,
+                        "width": 434.4,
+                        "height": 421.8
+                    },
+                    "delta": {
+                        "x": -1,
+                        "y": -0.1,
+                        "width": -0.9,
+                        "height": -0.6
+                    }
+                },
+                {
+                    "name": "card 1 badge",
+                    "live": {
+                        "x": 35.2,
+                        "y": 141.9,
+                        "width": 155,
+                        "height": 18
+                    },
+                    "design": {
+                        "x": 34.2,
+                        "y": 142.1,
+                        "width": 155.6,
+                        "height": 18
+                    },
+                    "delta": {
+                        "x": 1,
+                        "y": -0.2,
+                        "width": -0.6,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "card 1 title",
+                    "live": {
+                        "x": 35.2,
+                        "y": 363.7,
+                        "width": 143.9,
+                        "height": 17.9
+                    },
+                    "design": {
+                        "x": 33.3,
+                        "y": 364.3,
+                        "width": 145.7,
+                        "height": 16.2
+                    },
+                    "delta": {
+                        "x": 1.9,
+                        "y": -0.6,
+                        "width": -1.8,
+                        "height": 1.7
+                    }
+                },
+                {
+                    "name": "card 1 swatches",
+                    "live": {
+                        "x": 33.4,
+                        "y": 481.4,
+                        "width": 138.5,
+                        "height": 30.5
+                    },
+                    "design": {
+                        "x": 31.5,
+                        "y": 482.1,
+                        "width": 136.7,
+                        "height": 30.6
+                    },
+                    "delta": {
+                        "x": 1.9,
+                        "y": -0.7,
+                        "width": 1.8,
+                        "height": -0.1
+                    }
+                },
+                {
+                    "name": "card 1 link",
+                    "live": {
+                        "x": 288.9,
+                        "y": 492.2,
+                        "width": 126.6,
+                        "height": 11.4
+                    },
+                    "design": {
+                        "x": 290.5,
+                        "y": 492.9,
+                        "width": 125.9,
+                        "height": 11.7
+                    },
+                    "delta": {
+                        "x": -1.6,
+                        "y": -0.7,
+                        "width": 0.7,
+                        "height": -0.3
+                    }
+                }
+            ]
+        },
+        {
+            "width": 1024,
+            "mode": "capture",
+            "frame": {
+                "width": 917,
+                "height": 1156.25
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "number",
+                    "live": {
+                        "x": 14.3,
+                        "y": 17.3,
+                        "width": 28.5,
+                        "height": 22
+                    }
+                },
+                {
+                    "name": "title",
+                    "live": {
+                        "x": 72.2,
+                        "y": 13.3,
+                        "width": 340.5,
+                        "height": 28.6
+                    }
+                },
+                {
+                    "name": "note",
+                    "live": {
+                        "x": 1,
+                        "y": 56.2,
+                        "width": 915,
+                        "height": 41.8
+                    }
+                },
+                {
+                    "name": "card 1",
+                    "live": {
+                        "x": 14.3,
+                        "y": 112.2,
+                        "width": 888.4,
+                        "height": 334.4
+                    }
+                },
+                {
+                    "name": "card 2",
+                    "live": {
+                        "x": 14.3,
+                        "y": 459.9,
+                        "width": 888.4,
+                        "height": 334.4
+                    }
+                },
+                {
+                    "name": "card 3",
+                    "live": {
+                        "x": 14.3,
+                        "y": 807.6,
+                        "width": 888.4,
+                        "height": 334.4
+                    }
+                },
+                {
+                    "name": "card 1 badge",
+                    "live": {
+                        "x": -76,
+                        "y": -2241.7,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "card 1 title",
+                    "live": {
+                        "x": 420.2,
+                        "y": 212,
+                        "width": 149.9,
+                        "height": 22
+                    }
+                },
+                {
+                    "name": "card 1 swatches",
+                    "live": {
+                        "x": 420.2,
+                        "y": 314.1,
+                        "width": 468.2,
+                        "height": 22
+                    }
+                },
+                {
+                    "name": "card 1 link",
+                    "live": {
+                        "x": 420.2,
+                        "y": 344.9,
+                        "width": 118.3,
+                        "height": 24
+                    }
+                }
+            ]
+        },
+        {
+            "width": 768,
+            "mode": "capture",
+            "frame": {
+                "width": 721,
+                "height": 942.296875
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "number",
+                    "live": {
+                        "x": 12.6,
+                        "y": 15.6,
+                        "width": 28.5,
+                        "height": 22
+                    }
+                },
+                {
+                    "name": "title",
+                    "live": {
+                        "x": 70,
+                        "y": 11.6,
+                        "width": 340.5,
+                        "height": 28.6
+                    }
+                },
+                {
+                    "name": "note",
+                    "live": {
+                        "x": 1,
+                        "y": 52.8,
+                        "width": 719,
+                        "height": 38.9
+                    }
+                },
+                {
+                    "name": "card 1",
+                    "live": {
+                        "x": 12.6,
+                        "y": 104.3,
+                        "width": 695.8,
+                        "height": 267.4
+                    }
+                },
+                {
+                    "name": "card 2",
+                    "live": {
+                        "x": 12.6,
+                        "y": 383.3,
+                        "width": 695.8,
+                        "height": 267.4
+                    }
+                },
+                {
+                    "name": "card 3",
+                    "live": {
+                        "x": 12.6,
+                        "y": 662.3,
+                        "width": 695.8,
+                        "height": 267.4
+                    }
+                },
+                {
+                    "name": "card 1 badge",
+                    "live": {
+                        "x": -16,
+                        "y": -2560.4,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "card 1 title",
+                    "live": {
+                        "x": 331.8,
+                        "y": 172.2,
+                        "width": 149.9,
+                        "height": 22
+                    }
+                },
+                {
+                    "name": "card 1 swatches",
+                    "live": {
+                        "x": 331.8,
+                        "y": 271,
+                        "width": 364,
+                        "height": 22
+                    }
+                },
+                {
+                    "name": "card 1 link",
+                    "live": {
+                        "x": 331.8,
+                        "y": 300.7,
+                        "width": 118.3,
+                        "height": 24
+                    }
+                }
+            ]
+        },
+        {
+            "width": 375,
+            "mode": "capture",
+            "frame": {
+                "width": 328,
+                "height": 639.421875
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "number",
+                    "live": {
+                        "x": 10,
+                        "y": 11,
+                        "width": 18.4,
+                        "height": 14
+                    }
+                },
+                {
+                    "name": "title",
+                    "live": {
+                        "x": 47.7,
+                        "y": 9,
+                        "width": 215.4,
+                        "height": 17.6
+                    }
+                },
+                {
+                    "name": "note",
+                    "live": {
+                        "x": 1,
+                        "y": 36.6,
+                        "width": 326,
+                        "height": 48.6
+                    }
+                },
+                {
+                    "name": "card 1",
+                    "live": {
+                        "x": 10,
+                        "y": 95.2,
+                        "width": 308,
+                        "height": 172.1
+                    }
+                },
+                {
+                    "name": "card 2",
+                    "live": {
+                        "x": 10,
+                        "y": 276.3,
+                        "width": 308,
+                        "height": 172.1
+                    }
+                },
+                {
+                    "name": "card 3",
+                    "live": {
+                        "x": 10,
+                        "y": 457.3,
+                        "width": 308,
+                        "height": 172.1
+                    }
+                },
+                {
+                    "name": "card 1 badge",
+                    "live": {
+                        "x": -16,
+                        "y": -1942.9,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "card 1 title",
+                    "live": {
+                        "x": 155.7,
+                        "y": 124.4,
+                        "width": 113.6,
+                        "height": 16.5
+                    }
+                },
+                {
+                    "name": "card 1 swatches",
+                    "live": {
+                        "x": 155.7,
+                        "y": 205.3,
+                        "width": 152.3,
+                        "height": 22
+                    }
+                },
+                {
+                    "name": "card 1 link",
+                    "live": {
+                        "x": 155.7,
+                        "y": 233.3,
+                        "width": 118.3,
+                        "height": 24
+                    }
+                }
+            ]
+        }
+    ],
+    "integrity": "3b303993d04681eebb1786e26ced39fd36fc570975ff0f51f0b215c7ed1f08cc"
+}

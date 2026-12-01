@@ -1,0 +1,383 @@
+{% doc %}
+    Renders a single reusable eyewear product card from parameters only (live product or preview slot).
+    Supports optional badge (D4), contained image, title, subtitle (D8), SVG star rating (D6),
+    formatted price (D10), display-only colour swatches (D7), and details link. No wishlist heart (D5).
+
+    @param {object} [product] - Shopify product object. When blank, renders preview copy for `preview_index`.
+    @param {number} [preview_index] - 1-based preview slot (1..3) used when `product` is blank.
+    @param {number} [card_index] - 1-based card position (1..3) for mobile `0N / FRAME` label and placeholder key.
+    @param {boolean} [show_badge] - Show the top-left badge when eligible (default: true).
+    @param {string} [badge_tag] - Product tag required for badge display on live products (default: 'virtual-try-on').
+    @param {string} [badge_label] - Badge text (falls back to locale default).
+    @param {boolean} [show_rating] - Show the rating row when rating data exists (default: true).
+    @param {boolean} [show_swatches] - Show display-only colour swatches when colour options exist (default: true).
+    @param {string} [link_label] - Details link text (falls back to locale default).
+    @param {string} [mobile_label] - Mobile card eyebrow suffix (default: 'FRAME').
+    @param {string} [block_attributes] - Optional `block.shopify_attributes` string applied to the card root.
+
+    @example
+    {% render 'product-card',
+        product: closest.product,
+        preview_index: preview_index,
+        card_index: card_index,
+        show_badge: block.settings.show_badge,
+        badge_tag: block.settings.badge_tag,
+        badge_label: block.settings.badge_label,
+        show_rating: block.settings.show_rating,
+        show_swatches: block.settings.show_swatches,
+        link_label: block.settings.link_label,
+        mobile_label: block.settings.mobile_label,
+        block_attributes: block.shopify_attributes
+    %}
+{% enddoc %}
+
+{%- liquid
+    assign is_preview = true
+    if product != blank
+        assign is_preview = false
+    endif
+
+    assign slot_num = card_index | default: preview_index | default: 1 | plus: 0
+    if slot_num < 1 or slot_num > 3
+        assign slot_num = 1
+    endif
+    assign slot_prefix = slot_num | prepend: '0'
+    assign ph_key = 'product-' | append: slot_num
+
+    assign badge_text = badge_label | strip
+    if badge_text == blank
+        assign badge_text = 'snippets.product-card.labels.badge' | t
+    endif
+
+    assign link_text = link_label | strip
+    if link_text == blank
+        assign link_text = 'snippets.product-card.labels.view_details' | t
+    endif
+
+    assign mobile_eyebrow = mobile_label | strip
+    if mobile_eyebrow == blank
+        assign mobile_eyebrow = 'snippets.product-card.labels.mobile_card' | t
+    endif
+
+    assign badge_tag_check = badge_tag | strip | downcase
+    if badge_tag_check == blank
+        assign badge_tag_check = 'virtual-try-on'
+    endif
+
+    assign render_badge = false
+    assign card_title = ''
+    assign card_subtitle = ''
+    assign card_url = ''
+    assign card_price = ''
+    assign card_image = null
+    assign card_alt = ''
+    assign rating_val = ''
+    assign rating_count = ''
+    assign rating_aria = ''
+    assign render_rating = false
+    assign render_swatches = false
+    assign color_option = null
+    assign selected_color = ''
+
+    if is_preview
+        if show_badge
+            assign render_badge = true
+        endif
+
+        case slot_num
+            when 1
+                assign card_title = 'sections.featured-frames.preview.card_1_title' | t
+                assign card_subtitle = 'sections.featured-frames.preview.card_1_subtitle' | t
+                assign card_price = 'sections.featured-frames.preview.card_1_price' | t
+                assign rating_val = 'sections.featured-frames.preview.card_1_rating' | t
+                assign rating_count = 'sections.featured-frames.preview.card_1_rating_count' | t
+                assign preview_swatch_keys = 'crystal_clear,smoke_grey,cobalt_translucent,matte_black' | split: ','
+            when 2
+                assign card_title = 'sections.featured-frames.preview.card_2_title' | t
+                assign card_subtitle = 'sections.featured-frames.preview.card_2_subtitle' | t
+                assign card_price = 'sections.featured-frames.preview.card_2_price' | t
+                assign rating_val = 'sections.featured-frames.preview.card_2_rating' | t
+                assign rating_count = 'sections.featured-frames.preview.card_2_rating_count' | t
+                assign preview_swatch_keys = 'cobalt_translucent,crystal_clear,smoke_grey,matte_black' | split: ','
+            else
+                assign card_title = 'sections.featured-frames.preview.card_3_title' | t
+                assign card_subtitle = 'sections.featured-frames.preview.card_3_subtitle' | t
+                assign card_price = 'sections.featured-frames.preview.card_3_price' | t
+                assign rating_val = 'sections.featured-frames.preview.card_3_rating' | t
+                assign rating_count = 'sections.featured-frames.preview.card_3_rating_count' | t
+                assign preview_swatch_keys = 'smoke_grey,crystal_clear,cobalt_translucent,matte_black' | split: ','
+        endcase
+
+        if show_rating and rating_val != blank and rating_count != blank
+            assign render_rating = true
+            assign rating_aria = 'snippets.product-card.accessibility.rating' | t: rating: rating_val, count: rating_count
+        endif
+
+        if show_swatches and preview_swatch_keys.size > 0
+            assign render_swatches = true
+        endif
+    else
+        assign card_title = product.title | strip
+        assign card_url = product.url
+        assign card_price = product.price | money
+        assign card_image = product.featured_image
+        if card_image != blank
+            assign card_alt = card_image.alt | default: card_title | escape
+        endif
+
+        if show_badge
+            for tag in product.tags
+                assign tag_lower = tag | strip | downcase
+                if tag_lower == badge_tag_check
+                    assign render_badge = true
+                    break
+                endif
+            endfor
+        endif
+
+        for option in product.options_with_values
+            assign opt_name_lower = option.name | strip | downcase
+            if opt_name_lower == 'color' or opt_name_lower == 'colour'
+                assign color_option = option
+                assign selected_color = option.selected_value | strip
+                break
+            endif
+        endfor
+
+        if selected_color != blank
+            assign card_subtitle = selected_color
+        elsif product.type != blank
+            assign card_subtitle = product.type | strip
+        endif
+
+        if show_rating and product.metafields.reviews.rating.value != blank and product.metafields.reviews.rating_count != blank
+            assign rating_val = product.metafields.reviews.rating.value.rating | default: product.metafields.reviews.rating.value
+            assign rating_count = product.metafields.reviews.rating_count.value | default: product.metafields.reviews.rating_count
+            if rating_val != blank and rating_count != blank
+                assign render_rating = true
+                assign rating_aria = 'snippets.product-card.accessibility.rating' | t: rating: rating_val, count: rating_count
+            endif
+        endif
+
+        if show_swatches and color_option != blank and color_option.values.size > 0
+            for value in color_option.values
+                if value.swatch.color != blank or value.swatch.image != blank
+                    assign render_swatches = true
+                    break
+                endif
+            endfor
+        endif
+    endif
+-%}
+
+<article class="product-card" {{ block_attributes }}>
+    {%- render 'crosshair',
+        x: '-0.5px',
+        y: '-0.5px',
+        size: 'sm',
+        class: 'product-card__crosshair'
+    -%}
+    {%- render 'crosshair',
+        x: 'calc(100% + 0.5px)',
+        y: 'calc(100% + 0.5px)',
+        size: 'sm',
+        class: 'product-card__crosshair'
+    -%}
+    <p class="product-card__mobile-label" aria-hidden="true">
+        <span>{{ slot_prefix }}</span>
+        <span class="product-card__mobile-slash">/</span>
+        <span>{{ mobile_eyebrow | escape }}</span>
+    </p>
+
+    {%- if render_badge -%}
+        <p class="product-card__badge">
+            <span class="product-card__badge-icon" aria-hidden="true">
+                {%- render 'icons', icon: 'icon-3d-model', size: 'xs' -%}
+            </span>
+            <span class="product-card__badge-text">{{ badge_text | escape }}</span>
+        </p>
+    {%- endif -%}
+
+    {%- if card_image != blank -%}
+        {% render 'image',
+            image: card_image,
+            mode: 'frame',
+            fit: 'contain',
+            loading: 'lazy',
+            alt: card_alt,
+            widths: '360,540,720,960,1200',
+            sizes: '(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 44vw',
+            wrapper_class: 'product-card__media'
+        %}
+    {%- else -%}
+        {% render 'image',
+            aspect_ratio: 'landscape',
+            mode: 'frame',
+            placeholder_key: ph_key,
+            placeholder_style: 'plain',
+            wrapper_class: 'product-card__media'
+        %}
+    {%- endif -%}
+
+    <div class="product-card__details">
+        <div class="product-card__head">
+            <h3 class="product-card__title">
+                {%- if card_url != blank -%}
+                    <a class="product-card__title-link" href="{{ card_url }}">
+                        {{- card_title | escape -}}
+                    </a>
+                {%- else -%}
+                    {{- card_title | escape -}}
+                {%- endif -%}
+            </h3>
+            {%- if card_subtitle != blank -%}
+                <p class="product-card__subtitle">{{ card_subtitle | escape }}</p>
+            {%- endif -%}
+        </div>
+
+        <div class="product-card__metrics">
+            {%- if render_rating -%}
+                <div class="product-card__rating">
+                    <span class="product-card__stars" aria-hidden="true">
+                        {%- for star_i in (1..5) -%}
+                            {%- render 'icons',
+                                icon: 'icon-star',
+                                size: 'xs',
+                                class: 'product-card__star'
+                            -%}
+                        {%- endfor -%}
+                    </span>
+                    <span class="product-card__rating-text" aria-hidden="true">
+                        {{- rating_val }} ({{ rating_count }})
+                    </span>
+                    <span class="sr-only">{{ rating_aria | escape }}</span>
+                </div>
+            {%- endif -%}
+
+            {%- if card_price != blank -%}
+                <p class="product-card__price">{{ card_price }}</p>
+            {%- endif -%}
+        </div>
+
+        <div class="product-card__footer">
+            {%- if render_swatches -%}
+                <ul class="product-card__swatches" role="list">
+                    {%- if is_preview -%}
+                        {%- for sw_key in preview_swatch_keys limit: 4 -%}
+                            {%- liquid
+                                case sw_key
+                                    when 'crystal_clear'
+                                        assign sw_name = 'sections.featured-frames.preview.swatch_crystal_clear' | t
+                                        assign sw_color = '#E8EBEF'
+                                    when 'smoke_grey'
+                                        assign sw_name = 'sections.featured-frames.preview.swatch_smoke_grey' | t
+                                        assign sw_color = '#A6AAB2'
+                                    when 'cobalt_translucent'
+                                        assign sw_name = 'sections.featured-frames.preview.swatch_cobalt_translucent' | t
+                                        assign sw_color = '#143CE8'
+                                    else
+                                        assign sw_name = 'sections.featured-frames.preview.swatch_matte_black' | t
+                                        assign sw_color = '#141518'
+                                endcase
+                                assign sw_selected = forloop.first
+                            -%}
+                            <li class="product-card__swatch{% if sw_selected %} product-card__swatch--selected{% endif %}">
+                                <span
+                                    class="product-card__swatch-dot"
+                                    style="--swatch-color: {{ sw_color | escape }}"
+                                    aria-hidden="true"
+                                ></span>
+                                <span class="sr-only">{{ sw_name | escape }}</span>
+                            </li>
+                        {%- endfor -%}
+                    {%- else -%}
+                        {%- assign rendered_swatches = 0 -%}
+                        {%- for value in color_option.values -%}
+                            {%- liquid
+                                assign sw_name = value | strip
+                                assign is_selected_val = false
+                                if value.selected or sw_name == selected_color
+                                    assign is_selected_val = true
+                                endif
+                                assign sw_color = ''
+                                assign sw_img = ''
+                                if value.swatch.color != blank
+                                    assign sw_color = value.swatch.color
+                                elsif value.swatch.image != blank
+                                    assign sw_img = value.swatch.image | image_url: width: 64
+                                endif
+                                assign has_swatch_data = false
+                                if sw_color != blank or sw_img != blank
+                                    assign has_swatch_data = true
+                                endif
+                            -%}
+                            {%- if is_selected_val and has_swatch_data -%}
+                                {%- assign rendered_swatches = rendered_swatches | plus: 1 -%}
+                                <li class="product-card__swatch product-card__swatch--selected">
+                                    <span
+                                        class="product-card__swatch-dot"
+                                        {% if sw_color != blank %}
+                                            style="--swatch-color: {{ sw_color | escape }}"
+                                        {% else %}
+                                            style="--swatch-image: url('{{ sw_img }}')"
+                                        {% endif %}
+                                        aria-hidden="true"
+                                    ></span>
+                                    <span class="sr-only">{{ sw_name | escape }}</span>
+                                </li>
+                                {%- break -%}
+                            {%- endif -%}
+                        {%- endfor -%}
+                        {%- for value in color_option.values -%}
+                            {%- if rendered_swatches >= 4 -%}
+                                {%- break -%}
+                            {%- endif -%}
+                            {%- liquid
+                                assign sw_name = value | strip
+                                assign is_selected_val = false
+                                if value.selected or sw_name == selected_color
+                                    assign is_selected_val = true
+                                endif
+                                assign sw_color = ''
+                                assign sw_img = ''
+                                if value.swatch.color != blank
+                                    assign sw_color = value.swatch.color
+                                elsif value.swatch.image != blank
+                                    assign sw_img = value.swatch.image | image_url: width: 64
+                                endif
+                            -%}
+                            {%- if is_selected_val == false -%}
+                                {%- if sw_color != blank or sw_img != blank -%}
+                                    {%- assign rendered_swatches = rendered_swatches | plus: 1 -%}
+                                    <li class="product-card__swatch">
+                                        <span
+                                            class="product-card__swatch-dot"
+                                            {% if sw_color != blank %}
+                                                style="--swatch-color: {{ sw_color | escape }}"
+                                            {% else %}
+                                                style="--swatch-image: url('{{ sw_img }}')"
+                                            {% endif %}
+                                            aria-hidden="true"
+                                        ></span>
+                                        <span class="sr-only">{{ sw_name | escape }}</span>
+                                    </li>
+                                {%- endif -%}
+                            {%- endif -%}
+                        {%- endfor -%}
+                    {%- endif -%}
+                </ul>
+            {%- endif -%}
+
+            {%- if card_url != blank or is_preview -%}
+                <span class="product-card__link" aria-hidden="true">
+                    <span class="product-card__link-text">{{ link_text | escape }}</span>
+                    {%- render 'icons',
+                        icon: 'icon-arrow-right',
+                        size: 'xs',
+                        class: 'product-card__link-arrow'
+                    -%}
+                </span>
+            {%- endif -%}
+        </div>
+    </div>
+</article>

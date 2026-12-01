@@ -1,0 +1,44 @@
+{
+    "batch": "FF1",
+    "url": "/",
+    "design": "docs/design/inputs/home-desktop.png",
+    "frame": {
+        "selector": ".featured-frames__frame",
+        "designBox": [135, 2342, 1617, 2941]
+    },
+    "pad": [24, 20],
+    "compareWidths": [1440],
+    "captureWidths": [1024, 768, 375],
+    "fills": [
+        { "selector": ".featured-frames__item:nth-child(1) .product-card__media", "designBox": [160, 2545, 610, 2725] },
+        { "selector": ".featured-frames__item:nth-child(2) .product-card__media", "designBox": [661, 2545, 1106, 2725] },
+        { "selector": ".featured-frames__item:nth-child(3) .product-card__media", "designBox": [1157, 2545, 1600, 2725] }
+    ],
+    "measure": [
+        { "name": "number", "selector": ".featured-frames .section-header__number", "designBox": [136, 2410, 165, 2428] },
+        { "name": "title", "selector": ".featured-frames .section-header__title", "designBox": [205, 2405, 636, 2428] },
+        { "name": "note", "selector": ".featured-frames .section-header__note", "designBox": [1382, 2405, 1590, 2437] },
+        { "name": "card 1", "selector": ".featured-frames__item:nth-child(1) .product-card", "designBox": [138, 2472, 628, 2941] },
+        { "name": "card 2", "selector": ".featured-frames__item:nth-child(2) .product-card", "designBox": [639, 2472, 1124, 2941] },
+        { "name": "card 3", "selector": ".featured-frames__item:nth-child(3) .product-card", "designBox": [1135, 2472, 1618, 2941] },
+        { "name": "card 1 badge", "selector": ".featured-frames__item:nth-child(1) .product-card__badge", "designBox": [173, 2500, 346, 2520] },
+        { "name": "card 1 title", "selector": ".featured-frames__item:nth-child(1) .product-card__title", "designBox": [172, 2747, 334, 2765] },
+        { "name": "card 1 swatches", "selector": ".featured-frames__item:nth-child(1) .product-card__swatches", "designBox": [170, 2878, 322, 2912] },
+        { "name": "card 1 link", "selector": ".featured-frames__item:nth-child(1) .product-card__link", "designBox": [458, 2890, 598, 2903] }
+    ],
+    "sources": [
+        "sections/featured-frames.liquid",
+        "blocks/_product-card.liquid",
+        "snippets/product-card.liquid",
+        "snippets/section-header.liquid",
+        "snippets/icons.liquid",
+        "snippets/crosshair.liquid",
+        "snippets/css-variables.liquid",
+        "config/settings_schema.json",
+        "templates/index.json",
+        "tailwind/tailwind.typography.css",
+        "assets/tailwind.output.css",
+        "locales/en.default.json",
+        "locales/en.default.schema.json"
+    ]
+}

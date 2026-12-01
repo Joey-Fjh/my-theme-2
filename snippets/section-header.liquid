@@ -1,12 +1,14 @@
 {% doc %}
-    Renders a numbered section header with an optional accent slash, H3-preset title, and optional note.
-    Supports `row` (horizontal bar, e.g. section 02) and `stack` (compact stacked heading, e.g. section 03) layouts.
+    Renders a numbered section header with an optional accent slash, H3-preset title, optional icon, and optional one- or two-line note.
+    Supports `row` (horizontal bar, e.g. sections 02 and 04) and `stack` (compact stacked heading, e.g. section 03) layouts.
 
-    @param {string} [number] - Section number prefix (e.g. '02', '03'). Blank hides the number and slash.
+    @param {string} [number] - Section number prefix (e.g. '02', '03', '04'). Blank hides the number and slash.
     @param {string} [title] - Section heading text rendered inside the h2 with the H3 type preset.
     @param {string} [note] - Optional companion note rendered as a paragraph. Blank renders no element.
+    @param {string} [note_secondary] - Optional second note line rendered inside the note paragraph. When blank, output is identical to single-line note.
+    @param {string} [icon] - Optional icon asset name (e.g. 'icon-face-scan') rendered before the note. When blank, no icon element is rendered.
     @param {string} [layout] - Layout variant: 'row' (default) or 'stack'.
-    @param {string} [scope] - Optional BEM scope prefix that adds `<scope>__header`, `<scope>__heading`, `<scope>__number`, `<scope>__slash`, `<scope>__title`, and `<scope>__note` classes.
+    @param {string} [scope] - Optional BEM scope prefix that adds `<scope>__header`, `<scope>__heading`, `<scope>__number`, `<scope>__slash`, `<scope>__title`, `<scope>__icon`, and `<scope>__note` classes.
     @param {string} [heading_id] - Optional `id` attribute for the `h2` element (for `aria-labelledby`).
 
     @example
@@ -24,6 +26,8 @@
     assign number_val = number | strip
     assign title_val = title | strip
     assign note_val = note | strip
+    assign note_secondary_val = note_secondary | strip
+    assign icon_val = icon | strip
     assign layout_val = layout | default: 'row' | strip
     unless layout_val == 'row' or layout_val == 'stack'
         assign layout_val = 'row'
@@ -35,9 +39,14 @@
     if number_val != blank or title_val != blank
         assign has_heading = true
     endif
+
+    assign has_note = false
+    if note_val != blank or note_secondary_val != blank
+        assign has_note = true
+    endif
 -%}
 
-{%- if has_heading or note_val != blank -%}
+{%- if has_heading or has_note or icon_val != blank -%}
     <div class="section-header section-header--{{ layout_val }}{% if scope_val != blank %} {{ scope_val }}__header{% endif %}">
         {%- if has_heading -%}
             <h2
@@ -66,9 +75,24 @@
             </h2>
         {%- endif -%}
 
-        {%- if note_val != blank -%}
+        {%- if icon_val != blank -%}
+            <span class="section-header__icon{% if scope_val != blank %} {{ scope_val }}__icon{% endif %}">
+                {%- render 'icons', icon: icon_val, size: 'md' -%}
+            </span>
+        {%- endif -%}
+
+        {%- if has_note -%}
             <p class="section-header__note{% if scope_val != blank %} {{ scope_val }}__note{% endif %}">
-                {{- note_val | escape -}}
+                {%- if note_secondary_val != blank -%}
+                    {%- if note_val != blank -%}
+                        <span class="section-header__note-line">{{ note_val | escape }}</span>
+                    {%- endif -%}
+                    <span class="section-header__note-line section-header__note-line--secondary">
+                        {{- note_secondary_val | escape -}}
+                    </span>
+                {%- else -%}
+                    {{- note_val | escape -}}
+                {%- endif -%}
             </p>
         {%- endif -%}
     </div>

@@ -1,0 +1,72 @@
+{% doc %}
+    Static private product card block rendered per product via `closest.product`, or as a preview card
+    when `closest.product` is blank and `preview_index` is passed.
+
+    @param {number} [preview_index] - 1-based preview slot (1..3) when rendering without a product.
+    @param {number} [card_index] - 1-based card position (1..3) for mobile eyebrow and placeholder key.
+{% enddoc %}
+
+{%- render 'product-card',
+    product: closest.product,
+    preview_index: preview_index,
+    card_index: card_index,
+    show_badge: block.settings.show_badge,
+    badge_tag: block.settings.badge_tag,
+    badge_label: block.settings.badge_label,
+    show_rating: block.settings.show_rating,
+    show_swatches: block.settings.show_swatches,
+    link_label: block.settings.link_label,
+    mobile_label: block.settings.mobile_label,
+    block_attributes: block.shopify_attributes
+-%}
+
+{% schema %}
+{
+    "name": "t:blocks._product-card.name",
+    "tag": null,
+    "settings": [
+        {
+            "type": "checkbox",
+            "id": "show_badge",
+            "label": "t:blocks._product-card.settings.show_badge",
+            "default": true
+        },
+        {
+            "type": "text",
+            "id": "badge_tag",
+            "label": "t:blocks._product-card.settings.badge_tag",
+            "default": "t:blocks._product-card.defaults.badge_tag"
+        },
+        {
+            "type": "text",
+            "id": "badge_label",
+            "label": "t:blocks._product-card.settings.badge_label",
+            "default": "t:blocks._product-card.defaults.badge_label"
+        },
+        {
+            "type": "checkbox",
+            "id": "show_rating",
+            "label": "t:blocks._product-card.settings.show_rating",
+            "default": true
+        },
+        {
+            "type": "checkbox",
+            "id": "show_swatches",
+            "label": "t:blocks._product-card.settings.show_swatches",
+            "default": true
+        },
+        {
+            "type": "text",
+            "id": "link_label",
+            "label": "t:blocks._product-card.settings.link_label",
+            "default": "t:blocks._product-card.defaults.link_label"
+        },
+        {
+            "type": "text",
+            "id": "mobile_label",
+            "label": "t:blocks._product-card.settings.mobile_label",
+            "default": "t:blocks._product-card.defaults.mobile_label"
+        }
+    ]
+}
+{% endschema %}

@@ -343,6 +343,24 @@
             "presets": {
                 "fit_option": "Fit option"
             }
+        },
+        "_product-card": {
+            "name": "Product card",
+            "settings": {
+                "show_badge": "Show badge",
+                "badge_tag": "Badge product tag",
+                "badge_label": "Badge label",
+                "show_rating": "Show rating",
+                "show_swatches": "Show colour swatches",
+                "link_label": "Link label",
+                "mobile_label": "Mobile card label"
+            },
+            "defaults": {
+                "badge_tag": "virtual-try-on",
+                "badge_label": "VIRTUAL TRY-ON",
+                "link_label": "VIEW DETAILS",
+                "mobile_label": "FRAME"
+            }
         }
     },
     "sections": {
@@ -495,18 +513,22 @@
             "name": "Featured frames",
             "content": {
                 "heading": "Heading",
-                "products": "Products",
-                "padding": "Padding"
+                "products": "Products"
             },
             "settings": {
                 "color_scheme": "Color scheme",
                 "section_number": "Section number",
                 "heading": "Heading",
                 "note": "Side note",
-                "products": "Products",
-                "details_label": "Details link label",
-                "padding_top": "Padding top",
-                "padding_bottom": "Padding bottom"
+                "note_secondary": "Second note line",
+                "header_icon": "Header icon",
+                "products": "Products"
+            },
+            "options": {
+                "header_icon": {
+                    "none": "None",
+                    "face_scan": "Try-on face scan"
+                }
             },
             "presets": {
                 "featured_frames": "Featured frames"

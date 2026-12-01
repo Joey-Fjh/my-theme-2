@@ -240,19 +240,28 @@
         },
         "featured-frames": {
             "accessibility": {
-                "region": "Featured frames",
-                "view_product": "{{ label }} — {{ title }}"
-            },
-            "labels": {
-                "view_details": "View details"
+                "region": "Featured frames"
             },
             "preview": {
                 "card_1_title": "AL-01 VECTOR",
                 "card_1_subtitle": "Crystal Clear",
+                "card_1_price": "$420",
+                "card_1_rating": "4.8",
+                "card_1_rating_count": "126",
                 "card_2_title": "AL-02 ARC",
                 "card_2_subtitle": "Cobalt Translucent",
+                "card_2_price": "$450",
+                "card_2_rating": "4.9",
+                "card_2_rating_count": "210",
                 "card_3_title": "AL-03 LAYR",
-                "card_3_subtitle": "Smoke Grey"
+                "card_3_subtitle": "Smoke Grey",
+                "card_3_price": "$450",
+                "card_3_rating": "4.7",
+                "card_3_rating_count": "98",
+                "swatch_crystal_clear": "Crystal Clear",
+                "swatch_smoke_grey": "Smoke Grey",
+                "swatch_cobalt_translucent": "Cobalt Translucent",
+                "swatch_matte_black": "Matte Black"
             }
         },
         "service-strip": {
@@ -319,5 +328,17 @@
         "remove_item": "Remove {{ item }}",
         "loading": "Loading",
         "quantity": "Quantity"
+    },
+    "snippets": {
+        "product-card": {
+            "accessibility": {
+                "rating": "{{ rating }} out of 5, {{ count }} reviews"
+            },
+            "labels": {
+                "badge": "VIRTUAL TRY-ON",
+                "view_details": "VIEW DETAILS",
+                "mobile_card": "FRAME"
+            }
+        }
     }
 }
