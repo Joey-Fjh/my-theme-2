@@ -1,0 +1,103 @@
+{% doc %}
+    Renders a numbered section header with an optional accent slash, H3-preset title, and optional note.
+    Supports `row` (horizontal bar, e.g. section 02) and `stack` (compact stacked heading, e.g. section 03) layouts.
+
+    @param {string} [number] - Section number prefix (e.g. '02', '03'). Blank hides the number and slash.
+    @param {string} [title] - Section heading text rendered inside the h2 with the H3 type preset.
+    @param {string} [note] - Optional companion note rendered as a paragraph. Blank renders no element.
+    @param {string} [layout] - Layout variant: 'row' (default) or 'stack'.
+    @param {string} [scope] - Optional BEM scope prefix that adds `<scope>__header`, `<scope>__heading`, `<scope>__number`, `<scope>__slash`, `<scope>__title`, and `<scope>__note` classes.
+    @param {string} [heading_id] - Optional `id` attribute for the `h2` element (for `aria-labelledby`).
+
+    @example
+    {% render 'section-header',
+        number: section_number,
+        title: heading_text,
+        note: note_text,
+        layout: 'row',
+        scope: 'frame-geometry',
+        heading_id: heading_id
+    %}
+{% enddoc %}
+
+{%- liquid
+    assign number_val = number | strip
+    assign title_val = title | strip
+    assign note_val = note | strip
+    assign layout_val = layout | default: 'row' | strip
+    unless layout_val == 'row' or layout_val == 'stack'
+        assign layout_val = 'row'
+    endunless
+    assign scope_val = scope | strip
+    assign heading_id_val = heading_id | strip
+
+    assign has_heading = false
+    if number_val != blank or title_val != blank
+        assign has_heading = true
+    endif
+-%}
+
+{%- if has_heading or note_val != blank -%}
+    <div class="section-header section-header--{{ layout_val }}{% if scope_val != blank %} {{ scope_val }}__header{% endif %}">
+        {%- if has_heading -%}
+            <h2
+                {% if heading_id_val != blank %}
+                    id="{{ heading_id_val | escape }}"
+                {% endif %}
+                class="section-header__heading{% if scope_val != blank %} {{ scope_val }}__heading{% endif %}"
+            >
+                {%- if number_val != blank -%}
+                    <span class="section-header__number{% if scope_val != blank %} {{ scope_val }}__number{% endif %}">
+                        {{- number_val | escape -}}
+                    </span>
+                    {%- if title_val != blank -%}
+                        <span
+                            class="section-header__slash{% if scope_val != blank %} {{ scope_val }}__slash{% endif %}"
+                            aria-hidden="true"
+                            >/</span
+                        >
+                    {%- endif -%}
+                {%- endif -%}
+                {%- if title_val != blank -%}
+                    <span class="section-header__title{% if scope_val != blank %} {{ scope_val }}__title{% endif %} type-preset-h3">
+                        {{- title_val | escape -}}
+                    </span>
+                {%- endif -%}
+            </h2>
+        {%- endif -%}
+
+        {%- if note_val != blank -%}
+            <p class="section-header__note{% if scope_val != blank %} {{ scope_val }}__note{% endif %}">
+                {{- note_val | escape -}}
+            </p>
+        {%- endif -%}
+    </div>
+{%- endif -%}
+
+{% stylesheet %}
+    :where(.section-header__heading) {
+        margin: 0;
+    }
+
+    :where(.section-header__number) {
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-regular);
+        color: rgb(var(--color-foreground));
+        white-space: nowrap;
+    }
+
+    :where(.section-header__slash) {
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-regular);
+        color: rgb(var(--color-accent-background));
+    }
+
+    :where(.section-header__note) {
+        margin: 0;
+    }
+
+    :where(.section-header--stack .section-header__heading) {
+        display: flex;
+        align-items: flex-start;
+    }
+{% endstylesheet %}

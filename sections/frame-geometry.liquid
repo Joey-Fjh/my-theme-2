@@ -102,23 +102,15 @@
             {%- endif %}
         >
             <div class="frame-geometry__head">
-                <h2 id="FrameGeometryHeading-{{ section.id }}" class="frame-geometry__heading">
-                    {%- if section_number != blank -%}
-                        <span class="frame-geometry__num">{{ section_number | escape }}</span>
-                        {%- if heading_text != blank -%}
-                            <span class="frame-geometry__slash" aria-hidden="true">/</span>
-                        {%- endif -%}
-                    {%- endif -%}
-                    {%- if heading_text != blank -%}
-                        <span class="frame-geometry__title type-preset-h3">
-                            {{- heading_text | escape -}}
-                        </span>
-                    {%- endif -%}
-                </h2>
-
-                {%- if note_text != blank -%}
-                    <p class="frame-geometry__note">{{ note_text | escape }}</p>
-                {%- endif -%}
+                {%- assign heading_id = 'FrameGeometryHeading-' | append: section.id -%}
+                {%- render 'section-header',
+                    number: section_number,
+                    title: heading_text,
+                    note: note_text,
+                    layout: 'row',
+                    scope: 'frame-geometry',
+                    heading_id: heading_id
+                -%}
 
                 {%- render 'crosshair',
                     x: '-0.5px',
@@ -485,12 +477,16 @@
         border-block-end: 1px solid var(--fg-line);
     }
 
+    .frame-geometry__header {
+        position: static;
+    }
+
     .frame-geometry__heading {
         position: static;
         margin: 0;
     }
 
-    .frame-geometry__num {
+    .frame-geometry__number {
         position: absolute;
         inset-inline-start: 0.3374%;
         inset-block-start: 4.5884cqi;
@@ -920,6 +916,11 @@
             flex-direction: column;
         }
 
+        .frame-geometry__header {
+            display: flex;
+            flex-direction: column;
+        }
+
         .frame-geometry__heading {
             display: flex;
             align-items: baseline;
@@ -928,7 +929,7 @@
             border-block-end: 1px solid var(--fg-line);
         }
 
-        .frame-geometry__num,
+        .frame-geometry__number,
         .frame-geometry__slash,
         .frame-geometry__title,
         .frame-geometry__note {
@@ -937,7 +938,7 @@
             white-space: normal;
         }
 
-        .frame-geometry__num,
+        .frame-geometry__number,
         .frame-geometry__slash {
             font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 3.8cqi, 2rem));
         }

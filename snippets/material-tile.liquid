@@ -1,0 +1,84 @@
+{% doc %}
+    Renders a single Material & Detail mosaic tile with a responsive cover image (or placeholder)
+    and an optional overlaid two-line caption positioned by `caption_position`.
+
+    @param {object} block - The `material_item` block object (provides `settings` and `shopify_attributes`).
+    @param {number} [fallback_index] - 1-based position used when `block.settings.index_label` is blank.
+
+    @example
+    {% render 'material-tile', block: block, fallback_index: forloop.index %}
+{% enddoc %}
+
+{%- liquid
+    assign item_index_label = block.settings.index_label | strip
+    if item_index_label == blank and fallback_index != blank
+        assign item_index_label = fallback_index | prepend: '0'
+    endif
+
+    assign cap_title = block.settings.caption_title | strip
+    if cap_title == blank
+        assign cap_title = block.settings.title | strip
+    endif
+    assign cap_sub = block.settings.subtitle | strip
+
+    assign item_has_caption = false
+    if cap_title != blank or cap_sub != blank
+        assign item_has_caption = true
+    endif
+
+    assign item_alt = ''
+    if block.settings.image != blank
+        if block.settings.image.alt != blank
+            assign item_alt = block.settings.image.alt | escape
+        elsif item_has_caption == false
+            assign item_alt = block.settings.title | strip | escape
+        endif
+    endif
+
+    assign caption_pos = block.settings.caption_position | default: 'top_start'
+-%}
+
+<figure
+    class="material-detail__tile"
+    data-caption-position="{{ caption_pos }}"
+    {{ block.shopify_attributes }}
+>
+    {%- if block.settings.image != blank -%}
+        {% render 'image',
+            image: block.settings.image,
+            mode: 'frame',
+            fit: 'cover',
+            loading: 'lazy',
+            alt: item_alt,
+            widths: '360,540,720,960,1200',
+            sizes: '(min-width: 1024px) 44vw, (min-width: 640px) 48vw, 94vw',
+            wrapper_class: 'material-detail__media'
+        %}
+    {%- else -%}
+        {% render 'image',
+            aspect_ratio: 'landscape',
+            mode: 'frame',
+            placeholder_key: 'collection-1',
+            placeholder_style: 'plain',
+            wrapper_class: 'material-detail__media'
+        %}
+    {%- endif -%}
+
+    {%- if item_has_caption -%}
+        <figcaption class="material-detail__caption">
+            {%- if cap_title != blank -%}
+                <span class="material-detail__caption-heading">
+                    {%- if item_index_label != blank -%}
+                        {{- item_index_label | escape }} /
+                    {% endif -%}
+                    {{- cap_title | escape -}}
+                </span>
+            {%- endif -%}
+            {%- if cap_sub != blank -%}
+                <span class="material-detail__caption-sub">
+                    {{- cap_sub | escape -}}
+                </span>
+            {%- endif -%}
+        </figcaption>
+    {%- endif -%}
+</figure>

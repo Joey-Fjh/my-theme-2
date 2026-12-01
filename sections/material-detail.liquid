@@ -1,436 +1,593 @@
 {%- liquid
-    assign section_number_val = section.settings.section_number | strip | escape
-    assign heading_val = section.settings.heading | strip | escape
-    assign intro_val = section.settings.intro | strip | escape | newline_to_br
+    assign block_count = section.blocks.size
+    assign section_number = section.settings.section_number | strip
+    assign heading_text = section.settings.heading | strip
+    assign lede_text = section.settings.intro | strip
+    assign heading_id = 'MaterialDetailHeading-' | append: section.id
 
-    assign has_section_number = false
-    if section_number_val != blank
-        assign has_section_number = true
-    endif
-    assign has_heading = false
-    if heading_val != blank
-        assign has_heading = true
-    endif
-    assign has_intro = false
-    if intro_val != blank
-        assign has_intro = true
-    endif
-
-    assign visible_item_count = 0
     assign index_item_count = 0
     for block in section.blocks
-        assign visible_item_count = visible_item_count | plus: 1
         if block.settings.title != blank
             assign index_item_count = index_item_count | plus: 1
         endif
     endfor
-
-    assign has_sidebar = false
-    if has_section_number or has_heading or has_intro or index_item_count > 0
-        assign has_sidebar = true
-    endif
-
-    assign has_any_content = false
-    if has_sidebar or visible_item_count > 0
-        assign has_any_content = true
-    endif
 -%}
 
-{%- if has_any_content -%}
+{%- if block_count > 0 -%}
     <section
         data-section-id="{{ section.id }}"
-        class="section material color-{{ section.settings.color_scheme }}"
-        style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
-        {% if has_heading %}
-            aria-labelledby="MaterialDetailHeading-{{ section.id }}"
+        class="section material-detail color-{{ section.settings.color_scheme }}"
+        {% if heading_text != blank or section_number != blank %}
+            aria-labelledby="{{ heading_id }}"
         {% else %}
             aria-label="{{ 'sections.material-detail.accessibility.region' | t }}"
         {% endif %}
     >
-        <div class="material__frame">
-            <div class="material__shell">
-                <div class="material__layout{% unless has_sidebar %} material__layout--media-only{% endunless %}">
-                    {%- if has_sidebar -%}
-                        <div class="material__sidebar">
-                            {%- if has_section_number or has_heading -%}
-                                <h2
-                                    id="MaterialDetailHeading-{{ section.id }}"
-                                    class="material__heading"
-                                >
-                                    {%- if has_section_number -%}
-                                        <span class="material__num">
-                                            {{- section_number_val -}}
-                                        </span>
-                                    {%- endif -%}
-                                    {%- if has_section_number and has_heading -%}
-                                        <span class="material__slash" aria-hidden="true">/</span>
-                                    {%- endif -%}
-                                    {%- if has_heading -%}
-                                        <span>{{ heading_val }}</span>
-                                    {%- endif -%}
-                                </h2>
-                            {%- endif -%}
+        <div class="material-detail__frame">
+            <div class="material-detail__layout">
+                <div class="material-detail__sidebar">
+                    <div class="material-detail__head">
+                        {%- render 'section-header',
+                            number: section_number,
+                            title: heading_text,
+                            layout: 'stack',
+                            scope: 'material-detail',
+                            heading_id: heading_id
+                        -%}
+                        {%- render 'crosshair',
+                            x: '-0.5px',
+                            y: 'calc(100% + 0.5px)',
+                            class: 'material-detail__crosshair material-detail__corner material-detail__mobile-mark'
+                        -%}
+                        {%- render 'crosshair',
+                            x: 'calc(100% + 0.5px)',
+                            y: 'calc(100% + 0.5px)',
+                            class: 'material-detail__crosshair material-detail__corner material-detail__mobile-mark'
+                        -%}
+                    </div>
 
-                            {%- if has_intro -%}
-                                <p class="material__intro">
-                                    {{- intro_val -}}
-                                </p>
-                            {%- endif -%}
+                    <div class="material-detail__panel">
+                        {%- if lede_text != blank -%}
+                            <p class="material-detail__lede type-preset-h4">
+                                {{- lede_text | escape | newline_to_br -}}
+                            </p>
+                        {%- endif -%}
 
-                            {%- if index_item_count > 0 -%}
-                                <span class="material__dash" aria-hidden="true"></span>
-                                <ol class="material__index">
-                                    {%- for block in section.blocks -%}
-                                        {%- liquid
-                                            assign item_index_label = block.settings.index_label | strip
-                                            if item_index_label == blank
-                                                assign item_index_label = forloop.index | prepend: '0'
-                                            endif
-                                            assign index_title_val = block.settings.title | strip
-                                        -%}
-                                        {%- if index_title_val != blank -%}
-                                            <li class="material__index-item">
-                                                <span class="material__index-num">
-                                                    {{- item_index_label | escape -}}
-                                                </span>
-                                                <span class="material__index-title">
-                                                    {{- index_title_val | escape -}}
-                                                </span>
-                                            </li>
-                                        {%- endif -%}
-                                    {%- endfor -%}
-                                </ol>
-                            {%- endif -%}
-                        </div>
-                    {%- endif -%}
-
-                    {%- if visible_item_count > 0 -%}
-                        <div class="material__mosaic" data-count="{{ visible_item_count }}">
-                            {%- for block in section.blocks -%}
-                                {%- liquid
-                                    assign slot_i = forloop.index
-                                    if slot_i > 4
-                                        assign slot_i = 4
-                                    endif
-                                    assign ph_key = 'collection-' | append: slot_i
-                                    assign item_has_image = false
-                                    if block.settings.image != blank
-                                        assign item_has_image = true
-                                    endif
-
-                                    assign item_index_label = block.settings.index_label | strip
-                                    if item_index_label == blank
-                                        assign item_index_label = forloop.index | prepend: '0'
-                                    endif
-
-                                    assign cap_title = block.settings.caption_title | strip
-                                    if cap_title == blank
-                                        assign cap_title = block.settings.title | strip
-                                    endif
-                                    assign cap_sub = block.settings.subtitle | strip
-
-                                    assign item_has_caption = false
-                                    if cap_title != blank or cap_sub != blank
-                                        assign item_has_caption = true
-                                    endif
-
-                                    assign item_alt = block.settings.image.alt | default: cap_title | default: cap_sub | escape
-                                    assign caption_pos = block.settings.caption_position | default: 'top_start'
-                                -%}
-
-                                <figure
-                                    class="material__tile material__tile--slot-{{ forloop.index }}"
-                                    data-caption-position="{{ caption_pos }}"
-                                    {{ block.shopify_attributes }}
-                                >
-                                    {%- if item_has_image -%}
-                                        {% render 'image',
-                                            image: block.settings.image,
-                                            aspect_ratio: 'landscape',
-                                            mode: 'frame',
-                                            fit: 'cover',
-                                            loading: 'lazy',
-                                            alt: item_alt,
-                                            widths: '360,540,720,960,1200',
-                                            sizes: '(min-width: 1024px) 44vw, (min-width: 640px) 48vw, 94vw',
-                                            wrapper_class: 'material__media'
-                                        %}
-                                    {%- else -%}
-                                        {% render 'image',
-                                            aspect_ratio: 'landscape',
-                                            mode: 'frame',
-                                            placeholder_key: ph_key,
-                                            placeholder_style: 'framed',
-                                            wrapper_class: 'material__media'
-                                        %}
-                                    {%- endif -%}
-
-                                    {%- if item_has_caption -%}
-                                        <figcaption class="material__caption-wrap">
-                                            <span class="material__caption">
-                                                {%- if cap_title != blank -%}
-                                                    <span class="material__caption-heading">
-                                                        {{- item_index_label | escape }} /
-                                                        {{ cap_title | escape -}}
-                                                    </span>
-                                                {%- endif -%}
-                                                {%- if cap_sub != blank -%}
-                                                    <span class="material__caption-sub">
-                                                        {{- cap_sub | escape -}}
-                                                    </span>
-                                                {%- endif -%}
+                        {%- if index_item_count > 0 -%}
+                            <span class="material-detail__dash" aria-hidden="true"></span>
+                            <ol class="material-detail__index">
+                                {%- for block in section.blocks -%}
+                                    {%- liquid
+                                        assign item_index_label = block.settings.index_label | strip
+                                        if item_index_label == blank
+                                            assign item_index_label = forloop.index | prepend: '0'
+                                        endif
+                                        assign index_title_val = block.settings.title | strip
+                                    -%}
+                                    {%- if index_title_val != blank -%}
+                                        <li class="material-detail__index-item">
+                                            <span class="material-detail__index-num">
+                                                {{- item_index_label | escape -}}
                                             </span>
-                                        </figcaption>
+                                            <span class="material-detail__index-label">
+                                                {{- index_title_val | escape -}}
+                                            </span>
+                                        </li>
                                     {%- endif -%}
-                                </figure>
-                            {%- endfor -%}
-                        </div>
-                    {%- endif -%}
+                                {%- endfor -%}
+                            </ol>
+                        {%- endif -%}
+
+                        {%- render 'crosshair',
+                            x: '-0.5px',
+                            y: 'calc(100% + 0.5px)',
+                            class: 'material-detail__crosshair material-detail__corner material-detail__mobile-mark'
+                        -%}
+                        {%- render 'crosshair',
+                            x: 'calc(100% + 0.5px)',
+                            y: 'calc(100% + 0.5px)',
+                            class: 'material-detail__crosshair material-detail__corner material-detail__mobile-mark'
+                        -%}
+                    </div>
+                </div>
+
+                <div class="material-detail__mosaic" data-count="{{ block_count }}">
+                    {%- for block in section.blocks -%}
+                        {%- render 'material-tile', block: block, fallback_index: forloop.index -%}
+                    {%- endfor -%}
                 </div>
             </div>
+
+            {%- render 'crosshair',
+                x: '-0.5px',
+                y: 'calc(100% + 0.5px)',
+                class: 'material-detail__crosshair material-detail__corner'
+            -%}
+            {%- render 'crosshair',
+                x: 'calc(100% + 0.5px)',
+                y: 'calc(100% + 0.5px)',
+                class: 'material-detail__crosshair material-detail__corner'
+            -%}
+        </div>
+    </section>
+{%- elsif request.design_mode -%}
+    <section
+        data-section-id="{{ section.id }}"
+        class="section material-detail color-{{ section.settings.color_scheme }}"
+    >
+        <div class="material-detail__frame material-detail__empty">
+            <p class="copy-m">{{ 'sections.material-detail.placeholders.empty' | t }}</p>
         </div>
     </section>
 {%- endif -%}
 
 {% stylesheet %}
-    .material__frame {
-        --material-line-color: var(--color-line);
-        container-type: inline-size;
-        container-name: material-frame;
+    .section.material-detail {
+        --md-line: var(--color-line);
+        --md-line-strong: var(--color-line-strong);
+        --md-accent: rgb(var(--color-accent-background));
         position: relative;
+        padding-block: 0;
     }
 
-    .material__shell {
-        border: 1px solid var(--material-line-color);
-        padding: clamp(var(--spacing-step-m), 2cqi, var(--spacing-step-xl));
-        background-color: rgb(var(--color-background));
+    .material-detail__frame {
+        container-type: inline-size;
+        container-name: material-detail;
+        position: relative;
+        border-inline: 1px solid var(--md-line);
+        border-block-end: 1px solid var(--md-line);
     }
 
-    .material__layout {
+    .material-detail__empty {
+        padding: var(--spacing-section);
+        text-align: center;
+    }
+
+    .material-detail__frame .material-detail__corner {
+        --crosshair-span: min(3.4rem, calc(var(--page-inset-end) * 2 - 0.2rem));
+    }
+
+    .material-detail__mobile-mark {
+        display: none;
+    }
+
+    /* Desktop two-column layout: frame is 1482 x 716 design px (48.3131cqi height).
+       Left column: x 0..304 (20.5128%); Mosaic: x 304..1478 (79.2173%), right inset 4 (0.2699%). */
+    .material-detail__layout {
+        position: relative;
         display: grid;
-        grid-template-columns: minmax(21rem, 24%) minmax(0, 1fr);
-        gap: clamp(var(--spacing-step-l), 2.4cqi, var(--spacing-step-2xl));
+        grid-template-columns: 20.5128% 79.2173%;
+        height: 48.3131cqi;
         align-items: stretch;
     }
 
-    .material__layout--media-only {
-        grid-template-columns: minmax(0, 1fr);
+    .material-detail__sidebar {
+        position: relative;
+        min-width: 0;
     }
 
-    .material__sidebar {
+    .material-detail__head,
+    .material-detail__panel {
+        position: static;
+    }
+
+    /* Header in stacked left column */
+    .material-detail__header {
+        position: static;
+    }
+
+    .material-detail__heading {
+        position: static;
+        margin: 0;
+    }
+
+    .material-detail .section-header__number {
+        position: absolute;
+        inset-inline-start: 0.0675cqi;
+        inset-block-start: 4.7233cqi;
+        font-family: var(--font-heading-family);
+        font-size: calc(var(--font-heading-scale) * clamp(1.2rem, 1.55cqi, 2.4rem));
+        font-weight: var(--font-heading-weight-regular);
+        line-height: calc(var(--font-heading-line-height) * 0.91);
+        letter-spacing: 0.02em;
+        color: rgb(var(--color-foreground));
+    }
+
+    .material-detail .section-header__slash {
+        position: absolute;
+        inset-inline-start: 2.834cqi;
+        inset-block-start: 4.8583cqi;
+        font-family: var(--font-heading-family);
+        font-size: calc(var(--font-heading-scale) * clamp(1.2rem, 1.55cqi, 2.4rem));
+        font-weight: var(--font-heading-weight-regular);
+        line-height: calc(var(--font-heading-line-height) * 0.91);
+        color: var(--md-accent);
+    }
+
+    .material-detail .section-header__title {
+        --font-preset-h3-size: calc(var(--font-heading-scale) * clamp(1.6rem, 1.94cqi, 3.2rem));
+        --font-preset-h3-tracking: 0.11em;
+        --font-preset-h3-tracking-factor: 1;
+        position: absolute;
+        inset-inline-start: 4.5209cqi;
+        inset-block-start: 4.386cqi;
+        width: 11.4cqi;
+        line-height: calc(var(--font-heading-line-height) * 1.05);
+        text-wrap: wrap;
+        word-break: normal;
+    }
+
+    /* Lede (H4 preset) */
+    .material-detail__lede {
+        --font-preset-h4-size: calc(var(--font-body-scale) * clamp(1.2rem, 1.2cqi, 1.8rem));
+        --font-preset-h4-tracking: 0.065em;
+        --font-preset-h4-tracking-factor: 1;
+        position: absolute;
+        inset-inline-start: 0.3374cqi;
+        inset-block-start: 11.5385cqi;
+        width: 16.8691cqi;
+        margin: 0;
+        line-height: calc(var(--font-body-line-height) * 1.12);
+        text-wrap: balance;
+        color: rgb(var(--color-foreground));
+    }
+
+    /* Short ink dash under lede */
+    .material-detail__dash {
+        position: absolute;
+        inset-inline-start: 0.4049cqi;
+        inset-block-start: 21.39cqi;
+        width: 2.2267cqi;
+        height: 1px;
+        background-color: var(--md-line-strong);
+    }
+
+    /* Index list */
+    .material-detail__index {
+        position: absolute;
+        inset-inline-start: 0.3374cqi;
+        inset-block-start: 27.2605cqi;
+        width: 16.2618cqi;
+        margin: 0;
+        padding: 0;
+        list-style: none;
         display: flex;
         flex-direction: column;
-        min-width: 0;
     }
 
-    .material__heading {
-        --font-material-title-size: clamp(
-            calc(var(--font-heading-scale) * var(--font-heading-floor-1)),
-            calc(var(--font-heading-scale) * 2.1cqi),
-            calc(var(--font-heading-scale) * var(--type-step-2))
-        );
-        display: flex;
-        align-items: baseline;
-        gap: 0.45em;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight);
-        font-size: var(--font-material-title-size);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        color: rgb(var(--color-foreground));
-    }
-
-    .material__num {
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-heading-weight);
-        white-space: nowrap;
-        flex-shrink: 0;
-    }
-
-    .material__slash {
-        font-weight: var(--font-heading-weight);
-        color: rgb(var(--color-accent-background));
-        flex-shrink: 0;
-    }
-
-    .material__intro {
-        margin-block-start: var(--spacing-step-m);
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--type-step--2) * var(--font-body-scale));
-        font-weight: var(--font-heading-weight);
-        line-height: var(--font-body-line-height);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: rgb(var(--color-foreground));
-    }
-
-    .material__dash {
-        display: block;
-        width: 2.2rem;
-        height: 1px;
-        margin-block: var(--spacing-step-l);
-        background-color: var(--color-line-strong);
-    }
-
-    .material__index {
-        list-style: none;
-        padding: 0;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: var(--spacing-step-s);
-    }
-
-    .material__index-item {
-        display: flex;
-        align-items: baseline;
-        gap: var(--spacing-step-s);
-        padding-block: var(--spacing-step-2xs);
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--type-step--2) * var(--font-body-scale));
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: rgb(var(--color-foreground));
-        min-width: 0;
-    }
-
-    .material__index-num {
-        color: rgb(var(--color-foreground));
-        font-weight: var(--font-heading-weight);
-        text-decoration: underline;
-        text-underline-offset: 4px;
-        white-space: nowrap;
-        flex-shrink: 0;
-    }
-
-    .material__index-title {
-        min-width: 0;
-        overflow-wrap: break-word;
-    }
-
-    .material__mosaic {
-        display: grid;
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        gap: var(--spacing-step-s);
-        min-width: 0;
-    }
-
-    .material__tile {
+    .material-detail__index-item {
         position: relative;
         display: grid;
-        grid-template-areas: 'stage';
-        grid-column: span 6;
-        min-height: clamp(20rem, 23cqi, 29rem);
+        grid-template-columns: 4.3185cqi minmax(0, 1fr);
+        align-items: start;
+        height: 4.5884cqi;
+        font-family: var(--font-mono-family);
+        font-size: calc(var(--font-body-scale) * clamp(1.2rem, 0.94cqi, 1.6rem));
+        font-weight: var(--font-mono-weight-regular);
+        line-height: calc(var(--font-heading-line-height) * 1.045);
+        letter-spacing: 0.045em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .material-detail__index-item:last-child {
+        height: auto;
+    }
+
+    .material-detail__index-num {
+        position: relative;
+        display: inline-block;
+        justify-self: start;
+        padding-block-end: 0.25cqi;
+        border-block-end: 1px solid var(--md-line-strong);
+        white-space: nowrap;
+    }
+
+    .material-detail__index-label {
         min-width: 0;
+        font-size: calc(var(--font-body-scale) * clamp(1.2rem, 1.03cqi, 1.6rem));
+        letter-spacing: 0.042em;
+        white-space: nowrap;
+    }
+
+    /* Vertical hairline segments right of each index row (item 12) */
+    .material-detail__index-item::after {
+        content: '';
+        position: absolute;
+        inset-inline-end: -0.27cqi;
+        inset-block-start: -1.55cqi;
+        width: 1px;
+        height: 3.8462cqi;
+        background-color: var(--md-line);
+        pointer-events: none;
+    }
+
+    .material-detail__index-item:last-child::after {
+        height: 2.5cqi;
+        inset-block-start: -0.2cqi;
+    }
+
+    /* Mosaic: [439, 1645, 1613, 2318] -> top 1.2821cqi, bottom 1.6194cqi, height 45.4116cqi */
+    .material-detail__mosaic {
+        position: relative;
+        margin-block: 1.2821cqi 1.6194cqi;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.4049cqi;
+        min-width: 0;
+        min-height: 0;
+    }
+
+    /* Exact asymmetric 2x2 splits for 4 items (D3, items 13-15):
+       Top row: 684 | 8 | 482 = 1174; Bottom row: 637 | 6 | 531 = 1174
+       Unified 5-column grid: 637fr 6fr 41fr 8fr 482fr */
+    .material-detail__mosaic[data-count='4'] {
+        grid-template-columns: 637fr 6fr 41fr 8fr 482fr;
+        grid-template-rows: 347fr 320fr;
+        column-gap: 0;
+        row-gap: 0.4049cqi;
+    }
+
+    .material-detail__mosaic[data-count='4'] > .material-detail__tile:nth-child(1) {
+        grid-row: 1;
+        grid-column: 1 / 4;
+    }
+
+    .material-detail__mosaic[data-count='4'] > .material-detail__tile:nth-child(2) {
+        grid-row: 1;
+        grid-column: 5 / 6;
+    }
+
+    .material-detail__mosaic[data-count='4'] > .material-detail__tile:nth-child(3) {
+        grid-row: 2;
+        grid-column: 1 / 2;
+    }
+
+    .material-detail__mosaic[data-count='4'] > .material-detail__tile:nth-child(4) {
+        grid-row: 2;
+        grid-column: 3 / 6;
+    }
+
+    /* Thin vertical divider line in bottom row gutter (item 15) */
+    .material-detail__mosaic[data-count='4']::after {
+        content: '';
+        position: absolute;
+        inset-inline-start: 54.5145%;
+        inset-block-start: 52.4517%;
+        inset-block-end: 0;
+        width: 1px;
+        background-color: var(--md-line);
+        pointer-events: none;
+    }
+
+    .material-detail__tile {
+        position: relative;
+        margin: 0;
+        min-width: 0;
+        min-height: 0;
         overflow: hidden;
-        border: 1px solid var(--material-line-color);
         background-color: var(--color-surface-muted);
     }
 
-    .material__tile--slot-1 {
-        grid-column: span 7;
-    }
-
-    .material__tile--slot-2 {
-        grid-column: span 5;
-    }
-
-    .material__tile--slot-3 {
-        grid-column: span 6;
-    }
-
-    .material__tile--slot-4 {
-        grid-column: span 6;
-    }
-
-    .material__mosaic[data-count='1'] .material__tile {
-        grid-column: 1 / -1;
-    }
-
-    .material__media {
-        grid-area: stage;
-        position: relative;
-        z-index: 1;
+    .material-detail__media {
         width: 100%;
         height: 100%;
+        aspect-ratio: auto;
     }
 
-    .material__caption-wrap {
-        grid-area: stage;
-        position: relative;
+    .material-detail__media .image_img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .material-detail__caption {
+        position: absolute;
         z-index: 2;
         display: flex;
-        align-items: flex-start;
-        justify-content: flex-start;
-        padding: var(--spacing-step-s);
-        min-width: 0;
-    }
-
-    .material__tile[data-caption-position='bottom_start'] .material__caption-wrap {
-        align-items: flex-end;
-        justify-content: flex-start;
-    }
-
-    .material__tile[data-caption-position='bottom_end'] .material__caption-wrap {
-        align-items: flex-end;
-        justify-content: flex-end;
-    }
-
-    .material__caption {
-        display: flex;
         flex-direction: column;
-        gap: var(--spacing-step-3xs);
-        max-width: 100%;
-        padding: var(--spacing-step-xs) var(--spacing-step-s);
-        border: 1px solid var(--material-line-color);
-        background-color: var(--color-veil);
+        gap: 0.12cqi;
+        margin: 0;
         font-family: var(--font-mono-family);
-        font-size: calc(var(--type-step--2) * var(--font-body-scale));
-        font-weight: var(--font-heading-weight);
-        line-height: var(--font-heading-line-height);
+        font-size: calc(var(--font-body-scale) * clamp(1.2rem, 0.935cqi, 1.5rem));
+        font-weight: var(--font-mono-weight-regular);
+        line-height: calc(var(--font-heading-line-height) * 1.15);
         letter-spacing: 0.05em;
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
-        overflow-wrap: break-word;
+        white-space: nowrap;
     }
 
-    .material__tile[data-caption-position='bottom_end'] .material__caption {
-        text-align: end;
+    .material-detail__tile[data-caption-position='top_start'] .material-detail__caption {
+        inset-block-start: 1.8219cqi;
+        inset-inline-start: 2.1592cqi;
+        text-align: start;
     }
 
-    .material__caption-sub {
-        font-weight: var(--font-body-weight);
-        color: var(--color-muted);
+    .material-detail__tile[data-caption-position='bottom_start'] .material-detail__caption {
+        inset-block-end: 1.45cqi;
+        inset-inline-start: 2.1592cqi;
+        text-align: start;
     }
 
-    @container material-frame (max-width: 78rem) {
-        .material__layout {
-            grid-template-columns: minmax(0, 1fr);
+    .material-detail__tile[data-caption-position='bottom_end'] .material-detail__caption {
+        inset-block-end: 1.45cqi;
+        inset-inline-end: 2.2267cqi;
+        text-align: start;
+    }
+
+    /* Tablet & mobile: follow home-mobile/03.png and D4 (below 960px container width: 1024, 768, 375) */
+    @container material-detail (max-width: 96rem) {
+        .material-detail__mobile-mark {
+            display: block;
         }
 
-        .material__index {
+        .material-detail__layout {
+            display: flex;
+            flex-direction: column;
+            height: auto;
+        }
+
+        .material-detail__head {
+            position: relative;
+            border-block-end: 1px solid var(--md-line);
+        }
+
+        .material-detail__heading {
+            display: flex;
+            align-items: baseline;
+            gap: 0.45em;
+            padding: var(--spacing-group);
+        }
+
+        .material-detail .section-header__number,
+        .material-detail .section-header__slash,
+        .material-detail .section-header__title,
+        .material-detail__lede,
+        .material-detail__dash,
+        .material-detail__index {
+            position: static;
+            inset: auto;
+            width: auto;
+        }
+
+        .material-detail .section-header__number,
+        .material-detail .section-header__slash {
+            font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 3.4cqi, 2.2rem));
+        }
+
+        .material-detail .section-header__title {
+            --font-preset-h3-size: calc(var(--font-heading-scale) * clamp(1.6rem, 4cqi, 2.6rem));
+            --font-preset-h3-tracking: 0.08em;
+            line-height: var(--font-heading-line-height);
+        }
+
+        .material-detail__panel {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-group);
+            padding: var(--spacing-group);
+            border-block-end: 1px solid var(--md-line);
+        }
+
+        .material-detail__lede {
+            --font-preset-h4-size: calc(var(--font-body-scale) * clamp(1.3rem, 2.4cqi, 1.6rem));
+            --font-preset-h4-tracking: 0.05em;
+            max-width: 44ch;
+            line-height: var(--font-body-line-height);
+            text-wrap: wrap;
+        }
+
+        .material-detail__dash {
+            display: block;
+            width: 2.8rem;
+            height: 1px;
+        }
+
+        .material-detail__index {
+            border-inline-start: 1px solid var(--md-line);
+            padding-inline-start: var(--spacing-group);
+            gap: var(--spacing-related);
+        }
+
+        .material-detail__index-item {
+            grid-template-columns: 4.4rem minmax(0, 1fr);
+            align-items: baseline;
+            height: auto;
+            padding-block: var(--spacing-step-2xs);
+            font-size: calc(var(--font-body-scale) * clamp(1.2rem, 2.2cqi, 1.4rem));
+        }
+
+        .material-detail__index-item::after {
+            display: none;
+        }
+
+        .material-detail__index-num {
+            padding-block-end: 0.2rem;
+        }
+
+        .material-detail__index-label {
+            font-size: inherit;
+            letter-spacing: 0.05em;
+            white-space: normal;
+            overflow-wrap: break-word;
+        }
+
+        .material-detail__mosaic,
+        .material-detail__mosaic[data-count='4'] {
+            margin: 0;
+            padding: var(--spacing-related);
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            column-gap: var(--spacing-step-l);
+            grid-template-rows: auto;
+            gap: 0.6rem;
+        }
+
+        .material-detail__mosaic[data-count='4']::after {
+            display: none;
+        }
+
+        .material-detail__mosaic[data-count='4'] > .material-detail__tile:nth-child(1),
+        .material-detail__mosaic[data-count='4'] > .material-detail__tile:nth-child(2),
+        .material-detail__mosaic[data-count='4'] > .material-detail__tile:nth-child(3),
+        .material-detail__mosaic[data-count='4'] > .material-detail__tile:nth-child(4) {
+            grid-row: auto;
+            grid-column: auto;
+        }
+
+        .material-detail__tile {
+            aspect-ratio: 1 / 1;
+        }
+
+        .material-detail__caption {
+            width: fit-content;
+            max-width: calc(100% - 1.6rem);
+            padding: 0.35rem 0.55rem;
+            background-color: var(--color-veil);
+            font-size: calc(var(--font-body-scale) * clamp(1.2rem, 1.8cqi, 1.35rem));
+            line-height: calc(var(--font-heading-line-height) * 1.15);
+            letter-spacing: 0.04em;
+            white-space: normal;
+            overflow-wrap: break-word;
+        }
+
+        .material-detail__tile[data-caption-position='top_start'] .material-detail__caption {
+            inset-block-start: 0.8rem;
+            inset-inline-start: 0.8rem;
+            inset-inline-end: auto;
+            text-align: start;
+        }
+
+        .material-detail__tile[data-caption-position='bottom_start'] .material-detail__caption,
+        .material-detail__tile[data-caption-position='bottom_end'] .material-detail__caption {
+            inset-block-end: 0.8rem;
+            inset-inline-start: 0.8rem;
+            inset-inline-end: auto;
+            text-align: start;
         }
     }
 
-    @container material-frame (max-width: 36rem) {
-        .material__index {
-            grid-template-columns: minmax(0, 1fr);
+    /* Mobile caption correction (user option A): below 480px container width, captions step to 11px
+       with tighter tracking and corner inset so default lines stay single-line without overflow. */
+    @container material-detail (width < 48rem) {
+        .material-detail__caption {
+            max-width: calc(100% - 0.6rem);
+            padding: 0.2rem 0.35rem;
+            font-size: calc(var(--font-body-scale) * 1.1rem);
+            letter-spacing: 0.01em;
         }
 
-        .material__mosaic {
-            grid-template-columns: minmax(0, 1fr);
+        .material-detail__tile[data-caption-position='top_start'] .material-detail__caption {
+            inset-block-start: 0.3rem;
+            inset-inline-start: 0.3rem;
+            inset-inline-end: auto;
         }
 
-        .material__tile,
-        .material__tile--slot-1,
-        .material__tile--slot-2,
-        .material__tile--slot-3,
-        .material__tile--slot-4 {
-            grid-column: 1 / -1;
-            min-height: 18rem;
+        .material-detail__tile[data-caption-position='bottom_start'] .material-detail__caption,
+        .material-detail__tile[data-caption-position='bottom_end'] .material-detail__caption {
+            inset-block-end: 0.3rem;
+            inset-inline-start: 0.3rem;
+            inset-inline-end: auto;
         }
     }
 {% endstylesheet %}
@@ -458,7 +615,8 @@
         {
             "type": "text",
             "id": "section_number",
-            "label": "t:sections.material-detail.settings.section_number"
+            "label": "t:sections.material-detail.settings.section_number",
+            "default": "03"
         },
         {
             "type": "text",
@@ -469,30 +627,6 @@
             "type": "textarea",
             "id": "intro",
             "label": "t:sections.material-detail.settings.intro"
-        },
-        {
-            "type": "header",
-            "content": "t:sections.material-detail.content.padding"
-        },
-        {
-            "type": "range",
-            "id": "padding_top",
-            "min": 0,
-            "max": 100,
-            "step": 4,
-            "unit": "px",
-            "label": "t:sections.material-detail.settings.padding_top",
-            "default": 32
-        },
-        {
-            "type": "range",
-            "id": "padding_bottom",
-            "min": 0,
-            "max": 100,
-            "step": 4,
-            "unit": "px",
-            "label": "t:sections.material-detail.settings.padding_bottom",
-            "default": 0
         }
     ],
     "blocks": [

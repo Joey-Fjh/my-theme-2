@@ -1,0 +1,43 @@
+{
+    "batch": "MD1",
+    "url": "/",
+    "design": "docs/design/inputs/home-desktop.png",
+    "frame": {
+        "selector": ".material-detail__frame",
+        "designBox": [135, 1626, 1617, 2342]
+    },
+    "pad": [24, 20],
+    "compareWidths": [1440],
+    "captureWidths": [1024, 768, 375],
+    "fills": [
+        { "selector": ".material-detail__mosaic > .material-detail__tile:nth-child(1) .material-detail__media", "designBox": [439, 1645, 1123, 1992] },
+        { "selector": ".material-detail__mosaic > .material-detail__tile:nth-child(2) .material-detail__media", "designBox": [1131, 1645, 1613, 1992] },
+        { "selector": ".material-detail__mosaic > .material-detail__tile:nth-child(3) .material-detail__media", "designBox": [439, 1998, 1076, 2318] },
+        { "selector": ".material-detail__mosaic > .material-detail__tile:nth-child(4) .material-detail__media", "designBox": [1082, 1998, 1613, 2318] }
+    ],
+    "measure": [
+        { "name": "number", "selector": ".material-detail .section-header__number", "designBox": [136, 1696, 163, 1713] },
+        { "name": "title", "selector": ".material-detail .section-header__title", "designBox": [202, 1691, 370, 1746] },
+        { "name": "lede", "selector": ".material-detail__lede", "designBox": [140, 1797, 390, 1897] },
+        { "name": "index", "selector": ".material-detail__index", "designBox": [140, 2030, 381, 2252] },
+        { "name": "tile 1", "selector": ".material-detail__mosaic > .material-detail__tile:nth-child(1)", "designBox": [439, 1645, 1123, 1992] },
+        { "name": "tile 2", "selector": ".material-detail__mosaic > .material-detail__tile:nth-child(2)", "designBox": [1131, 1645, 1613, 1992] },
+        { "name": "tile 3", "selector": ".material-detail__mosaic > .material-detail__tile:nth-child(3)", "designBox": [439, 1998, 1076, 2318] },
+        { "name": "tile 4", "selector": ".material-detail__mosaic > .material-detail__tile:nth-child(4)", "designBox": [1082, 1998, 1613, 2318] },
+        { "name": "caption 1", "selector": ".material-detail__mosaic > .material-detail__tile:nth-child(1) .material-detail__caption", "designBox": [471, 1672, 649, 1706] },
+        { "name": "caption 4", "selector": ".material-detail__mosaic > .material-detail__tile:nth-child(4) .material-detail__caption", "designBox": [1390, 2260, 1580, 2292] }
+    ],
+    "sources": [
+        "sections/material-detail.liquid",
+        "snippets/material-tile.liquid",
+        "snippets/section-header.liquid",
+        "sections/frame-geometry.liquid",
+        "snippets/crosshair.liquid",
+        "snippets/css-variables.liquid",
+        "config/settings_schema.json",
+        "templates/index.json",
+        "tailwind/tailwind.typography.css",
+        "assets/tailwind.output.css",
+        "locales/en.default.schema.json"
+    ]
+}

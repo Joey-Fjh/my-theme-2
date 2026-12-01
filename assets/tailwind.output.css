@@ -705,6 +705,9 @@
     word-break: break-word;
     font-size: calc(var(--font-body-scale) * var(--type-step-2));
   }
+  .text-wrap {
+    text-wrap: wrap;
+  }
   .text-current {
     color: currentcolor;
   }
