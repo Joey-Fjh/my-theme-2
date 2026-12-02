@@ -1,0 +1,50 @@
+{
+    "batch": "FT1",
+    "url": "/",
+    "design": "docs/design/inputs/home-desktop.png",
+    "frame": {
+        "selector": ".footer__inner",
+        "designBox": [136, 3546, 1613, 3832]
+    },
+    "pad": [24, 0],
+    "compareWidths": [1440],
+    "captureWidths": [1024, 768, 375],
+    "masks": [{ "selector": ".footer__list" }, { "selector": ".footer__legal" }, { "selector": ".footer__social" }, { "selector": ".footer__localization" }],
+    "measure": [
+        { "name": "top rule", "selector": ".footer__rule--top", "designBox": [121, 3546, 1629, 3547] },
+        { "name": "top tick", "selector": ".footer__tick", "designBox": [135, 3541, 136, 3547] },
+        { "name": "bottom rule", "selector": ".footer__rule--bottom", "designBox": [136, 3760, 1613, 3761] },
+        { "name": "wordmark", "selector": ".footer__wordmark", "designBox": [137, 3587, 367, 3615] },
+        { "name": "tagline", "selector": ".footer__tagline", "designBox": [137, 3653, 364, 3687] },
+        { "name": "dash", "selector": ".footer__dash", "designBox": [137, 3717, 163, 3718] },
+        { "name": "shop heading", "selector": ".footer__columns > :nth-child(1) .footer__heading-text", "designBox": [505, 3575, 551, 3587] },
+        { "name": "about heading", "selector": ".footer__columns > :nth-child(2) .footer__heading-text", "designBox": [715, 3575, 774, 3587] },
+        { "name": "support heading", "selector": ".footer__columns > :nth-child(3) .footer__heading-text", "designBox": [955, 3575, 1034, 3587] },
+        { "name": "newsletter heading", "selector": ".footer__newsletter-heading", "designBox": [1222, 3575, 1358, 3587] },
+        { "name": "newsletter copy", "selector": ".footer__newsletter-desc", "designBox": [1222, 3604, 1579, 3645] },
+        { "name": "email input", "selector": ".footer__email", "designBox": [1220, 3668, 1551, 3724] },
+        { "name": "submit", "selector": ".footer__submit", "designBox": [1551, 3668, 1613, 3724] },
+        { "name": "copyright", "selector": ".footer__copyright", "designBox": [137, 3788, 462, 3798] },
+        { "name": "legal", "selector": ".footer__legal-list", "designBox": [980, 3788, 1386, 3798] },
+        { "name": "social divider", "selector": ".footer__social-divider", "designBox": [1433, 3779, 1434, 3808] },
+        { "name": "socials", "selector": ".footer__social", "designBox": [1481, 3781, 1612, 3805] }
+    ],
+    "sources": [
+        "sections/footer.liquid",
+        "snippets/accordion.liquid",
+        "assets/accordion.js",
+        "snippets/icons.liquid",
+        "assets/icon-arrow-right.svg",
+        "assets/icon-chevron-down.svg",
+        "assets/icon-instagram.svg",
+        "assets/icon-youtube.svg",
+        "snippets/crosshair.liquid",
+        "snippets/page-rail.liquid",
+        "snippets/css-variables.liquid",
+        "config/settings_schema.json",
+        "tailwind/tailwind.typography.css",
+        "assets/tailwind.output.css",
+        "locales/en.default.json",
+        "locales/en.default.schema.json"
+    ]
+}
