@@ -28,6 +28,123 @@
 >
     <div class="header__frame">
         <div class="header__bar">
+            {%- if has_mobile_drawer -%}
+                <div
+                    class="header__mobile-menu"
+                    x-data="dropdown"
+                    data-module-id="dropdown"
+                    @click.capture="onMenuTriggerClickEvent($event)"
+                    @click.outside="closeAndDeactivate()"
+                    @keydown="onMenuKeydown($event)"
+                >
+                    <details class="header__drawer dropdown" data-dropdown data-deep="0">
+                        <summary
+                            class="header__tool header__menu-trigger dropdown-trigger"
+                            aria-label="{{ 'accessibility.open_menu' | t }}"
+                        >
+                            <span class="header__menu-bars" aria-hidden="true">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </span>
+                            <span class="header__menu-close" aria-hidden="true">
+                                {% render 'icons', icon: 'icon-close', size: 'md' %}
+                            </span>
+                        </summary>
+
+                        <nav
+                            class="header__drawer-panel dropdown-panel dropdown-open color-{{ section.settings.color_scheme }} surface-component"
+                            aria-label="{{ 'accessibility.main_menu' | t }}"
+                        >
+                            {%- if has_header_menu -%}
+                                <ul class="header__drawer-list" role="list">
+                                    {%- for link in header_menu.links -%}
+                                        <li class="header__drawer-item">
+                                            <a
+                                                class="header__drawer-link copy-m"
+                                                href="{{ link.url }}"
+                                                {% if link.current %}
+                                                    aria-current="page"
+                                                {% endif %}
+                                            >
+                                                {{- link.title | escape -}}
+                                            </a>
+                                            {%- if link.links != blank -%}
+                                                <ul class="header__drawer-sublist" role="list">
+                                                    {%- for childlink in link.links -%}
+                                                        <li class="header__drawer-subitem">
+                                                            <a
+                                                                class="header__drawer-sublink copy-s"
+                                                                href="{{ childlink.url }}"
+                                                                {% if childlink.current %}
+                                                                    aria-current="page"
+                                                                {% endif %}
+                                                            >
+                                                                {{- childlink.title | escape -}}
+                                                            </a>
+                                                            {%- if childlink.links != blank -%}
+                                                                <ul
+                                                                    class="header__drawer-grandlist"
+                                                                    role="list"
+                                                                >
+                                                                    {%- for grandchildlink in childlink.links -%}
+                                                                        <li>
+                                                                            <a
+                                                                                class="header__drawer-grandlink copy-s"
+                                                                                href="{{ grandchildlink.url }}"
+                                                                                {% if grandchildlink.current %}
+                                                                                    aria-current="page"
+                                                                                {% endif %}
+                                                                            >
+                                                                                {{-
+                                                                                    grandchildlink.title
+                                                                                    | escape
+                                                                                -}}
+                                                                            </a>
+                                                                        </li>
+                                                                    {%- endfor -%}
+                                                                </ul>
+                                                            {%- endif -%}
+                                                        </li>
+                                                    {%- endfor -%}
+                                                </ul>
+                                            {%- endif -%}
+                                        </li>
+                                    {%- endfor -%}
+                                </ul>
+                            {%- endif -%}
+
+                            {%- if shop.customer_accounts_enabled or has_localization -%}
+                                <div class="header__drawer-utilities">
+                                    {%- if shop.customer_accounts_enabled -%}
+                                        <div class="header__drawer-account">
+                                            <shopify-account menu="customer-account-main-menu">
+                                                <span slot="signed-out-avatar">
+                                                    {%- render 'icons',
+                                                        icon: 'icon-account',
+                                                        size: 'sm'
+                                                    -%}
+                                                </span>
+                                            </shopify-account>
+                                        </div>
+                                    {%- endif -%}
+                                    {%- if has_country_selector -%}
+                                        {%- render 'country-localization',
+                                            localPosition: 'HeaderMobileCountry'
+                                        -%}
+                                    {%- endif -%}
+                                    {%- if has_language_selector -%}
+                                        {%- render 'language-localization',
+                                            localPosition: 'HeaderMobileLanguage'
+                                        -%}
+                                    {%- endif -%}
+                                </div>
+                            {%- endif -%}
+                        </nav>
+                    </details>
+                </div>
+            {%- endif -%}
+
             <div class="header__brand" style="--header-logo-width: {{ settings.logo_width }}px">
                 {%- assign logo_alt = settings.logo.alt | default: shop.name | escape -%}
                 {%- if settings.logo -%}
@@ -75,13 +192,17 @@
                     href="{{ routes.search_url }}"
                     aria-label="{{ 'accessibility.search' | t }}"
                 >
-                    {% render 'icons', icon: 'icon-search', size: 'md' %}
+                    {% render 'icons',
+                        icon: 'icon-search',
+                        size: 'md',
+                        class: 'header__search-icon'
+                    %}
                 </a>
 
                 {%- if shop.customer_accounts_enabled -%}
                     <div class="header__tool header__account">
                         <shopify-account menu="customer-account-main-menu">
-                            <span slot="signed-out-avatar">
+                            <span class="header__account-icon" slot="signed-out-avatar">
                                 {%- render 'icons', icon: 'icon-account', size: 'md' -%}
                             </span>
                         </shopify-account>
@@ -98,133 +219,26 @@
                     class="header__tool header__cart"
                     href="{{ routes.cart_url }}"
                     aria-label="{{ cart_aria_label }}"
+                    x-data="headerCart"
+                    data-module-id="header-cart"
+                    data-label-empty="{{ 'accessibility.cart' | t | escape }}"
+                    data-label-one="{{ 'accessibility.cart_with_count.one' | t: count: '__COUNT__' | escape }}"
+                    data-label-other="{{ 'accessibility.cart_with_count.other' | t: count: '__COUNT__' | escape }}"
+                    :aria-label="ariaLabel"
                 >
-                    {% render 'icons', icon: 'icon-cart', size: 'md' %}
+                    {% render 'icons', icon: 'icon-cart', size: 'md', class: 'header__cart-icon' %}
                     <span
-                        class="header__cart-dot"
+                        class="header__cart-badge"
                         aria-hidden="true"
                         {% if cart.item_count == 0 %}
-                            data-empty="true"
+                            hidden
                         {% endif %}
-                    ></span>
-                </a>
-
-                {%- if has_mobile_drawer -%}
-                    <div
-                        class="header__mobile-menu"
-                        x-data="dropdown"
-                        data-module-id="dropdown"
-                        @click.capture="onMenuTriggerClickEvent($event)"
-                        @click.outside="closeAndDeactivate()"
-                        @keydown="onMenuKeydown($event)"
+                        :hidden="!hasItems"
+                        x-text="count"
                     >
-                        <details class="header__drawer dropdown" data-dropdown data-deep="0">
-                            <summary
-                                class="header__tool header__menu-trigger dropdown-trigger"
-                                aria-label="{{ 'accessibility.open_menu' | t }}"
-                            >
-                                <span class="header__menu-bars" aria-hidden="true">
-                                    <span></span>
-                                    <span></span>
-                                    <span></span>
-                                </span>
-                                <span class="header__menu-close" aria-hidden="true">
-                                    {% render 'icons', icon: 'icon-close', size: 'md' %}
-                                </span>
-                            </summary>
-
-                            <nav
-                                class="header__drawer-panel dropdown-panel dropdown-open color-{{ section.settings.color_scheme }} surface-component"
-                                aria-label="{{ 'accessibility.main_menu' | t }}"
-                            >
-                                {%- if has_header_menu -%}
-                                    <ul class="header__drawer-list" role="list">
-                                        {%- for link in header_menu.links -%}
-                                            <li class="header__drawer-item">
-                                                <a
-                                                    class="header__drawer-link copy-m"
-                                                    href="{{ link.url }}"
-                                                    {% if link.current %}
-                                                        aria-current="page"
-                                                    {% endif %}
-                                                >
-                                                    {{- link.title | escape -}}
-                                                </a>
-                                                {%- if link.links != blank -%}
-                                                    <ul class="header__drawer-sublist" role="list">
-                                                        {%- for childlink in link.links -%}
-                                                            <li class="header__drawer-subitem">
-                                                                <a
-                                                                    class="header__drawer-sublink copy-s"
-                                                                    href="{{ childlink.url }}"
-                                                                    {% if childlink.current %}
-                                                                        aria-current="page"
-                                                                    {% endif %}
-                                                                >
-                                                                    {{- childlink.title | escape -}}
-                                                                </a>
-                                                                {%- if childlink.links != blank -%}
-                                                                    <ul
-                                                                        class="header__drawer-grandlist"
-                                                                        role="list"
-                                                                    >
-                                                                        {%- for grandchildlink in childlink.links -%}
-                                                                            <li>
-                                                                                <a
-                                                                                    class="header__drawer-grandlink copy-s"
-                                                                                    href="{{ grandchildlink.url }}"
-                                                                                    {% if grandchildlink.current %}
-                                                                                        aria-current="page"
-                                                                                    {% endif %}
-                                                                                >
-                                                                                    {{-
-                                                                                        grandchildlink.title
-                                                                                        | escape
-                                                                                    -}}
-                                                                                </a>
-                                                                            </li>
-                                                                        {%- endfor -%}
-                                                                    </ul>
-                                                                {%- endif -%}
-                                                            </li>
-                                                        {%- endfor -%}
-                                                    </ul>
-                                                {%- endif -%}
-                                            </li>
-                                        {%- endfor -%}
-                                    </ul>
-                                {%- endif -%}
-
-                                {%- if shop.customer_accounts_enabled or has_localization -%}
-                                    <div class="header__drawer-utilities">
-                                        {%- if shop.customer_accounts_enabled -%}
-                                            <div class="header__drawer-account">
-                                                <shopify-account menu="customer-account-main-menu">
-                                                    <span slot="signed-out-avatar">
-                                                        {%- render 'icons',
-                                                            icon: 'icon-account',
-                                                            size: 'sm'
-                                                        -%}
-                                                    </span>
-                                                </shopify-account>
-                                            </div>
-                                        {%- endif -%}
-                                        {%- if has_country_selector -%}
-                                            {%- render 'country-localization',
-                                                localPosition: 'HeaderMobileCountry'
-                                            -%}
-                                        {%- endif -%}
-                                        {%- if has_language_selector -%}
-                                            {%- render 'language-localization',
-                                                localPosition: 'HeaderMobileLanguage'
-                                            -%}
-                                        {%- endif -%}
-                                    </div>
-                                {%- endif -%}
-                            </nav>
-                        </details>
-                    </div>
-                {%- endif -%}
+                        {{- cart.item_count -}}
+                    </span>
+                </a>
             </div>
         </div>
     </div>
@@ -243,9 +257,19 @@
     }
 
     .header__frame {
+        --header-overhang: min(2rem, var(--page-inset-end));
         position: relative;
         border-inline: 1px solid var(--color-line);
-        border-block-end: 1px solid var(--color-line);
+    }
+
+    .header__frame::after {
+        content: '';
+        position: absolute;
+        inset-block-end: 0;
+        inset-inline: calc(-1 * var(--header-overhang));
+        height: 1px;
+        background-color: var(--color-line);
+        pointer-events: none;
     }
 
     .header__frame .localization-switcher .localization-menu {
@@ -264,16 +288,17 @@
     .header__bar {
         position: relative;
         display: grid;
-        grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
+        grid-template-columns: 25.45% minmax(0, 1fr) auto;
         align-items: center;
-        min-height: clamp(5.8rem, 5.8cqi, 7rem);
-        padding-block: var(--spacing-step-2xs);
-        padding-inline: clamp(var(--spacing-step-m), 2cqi, var(--spacing-step-xl));
-        column-gap: var(--spacing-step-m);
+        min-height: 8.35rem;
+        padding-block: 1.55rem 2.4rem;
+        padding-inline: 0 2.43rem;
+        column-gap: 0;
     }
 
     .header__brand {
         justify-self: start;
+        padding-inline-start: 2.5rem;
         min-width: 0;
         max-width: 100%;
     }
@@ -284,26 +309,24 @@
     }
 
     .header__wordmark {
-        --font-header-wordmark-size: clamp(
-            calc(var(--font-heading-scale) * var(--font-heading-floor-0)),
-            calc(var(--font-heading-scale) * var(--font-heading-floor-0) + 0.9cqi),
-            calc(var(--type-step-2) * var(--font-heading-scale))
-        );
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        min-height: 4.4rem;
         max-width: 100%;
         overflow-wrap: break-word;
         font-family: var(--font-heading-family);
         font-style: var(--font-heading-style);
-        font-weight: var(--font-heading-weight);
-        font-size: var(--font-header-wordmark-size);
-        line-height: max(1, calc(var(--font-heading-line-height) * 0.85));
-        letter-spacing: 0.025em;
+        font-weight: var(--font-heading-weight-regular);
+        font-size: calc(var(--type-step-2) * var(--font-heading-scale) * 1.08);
+        line-height: var(--font-heading-line-height);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
         text-decoration: none;
         color: rgb(var(--color-foreground));
     }
 
     .header__nav {
-        justify-self: center;
+        justify-self: start;
         min-width: 0;
         max-width: 100%;
     }
@@ -312,12 +335,8 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        justify-content: center;
-        column-gap: clamp(
-            var(--spacing-step-m),
-            calc(2.8cqi - var(--spacing-step-xs)),
-            var(--spacing-step-2xl)
-        );
+        justify-content: flex-start;
+        column-gap: clamp(var(--spacing-step-l), 3.8cqi, 5.1rem);
         row-gap: var(--spacing-step-2xs);
         list-style: none;
         padding: 0;
@@ -328,13 +347,13 @@
         display: inline-flex;
         align-items: center;
         gap: var(--spacing-step-3xs);
-        min-height: 3.6rem;
+        min-height: 4.4rem;
         max-width: 100%;
-        font-size: calc(var(--type-step--1) * var(--font-body-scale));
+        font-size: calc(var(--type-step--1) * var(--font-body-scale) * 1.12);
         font-weight: var(--font-heading-weight);
         line-height: var(--font-heading-line-height);
         text-transform: uppercase;
-        letter-spacing: 0.1em;
+        letter-spacing: 0.08em;
         text-decoration: none;
         color: rgb(var(--color-foreground));
         transition: color var(--motion-duration-fast) var(--motion-ease-default);
@@ -345,11 +364,19 @@
         padding: var(--spacing-step-s) var(--spacing-step-m);
     }
 
+    /* Submenu links span the panel so short labels keep a 44×44 target. */
+    .header__nav .dropdown-panel a,
+    .header__nav .dropdown-panel .dropdown-trigger {
+        display: flex;
+        width: 100%;
+        min-width: 4.4rem;
+    }
+
     .header__tools {
         justify-self: end;
         display: flex;
         align-items: center;
-        gap: clamp(var(--spacing-step-xs), 1.6cqi, var(--spacing-step-l));
+        gap: 2.2rem;
     }
 
     .header__tool {
@@ -357,11 +384,73 @@
         display: inline-grid;
         place-items: center;
         flex-shrink: 0;
-        min-width: 3.8rem;
-        min-height: 3.8rem;
+        min-width: 4.4rem;
+        min-height: 4.4rem;
         color: rgb(var(--color-foreground));
         text-decoration: none;
         transition: color var(--motion-duration-fast) var(--motion-ease-default);
+    }
+
+    .header__search-icon,
+    .header__cart-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.4rem;
+        height: 2.5rem;
+    }
+
+    .header__search-icon svg {
+        width: 4.15rem;
+        height: 4.15rem;
+        max-width: none;
+        max-height: none;
+        flex-shrink: 0;
+        transform: translate(-0.7rem, -0.1rem);
+    }
+
+    .header__cart-icon svg {
+        width: 2.95rem;
+        height: 2.95rem;
+        max-width: none;
+        max-height: none;
+        flex-shrink: 0;
+        transform: translate(-0.95rem, 0);
+    }
+
+    .header__account shopify-account {
+        --shopify-account-avatar-size: 4.4rem;
+        --shopify-account-signed-in-avatar-size: 2.6rem;
+        --shopify-account-radius-base: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .header__account shopify-account::part(signed-out-avatar) {
+        width: 4.4rem;
+        height: 4.4rem;
+        padding: 0;
+    }
+
+    .header__account-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.4rem;
+        height: 2.5rem;
+    }
+
+    .header__account-icon .icons {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.95rem;
+        height: 2.95rem;
+        max-width: none;
+        max-height: none;
+        flex-shrink: 0;
+        transform: translate(-0.75rem, -0.05rem);
     }
 
     @media (hover: hover) and (pointer: fine) {
@@ -375,18 +464,27 @@
         }
     }
 
-    .header__cart-dot {
+    .header__cart-badge {
         position: absolute;
-        inset-block-start: 0.55rem;
-        inset-inline-end: 0.45rem;
-        width: 0.7rem;
-        height: 0.7rem;
+        inset-block-start: 0.3rem;
+        inset-inline-end: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 1.9rem;
+        height: 1.9rem;
+        padding-inline: 0.3rem;
         border-radius: 9999px;
         background-color: rgb(var(--color-accent-background));
+        color: rgb(var(--color-accent-foreground));
+        font-family: var(--font-heading-family);
+        font-size: calc(var(--type-step--2) * var(--font-body-scale));
+        font-weight: var(--font-heading-weight);
+        line-height: var(--font-heading-line-height);
     }
 
-    .header__cart-dot[data-empty='true'] {
-        background-color: var(--color-indicator);
+    .header__cart-badge[hidden] {
+        display: none;
     }
 
     .header__mobile-menu {
@@ -423,7 +521,7 @@
 
     .header__drawer-panel {
         inset-block-start: 100%;
-        inset-inline-end: 0;
+        inset-inline-start: 0;
         display: flex;
         flex-direction: column;
         min-width: min(32rem, calc(100cqi - var(--spacing-step-l)));
@@ -476,7 +574,7 @@
     .header__drawer-grandlink {
         display: flex;
         align-items: center;
-        min-height: 3.6rem;
+        min-height: 4.4rem;
         text-decoration: none;
         color: var(--color-muted);
         transition: color var(--motion-duration-fast) var(--motion-ease-default);
@@ -504,12 +602,26 @@
         border-block-start: 1px solid var(--color-line);
     }
 
+    .header__drawer-account shopify-account {
+        --shopify-account-avatar-size: 4.4rem;
+        --shopify-account-radius-base: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .header__drawer-account shopify-account::part(signed-out-avatar) {
+        width: 4.4rem;
+        height: 4.4rem;
+        padding: 0;
+    }
+
     .header__drawer-utilities .localization-switcher {
         width: 100%;
     }
 
     .header__drawer-utilities .localization-switcher :where(button) {
-        min-height: 3.6rem;
+        min-height: 4.4rem;
         text-align: start;
     }
 
@@ -523,9 +635,50 @@
         overflow-y: auto;
     }
 
+    @container header-frame (max-width: 112rem) {
+        .header__bar {
+            grid-template-columns: auto minmax(0, 1fr) auto;
+            column-gap: var(--spacing-step-l);
+            padding-inline: var(--spacing-step-l);
+        }
+
+        .header__brand {
+            padding-inline-start: 0;
+        }
+
+        .header__nav {
+            justify-self: center;
+        }
+
+        .header__tools {
+            gap: var(--spacing-step-s);
+        }
+    }
+
     @container header-frame (max-width: 80.99rem) {
         .header__bar {
-            grid-template-columns: minmax(0, 1fr) auto;
+            grid-template-columns: auto minmax(0, 1fr) auto;
+            min-height: 6.4rem;
+            padding-block: var(--spacing-step-xs);
+            padding-inline: var(--spacing-step-xs);
+            column-gap: var(--spacing-step-xs);
+        }
+
+        .header__mobile-menu {
+            display: block;
+            justify-self: start;
+        }
+
+        .header__brand {
+            justify-self: center;
+            padding-inline-start: 0;
+        }
+
+        .header__wordmark {
+            justify-content: center;
+            font-size: calc(var(--type-step-0) * var(--font-heading-scale) * 0.98);
+            letter-spacing: 0.06em;
+            text-align: center;
         }
 
         .header__nav,
@@ -534,16 +687,25 @@
         }
 
         .header__tools {
-            gap: var(--spacing-step-2xs);
+            justify-self: end;
+            gap: 0;
         }
 
         .header__tool {
-            min-width: 4.2rem;
-            min-height: 4.2rem;
+            min-width: 4.4rem;
+            min-height: 4.4rem;
         }
 
-        .header__mobile-menu {
-            display: block;
+        .header__search-icon svg {
+            width: 3.2rem;
+            height: 3.2rem;
+            transform: none;
+        }
+
+        .header__cart-icon svg {
+            width: 2.3rem;
+            height: 2.4rem;
+            transform: none;
         }
     }
 

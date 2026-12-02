@@ -1,0 +1,36 @@
+{
+    "batch": "HD1",
+    "url": "/",
+    "design": "docs/design/inputs/home-desktop.png",
+    "frame": {
+        "selector": ".header__frame",
+        "designBox": [134, 0, 1618, 93]
+    },
+    "pad": [28, 0],
+    "compareWidths": [1440],
+    "captureWidths": [1024, 768, 375],
+    "masks": [{ "selector": ".header__brand" }, { "selector": ".header__nav" }],
+    "measure": [
+        { "name": "wordmark", "selector": ".header__wordmark", "designBox": [163, 30, 364, 52] },
+        { "name": "nav first item", "selector": ".header-dropdown-menu > ul > li:first-child", "designBox": [505, 34, 547, 45] },
+        { "name": "search icon", "selector": ".header__search-icon", "designBox": [1405, 27, 1431, 54] },
+        { "name": "account icon", "selector": ".header__account-icon", "designBox": [1479, 26, 1505, 55] },
+        { "name": "cart icon", "selector": ".header__cart-icon", "designBox": [1552, 26, 1578, 54] }
+    ],
+    "sources": [
+        "sections/header.liquid",
+        "snippets/header-dropdown-menu.liquid",
+        "snippets/icons.liquid",
+        "snippets/scripts.liquid",
+        "assets/header-cart.js",
+        "assets/icon-search.svg",
+        "assets/icon-account.svg",
+        "assets/icon-cart.svg",
+        "snippets/page-rail.liquid",
+        "snippets/css-variables.liquid",
+        "config/settings_schema.json",
+        "tailwind/tailwind.typography.css",
+        "assets/tailwind.output.css",
+        "locales/en.default.json"
+    ]
+}
