@@ -10,6 +10,20 @@ Theme Blocks are standalone files under `blocks/`. A section or parent block can
 
 Section blocks live in the schema and Liquid of their own section and have a single level. This theme uses that model in `sections/product.liquid` and `sections/footer.liquid`, and uses Theme Blocks in the Container section. [Shopify block types](https://shopify.dev/docs/storefronts/themes/architecture/blocks)
 
+## Section block model (AXIS / LAYR)
+
+User decision 2026-11-29. A section owns its colour scheme, padding, width, line system (rules, crosshairs, frame lines) and the grid that defines its design. Slots inside that grid either accept `@theme` (free content) or hold static or private `_` blocks (fixed structure). `group` arranges children only inside free slots. Depth stays at section, slot or group, then content block.
+
+A candidate becomes a block by five questions:
+
+1. Will merchants add, remove, reorder or repeat it? Yes: a dynamic block. No: a setting or a static block.
+2. Is it reused with the same meaning in two or more sections? Yes: a public `@theme` block. No: a private `_` block.
+3. Does it always appear as a fixed group? Then it is one block with settings, per Shopify's granularity guidance.
+4. Does it carry behaviour or data? Then it is section-owned or a dedicated block.
+5. Would arbitrary insertion break the layout? Then restrict the accepted types.
+
+Blocks render through the existing snippet API, so their look stays in snippets and CSS. Style extensions to the generic blocks stay theme-local and are not written back to the mother template.
+
 ## Scope and non-scope
 
 **In scope:**
@@ -49,8 +63,8 @@ The section:
 | Block | File | Responsibility |
 | --- | --- | --- |
 | `group` | `blocks/group.liquid` | Child composition. Flex/grid container settings mapped into `snippets/container.liquid`; captures nested blocks through `{% content_for 'blocks' %}`. |
-| `heading` | `blocks/heading.liquid` | Heading text. Settings: the heading text (`heading`) and the semantic level (`semantic_level` → `h1`–`h6` tag). There is no size setting; the visual step is fixed at `title-m`. See `../style-system/css-architecture.md` for the type scale. |
-| `text` | `blocks/text.liquid` | Non-heading rich text. Renders `block.settings.text` with the fixed `copy-m` step; there is no size setting. |
+| `heading` | `blocks/heading.liquid` | Heading text. Settings: the heading text (`heading`), the semantic level (`semantic_level` → `h1`–`h6` tag) and the type preset (`preset`; Default renders `title-m`). See Type presets in `../style-system/css-architecture.md`. |
+| `text` | `blocks/text.liquid` | Non-heading rich text. Renders `block.settings.text` with the type preset (`preset`; Default renders `copy-m`). |
 | `button` | `blocks/button.liquid` | Navigation-style call to action. Renders a link when both `label` and `link` are present. |
 
 ## Container block
@@ -85,10 +99,10 @@ Implemented through `blocks/group.liquid` and `snippets/container.liquid`, with 
 | --- | --- | --- | --- |
 | `heading` | Yes | Renders nothing | Placeholder `<div>` with `blocks.heading.placeholders.empty` locale key |
 | `button` | Yes | Renders nothing (when `label` or `link` is blank) | Placeholder `<div>` with `blocks.button.placeholders.empty` locale key |
-| `text` | No | Always renders the `copy-m` wrapper, including when `text` is empty | Same as storefront |
+| `text` | Yes | Renders nothing | Placeholder `<div>` with `blocks.text.placeholders.empty` locale key |
 | `group` | No | Always renders the flex wrapper, including when it has no child blocks | Same as storefront |
 
-Do not assume all four blocks implement the blank-content rule. Extending the rule to `text` or `group` is a separate decision.
+Do not assume all four blocks implement the blank-content rule. Extending the rule to `group` is a separate decision.
 
 ## Generic-block boundary
 

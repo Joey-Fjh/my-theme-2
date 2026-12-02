@@ -37,7 +37,9 @@ filesystem-profile: workspace-write
 
 ## Task template
 
-Use when delegating or when the user requests a portable execution prompt. Give the implementer only the context it needs:
+Use when delegating or when the user requests a portable execution prompt. Give the implementer only the context it needs.
+
+When the plan has a checkpoint, the first prompt covers only the tasks up to it and ends with "report, then end your turn". The tasks after the checkpoint go in a second prompt, handed over once the user approves. Reason: in TY1 the implementer ran past the checkpoint, because the later tasks sat in the same prompt and the merchant-path permission prompt carried no checkpoint context (Verifier process finding, 2026-12-01).
 
 1. Read `AGENTS.md`, then `docs/agent/context.md` for the active plan and acceptance boundary.
 2. **Implementation surface:** list allowed paths. **Forbidden:** `config/settings_data.json`, `templates/*.json`, `sections/*-group.json`, vendor/generated assets, and anything outside the surface unless the user widens it.

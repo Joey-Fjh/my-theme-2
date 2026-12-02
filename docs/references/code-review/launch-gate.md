@@ -50,6 +50,8 @@ Do not redesign sections, rename schema identifiers, change business logic while
 
 Tracked governance files remain in Git. Root `AGENTS.md` and `DESIGN.md` are supported Shopify theme context files and are exceptions to the internal-document upload exclusion: keep their exact root names available for transfer. Each accepts free-form Markdown up to 50 KB. Shopify CLI 4.8.4+ includes them in theme pull, push and package operations; the GitHub integration syncs both files in both directions. Source: [Agentic workflows for themes](https://shopify.dev/docs/storefronts/themes/agentic-workflows).
 
+`AGENTS.md` and `DESIGN.md` are written for this project's own agents first. Shopify uploading them as theme context files (Sidekick) does not change their structure or content scope. The only Shopify constraint they honour is the 50 KB per-file cap, met by tightening wording without losing content. User decision 2026-11-30.
+
 Internal material such as `.agents/`, client configuration directories and `docs/references/` remains excluded from Shopify upload, together with local secrets and scratch artifacts. Formatting scope follows `.prettierignore`; do not add broad ignore patterns that hide source files, runtime files, schemas, locales, sections, snippets, templates, or config from review. The one formatting exception is merchant-owned JSON that the Shopify GitHub integration writes back (`templates/*.json`, `config/settings_data.json`, `sections/*-group.json`): Shopify controls its formatting, so `.prettierignore` excludes it, while it stays tracked in Git and in review.
 
 ## Review Output

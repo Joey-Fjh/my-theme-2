@@ -114,6 +114,17 @@ The stable typography interface is `--font-body-family` and `--font-heading-fami
 
 Sizes come from `--type-step-0` (and the other steps) multiplied by `--font-heading-scale` or `--font-body-scale` (see the Type scale section). Display tiers cap that size by their query container. `heading-base` and `body-base` are the stacks those utilities apply. `heading-size-custom` and `body-size-custom` are the one-off escape hatches: they keep the stack and override `font-size` through a local custom property such as `--heading-size-custom`; they retain their existing mobile/desktop API rather than the display-tier cap.
 
+### Type presets
+
+Type presets are organized by hierarchy. User decisions 2026-11-29 and 2026-11-30, implemented in TY1 (2026-12-01).
+
+- Theme settings hold seven global presets: Paragraph and H1–H6. Each has family (heading, body or mono), size (an existing step or tier), weight (loaded faces only), italic, case and letter spacing. `snippets/css-variables.liquid` emits them as `--font-preset-<name>-*`.
+- The `DESIGN.md` roles map onto their defaults: Paragraph body, H1 wordmark, H2 descriptor, H3 section title, H4 lede, H5 subtitle, H6 mono note.
+- Element-agnostic `type-preset-*` recipes in `tailwind/tailwind.typography.css` reuse the tier size, display cap, line-height and tracking formulas.
+- The `heading` and `text` blocks choose Default, Paragraph, H1–H6 or Custom, independently of their semantic element. Custom reveals per-block family, size, weight, italic, line height, letter spacing, case and wrap through `visible_if`.
+- The preset owns the look of the whole block; the editor's bold, italic and links stay for emphasis inside it.
+- Horizon is a reference for this organization only, with no code or copy taken.
+
 ## Color, Surface, And Inline Style
 
 - Merchant color schemes produce RGB custom properties through `snippets/css-variables.liquid`.

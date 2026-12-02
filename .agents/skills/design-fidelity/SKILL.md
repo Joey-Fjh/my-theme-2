@@ -7,11 +7,26 @@ description: Reproduce a design input (image, mockup, Figma or Stitch export) in
 
 Fidelity to the design input is required whatever its origin (AI image, designer file, Stitch export). The method is the same: an explicit target, the agent's own captures, a measured comparison, an "unmatched" list, then the user's eye. The harness enforces the evidence; you do the judging.
 
+## Four parts of fidelity
+
+A theme section is not a static page: the overlay proves geometry, and settings, default content and data binding are delivered beside it. Before any build, each inventory row names its source of truth:
+
+- **design:** geometry, spacing, type and the line system, overlaid on the image one to one.
+- **setting:** colour scheme, image, menu and text, built as settings, with the image value recorded only as the intended default.
+- **content / data:** store data, masked in the overlay, bound to the real data source and checked in both its empty and filled states.
+- **noise:** AI rendering defects, ignored.
+
+Besides the overlay, the batch delivers working settings, default text, editor placeholder images and data binding, checked in the editor with default and changed values.
+
+References, not authorities: `my-theme-1` for features and for how a section looks with no data and default settings (it shares this theme's runtime and style system, but has no theme blocks); Horizon, Shopify's own theme, for block organization, with no code copied.
+
+Reason: NF1 overlaid the AI image and so baked in a colour wash the section colour scheme should own, and an arc path that broke the homepage's ring system (user, 2026-12-03).
+
 ## 1. Detail inventory (before the plan is accepted)
 
 1. Find the section's region on the design canvas. Record its frame box `[x0, y0, x1, y1]` in design pixels (measure with a script, never by eye).
 2. Crop the region at 3× and walk it in tiles. List every structural and decorative detail: lines, crosshairs, ticks, overshoots, arcs, dashes, type roles, sizes, spacing, alignment, colours, states, imagery. Number each item and give its position and size in design pixels.
-3. Mark each item as **intended** or **noise**: AI images carry artefacts. The user confirms the list before implementation. Write it to `docs/design/fidelity/<batch>/inventory.md` using [the template](references/inventory-template.md).
+3. Mark each item with its part: **design**, **setting**, **content / data** or **noise** (AI images carry artefacts). The user confirms the list before implementation. Write it to `docs/design/fidelity/<batch>/inventory.md` using [the template](references/inventory-template.md).
 4. The plan carries ``**Fidelity:** `docs/design/fidelity/<batch>/spec.json` · lock `<hex>` ``, the line printed by `npm.cmd run fidelity -- <spec> --lock` once the coordinator has written the spec (section 2). The lock fixes the spec for the batch; a spec change during execution goes back to the coordinator, who re-locks the plan. The plan also states the widths, which widths compare against the design (usually only the design's own width), and an optional `maxDiffRatio`. A visual batch that truly has no design target writes `**Fidelity:** n/a — <reason>` instead.
 
 ## 2. Spec
@@ -22,13 +37,13 @@ Write `spec.json` next to the inventory ([format](references/spec-format.md)). M
 
 1. Implement.
 2. Run `npm.cmd run fidelity -- docs/design/fidelity/<batch>/spec.json` with `shopify:dev` running. It exits 1 when the storefront is unreachable; never treat that as a pass.
-3. Open `w<width>-side.jpg`, `w<width>-overlay.jpg` and `w<width>-diff.jpg`. Check every inventory item on the overlay; read `report.md` for measured deltas and horizontal overflow at every width.
+3. Open `w<width>-side.jpg`, `w<width>-overlay.jpg` and `w<width>-diff.jpg`. Check every **design** item on the overlay (masked **content / data** regions and **noise** items are not compared); read `report.md` for measured deltas and horizontal overflow at every width.
 4. Fix and re-run. Two or three rounds is normal. Models judge spatial differences poorly by eye: trust the measured deltas and the heat map over impressions.
 5. Things that commonly hide in a raster design: half-pixel line alignment, darker crosshair arms along a rule, overshoots past section edges (and neighbours painting over them), letter-spacing and weight, small type sizes, arcs and ticks at the edge of a shape.
 
 ## 4. Acceptance
 
-- In `inventory.md`, tick each item with its evidence (overlay region, measured delta) or move it to **Unmatched** with the reason (platform limit, missing font weight, content not available). Never drop an item silently.
+- In `inventory.md`, tick each **design** item with its overlay evidence (overlay region, measured delta), and each **setting** and **content / data** item with its editor check (default and changed values; data in its empty and filled states). Otherwise move the item to **Unmatched** with the reason (platform limit, missing font weight, content not available). **Noise** items need no evidence. Never drop an item silently.
 - Hand the user the side-by-side and overlay with the unmatched list. The user's browser pass at the plan's widths stays the final gate.
 - The diff ratio is evidence, not a verdict. Fonts and antialiasing differ between a raster design and live rendering; a per-batch `maxDiffRatio` is a tripwire, not a goal.
 
