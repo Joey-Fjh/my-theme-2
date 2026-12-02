@@ -367,11 +367,26 @@
         "404": {
             "settings": {
                 "color_scheme": "Color scheme",
+                "image": "Hero image",
                 "padding_top": "Padding top",
                 "padding_bottom": "Padding bottom"
             },
             "content": {
                 "padding": "Padding"
+            },
+            "blocks": {
+                "explore_card": {
+                    "name": "Explore card",
+                    "settings": {
+                        "collection": "Collection",
+                        "link": "Link",
+                        "link_info": "Overrides the collection URL when set.",
+                        "label": "Label",
+                        "label_info": "Falls back to the collection title when blank.",
+                        "image": "Image",
+                        "image_info": "Falls back to the collection image when blank."
+                    }
+                }
             }
         },
         "article": {

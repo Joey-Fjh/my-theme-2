@@ -1,0 +1,38 @@
+{
+    "batch": "NF1",
+    "url": "/pages/nf1-does-not-exist",
+    "design": "docs/design/inputs/404-desktop.png",
+    "frame": {
+        "selector": ".not-found__frame",
+        "designBox": [91, 154, 1957, 2477]
+    },
+    "pad": [21, 0],
+    "compareWidths": [1440],
+    "captureWidths": [1024, 768, 375],
+    "masks": [{ "designBox": [1006, 154, 2048, 1428] }, { "selector": ".not-found__card-media" }, { "selector": ".not-found__card-label" }],
+    "measure": [
+        { "name": "numeral", "selector": ".not-found__numeral", "designBox": [150, 446, 660, 670] },
+        { "name": "slash", "selector": ".not-found__slash", "designBox": [670, 547, 737, 658] },
+        { "name": "caption", "selector": ".not-found__caption", "designBox": [767, 569, 1002, 646] },
+        { "name": "copy", "selector": ".not-found__copy", "designBox": [151, 785, 829, 870] },
+        { "name": "primary cta", "selector": ".not-found__cta--primary", "designBox": [150, 967, 490, 1050] },
+        { "name": "secondary cta", "selector": ".not-found__cta--secondary", "designBox": [530, 967, 886, 1050] },
+        { "name": "arc", "selector": ".not-found__arc", "designBox": [1636, 259, 1913, 398] },
+        { "name": "explore title", "selector": ".not-found__explore-title", "designBox": [88, 1541, 614, 1600] },
+        { "name": "first card", "selector": ".not-found__card:first-child", "designBox": [91, 1646, 552, 2173] }
+    ],
+    "sources": [
+        "sections/404.liquid",
+        "templates/404.json",
+        "layout/theme.liquid",
+        "snippets/icons.liquid",
+        "snippets/crosshair.liquid",
+        "snippets/image.liquid",
+        "assets/icon-arrow-right.svg",
+        "snippets/css-variables.liquid",
+        "config/settings_schema.json",
+        "tailwind/tailwind.typography.css",
+        "assets/tailwind.output.css",
+        "locales/en.default.json"
+    ]
+}

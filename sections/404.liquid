@@ -1,22 +1,838 @@
+{%- liquid
+    assign hero_image = section.settings.image
+    assign hero_image_alt = hero_image.alt | default: shop.name | escape
+
+    assign explore_card_count = 0
+    for block in section.blocks
+        assign card_collection = block.settings.collection
+        assign card_url = block.settings.link | default: card_collection.url
+        assign card_label = block.settings.label | default: card_collection.title
+        if card_url != blank and card_label != blank
+            assign explore_card_count = explore_card_count | plus: 1
+        endif
+    endfor
+-%}
+
 <div
     data-section-id="{{ section.id }}"
-    class="section color-{{ section.settings.color_scheme }}"
+    class="section not-found color-{{ section.settings.color_scheme }}"
     style="
         --section-padding-top: {{ section.settings.padding_top }}px;
         --section-padding-bottom: {{ section.settings.padding_bottom }}px;
     "
 >
-    <h1 class="title-3xl">
-        {{ '404.title' | t -}}
-        <br>
-        {{ '404.heading_line_2' | t }}
-    </h1>
-    <div class="rte copy-l">
-        {{ '404.description_html' | t }}
+    <div class="not-found__frame">
+        <div class="not-found__hero">
+            <span class="not-found__rail" aria-hidden="true"></span>
+            <span class="not-found__hairline" aria-hidden="true"></span>
+
+            {%- render 'crosshair',
+                x: '0.5px',
+                y: '7.61cqi',
+                class: 'not-found__crosshair not-found__crosshair--top'
+            -%}
+            {%- render 'crosshair',
+                x: 'var(--nf-crosshair-bottom-x, 0.5px)',
+                y: 'var(--nf-crosshair-bottom-y, 57.50cqi)',
+                class: 'not-found__crosshair not-found__crosshair--bottom'
+            -%}
+            {%- render 'crosshair',
+                x: 'var(--nf-crosshair-float-x, 57.13cqi)',
+                y: 'var(--nf-crosshair-float-y, 11.28cqi)',
+                class: 'not-found__crosshair not-found__crosshair--float'
+            -%}
+
+            <div class="not-found__content">
+                <p class="not-found__eyebrow" aria-hidden="true">
+                    <span class="not-found__eyebrow-crosshair">
+                        {%- render 'crosshair',
+                            x: '50%',
+                            y: '50%',
+                            class: 'not-found__eyebrow-mark'
+                        -%}
+                    </span>
+                    <span class="not-found__eyebrow-text">{{ '404.eyebrow' | t }}</span>
+                </p>
+
+                <h1 class="not-found__heading">
+                    <span class="not-found__numeral">{{ '404.title' | t }}</span>
+                    <span class="not-found__slash" aria-hidden="true"></span>
+                    <span class="not-found__caption">
+                        <span>{{ '404.caption_line_1' | t }}</span>
+                        <span>{{ '404.heading_line_2' | t }}</span>
+                    </span>
+                </h1>
+
+                <div class="not-found__copy rte">
+                    {{ '404.description_html' | t }}
+                </div>
+
+                <div class="not-found__actions">
+                    <a
+                        class="not-found__cta not-found__cta--primary btn"
+                        href="{{ routes.root_url }}"
+                    >
+                        <span>{{- '404.back_to_shopping' | t -}}</span>
+                        {%- render 'icons',
+                            icon: 'icon-arrow-right',
+                            size: 'sm',
+                            class: 'not-found__cta-arrow'
+                        -%}
+                    </a>
+                    <a
+                        class="not-found__cta not-found__cta--secondary btn"
+                        href="{{ routes.collections_url }}"
+                    >
+                        <span>{{- '404.browse_collections' | t -}}</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="not-found__stage" aria-hidden="true">
+                {%- comment -%}
+                    No image on the storefront: no panel, so the ring and arc read as line work on the wash.
+                    The editor shows the standard placeholder to invite an upload.
+                {%- endcomment -%}
+                {%- if hero_image != blank or request.design_mode -%}
+                    <div class="not-found__media">
+                        {% render 'image',
+                            image: hero_image,
+                            mode: 'frame',
+                            fit: 'cover',
+                            loading: 'eager',
+                            decoding: 'sync',
+                            fetchpriority: 'high',
+                            alt: hero_image_alt,
+                            widths: '480,720,960,1200,1440,1600',
+                            sizes: '(min-width: 768px) 52vw, 100vw',
+                            placeholder_key: 'product-1',
+                            placeholder_style: 'plain',
+                            wrapper_class: 'not-found__media-image'
+                        %}
+                    </div>
+                {%- endif -%}
+
+                <span class="not-found__ring"></span>
+                <span class="not-found__arc"></span>
+            </div>
+        </div>
+
+        {%- if explore_card_count > 0 -%}
+            <div class="not-found__explore">
+                <h2 class="not-found__explore-title">
+                    <span class="not-found__explore-slash" aria-hidden="true"></span>
+                    <span class="not-found__explore-heading type-preset-h3">
+                        {{- '404.explore_title' | t -}}
+                    </span>
+                </h2>
+
+                <div class="not-found__cards">
+                    {%- for block in section.blocks -%}
+                        {%- liquid
+                            assign card_collection = block.settings.collection
+                            assign card_url = block.settings.link | default: card_collection.url
+                            assign card_label = block.settings.label | default: card_collection.title
+                            assign card_image = block.settings.image | default: card_collection.image
+                            if card_image == blank
+                                assign card_image = card_collection.products.first.featured_image
+                            endif
+                        -%}
+                        {%- if card_url != blank and card_label != blank -%}
+                            <a
+                                class="not-found__card"
+                                href="{{ card_url }}"
+                                {{ block.shopify_attributes }}
+                            >
+                                <div class="not-found__card-media" aria-hidden="true">
+                                    {%- if card_image != blank -%}
+                                        {% render 'image',
+                                            image: card_image,
+                                            mode: 'frame',
+                                            fit: 'cover',
+                                            loading: 'lazy',
+                                            alt: '',
+                                            widths: '360,540,720',
+                                            sizes: '(min-width: 1024px) 24vw, (min-width: 768px) 46vw, 55vw',
+                                            wrapper_class: 'not-found__card-image'
+                                        %}
+                                    {%- else -%}
+                                        <div class="not-found__card-placeholder"></div>
+                                    {%- endif -%}
+                                </div>
+                                <div class="not-found__card-footer">
+                                    <span class="not-found__card-label">
+                                        {{- card_label | escape -}}
+                                    </span>
+                                    {%- render 'icons',
+                                        icon: 'icon-arrow-right',
+                                        size: 'sm',
+                                        class: 'not-found__card-arrow'
+                                    -%}
+                                </div>
+                            </a>
+                        {%- endif -%}
+                    {%- endfor -%}
+                </div>
+            </div>
+        {%- endif -%}
     </div>
-    {%- assign button_text = '404.back_to_shopping' | t -%}
-    <a class="btn copy-l" href="{{ routes.root_url }}">{{ button_text }}</a>
 </div>
+
+{% stylesheet %}
+    .section.not-found {
+        overflow-x: clip;
+    }
+
+    .not-found__frame {
+        container-type: inline-size;
+        container-name: not-found-frame;
+        position: relative;
+        min-height: 68.27cqi;
+    }
+
+    .not-found__hero {
+        position: relative;
+        min-height: 68.27cqi;
+    }
+
+    .not-found__rail {
+        position: absolute;
+        z-index: 2;
+        inset-inline-start: 0;
+        inset-block-start: 5.73cqi;
+        width: 1px;
+        height: 53.64cqi;
+        background-color: var(--color-line);
+        pointer-events: none;
+    }
+
+    .not-found__hairline {
+        position: absolute;
+        z-index: 2;
+        inset-inline-start: 0;
+        inset-block-start: 57.42cqi;
+        width: 38cqi;
+        height: 1px;
+        background: linear-gradient(to right, var(--color-line), transparent);
+        pointer-events: none;
+    }
+
+    .not-found__crosshair--top,
+    .not-found__crosshair--bottom {
+        --crosshair-span: 5.2rem;
+        z-index: 3;
+    }
+
+    .not-found__crosshair--float {
+        --crosshair-span: 6.8rem;
+        z-index: 3;
+    }
+
+    .not-found__content {
+        position: relative;
+        z-index: 3;
+        padding-block-start: 15.65cqi;
+        padding-inline-start: 3.16cqi;
+        max-width: 52cqi;
+    }
+
+    .not-found__eyebrow {
+        display: none;
+    }
+
+    .not-found__heading {
+        display: flex;
+        align-items: flex-end;
+        flex-wrap: nowrap;
+        margin: 0;
+        font-size: inherit;
+        line-height: inherit;
+        letter-spacing: inherit;
+        text-transform: none;
+    }
+
+    .not-found__numeral {
+        display: inline-block;
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-light);
+        font-style: italic;
+        font-size: calc(var(--font-heading-scale) * clamp(8rem, 16cqi, 23.2rem));
+        line-height: calc(var(--font-heading-line-height) * 0.67);
+        letter-spacing: calc(var(--font-heading-letter-spacing) - 0.025em);
+        color: rgb(var(--color-foreground));
+        white-space: nowrap;
+    }
+
+    .not-found__slash {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 3.59cqi;
+        height: 5.95cqi;
+        margin-inline-start: 0.65cqi;
+        margin-block-end: 0.65cqi;
+        color: rgb(var(--color-accent-background));
+    }
+
+    .not-found__slash::before {
+        content: '';
+        display: block;
+        width: 0.45cqi;
+        height: 100%;
+        background-color: currentColor;
+        transform: skewX(-27deg);
+    }
+
+    .not-found__caption {
+        display: inline-flex;
+        flex-direction: column;
+        flex-shrink: 0;
+        margin-inline-start: 1.65cqi;
+        margin-block-end: 0.5cqi;
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-regular);
+        font-style: italic;
+        font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 2.08cqi, 3rem));
+        line-height: calc(var(--font-heading-line-height) * 1.12);
+        letter-spacing: calc(var(--font-heading-letter-spacing) + 0.05em);
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+        white-space: nowrap;
+    }
+
+    .not-found__copy {
+        margin-block-start: 5.8cqi;
+        max-width: 38.5cqi;
+        font-family: var(--font-body-family);
+        font-weight: var(--font-body-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.5rem, 2.38cqi, 3.4rem));
+        line-height: calc(var(--font-body-line-height) * 0.914);
+        color: rgb(var(--color-foreground));
+    }
+
+    .not-found__copy p {
+        margin: 0;
+    }
+
+    .not-found__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 2.14cqi;
+        margin-block-start: 4.3cqi;
+    }
+
+    .not-found__cta {
+        border-radius: 0;
+        min-height: max(4.4rem, 4.45cqi);
+        padding-inline: 1.8cqi;
+        font-family: var(--font-body-family);
+        font-size: calc(var(--font-body-scale) * clamp(1.4rem, 1.5cqi, 2.2rem));
+        /* The design's medium label weight is not loaded; bold matches its ink density. */
+        font-weight: var(--font-body-weight-bold);
+        line-height: var(--font-heading-line-height);
+        letter-spacing: calc(var(--font-body-letter-spacing) + 0.01em);
+        transition:
+            background-color var(--motion-duration-fast) var(--motion-ease-default),
+            color var(--motion-duration-fast) var(--motion-ease-default),
+            border-color var(--motion-duration-fast) var(--motion-ease-default);
+    }
+
+    .not-found__cta.not-found__cta--primary {
+        min-width: 18.22cqi;
+        gap: 1.1cqi;
+        background-color: rgb(var(--color-accent-background));
+        border-color: rgb(var(--color-accent-background));
+        color: rgb(var(--color-accent-foreground));
+    }
+
+    .not-found__cta-arrow {
+        width: 1.6rem;
+        height: 1.6rem;
+        flex-shrink: 0;
+    }
+
+    .not-found__cta-arrow svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .not-found__cta.not-found__cta--secondary {
+        min-width: 19.08cqi;
+        background-color: rgb(var(--color-background));
+        border-color: rgb(var(--color-accent-background));
+        color: rgb(var(--color-accent-background));
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .not-found__cta.not-found__cta--primary:hover {
+            background-color: rgb(var(--color-foreground));
+            border-color: rgb(var(--color-foreground));
+            color: rgb(var(--color-background));
+        }
+
+        .not-found__cta.not-found__cta--secondary:hover {
+            background-color: rgb(var(--color-accent-background));
+            border-color: rgb(var(--color-accent-background));
+            color: rgb(var(--color-accent-foreground));
+        }
+
+        .not-found__card:hover {
+            border-color: var(--color-line-strong);
+        }
+
+        .not-found__card:hover .not-found__card-arrow {
+            transform: translateX(0.3rem);
+        }
+    }
+
+    .not-found__stage {
+        position: absolute;
+        z-index: 1;
+        inset-block: 0;
+        inset-inline-start: 0;
+        inset-inline-end: calc(-1 * var(--page-inset-end));
+        overflow: clip;
+        pointer-events: none;
+    }
+
+    .not-found__media {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 49.04cqi;
+        inset-inline-end: 0;
+    }
+
+    .not-found__media-image {
+        width: 100%;
+        height: 100%;
+    }
+
+    .not-found__ring {
+        position: absolute;
+        z-index: 2;
+        inset-inline-start: 51.34cqi;
+        inset-block-start: 5.63cqi;
+        width: 58.74cqi;
+        aspect-ratio: 1 / 1;
+        border-radius: 9999px;
+        border: 1px solid var(--color-line);
+    }
+
+    .not-found__arc {
+        position: absolute;
+        z-index: 3;
+        inset-inline-start: 82.8cqi;
+        inset-block-start: 5.63cqi;
+        width: 14.84cqi;
+        height: 7.45cqi;
+        overflow: visible;
+    }
+
+    .not-found__arc::before {
+        content: '';
+        position: absolute;
+        inset-inline-start: -31.46cqi;
+        inset-block-start: 0;
+        width: 58.74cqi;
+        aspect-ratio: 1 / 1;
+        border-radius: 9999px;
+        border: 6px solid rgb(var(--color-accent-background));
+        -webkit-mask-image: conic-gradient(
+            transparent 0 4deg,
+            currentColor 4deg 36deg,
+            transparent 36deg
+        );
+        mask-image: conic-gradient(transparent 0 4deg, currentColor 4deg 36deg, transparent 36deg);
+    }
+
+    .not-found__explore {
+        position: relative;
+        padding-block: 6.06cqi 16.29cqi;
+    }
+
+    .not-found__explore-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 1.71cqi;
+        margin: 0;
+        height: 3.16cqi;
+        font-size: inherit;
+        line-height: inherit;
+        letter-spacing: inherit;
+        text-transform: none;
+    }
+
+    .not-found__explore-slash {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 2.3cqi;
+        height: 3.16cqi;
+        color: rgb(var(--color-accent-background));
+    }
+
+    .not-found__explore-slash::before {
+        content: '';
+        display: block;
+        width: 0.35cqi;
+        height: 100%;
+        background-color: currentColor;
+        transform: skewX(-27deg);
+    }
+
+    .not-found__explore-heading {
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-regular);
+        font-size: calc(var(--font-heading-scale) * clamp(1.8rem, 2.32cqi, 3.3rem));
+        line-height: var(--font-heading-line-height);
+        letter-spacing: calc(var(--font-heading-letter-spacing) + 0.125em);
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+        white-space: nowrap;
+    }
+
+    .not-found__cards {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.43cqi;
+        margin-block-start: 2.08cqi;
+    }
+
+    .not-found__card {
+        display: flex;
+        flex-direction: column;
+        min-height: 28.24cqi;
+        border: 1px solid var(--color-line);
+        border-radius: 0;
+        padding: 0.75cqi;
+        background-color: rgb(var(--color-background));
+        color: rgb(var(--color-foreground));
+        text-decoration: none;
+        transition: border-color var(--motion-duration-fast) var(--motion-ease-default);
+    }
+
+    .not-found__card-media {
+        position: relative;
+        width: 100%;
+        height: 21.11cqi;
+        overflow: hidden;
+        background-color: var(--color-surface-muted);
+        flex-shrink: 0;
+    }
+
+    .not-found__card-image,
+    .not-found__card-placeholder {
+        width: 100%;
+        height: 100%;
+    }
+
+    .not-found__card-footer {
+        display: flex;
+        align-items: center;
+        flex: 1 1 auto;
+        gap: 1.5cqi;
+        padding-inline: 1.2cqi;
+        padding-block-start: 0.8cqi;
+    }
+
+    .not-found__card-label {
+        font-family: var(--font-body-family);
+        font-weight: var(--font-body-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.5rem, 1.83cqi, 2.55rem));
+        line-height: var(--font-heading-line-height);
+        color: rgb(var(--color-foreground));
+        white-space: nowrap;
+    }
+
+    .not-found__card-arrow {
+        width: clamp(1.8rem, 1.8cqi, 2.6rem);
+        height: auto;
+        flex-shrink: 0;
+        color: rgb(var(--color-foreground));
+        transition: transform var(--motion-duration-fast) var(--motion-ease-default);
+    }
+
+    .not-found__card-arrow svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    @container not-found-frame (max-width: 80.99rem) {
+        .not-found__cards {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--spacing-step-s);
+        }
+
+        .not-found__card {
+            min-height: 0;
+            padding: var(--spacing-step-xs);
+        }
+
+        .not-found__card-media {
+            height: auto;
+            aspect-ratio: 4 / 3;
+        }
+
+        .not-found__card-footer {
+            min-height: 4.4rem;
+            padding-inline: var(--spacing-step-xs);
+            padding-block: var(--spacing-step-xs) 0;
+        }
+    }
+
+    @container not-found-frame (max-width: 64rem) {
+        .not-found__frame,
+        .not-found__hero {
+            min-height: 0;
+            --nf-crosshair-bottom-x: 1.2rem;
+            --nf-crosshair-bottom-y: calc(100% - 2.4rem);
+            --nf-crosshair-float-x: 56%;
+            --nf-crosshair-float-y: 7.4rem;
+        }
+
+        .not-found__rail,
+        .not-found__hairline,
+        .not-found__crosshair--top {
+            display: none;
+        }
+
+        .not-found__crosshair--bottom,
+        .not-found__crosshair--float {
+            --crosshair-span: 2.8rem;
+        }
+
+        .not-found__content {
+            max-width: 100%;
+            padding-block: 2.2rem 2.4rem;
+            padding-inline: 0.4rem;
+        }
+
+        .not-found__eyebrow {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-block-end: 2.2rem;
+            padding-block-end: 1.2rem;
+            font-family: var(--font-mono-family);
+            font-weight: var(--font-mono-weight);
+            font-size: calc(var(--font-body-scale) * var(--type-step--1));
+            line-height: var(--font-heading-line-height);
+            letter-spacing: calc(var(--font-body-letter-spacing) + 0.08em);
+            text-transform: uppercase;
+            color: rgb(var(--color-foreground));
+        }
+
+        .not-found__eyebrow::after {
+            content: '';
+            position: absolute;
+            inset-block-end: 0;
+            inset-inline-start: 3.6rem;
+            width: 2rem;
+            height: 1px;
+            background-color: var(--color-line-strong);
+        }
+
+        .not-found__eyebrow-crosshair {
+            position: relative;
+            display: inline-block;
+            width: 2.4rem;
+            height: 2.4rem;
+            flex-shrink: 0;
+        }
+
+        .not-found__eyebrow-mark {
+            --crosshair-span: 2.4rem;
+        }
+
+        .not-found__numeral {
+            font-size: calc(var(--font-heading-scale) * clamp(6.4rem, 21cqi, 9.6rem));
+            letter-spacing: calc(var(--font-heading-letter-spacing) - 0.02em);
+        }
+
+        .not-found__slash {
+            width: 2rem;
+            height: 3.4rem;
+            margin-inline-start: 0.6rem;
+            margin-block-end: 0.2rem;
+        }
+
+        .not-found__slash::before {
+            width: 0.25rem;
+        }
+
+        .not-found__caption {
+            margin-inline-start: 0.8rem;
+            margin-block-end: 0.3rem;
+            font-size: calc(var(--font-heading-scale) * clamp(1.3rem, 4cqi, 1.8rem));
+        }
+
+        .not-found__copy {
+            margin-block-start: 2rem;
+            max-width: 28ch;
+            font-size: calc(var(--font-body-scale) * var(--type-step-0));
+            line-height: calc(var(--font-body-line-height) * 0.92);
+        }
+
+        .not-found__actions {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 1.2rem;
+            margin-block-start: 2.2rem;
+            max-width: 21rem;
+        }
+
+        .not-found__cta {
+            min-width: 0;
+            width: 100%;
+            min-height: 4.4rem;
+            padding-inline: 1.6rem;
+            font-size: calc(var(--font-body-scale) * var(--type-step-0));
+            font-weight: var(--font-body-weight);
+        }
+
+        .not-found__cta.not-found__cta--primary {
+            gap: 1.2rem;
+        }
+
+        .not-found__stage {
+            position: relative;
+            inset: auto;
+            width: calc(100% + var(--page-inset-end));
+            min-height: 22rem;
+            margin-block-start: -4rem;
+            overflow: clip;
+        }
+
+        .not-found__media {
+            inset-inline-start: 28%;
+            inset-inline-end: 0;
+            inset-block: 0;
+        }
+
+        .not-found__ring {
+            inset-inline-start: 42%;
+            inset-block-start: 1.2rem;
+            width: 24rem;
+        }
+
+        .not-found__arc {
+            inset-inline-start: calc(42% + 12.8rem);
+            inset-block-start: 1.2rem;
+            width: 8rem;
+            height: 4rem;
+            overflow: hidden;
+        }
+
+        .not-found__arc::before {
+            inset-inline-start: -12.8rem;
+            width: 24rem;
+            border-width: 3px;
+            -webkit-mask-image: none;
+            mask-image: none;
+        }
+
+        .not-found__explore {
+            padding-block: 3.2rem 4rem;
+        }
+
+        .not-found__explore-title {
+            height: auto;
+            gap: 1rem;
+        }
+
+        .not-found__explore-slash {
+            width: 1.4rem;
+            height: 2.2rem;
+        }
+
+        .not-found__explore-slash::before {
+            width: 0.25rem;
+        }
+
+        .not-found__explore-heading {
+            font-family: var(--font-mono-family);
+            font-weight: var(--font-mono-weight);
+            font-size: calc(var(--font-body-scale) * var(--type-step-1));
+            letter-spacing: calc(var(--font-body-letter-spacing) + 0.1em);
+        }
+
+        .not-found__cards {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1.2rem;
+            margin-block-start: 1.8rem;
+        }
+
+        .not-found__card {
+            position: relative;
+            flex-direction: row;
+            align-items: center;
+            min-height: 7.2rem;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .not-found__card-media {
+            position: absolute;
+            z-index: 1;
+            inset-block: 0;
+            inset-inline-end: 4.2rem;
+            width: 50%;
+            height: 100%;
+            aspect-ratio: auto;
+            -webkit-mask-image: linear-gradient(
+                to right,
+                transparent 0%,
+                currentColor 40%,
+                currentColor 85%,
+                transparent 100%
+            );
+            mask-image: linear-gradient(
+                to right,
+                transparent 0%,
+                currentColor 40%,
+                currentColor 85%,
+                transparent 100%
+            );
+        }
+
+        .not-found__card-footer {
+            position: relative;
+            z-index: 2;
+            justify-content: space-between;
+            width: 100%;
+            min-height: 7.2rem;
+            padding: 1.2rem 1.6rem;
+        }
+
+        .not-found__card-label {
+            font-weight: var(--font-body-weight-bold);
+            font-size: calc(var(--font-body-scale) * var(--type-step-0));
+        }
+
+        .not-found__card-arrow {
+            width: 1.6rem;
+            height: 1.6rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .not-found__cta,
+        .not-found__card,
+        .not-found__card-arrow {
+            transition-duration: 0.01ms;
+        }
+
+        .not-found__card:hover .not-found__card-arrow {
+            transform: none;
+        }
+    }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -25,12 +841,18 @@
     "enabled_on": {
         "templates": ["404"]
     },
+    "max_blocks": 4,
     "settings": [
         {
             "type": "color_scheme",
             "id": "color_scheme",
             "label": "t:sections.404.settings.color_scheme",
             "default": "scheme-1"
+        },
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "t:sections.404.settings.image"
         },
         {
             "type": "header",
@@ -44,7 +866,7 @@
             "step": 4,
             "unit": "px",
             "label": "t:sections.404.settings.padding_top",
-            "default": 32
+            "default": 0
         },
         {
             "type": "range",
@@ -54,7 +876,38 @@
             "step": 4,
             "unit": "px",
             "label": "t:sections.404.settings.padding_bottom",
-            "default": 32
+            "default": 0
+        }
+    ],
+    "blocks": [
+        {
+            "type": "explore_card",
+            "name": "t:sections.404.blocks.explore_card.name",
+            "settings": [
+                {
+                    "type": "collection",
+                    "id": "collection",
+                    "label": "t:sections.404.blocks.explore_card.settings.collection"
+                },
+                {
+                    "type": "url",
+                    "id": "link",
+                    "label": "t:sections.404.blocks.explore_card.settings.link",
+                    "info": "t:sections.404.blocks.explore_card.settings.link_info"
+                },
+                {
+                    "type": "text",
+                    "id": "label",
+                    "label": "t:sections.404.blocks.explore_card.settings.label",
+                    "info": "t:sections.404.blocks.explore_card.settings.label_info"
+                },
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "t:sections.404.blocks.explore_card.settings.image",
+                    "info": "t:sections.404.blocks.explore_card.settings.image_info"
+                }
+            ]
         }
     ]
 }

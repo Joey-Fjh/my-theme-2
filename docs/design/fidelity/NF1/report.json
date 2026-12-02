@@ -1,0 +1,525 @@
+{
+    "tool": "fidelity/1",
+    "batch": "NF1",
+    "generatedAt": "2026-12-02T17:36:31.334Z",
+    "spec": "docs/design/fidelity/NF1/spec.json",
+    "design": "docs/design/inputs/404-desktop.png",
+    "designHash": "a50abe7530b2877698ad9eab4ad75b85656554643b6dc46dc7dfe7dd0f8de31e",
+    "baseUrl": "http://127.0.0.1:9292",
+    "url": "/pages/nf1-does-not-exist",
+    "diffThreshold": 48,
+    "specHash": "20e05b843825e407e55be834064863c72b4acebdd48ab904055381c82969c048",
+    "sources": {
+        "sections/404.liquid": "a325a1eea5cb3f8495d6c06b821cb7a72666e98169763a29e94b399340c34f03",
+        "templates/404.json": "abbf5619593bbac63138004f189fff901f3029c5912a25dfb0bb0ee1a98e7936",
+        "layout/theme.liquid": "67325f666d02e2ad8c7f6f177f0dba3ea7cc503def68a77c46c2a257f8edccbe",
+        "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
+        "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
+        "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
+        "assets/icon-arrow-right.svg": "361e5c0ec58db30e3dcf397ee5953f24c52a7fdea03cef526098d0314be31a00",
+        "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
+        "config/settings_schema.json": "9473f54cafa157d2bc11219cb8dae811698b013d0e9ae2fb9e8c1170cff2017c",
+        "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
+        "assets/tailwind.output.css": "c8b58a5417f9a0e5cab7f07e8d1ed0d8e09163398e508b6fb6f5ec2a093762f8",
+        "locales/en.default.json": "7efa9067e000119b5254d4ec88958a3240a8db2fc647b824bac839f3363b0312"
+    },
+    "artifacts": {
+        "w1440-live.jpg": "8a8c467a8d150aefd381f0ef949ff29c1f04912a22f3699476db2277811ff70c",
+        "w1440-design.jpg": "c464d6cf6379bd142b7a1744f62b8517d75d1df8479442038ae28fab7bd2c4ce",
+        "w1440-side.jpg": "908ed075ef4907c0f19b68a20744fbc2bc173d1541af297ce87d65f2282c7920",
+        "w1440-overlay.jpg": "a1d5e595a7133e98689194bc97199c1fbf5cc647204bc510737140e7b86c1011",
+        "w1440-diff.jpg": "608b47241c20186b5bf1abf133470323065f91794c3e66008f98b09e0dddcd4a",
+        "w1024-live.jpg": "998c41105fcf51277f4754b372b9599312e01b6823ec0501a014a176d3dc8b5f",
+        "w768-live.jpg": "5c9641bdeb4393e3d36f6d20a81e676166d4a6997b7fcea0f022e15ddc79d6ef",
+        "w375-live.jpg": "3bb2c8f5bd7b9b87a7bccdc9fa928aab46f4edb1b13a73f25e32b7dea7a3d349"
+    },
+    "widths": [
+        {
+            "width": 1440,
+            "mode": "compare",
+            "scale": 0.7465,
+            "frame": {
+                "width": 1393,
+                "height": 1734.0625
+            },
+            "clip": {
+                "x": 0,
+                "y": 84,
+                "width": 1424,
+                "height": 1734
+            },
+            "masks": 9,
+            "diffRatio": 0.0318,
+            "comparedPixels": 1388272,
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "numeral",
+                    "live": {
+                        "x": 44,
+                        "y": 218,
+                        "width": 378.6,
+                        "height": 164.3
+                    },
+                    "design": {
+                        "x": 44,
+                        "y": 218,
+                        "width": 380.7,
+                        "height": 167.2
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": 0,
+                        "width": -2.1,
+                        "height": -2.9
+                    }
+                },
+                {
+                    "name": "slash",
+                    "live": {
+                        "x": 431.7,
+                        "y": 290.3,
+                        "width": 50,
+                        "height": 82.9
+                    },
+                    "design": {
+                        "x": 432.2,
+                        "y": 293.4,
+                        "width": 50,
+                        "height": 82.9
+                    },
+                    "delta": {
+                        "x": -0.5,
+                        "y": -3.1,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "caption",
+                    "live": {
+                        "x": 504.7,
+                        "y": 303.9,
+                        "width": 176.4,
+                        "height": 71.4
+                    },
+                    "design": {
+                        "x": 504.6,
+                        "y": 309.8,
+                        "width": 175.4,
+                        "height": 57.5
+                    },
+                    "delta": {
+                        "x": 0.1,
+                        "y": -5.9,
+                        "width": 1,
+                        "height": 13.9
+                    }
+                },
+                {
+                    "name": "copy",
+                    "live": {
+                        "x": 44,
+                        "y": 463,
+                        "width": 536.3,
+                        "height": 84.8
+                    },
+                    "design": {
+                        "x": 44.8,
+                        "y": 471.1,
+                        "width": 506.1,
+                        "height": 63.5
+                    },
+                    "delta": {
+                        "x": -0.8,
+                        "y": -8.1,
+                        "width": 30.2,
+                        "height": 21.3
+                    }
+                },
+                {
+                    "name": "primary cta",
+                    "live": {
+                        "x": 44,
+                        "y": 607.8,
+                        "width": 253.8,
+                        "height": 62
+                    },
+                    "design": {
+                        "x": 44,
+                        "y": 606.9,
+                        "width": 253.8,
+                        "height": 62
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": 0.9,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "secondary cta",
+                    "live": {
+                        "x": 327.6,
+                        "y": 607.8,
+                        "width": 265.8,
+                        "height": 62
+                    },
+                    "design": {
+                        "x": 327.7,
+                        "y": 606.9,
+                        "width": 265.8,
+                        "height": 62
+                    },
+                    "delta": {
+                        "x": -0.1,
+                        "y": 0.9,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "arc",
+                    "live": {
+                        "x": 1153.4,
+                        "y": 78.4,
+                        "width": 206.7,
+                        "height": 103.8
+                    },
+                    "design": {
+                        "x": 1153.4,
+                        "y": 78.4,
+                        "width": 206.8,
+                        "height": 103.8
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": 0,
+                        "width": -0.1,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "explore title",
+                    "live": {
+                        "x": 0,
+                        "y": 1035.4,
+                        "width": 390.4,
+                        "height": 44
+                    },
+                    "design": {
+                        "x": -2.2,
+                        "y": 1035.4,
+                        "width": 392.7,
+                        "height": 44
+                    },
+                    "delta": {
+                        "x": 2.2,
+                        "y": 0,
+                        "width": -2.3,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "first card",
+                    "live": {
+                        "x": 0,
+                        "y": 1113.8,
+                        "width": 343.8,
+                        "height": 393.4
+                    },
+                    "design": {
+                        "x": 0,
+                        "y": 1113.8,
+                        "width": 344.1,
+                        "height": 393.4
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": 0,
+                        "width": -0.3,
+                        "height": 0
+                    }
+                }
+            ]
+        },
+        {
+            "width": 1024,
+            "mode": "capture",
+            "frame": {
+                "width": 977,
+                "height": 1217.78125
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "numeral",
+                    "live": {
+                        "x": 30.9,
+                        "y": 152.9,
+                        "width": 265.5,
+                        "height": 115.2
+                    }
+                },
+                {
+                    "name": "slash",
+                    "live": {
+                        "x": 302.8,
+                        "y": 203.6,
+                        "width": 35.1,
+                        "height": 58.1
+                    }
+                },
+                {
+                    "name": "caption",
+                    "live": {
+                        "x": 353.9,
+                        "y": 213.1,
+                        "width": 126.8,
+                        "height": 50.1
+                    }
+                },
+                {
+                    "name": "copy",
+                    "live": {
+                        "x": 30.9,
+                        "y": 324.7,
+                        "width": 376.1,
+                        "height": 59.5
+                    }
+                },
+                {
+                    "name": "primary cta",
+                    "live": {
+                        "x": 30.9,
+                        "y": 426.2,
+                        "width": 178,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "secondary cta",
+                    "live": {
+                        "x": 229.8,
+                        "y": 426.2,
+                        "width": 186.4,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "arc",
+                    "live": {
+                        "x": 809,
+                        "y": 55,
+                        "width": 145,
+                        "height": 72.8
+                    }
+                },
+                {
+                    "name": "explore title",
+                    "live": {
+                        "x": 0,
+                        "y": 726.2,
+                        "width": 279,
+                        "height": 30.9
+                    }
+                },
+                {
+                    "name": "first card",
+                    "live": {
+                        "x": 0,
+                        "y": 782.8,
+                        "width": 241.1,
+                        "height": 275.9
+                    }
+                }
+            ]
+        },
+        {
+            "width": 768,
+            "mode": "capture",
+            "frame": {
+                "width": 721,
+                "height": 1333.984375
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "numeral",
+                    "live": {
+                        "x": 22.8,
+                        "y": 112.8,
+                        "width": 196,
+                        "height": 85
+                    }
+                },
+                {
+                    "name": "slash",
+                    "live": {
+                        "x": 223.4,
+                        "y": 150.3,
+                        "width": 25.9,
+                        "height": 42.9
+                    }
+                },
+                {
+                    "name": "caption",
+                    "live": {
+                        "x": 261.2,
+                        "y": 157.3,
+                        "width": 94.9,
+                        "height": 36.9
+                    }
+                },
+                {
+                    "name": "copy",
+                    "live": {
+                        "x": 22.8,
+                        "y": 239.7,
+                        "width": 277.6,
+                        "height": 43.9
+                    }
+                },
+                {
+                    "name": "primary cta",
+                    "live": {
+                        "x": 22.8,
+                        "y": 314.6,
+                        "width": 147.7,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "secondary cta",
+                    "live": {
+                        "x": 185.9,
+                        "y": 314.6,
+                        "width": 162,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "arc",
+                    "live": {
+                        "x": 597,
+                        "y": 40.6,
+                        "width": 107,
+                        "height": 53.7
+                    }
+                },
+                {
+                    "name": "explore title",
+                    "live": {
+                        "x": 0,
+                        "y": 535.9,
+                        "width": 221.4,
+                        "height": 22.8
+                    }
+                },
+                {
+                    "name": "first card",
+                    "live": {
+                        "x": 0,
+                        "y": 579.1,
+                        "width": 356.6,
+                        "height": 314.9
+                    }
+                }
+            ]
+        },
+        {
+            "width": 375,
+            "mode": "capture",
+            "frame": {
+                "width": 328,
+                "height": 967.328125
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "numeral",
+                    "live": {
+                        "x": 4,
+                        "y": 80,
+                        "width": 118,
+                        "height": 50.8
+                    }
+                },
+                {
+                    "name": "slash",
+                    "live": {
+                        "x": 128,
+                        "y": 94.8,
+                        "width": 20,
+                        "height": 34
+                    }
+                },
+                {
+                    "name": "caption",
+                    "live": {
+                        "x": 156,
+                        "y": 95.4,
+                        "width": 83.3,
+                        "height": 32.3
+                    }
+                },
+                {
+                    "name": "copy",
+                    "live": {
+                        "x": 4,
+                        "y": 150.8,
+                        "width": 281.8,
+                        "height": 41.2
+                    }
+                },
+                {
+                    "name": "primary cta",
+                    "live": {
+                        "x": 4,
+                        "y": 213.9,
+                        "width": 210,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "secondary cta",
+                    "live": {
+                        "x": 4,
+                        "y": 269.9,
+                        "width": 210,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "arc",
+                    "live": {
+                        "x": 272.5,
+                        "y": 309.9,
+                        "width": 80,
+                        "height": 40
+                    }
+                },
+                {
+                    "name": "explore title",
+                    "live": {
+                        "x": 0,
+                        "y": 549.9,
+                        "width": 225.6,
+                        "height": 22
+                    }
+                },
+                {
+                    "name": "first card",
+                    "live": {
+                        "x": 0,
+                        "y": 595.3,
+                        "width": 328,
+                        "height": 74
+                    }
+                }
+            ]
+        }
+    ],
+    "integrity": "fadcf93a10f6c7dfa7a37d1ba752bf1ba7da9a210820d7f9d03378a31e36e701"
+}

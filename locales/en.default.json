@@ -24,10 +24,14 @@
         "quantity_above_max": "You can only add up to {{ max }} of this item."
     },
     "404": {
+        "eyebrow": "Error 404",
         "title": "404",
-        "back_to_shopping": "Back to shopping",
+        "caption_line_1": "Page",
         "heading_line_2": "Not Found",
-        "description_html": "<p>The page you're looking for has moved or no longer exists. Return home to continue shopping.</p>"
+        "description_html": "<p>The page you're looking for doesn't exist or has been moved.</p>",
+        "back_to_shopping": "Back to Home",
+        "browse_collections": "Browse Collections",
+        "explore_title": "Explore Instead"
     },
     "blog": {
         "comments_count_heading": "Comments ({{ count }})",

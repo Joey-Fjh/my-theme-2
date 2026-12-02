@@ -2,7 +2,7 @@
 
 The board is where work is discussed, researched and planned before it becomes a plan. Each topic carries its evidence, options and current leaning, and a status line (`discussing` or `awaiting user`, with the dates it was opened and last updated). When the user decides, the topic leaves the board in that change: into a plan in `docs/agent/context.md`, one line in `docs/agent/backlog.md`, a line under Pending migration, or deletion. Recording a plan does not authorize implementation. Project identity, scope, and overall status belong in `docs/project.md`; completed execution history belongs in Git.
 
-Last updated: 2026-12-02.
+Last updated: 2026-12-03.
 
 ## Topics
 
@@ -16,6 +16,7 @@ None.
 - Root context files. `AGENTS.md` and `DESIGN.md` are written for this project's own agents first. Shopify uploading them as theme context files (Sidekick) does not change their structure or content scope. The only Shopify constraint they honour is the 50 KB per-file cap, met by tightening wording without losing content. User decision 2026-11-30. Target: `docs/references/code-review/launch-gate.md`.
 - Fidelity spec lock. A visual batch's `**Fidelity:**` field names its spec with a lock: the line printed by `npm.cmd run fidelity -- <spec> --lock`, recorded by the coordinator at step 3 once the spec is written. A spec change during execution goes back to the coordinator, who re-locks the plan. The end-of-turn gate, `lint:records` and `lint:fidelity` already enforce this (FL1, 2026-12-01). Target: `AGENTS.md` Batch SOP step 3.
 - Execution prompts stop at the checkpoint. When a plan has a checkpoint, the first execution prompt covers only the tasks up to it and ends with "report, then end your turn". The coordinator hands the tasks after it in a second prompt once the user approves. Reason: in TY1 the implementer ran past the checkpoint, because the later tasks sat in the same prompt and the merchant-path permission prompt carried no checkpoint context (Verifier process finding, 2026-12-01). Target: `.agents/roles/implementer.md` (execution prompt template).
+- Fidelity has four parts, and a visual batch delivers all of them. Before any build, each inventory row names its source of truth: design (geometry, spacing, type and the line system, overlaid on the image one to one), setting (colour scheme, image, menu and text, built as settings, with the image value recorded only as the intended default), content or data (store data: masked in the overlay, bound to the real data source and checked in both its empty and filled states), or noise (AI rendering defects, ignored). Besides the overlay, the batch delivers working settings, default text, editor placeholder images and data binding, checked in the editor with default and changed values. References, not authorities: `my-theme-1` for features and for how a section looks with no data and default settings; Horizon, Shopify's own theme, for block organization (no code copied). Both are accessible and share this theme's architecture. Reason: NF1 overlaid the AI image and so baked in a colour wash the section colour scheme should own and an arc path that broke the homepage's ring system (user, 2026-12-03). Target: `.agents/skills/design-fidelity/SKILL.md` and its inventory template.
 
 
 ## Deferred ideas

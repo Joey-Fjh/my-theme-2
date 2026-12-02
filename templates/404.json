@@ -7,14 +7,46 @@
  * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
-
 {
   "sections": {
     "main": {
       "type": "404",
+      "blocks": {
+        "card_all": {
+          "type": "explore_card",
+          "settings": {
+            "collection": "女士衣服",
+            "link": "/collections/all",
+            "label": "All Eyewear"
+          }
+        },
+        "card_new": {
+          "type": "explore_card",
+          "settings": {
+            "collection": "夏季产品系列",
+            "label": "New Arrivals"
+          }
+        },
+        "card_best": {
+          "type": "explore_card",
+          "settings": {
+            "collection": "女士衣服",
+            "label": "Bestsellers"
+          }
+        },
+        "card_tech": {
+          "type": "explore_card",
+          "settings": {
+            "collection": "睡衣",
+            "link": "/blogs/news",
+            "label": "Technology"
+          }
+        }
+      },
+      "block_order": ["card_all", "card_new", "card_best", "card_tech"],
       "settings": {
-        "padding_top": 32,
-        "padding_bottom": 32
+        "padding_top": 0,
+        "padding_bottom": 0
       }
     }
   },
