@@ -40,6 +40,12 @@
 
                         assign icon_file = ''
                         case block.settings.icon
+                            when 'eyewear'
+                                assign icon_file = 'icon-eyewear'
+                            when 'prescription'
+                                assign icon_file = 'icon-prescription'
+                            when 'returns'
+                                assign icon_file = 'icon-returns'
                             when 'check'
                                 assign icon_file = 'icon-check-circle'
                             when 'info'
@@ -63,7 +69,7 @@
                                 >
                                     {%- if icon_file != blank -%}
                                         <span class="service-strip__icon" aria-hidden="true">
-                                            {% render 'icons', icon: icon_file, size: 'sm' %}
+                                            {% render 'icons', icon: icon_file, size: 'md' %}
                                         </span>
                                     {%- endif -%}
                                     <span class="service-strip__copy">
@@ -78,15 +84,12 @@
                                             </span>
                                         {%- endif -%}
                                     </span>
-                                    <span class="service-strip__arrow" aria-hidden="true">
-                                        {% render 'icons', icon: 'icon-chevron-right', size: 'xs' %}
-                                    </span>
                                 </a>
                             {%- else -%}
                                 <div class="service-strip__card">
                                     {%- if icon_file != blank -%}
                                         <span class="service-strip__icon" aria-hidden="true">
-                                            {% render 'icons', icon: icon_file, size: 'sm' %}
+                                            {% render 'icons', icon: icon_file, size: 'md' %}
                                         </span>
                                     {%- endif -%}
                                     <div class="service-strip__copy">
@@ -108,6 +111,16 @@
                 {%- endfor -%}
             </ul>
             <div class="service-strip__rule" aria-hidden="true"></div>
+            {%- render 'crosshair',
+                x: '0.5px',
+                y: 'calc(100% - 0.5px)',
+                class: 'service-strip__crosshair service-strip__corner'
+            -%}
+            {%- render 'crosshair',
+                x: 'calc(100% - 0.5px)',
+                y: 'calc(100% - 0.5px)',
+                class: 'service-strip__crosshair service-strip__corner'
+            -%}
         </div>
     </section>
 {%- endif -%}
@@ -115,16 +128,24 @@
 {% stylesheet %}
     .service-strip__frame {
         --service-strip-line-color: var(--color-line);
+        --service-strip-divider-color: var(--color-line-strong);
+        --service-strip-overhang: min(1.2rem, var(--page-inset-end));
         container-type: inline-size;
         container-name: service-strip-frame;
         position: relative;
     }
 
+    .service-strip__frame .service-strip__corner {
+        --crosshair-span: min(3.4rem, calc(var(--page-inset-end) * 2 - 0.2rem));
+    }
+
     .service-strip__grid {
         list-style: none;
         padding: 0;
+        margin: 0;
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
+        min-height: 8.0297cqi;
     }
 
     .service-strip__grid[data-count='1'] {
@@ -146,17 +167,27 @@
         background-color: rgb(var(--color-background));
     }
 
-    .service-strip__item + .service-strip__item {
-        border-inline-start: 1px solid var(--service-strip-line-color);
+    .service-strip__item + .service-strip__item::before {
+        content: '';
+        position: absolute;
+        inset-inline-start: 0;
+        inset-block-start: 50%;
+        width: 1px;
+        height: 3.0364cqi;
+        background-color: var(--service-strip-divider-color);
+        transform: translateY(-50%);
+        pointer-events: none;
     }
 
     .service-strip__card {
         display: flex;
         align-items: center;
-        gap: var(--spacing-step-s);
+        justify-content: center;
+        gap: 1.95cqi;
         width: 100%;
         min-width: 0;
-        padding: var(--spacing-step-m) clamp(var(--spacing-step-m), 1.6cqi, var(--spacing-step-l));
+        padding-inline: 1.4cqi;
+        padding-block: 1.2cqi;
         color: rgb(var(--color-foreground));
         text-decoration: none;
     }
@@ -168,38 +199,54 @@
             color var(--motion-duration-fast) var(--motion-ease-default);
     }
 
+    .service-strip__card--link:focus-visible {
+        outline: 2px solid rgb(var(--color-accent-background));
+        outline-offset: -2px;
+    }
+
     @media (hover: hover) and (pointer: fine) {
         .service-strip__card--link:hover {
             background-color: var(--color-surface-muted);
         }
 
-        .service-strip__card--link:hover .service-strip__title,
-        .service-strip__card--link:hover .service-strip__arrow {
+        .service-strip__card--link:hover .service-strip__title {
             color: rgb(var(--color-accent-background));
         }
     }
 
     .service-strip__icon {
         display: inline-flex;
+        align-items: center;
+        justify-content: center;
         flex-shrink: 0;
+        height: 2.75cqi;
+        width: auto;
         color: rgb(var(--color-foreground));
+    }
+
+    .service-strip__icon .icons,
+    .service-strip__icon svg {
+        height: 100%;
+        width: auto;
+        max-width: none;
     }
 
     .service-strip__copy {
         display: flex;
         flex-direction: column;
-        gap: var(--spacing-step-3xs);
-        flex: 1 1 auto;
+        gap: 0.75cqi;
+        flex: 0 1 auto;
         min-width: 0;
     }
 
     .service-strip__title {
         display: block;
+        align-self: flex-start;
         font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight);
-        font-size: calc(var(--type-step--2) * var(--font-body-scale));
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.06em;
+        font-weight: var(--font-heading-weight-bold);
+        font-size: calc(var(--font-heading-scale) * clamp(1.2rem, 1.12cqi, 1.7rem));
+        line-height: calc(var(--font-heading-line-height) * 0.82);
+        letter-spacing: 0.03em;
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
         overflow-wrap: break-word;
@@ -209,82 +256,94 @@
     .service-strip__desc {
         display: block;
         font-family: var(--font-body-family);
-        font-size: calc(var(--type-step--2) * var(--font-body-scale));
-        line-height: var(--font-body-line-height);
-        color: var(--color-subtle);
+        font-weight: var(--font-body-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.2rem, 1.02cqi, 1.5rem));
+        line-height: calc(var(--font-body-line-height) * 0.72);
+        color: rgb(var(--color-foreground));
         overflow-wrap: break-word;
     }
 
-    .service-strip__arrow {
-        display: inline-flex;
-        align-items: center;
-        flex-shrink: 0;
-        color: var(--color-subtle);
-        transition: color var(--motion-duration-fast) var(--motion-ease-default);
-    }
-
     .service-strip__rule {
-        position: relative;
-        height: 1px;
-        margin-block-start: var(--spacing-step-m);
-        background-color: var(--service-strip-line-color);
-    }
-
-    .service-strip__rule::before,
-    .service-strip__rule::after {
-        content: '';
         position: absolute;
-        inset-block-start: 50%;
-        width: 1.2rem;
-        height: 1.2rem;
-        color: var(--service-strip-line-color);
-        background:
-            linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
-            linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
-        transform: translateY(-50%);
+        inset-inline: calc(-1 * var(--service-strip-overhang));
+        inset-block-end: 0;
+        height: 1px;
+        background-color: var(--service-strip-line-color);
+        pointer-events: none;
     }
 
-    .service-strip__rule::before {
-        inset-inline-start: 0;
-    }
-
-    .service-strip__rule::after {
-        inset-inline-end: 0;
-    }
-
-    @container service-strip-frame (max-width: 78rem) {
+    @container service-strip-frame (max-width: 90rem) {
         .service-strip__grid,
         .service-strip__grid[data-count='3'] {
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            row-gap: var(--spacing-step-s);
+            min-height: 0;
         }
 
         .service-strip__grid[data-count='1'] {
             grid-template-columns: minmax(0, 1fr);
         }
 
-        .service-strip__item:nth-child(odd) {
-            border-inline-start: 0;
+        .service-strip__item + .service-strip__item::before {
+            content: none;
+        }
+
+        .service-strip__item:nth-child(even) {
+            border-inline-start: 1px solid var(--service-strip-line-color);
+        }
+
+        .service-strip__item:nth-child(n + 3) {
+            border-block-start: 1px solid var(--service-strip-line-color);
+        }
+
+        .service-strip__card {
+            justify-content: flex-start;
+            gap: 1.4rem;
+            padding: 2rem 1.8rem;
+        }
+
+        .service-strip__icon {
+            height: 3.2rem;
+        }
+
+        .service-strip__copy {
+            gap: 0.4rem;
+        }
+
+        .service-strip__title {
+            font-size: calc(var(--font-heading-scale) * 1.3rem);
+            line-height: calc(var(--font-heading-line-height) * 1.1);
+        }
+
+        .service-strip__desc {
+            font-size: calc(var(--font-body-scale) * 1.2rem);
+            line-height: var(--font-body-line-height);
         }
     }
 
-    @container service-strip-frame (max-width: 34rem) {
-        .service-strip__grid,
-        .service-strip__grid[data-count='2'],
-        .service-strip__grid[data-count='3'] {
-            grid-template-columns: minmax(0, 1fr);
+    @container service-strip-frame (max-width: 56rem) {
+        .service-strip__card {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.6rem 1.2rem;
         }
 
-        .service-strip__item + .service-strip__item {
-            border-inline-start: 0;
-            border-block-start: 1px solid var(--service-strip-line-color);
+        .service-strip__icon {
+            height: 2.8rem;
+        }
+
+        .service-strip__title {
+            font-size: calc(var(--font-heading-scale) * 1.2rem);
+        }
+
+        .service-strip__desc {
+            font-size: calc(var(--font-body-scale) * 1.2rem);
         }
     }
 
     @media (prefers-reduced-motion: reduce) {
         .service-strip__card--link,
-        .service-strip__title,
-        .service-strip__arrow {
+        .service-strip__title {
             transition-duration: 0.01ms;
         }
     }
@@ -318,7 +377,7 @@
             "step": 4,
             "unit": "px",
             "label": "t:sections.service-strip.settings.padding_top",
-            "default": 24
+            "default": 0
         },
         {
             "type": "range",
@@ -346,16 +405,28 @@
                             "label": "t:sections.service-strip.blocks.service_item.options.icon.none"
                         },
                         {
+                            "value": "eyewear",
+                            "label": "t:sections.service-strip.blocks.service_item.options.icon.eyewear"
+                        },
+                        {
+                            "value": "prescription",
+                            "label": "t:sections.service-strip.blocks.service_item.options.icon.prescription"
+                        },
+                        {
+                            "value": "model",
+                            "label": "t:sections.service-strip.blocks.service_item.options.icon.model"
+                        },
+                        {
+                            "value": "returns",
+                            "label": "t:sections.service-strip.blocks.service_item.options.icon.returns"
+                        },
+                        {
                             "value": "check",
                             "label": "t:sections.service-strip.blocks.service_item.options.icon.check"
                         },
                         {
                             "value": "info",
                             "label": "t:sections.service-strip.blocks.service_item.options.icon.info"
-                        },
-                        {
-                            "value": "model",
-                            "label": "t:sections.service-strip.blocks.service_item.options.icon.model"
                         }
                     ],
                     "default": "none"
