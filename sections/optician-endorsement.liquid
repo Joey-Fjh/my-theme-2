@@ -19,6 +19,11 @@
         assign has_required_content = true
     endif
 
+    assign is_editor_preview = false
+    if has_required_content == false and request.design_mode
+        assign is_editor_preview = true
+    endif
+
     assign section_number = section_number_raw | escape
     assign kicker_text = kicker_raw | escape
     assign quote_text = quote_raw | escape
@@ -26,16 +31,7 @@
     assign author_name = author_raw | escape
     assign author_role = author_role_raw | escape
 
-    assign use_neutral_placeholder = false
-    if has_required_content == false and section_number_raw != blank
-        assign use_neutral_placeholder = true
-    elsif has_required_content == false and kicker_raw != blank
-        assign use_neutral_placeholder = true
-    elsif has_required_content == false and request.design_mode
-        assign use_neutral_placeholder = true
-    endif
-
-    if use_neutral_placeholder
+    if is_editor_preview
         if section_number_raw == blank
             assign section_number = 'sections.optician-endorsement.preview.section_number' | t
         endif
@@ -82,14 +78,14 @@
         assign has_portrait = true
     endif
     assign show_media_slot = false
-    if has_portrait or use_neutral_placeholder or request.design_mode
+    if has_portrait or is_editor_preview
         assign show_media_slot = true
     endif
 
     assign portrait_alt = section.settings.portrait.alt | strip | escape
 -%}
 
-{%- if has_required_content or use_neutral_placeholder or request.design_mode -%}
+{%- if has_required_content or is_editor_preview -%}
     <section
         data-section-id="{{ section.id }}"
         class="section endorsement color-{{ section.settings.color_scheme }}"
@@ -102,6 +98,11 @@
     >
         <div class="endorsement__frame">
             <div class="endorsement__panel{% unless show_media_slot %} endorsement__panel--text-only{% endunless %}">
+                <span class="endorsement__pin endorsement__pin--tl" aria-hidden="true"></span>
+                <span class="endorsement__pin endorsement__pin--tr" aria-hidden="true"></span>
+                <span class="endorsement__pin endorsement__pin--bl" aria-hidden="true"></span>
+                <span class="endorsement__pin endorsement__pin--br" aria-hidden="true"></span>
+
                 {%- if show_media_slot -%}
                     <div class="endorsement__media">
                         {%- if has_portrait -%}
@@ -113,7 +114,7 @@
                                 loading: 'lazy',
                                 alt: portrait_alt,
                                 widths: '360,540,720,960',
-                                sizes: '(min-width: 1024px) 34vw, 94vw',
+                                sizes: '(min-width: 1024px) 32vw, 94vw',
                                 wrapper_class: 'endorsement__image'
                             %}
                         {%- else -%}
@@ -150,18 +151,16 @@
 
                     <figure class="endorsement__figure">
                         <blockquote class="endorsement__quote">
+                            {%- assign formatted_quote = 'sections.optician-endorsement.quote_format'
+                                | t: quote: quote_text
+                            -%}
+                            {%- assign open_quote = formatted_quote | slice: 0, 1 -%}
+                            {%- assign rest_quote = formatted_quote
+                                | slice: 1, formatted_quote.size
+                            -%}
                             <p class="endorsement__quote-lead">
-                                {%- if has_real_quote -%}
-                                    {{-
-                                        'sections.optician-endorsement.quote_format'
-                                        | t: quote: quote_raw
-                                    -}}
-                                {%- else -%}
-                                    {{-
-                                        'sections.optician-endorsement.quote_format'
-                                        | t: quote: quote_text
-                                    -}}
-                                {%- endif -%}
+                                <span class="endorsement__quote-open">{{- open_quote -}}</span>
+                                {{- rest_quote | newline_to_br -}}
                             </p>
                         </blockquote>
 
@@ -209,33 +208,71 @@
     .endorsement__panel {
         position: relative;
         overflow: hidden;
-        border: 1px solid var(--endorsement-line-color);
-        border-radius: 1.6rem;
-        background-color: var(--color-surface-muted);
         display: grid;
-        grid-template-columns: minmax(22rem, 34%) minmax(0, 1fr);
-        align-items: center;
-        gap: clamp(var(--spacing-step-l), 3cqi, var(--spacing-step-3xl));
+        grid-template-columns: 31.8977% minmax(0, 1fr);
+        align-items: stretch;
+        min-height: 27.9273cqi;
+        border: 1px solid var(--endorsement-line-color);
+        border-radius: 1.8rem;
+        background:
+            linear-gradient(180deg, var(--color-veil) 0%, var(--color-surface-muted) 100%),
+            rgb(var(--color-background));
+        box-shadow: var(--shadow-md);
     }
 
     .endorsement__panel::before {
         content: '';
         position: absolute;
         inset: 0;
-        background-image:
-            radial-gradient(
-                circle at 92% 94%,
-                rgb(var(--color-accent-background)) 0%,
-                transparent 68%
-            ),
-            linear-gradient(135deg, transparent 0%, rgb(var(--color-accent-background)) 100%);
-        opacity: 0.22;
+        background-image: radial-gradient(
+            ellipse 26% 68% at 95% 80%,
+            rgb(var(--color-accent-background)) 0%,
+            transparent 76%
+        );
+        opacity: 0.32;
         pointer-events: none;
-        z-index: 0;
+        z-index: 2;
     }
 
     .endorsement__panel--text-only {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .endorsement__pin {
+        position: absolute;
+        z-index: 3;
+        width: 1.75cqi;
+        height: 1.75cqi;
+        border-radius: 9999px;
+        border: 1px solid var(--color-line-strong);
+        background: radial-gradient(
+            circle at 34% 30%,
+            rgb(var(--color-background)) 0%,
+            var(--color-surface-strong) 56%,
+            var(--color-indicator) 100%
+        );
+        box-shadow: var(--shadow-sm);
+        pointer-events: none;
+    }
+
+    .endorsement__pin--tl {
+        inset-inline-start: 1.15cqi;
+        inset-block-start: 1.21cqi;
+    }
+
+    .endorsement__pin--tr {
+        inset-inline-end: 1.08cqi;
+        inset-block-start: 1.21cqi;
+    }
+
+    .endorsement__pin--bl {
+        inset-inline-start: 1.15cqi;
+        inset-block-end: 0.75cqi;
+    }
+
+    .endorsement__pin--br {
+        inset-inline-end: 1.08cqi;
+        inset-block-end: 0.75cqi;
     }
 
     .endorsement__media {
@@ -243,40 +280,46 @@
         z-index: 1;
         align-self: stretch;
         min-width: 0;
+        min-height: 0;
         overflow: hidden;
     }
 
-    .endorsement__image {
+    .endorsement__media > .endorsement__image {
+        position: absolute;
+        inset: 0;
         width: 100%;
         height: 100%;
+        aspect-ratio: auto;
     }
 
     .endorsement__content {
         position: relative;
         z-index: 1;
-        padding-block: clamp(var(--spacing-step-xl), 3.4cqi, var(--spacing-step-3xl));
-        padding-inline-end: clamp(var(--spacing-step-l), 3.4cqi, var(--spacing-step-3xl));
-        padding-inline-start: 0;
+        display: flex;
+        flex-direction: column;
+        padding-block: 2.55cqi 1.9cqi;
+        padding-inline: 3.7685cqi 4.5cqi;
         min-width: 0;
     }
 
     .endorsement__panel--text-only .endorsement__content {
-        padding-inline: clamp(var(--spacing-step-l), 4cqi, var(--spacing-step-4xl));
+        padding-inline: clamp(var(--spacing-step-l), 4.5cqi, var(--spacing-step-4xl));
     }
 
     .endorsement__kicker {
         display: inline-flex;
         flex-wrap: wrap;
         align-items: baseline;
-        gap: 0.45em;
-        margin-block-end: var(--spacing-step-m);
+        align-self: flex-start;
+        gap: 0.55em;
+        margin: 0 0 2.5cqi;
         font-family: var(--font-mono-family);
-        font-size: calc(var(--type-step--2) * var(--font-body-scale));
-        font-weight: var(--font-heading-weight);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.08em;
+        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.09cqi, 1.65rem));
+        font-weight: var(--font-mono-weight-bold);
+        line-height: calc(var(--font-heading-line-height) * 0.9);
+        letter-spacing: 0.11em;
         text-transform: uppercase;
-        color: var(--color-subtle);
+        color: rgb(var(--color-foreground));
     }
 
     .endorsement__num {
@@ -286,44 +329,51 @@
     }
 
     .endorsement__slash {
-        font-weight: var(--font-heading-weight);
-        color: rgb(var(--color-accent-background));
+        font-weight: var(--font-mono-weight-bold);
+        color: rgb(var(--color-foreground));
         flex-shrink: 0;
     }
 
     .endorsement__figure {
         display: flex;
         flex-direction: column;
-        gap: var(--spacing-step-m);
+        margin: 0;
         min-width: 0;
     }
 
     .endorsement__quote {
+        margin: 0;
         min-width: 0;
     }
 
     .endorsement__quote-lead {
-        --font-endorsement-quote-size: clamp(
-            calc(var(--font-heading-scale) * var(--font-heading-floor-1)),
-            calc(var(--font-heading-scale) * 2.8cqi),
-            calc(var(--font-heading-scale) * var(--type-step-4))
-        );
+        position: relative;
+        margin: 0;
+        padding-inline-start: 1.95cqi;
         font-family: var(--font-heading-family);
         font-style: italic;
-        font-weight: var(--font-heading-light-weight);
-        font-size: var(--font-endorsement-quote-size);
+        font-weight: var(--font-heading-weight-light);
+        font-size: calc(var(--font-heading-scale) * clamp(2.1rem, 3.22cqi, 4.8rem));
         line-height: var(--font-heading-line-height);
-        letter-spacing: var(--font-heading-letter-spacing);
+        letter-spacing: calc(var(--font-heading-letter-spacing) * 0.45);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
         overflow-wrap: break-word;
     }
 
+    .endorsement__quote-open {
+        position: absolute;
+        inset-inline-start: -0.45cqi;
+        inset-block-start: 0;
+    }
+
     .endorsement__quote-body {
-        max-width: 58ch;
+        margin: 1.44cqi 0 0 2.4cqi;
+        max-width: 51.2cqi;
         font-family: var(--font-body-family);
-        font-size: calc(var(--type-step--1) * var(--font-body-scale));
-        line-height: var(--font-body-line-height);
+        font-weight: var(--font-body-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.3rem, 1.3cqi, 1.95rem));
+        line-height: calc(var(--font-body-line-height) * 0.96);
         color: rgb(var(--color-foreground));
         overflow-wrap: break-word;
     }
@@ -331,38 +381,120 @@
     .endorsement__attribution {
         display: flex;
         flex-direction: column;
-        gap: var(--spacing-step-3xs);
-        margin-block-start: var(--spacing-step-xs);
+        gap: 0.62cqi;
+        margin: 2.55cqi 0 0 1.66cqi;
         font-family: var(--font-mono-family);
-        font-size: calc(var(--type-step--2) * var(--font-body-scale));
-        font-weight: var(--font-heading-weight);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.06em;
         text-transform: uppercase;
-        color: var(--color-subtle);
         min-width: 0;
     }
 
     .endorsement__author {
+        align-self: flex-start;
+        font-size: calc(var(--font-body-scale) * clamp(1.2rem, 1.34cqi, 2rem));
+        font-weight: var(--font-mono-weight-bold);
+        line-height: calc(var(--font-heading-line-height) * 0.95);
+        letter-spacing: 0.09em;
         color: rgb(var(--color-foreground));
         overflow-wrap: break-word;
     }
 
     .endorsement__role {
-        font-weight: var(--font-body-weight);
+        align-self: flex-start;
+        margin-inline-start: 2.49cqi;
+        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.02cqi, 1.55rem));
+        font-weight: var(--font-mono-weight);
+        line-height: calc(var(--font-heading-line-height) * 0.95);
+        letter-spacing: 0.09em;
+        color: rgb(var(--color-foreground));
         overflow-wrap: break-word;
     }
 
-    @container endorsement-frame (max-width: 50rem) {
+    @container endorsement-frame (max-width: 76rem) {
         .endorsement__panel {
             grid-template-columns: minmax(0, 1fr);
-            gap: 0;
+            min-height: 0;
+        }
+
+        .endorsement__panel::before {
+            background-image: radial-gradient(
+                ellipse 55% 42% at 96% 94%,
+                rgb(var(--color-accent-background)) 0%,
+                transparent 78%
+            );
+            opacity: 0.22;
+        }
+
+        .endorsement__pin {
+            width: 1.4rem;
+            height: 1.4rem;
+        }
+
+        .endorsement__pin--tl,
+        .endorsement__pin--bl {
+            inset-inline-start: 1.2rem;
+        }
+
+        .endorsement__pin--tr,
+        .endorsement__pin--br {
+            inset-inline-end: 1.2rem;
+        }
+
+        .endorsement__pin--tl,
+        .endorsement__pin--tr {
+            inset-block-start: 1.2rem;
+        }
+
+        .endorsement__pin--bl,
+        .endorsement__pin--br {
+            inset-block-end: 1.2rem;
+        }
+
+        .endorsement__media {
+            aspect-ratio: 4 / 3;
+        }
+
+        .endorsement__media > .endorsement__image {
+            position: relative;
+            inset: auto;
         }
 
         .endorsement__content,
         .endorsement__panel--text-only .endorsement__content {
-            padding-block: var(--spacing-step-l) var(--spacing-step-xl);
-            padding-inline: var(--spacing-step-m);
+            padding: 2.4rem 2rem 2.8rem;
+        }
+
+        .endorsement__kicker {
+            margin-block-end: 1.8rem;
+            font-size: calc(var(--font-body-scale) * 1.1rem);
+        }
+
+        .endorsement__quote-lead {
+            padding-inline-start: 1.4rem;
+            font-size: calc(var(--font-heading-scale) * clamp(2rem, 5.8cqi, 3rem));
+        }
+
+        .endorsement__quote-open {
+            inset-inline-start: 0;
+        }
+
+        .endorsement__quote-body {
+            margin: 1.6rem 0 0 1.4rem;
+            max-width: none;
+            font-size: calc(var(--font-body-scale) * 1.4rem);
+        }
+
+        .endorsement__attribution {
+            margin: 2rem 0 0 1.4rem;
+            gap: 0.4rem;
+        }
+
+        .endorsement__author {
+            font-size: calc(var(--font-body-scale) * 1.2rem);
+        }
+
+        .endorsement__role {
+            margin-inline-start: 1.8rem;
+            font-size: calc(var(--font-body-scale) * 1.1rem);
         }
     }
 {% endstylesheet %}

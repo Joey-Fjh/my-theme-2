@@ -1,0 +1,574 @@
+{
+    "tool": "fidelity/1",
+    "batch": "OE1",
+    "generatedAt": "2026-12-02T09:24:47.074Z",
+    "spec": "docs/design/fidelity/OE1/spec.json",
+    "design": "docs/design/inputs/home-desktop.png",
+    "designHash": "186f8d3c712a715f7dd624f174ea165b57298a85145562c9de692ab93958145d",
+    "baseUrl": "http://127.0.0.1:9292",
+    "url": "/",
+    "diffThreshold": 48,
+    "specHash": "8c5f8146de042f7708744fcd134132c29c30b99211123cbeca2e702b6c744bf9",
+    "sources": {
+        "sections/optician-endorsement.liquid": "20b0bfbf7d0b172edbdf27ec183fbf3ca0f4fec1f4dfe92cd9ef1a845f22133e",
+        "sections/service-strip.liquid": "8fbfa1637fcc286fa2ad2e755be5e3a1b331699a6f2de977540716ad90a32ca3",
+        "sections/footer.liquid": "fa7800e35ccea362e9aba6f8058dde9b1e7c52b3bb5a629468549fa67a883d90",
+        "snippets/page-rail.liquid": "d18357021b0b00813abdd369bd4c8ba533c8d00f71acaf0bad1dd928eafbd600",
+        "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
+        "assets/page-rail.js": "527edc180dcf7c221680daf56c53af0b117446776b9f2706a76785ca1bc964e7",
+        "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
+        "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
+        "config/settings_schema.json": "9473f54cafa157d2bc11219cb8dae811698b013d0e9ae2fb9e8c1170cff2017c",
+        "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
+        "assets/tailwind.output.css": "92265e5e7dfd5c2f0af46058dde71cb85c0d84f66d531f10d3ac3cb6ed934b5e",
+        "locales/en.default.json": "86114472dda697a2629c8fb80c15e7da67716c76dc56362f280b775ece30b7c9",
+        "locales/en.default.schema.json": "e716df7bea0ea7de7de0d843bd663d1f85290d5b41b38b3e4d4ee45cdd641a50"
+    },
+    "artifacts": {
+        "w1440-live.jpg": "348421be531b91e0c25b8ca2e5167133d8214d39327f67b0abd6baa9ba6a70fc",
+        "w1440-design.jpg": "a88c0385e5373739241666c127d8be404058bdd261469c69df1172b379f85dc8",
+        "w1440-side.jpg": "978b818a44662c84eb67979128995ddef268ecf2aed9e8f4674bfecf64264e7a",
+        "w1440-overlay.jpg": "45cfe075a3659b78f688a78569cb75dde323a2ca0438988585a4d900d7f4ed63",
+        "w1440-diff.jpg": "940717946e3cd5fc6dd0813343ac9d5e9cbca8922f47074586d180c4819ca527",
+        "w1024-live.jpg": "fe131a81dba7b2d32d57aef8bb5ff96c67545b62bb4ea38d250198e0d063e2c4",
+        "w768-live.jpg": "5b4d32f5f75bdf018a2570e6a770983d8f6bfec75c93468b92f71717bf79b992",
+        "w375-live.jpg": "2a092a2793f59517eece86057116970c56e98b47f8cd1d124c348798d65bcc04"
+    },
+    "widths": [
+        {
+            "width": 1440,
+            "mode": "compare",
+            "scale": 0.897,
+            "frame": {
+                "width": 1333,
+                "height": 372.265625
+            },
+            "clip": {
+                "x": 54,
+                "y": 2731,
+                "width": 1371,
+                "height": 458
+            },
+            "masks": 0,
+            "diffRatio": 0.0575,
+            "comparedPixels": 627918,
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "media",
+                    "live": {
+                        "x": 1,
+                        "y": 1,
+                        "width": 424.5,
+                        "height": 370.3
+                    },
+                    "design": {
+                        "x": 0.9,
+                        "y": 0.9,
+                        "width": 425.2,
+                        "height": 370.5
+                    },
+                    "delta": {
+                        "x": 0.1,
+                        "y": 0.1,
+                        "width": -0.7,
+                        "height": -0.2
+                    }
+                },
+                {
+                    "name": "kicker",
+                    "live": {
+                        "x": 475.8,
+                        "y": 35,
+                        "width": 253.1,
+                        "height": 14.4
+                    },
+                    "design": {
+                        "x": 476.3,
+                        "y": 35.9,
+                        "width": 250.3,
+                        "height": 11.7
+                    },
+                    "delta": {
+                        "x": -0.5,
+                        "y": -0.9,
+                        "width": 2.8,
+                        "height": 2.7
+                    }
+                },
+                {
+                    "name": "quote",
+                    "live": {
+                        "x": 475.8,
+                        "y": 82.7,
+                        "width": 796.3,
+                        "height": 94.4
+                    },
+                    "design": {
+                        "x": 477.2,
+                        "y": 87,
+                        "width": 748.1,
+                        "height": 87.9
+                    },
+                    "delta": {
+                        "x": -1.4,
+                        "y": -4.3,
+                        "width": 48.2,
+                        "height": 6.5
+                    }
+                },
+                {
+                    "name": "body",
+                    "live": {
+                        "x": 507.8,
+                        "y": 196.3,
+                        "width": 682.5,
+                        "height": 69.8
+                    },
+                    "design": {
+                        "x": 511.3,
+                        "y": 201.8,
+                        "width": 682.6,
+                        "height": 64.6
+                    },
+                    "delta": {
+                        "x": -3.5,
+                        "y": -5.5,
+                        "width": -0.1,
+                        "height": 5.2
+                    }
+                },
+                {
+                    "name": "author",
+                    "live": {
+                        "x": 497.9,
+                        "y": 300.1,
+                        "width": 295.8,
+                        "height": 18.7
+                    },
+                    "design": {
+                        "x": 501.4,
+                        "y": 305.9,
+                        "width": 291.5,
+                        "height": 16.1
+                    },
+                    "delta": {
+                        "x": -3.5,
+                        "y": -5.8,
+                        "width": 4.3,
+                        "height": 2.6
+                    }
+                },
+                {
+                    "name": "role",
+                    "live": {
+                        "x": 531.1,
+                        "y": 327,
+                        "width": 300.1,
+                        "height": 14.2
+                    },
+                    "design": {
+                        "x": 534.6,
+                        "y": 331,
+                        "width": 303.2,
+                        "height": 10.8
+                    },
+                    "delta": {
+                        "x": -3.5,
+                        "y": -4,
+                        "width": -3.1,
+                        "height": 3.4
+                    }
+                },
+                {
+                    "name": "pin top-left",
+                    "live": {
+                        "x": 16.3,
+                        "y": 17.1,
+                        "width": 23.3,
+                        "height": 23.3
+                    },
+                    "design": {
+                        "x": 17.9,
+                        "y": 16.1,
+                        "width": 20.6,
+                        "height": 21.5
+                    },
+                    "delta": {
+                        "x": -1.6,
+                        "y": 1,
+                        "width": 2.7,
+                        "height": 1.8
+                    }
+                },
+                {
+                    "name": "pin top-right",
+                    "live": {
+                        "x": 1294.3,
+                        "y": 17.1,
+                        "width": 23.3,
+                        "height": 23.3
+                    },
+                    "design": {
+                        "x": 1294.4,
+                        "y": 16.1,
+                        "width": 25.1,
+                        "height": 22.4
+                    },
+                    "delta": {
+                        "x": -0.1,
+                        "y": 1,
+                        "width": -1.8,
+                        "height": 0.9
+                    }
+                },
+                {
+                    "name": "pin bottom-left",
+                    "live": {
+                        "x": 16.3,
+                        "y": 338,
+                        "width": 23.3,
+                        "height": 23.3
+                    },
+                    "design": {
+                        "x": 16.1,
+                        "y": 336.4,
+                        "width": 22.4,
+                        "height": 20.6
+                    },
+                    "delta": {
+                        "x": 0.2,
+                        "y": 1.6,
+                        "width": 0.9,
+                        "height": 2.7
+                    }
+                },
+                {
+                    "name": "pin bottom-right",
+                    "live": {
+                        "x": 1294.3,
+                        "y": 338,
+                        "width": 23.3,
+                        "height": 23.3
+                    },
+                    "design": {
+                        "x": 1294.4,
+                        "y": 336.4,
+                        "width": 25.1,
+                        "height": 20.6
+                    },
+                    "delta": {
+                        "x": -0.1,
+                        "y": 1.6,
+                        "width": -1.8,
+                        "height": 2.7
+                    }
+                }
+            ]
+        },
+        {
+            "width": 1024,
+            "mode": "capture",
+            "frame": {
+                "width": 917,
+                "height": 259.484375
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "media",
+                    "live": {
+                        "x": 1,
+                        "y": 1,
+                        "width": 291.9,
+                        "height": 257.5
+                    }
+                },
+                {
+                    "name": "kicker",
+                    "live": {
+                        "x": 327.4,
+                        "y": 24.4,
+                        "width": 191.8,
+                        "height": 10.9
+                    }
+                },
+                {
+                    "name": "quote",
+                    "live": {
+                        "x": 327.4,
+                        "y": 58.2,
+                        "width": 547.3,
+                        "height": 65
+                    }
+                },
+                {
+                    "name": "body",
+                    "live": {
+                        "x": 349.4,
+                        "y": 136.3,
+                        "width": 469.5,
+                        "height": 52.4
+                    }
+                },
+                {
+                    "name": "author",
+                    "live": {
+                        "x": 342.6,
+                        "y": 212.1,
+                        "width": 203.4,
+                        "height": 12.8
+                    }
+                },
+                {
+                    "name": "role",
+                    "live": {
+                        "x": 365.5,
+                        "y": 230.6,
+                        "width": 220.8,
+                        "height": 10.4
+                    }
+                },
+                {
+                    "name": "pin top-left",
+                    "live": {
+                        "x": 11.5,
+                        "y": 12.1,
+                        "width": 16,
+                        "height": 16
+                    }
+                },
+                {
+                    "name": "pin top-right",
+                    "live": {
+                        "x": 890.1,
+                        "y": 12.1,
+                        "width": 16,
+                        "height": 16
+                    }
+                },
+                {
+                    "name": "pin bottom-left",
+                    "live": {
+                        "x": 11.5,
+                        "y": 235.6,
+                        "width": 16,
+                        "height": 16
+                    }
+                },
+                {
+                    "name": "pin bottom-right",
+                    "live": {
+                        "x": 890.1,
+                        "y": 235.6,
+                        "width": 16,
+                        "height": 16
+                    }
+                }
+            ]
+        },
+        {
+            "width": 768,
+            "mode": "capture",
+            "frame": {
+                "width": 721,
+                "height": 789.765625
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "media",
+                    "live": {
+                        "x": 1,
+                        "y": 1,
+                        "width": 719,
+                        "height": 539.3
+                    }
+                },
+                {
+                    "name": "kicker",
+                    "live": {
+                        "x": 21,
+                        "y": 564.3,
+                        "width": 191.8,
+                        "height": 10.9
+                    }
+                },
+                {
+                    "name": "quote",
+                    "live": {
+                        "x": 21,
+                        "y": 593.1,
+                        "width": 679,
+                        "height": 66
+                    }
+                },
+                {
+                    "name": "body",
+                    "live": {
+                        "x": 35,
+                        "y": 675.1,
+                        "width": 665,
+                        "height": 37.6
+                    }
+                },
+                {
+                    "name": "author",
+                    "live": {
+                        "x": 35,
+                        "y": 732.8,
+                        "width": 198.8,
+                        "height": 12.5
+                    }
+                },
+                {
+                    "name": "role",
+                    "live": {
+                        "x": 53,
+                        "y": 749.3,
+                        "width": 242.9,
+                        "height": 11.5
+                    }
+                },
+                {
+                    "name": "pin top-left",
+                    "live": {
+                        "x": 13,
+                        "y": 13,
+                        "width": 14,
+                        "height": 14
+                    }
+                },
+                {
+                    "name": "pin top-right",
+                    "live": {
+                        "x": 694,
+                        "y": 13,
+                        "width": 14,
+                        "height": 14
+                    }
+                },
+                {
+                    "name": "pin bottom-left",
+                    "live": {
+                        "x": 13,
+                        "y": 762.8,
+                        "width": 14,
+                        "height": 14
+                    }
+                },
+                {
+                    "name": "pin bottom-right",
+                    "live": {
+                        "x": 694,
+                        "y": 762.8,
+                        "width": 14,
+                        "height": 14
+                    }
+                }
+            ]
+        },
+        {
+            "width": 375,
+            "mode": "capture",
+            "frame": {
+                "width": 328,
+                "height": 570.265625
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "media",
+                    "live": {
+                        "x": 1,
+                        "y": 1,
+                        "width": 326,
+                        "height": 244.5
+                    }
+                },
+                {
+                    "name": "kicker",
+                    "live": {
+                        "x": 21,
+                        "y": 269.5,
+                        "width": 191.8,
+                        "height": 10.9
+                    }
+                },
+                {
+                    "name": "quote",
+                    "live": {
+                        "x": 21,
+                        "y": 298.4,
+                        "width": 286,
+                        "height": 66
+                    }
+                },
+                {
+                    "name": "body",
+                    "live": {
+                        "x": 35,
+                        "y": 380.4,
+                        "width": 272,
+                        "height": 112.9
+                    }
+                },
+                {
+                    "name": "author",
+                    "live": {
+                        "x": 35,
+                        "y": 513.3,
+                        "width": 198.8,
+                        "height": 12.5
+                    }
+                },
+                {
+                    "name": "role",
+                    "live": {
+                        "x": 53,
+                        "y": 529.8,
+                        "width": 242.9,
+                        "height": 11.5
+                    }
+                },
+                {
+                    "name": "pin top-left",
+                    "live": {
+                        "x": 13,
+                        "y": 13,
+                        "width": 14,
+                        "height": 14
+                    }
+                },
+                {
+                    "name": "pin top-right",
+                    "live": {
+                        "x": 301,
+                        "y": 13,
+                        "width": 14,
+                        "height": 14
+                    }
+                },
+                {
+                    "name": "pin bottom-left",
+                    "live": {
+                        "x": 13,
+                        "y": 543.3,
+                        "width": 14,
+                        "height": 14
+                    }
+                },
+                {
+                    "name": "pin bottom-right",
+                    "live": {
+                        "x": 301,
+                        "y": 543.3,
+                        "width": 14,
+                        "height": 14
+                    }
+                }
+            ]
+        }
+    ],
+    "integrity": "34de85221a3ecc5a1f796f814fcd18d1bacd580bc9b9a6b71ec42082ffc184a7"
+}
