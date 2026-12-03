@@ -89,31 +89,31 @@
             </div>
 
             <div class="not-found__stage" aria-hidden="true">
-                {%- comment -%}
-                    No image on the storefront: no panel, so the ring and arc read as line work on the wash.
-                    The editor shows the standard placeholder to invite an upload.
-                {%- endcomment -%}
-                {%- if hero_image != blank or request.design_mode -%}
-                    <div class="not-found__media">
+                <div class="not-found__ring">
+                    {%- comment -%}
+                        No image on the storefront: ring and arc stay line work on the page background.
+                        The editor shows the placeholder clipped to the same circle to invite an upload.
+                    {%- endcomment -%}
+                    {%- if hero_image != blank or request.design_mode -%}
                         {% render 'image',
                             image: hero_image,
+                            aspect_ratio: 'square',
                             mode: 'frame',
                             fit: 'cover',
                             loading: 'eager',
                             decoding: 'sync',
                             fetchpriority: 'high',
                             alt: hero_image_alt,
-                            widths: '480,720,960,1200,1440,1600',
-                            sizes: '(min-width: 768px) 52vw, 100vw',
+                            widths: '360,540,720,960,1200,1440,1600',
+                            sizes: '(min-width: 1440px) 792px, (min-width: 688px) 57vw, 240px',
                             placeholder_key: 'product-1',
                             placeholder_style: 'plain',
                             wrapper_class: 'not-found__media-image'
                         %}
-                    </div>
-                {%- endif -%}
+                    {%- endif -%}
 
-                <span class="not-found__ring"></span>
-                <span class="not-found__arc"></span>
+                    <span class="not-found__arc"></span>
+                </div>
             </div>
         </div>
 
@@ -398,54 +398,48 @@
         pointer-events: none;
     }
 
-    .not-found__media {
+    .not-found__ring {
+        --nf-ring-size: 58.74cqi;
+        --nf-ring-gap: calc(var(--nf-ring-size) * 1.15 / 60.5);
         position: absolute;
-        inset-block: 0;
-        inset-inline-start: 49.04cqi;
-        inset-inline-end: 0;
+        z-index: 2;
+        inset-inline-start: 51.34cqi;
+        inset-block-start: 5.63cqi;
+        width: var(--nf-ring-size);
+        aspect-ratio: 1 / 1;
+        padding: var(--nf-ring-gap);
+        border-radius: 9999px;
+        border: 1px solid var(--color-line);
     }
 
     .not-found__media-image {
         width: 100%;
         height: 100%;
-    }
-
-    .not-found__ring {
-        position: absolute;
-        z-index: 2;
-        inset-inline-start: 51.34cqi;
-        inset-block-start: 5.63cqi;
-        width: 58.74cqi;
-        aspect-ratio: 1 / 1;
         border-radius: 9999px;
-        border: 1px solid var(--color-line);
     }
 
     .not-found__arc {
+        --nf-arc-width: clamp(3px, calc(var(--nf-ring-gap) * 0.5 / 1.15), 6.5px);
         position: absolute;
-        z-index: 3;
-        inset-inline-start: 82.8cqi;
-        inset-block-start: 5.63cqi;
-        width: 14.84cqi;
-        height: 7.45cqi;
-        overflow: visible;
-    }
-
-    .not-found__arc::before {
-        content: '';
-        position: absolute;
-        inset-inline-start: -31.46cqi;
-        inset-block-start: 0;
-        width: 58.74cqi;
-        aspect-ratio: 1 / 1;
+        /* Sits in the gap between the circular image and the outer grey ring. */
+        inset: calc(var(--nf-ring-gap) - var(--nf-arc-width) - 1px);
         border-radius: 9999px;
-        border: 6px solid rgb(var(--color-accent-background));
-        -webkit-mask-image: conic-gradient(
+        pointer-events: none;
+        background: conic-gradient(
             transparent 0 4deg,
-            currentColor 4deg 36deg,
+            rgb(var(--color-accent-background)) 4deg 36deg,
             transparent 36deg
         );
-        mask-image: conic-gradient(transparent 0 4deg, currentColor 4deg 36deg, transparent 36deg);
+        -webkit-mask-image: radial-gradient(
+            closest-side,
+            transparent calc(100% - var(--nf-arc-width)),
+            currentColor calc(100% - var(--nf-arc-width) + 0.5px)
+        );
+        mask-image: radial-gradient(
+            closest-side,
+            transparent calc(100% - var(--nf-arc-width)),
+            currentColor calc(100% - var(--nf-arc-width) + 0.5px)
+        );
     }
 
     .not-found__explore {
@@ -704,37 +698,15 @@
             position: relative;
             inset: auto;
             width: calc(100% + var(--page-inset-end));
-            min-height: 22rem;
+            min-height: 25.6rem;
             margin-block-start: -4rem;
             overflow: clip;
         }
 
-        .not-found__media {
-            inset-inline-start: 28%;
-            inset-inline-end: 0;
-            inset-block: 0;
-        }
-
         .not-found__ring {
+            --nf-ring-size: 24rem;
             inset-inline-start: 42%;
             inset-block-start: 1.2rem;
-            width: 24rem;
-        }
-
-        .not-found__arc {
-            inset-inline-start: calc(42% + 12.8rem);
-            inset-block-start: 1.2rem;
-            width: 8rem;
-            height: 4rem;
-            overflow: hidden;
-        }
-
-        .not-found__arc::before {
-            inset-inline-start: -12.8rem;
-            width: 24rem;
-            border-width: 3px;
-            -webkit-mask-image: none;
-            mask-image: none;
         }
 
         .not-found__explore {

@@ -1,16 +1,16 @@
 {
     "tool": "fidelity/1",
     "batch": "NF1",
-    "generatedAt": "2026-12-02T17:36:31.334Z",
+    "generatedAt": "2026-12-03T08:18:59.016Z",
     "spec": "docs/design/fidelity/NF1/spec.json",
     "design": "docs/design/inputs/404-desktop.png",
     "designHash": "a50abe7530b2877698ad9eab4ad75b85656554643b6dc46dc7dfe7dd0f8de31e",
     "baseUrl": "http://127.0.0.1:9292",
     "url": "/pages/nf1-does-not-exist",
     "diffThreshold": 48,
-    "specHash": "20e05b843825e407e55be834064863c72b4acebdd48ab904055381c82969c048",
+    "specHash": "3bcf9c4767728606e15747cedbb7dd24010cfaa674063f87e5dd032dbded7dd5",
     "sources": {
-        "sections/404.liquid": "a325a1eea5cb3f8495d6c06b821cb7a72666e98169763a29e94b399340c34f03",
+        "sections/404.liquid": "7e5434dd2de03c165159b54f20c093b111b837a0d983a696383dbd7f5989ff89",
         "templates/404.json": "abbf5619593bbac63138004f189fff901f3029c5912a25dfb0bb0ee1a98e7936",
         "layout/theme.liquid": "67325f666d02e2ad8c7f6f177f0dba3ea7cc503def68a77c46c2a257f8edccbe",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
@@ -24,14 +24,14 @@
         "locales/en.default.json": "7efa9067e000119b5254d4ec88958a3240a8db2fc647b824bac839f3363b0312"
     },
     "artifacts": {
-        "w1440-live.jpg": "8a8c467a8d150aefd381f0ef949ff29c1f04912a22f3699476db2277811ff70c",
-        "w1440-design.jpg": "c464d6cf6379bd142b7a1744f62b8517d75d1df8479442038ae28fab7bd2c4ce",
-        "w1440-side.jpg": "908ed075ef4907c0f19b68a20744fbc2bc173d1541af297ce87d65f2282c7920",
-        "w1440-overlay.jpg": "a1d5e595a7133e98689194bc97199c1fbf5cc647204bc510737140e7b86c1011",
-        "w1440-diff.jpg": "608b47241c20186b5bf1abf133470323065f91794c3e66008f98b09e0dddcd4a",
-        "w1024-live.jpg": "998c41105fcf51277f4754b372b9599312e01b6823ec0501a014a176d3dc8b5f",
-        "w768-live.jpg": "5c9641bdeb4393e3d36f6d20a81e676166d4a6997b7fcea0f022e15ddc79d6ef",
-        "w375-live.jpg": "3bb2c8f5bd7b9b87a7bccdc9fa928aab46f4edb1b13a73f25e32b7dea7a3d349"
+        "w1440-live.jpg": "87c127038acbc376c25db944c51a83c002edb71bb9a6ad6daeca6accd94fc470",
+        "w1440-design.jpg": "56a38d3cac5eeba427b6807ef676a45af457426f8011783a0f07d08da48b3be8",
+        "w1440-side.jpg": "43ca2fa136f8387b4c943da42a60826c230402c52284f04849a93cd18682ed73",
+        "w1440-overlay.jpg": "67358349f89836e25d71e2ea051f677fc8e424a068ef5a7bc0eef17f4ab2a291",
+        "w1440-diff.jpg": "cc530c4b41324c690042bc85ca237c540da79a8d56614dbf87fbff3f8b826f90",
+        "w1024-live.jpg": "7aeb82d8ec3bf8d405c554f78ff01103d838a507f79d186b7b851d52b65a62ce",
+        "w768-live.jpg": "2c228563357a689dc8732cf3e346d676153996011742033db2efb9e2bdf53f29",
+        "w375-live.jpg": "f5ebe57b978408a1dbb41aa3d039d35fa67c10d96d2fb4a913384c8e0ee4de87"
     },
     "widths": [
         {
@@ -49,7 +49,7 @@
                 "height": 1734
             },
             "masks": 9,
-            "diffRatio": 0.0318,
+            "diffRatio": 0.0319,
             "comparedPixels": 1388272,
             "horizontalOverflow": false,
             "measures": [
@@ -180,27 +180,6 @@
                     }
                 },
                 {
-                    "name": "arc",
-                    "live": {
-                        "x": 1153.4,
-                        "y": 78.4,
-                        "width": 206.7,
-                        "height": 103.8
-                    },
-                    "design": {
-                        "x": 1153.4,
-                        "y": 78.4,
-                        "width": 206.8,
-                        "height": 103.8
-                    },
-                    "delta": {
-                        "x": 0,
-                        "y": 0,
-                        "width": -0.1,
-                        "height": 0
-                    }
-                },
-                {
                     "name": "explore title",
                     "live": {
                         "x": 0,
@@ -308,15 +287,6 @@
                     }
                 },
                 {
-                    "name": "arc",
-                    "live": {
-                        "x": 809,
-                        "y": 55,
-                        "width": 145,
-                        "height": 72.8
-                    }
-                },
-                {
                     "name": "explore title",
                     "live": {
                         "x": 0,
@@ -400,15 +370,6 @@
                     }
                 },
                 {
-                    "name": "arc",
-                    "live": {
-                        "x": 597,
-                        "y": 40.6,
-                        "width": 107,
-                        "height": 53.7
-                    }
-                },
-                {
                     "name": "explore title",
                     "live": {
                         "x": 0,
@@ -433,7 +394,7 @@
             "mode": "capture",
             "frame": {
                 "width": 328,
-                "height": 967.328125
+                "height": 1003.328125
             },
             "horizontalOverflow": false,
             "measures": [
@@ -492,19 +453,10 @@
                     }
                 },
                 {
-                    "name": "arc",
-                    "live": {
-                        "x": 272.5,
-                        "y": 309.9,
-                        "width": 80,
-                        "height": 40
-                    }
-                },
-                {
                     "name": "explore title",
                     "live": {
                         "x": 0,
-                        "y": 549.9,
+                        "y": 585.9,
                         "width": 225.6,
                         "height": 22
                     }
@@ -513,7 +465,7 @@
                     "name": "first card",
                     "live": {
                         "x": 0,
-                        "y": 595.3,
+                        "y": 631.3,
                         "width": 328,
                         "height": 74
                     }
@@ -521,5 +473,5 @@
             ]
         }
     ],
-    "integrity": "fadcf93a10f6c7dfa7a37d1ba752bf1ba7da9a210820d7f9d03378a31e36e701"
+    "integrity": "bf8f3b6c7a09b287aac5cf1ea0130526638f6a2b2b7ba70e636b4561b071a758"
 }

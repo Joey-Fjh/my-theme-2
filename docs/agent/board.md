@@ -6,7 +6,24 @@ Last updated: 2026-12-03.
 
 ## Topics
 
-None.
+### Cart page
+
+Status: discussing · Opened: 2026-12-03 · Updated: 2026-12-03
+
+Evidence: `docs/design/inputs/cart-desktop.png` (1440 × 2160) and `cart-mobile/cart-mobile.png`. The current `sections/cart.liquid` (`cartPage()` in `assets/cart-page.js`) already has line items, quantity, remove, line and cart discounts, the tax note and `content_for_additional_checkout_buttons`. `templates/cart.json` holds one `cart` section.
+
+The design has: a banner (`/ CART`, `YOUR CART`, copy, a product image on the right); an items panel (thumbnail, title, variant, `Frame Only`, colour swatches, quantity, remove); an order summary (subtotal, shipping and tax "calculated at checkout", total with currency, checkout button, Shop Pay, express buttons); the service strip; "You may also like" with four product cards (heart, rating, swatches, Add to cart).
+
+Decisions to make, one at a time:
+
+1. Role of `cart-desktop.png`: fidelity target (as the homepage and 404) or direction.
+2. Swatches on cart lines: changing a line's variant is a new capability; leaning to show only the chosen variant's options as text.
+3. Summary: the desktop design (calculated at checkout) over the mobile one (`FREE`, `$0`), which is demo data. Express buttons come from Shopify (`content_for_additional_checkout_buttons`), not drawn by the theme.
+4. Banner: a new section with an image setting (merchant content), or no image.
+5. "You may also like": Shopify product recommendations are a new capability; leaning to a separate batch, reusing `snippets/product-card.liquid`; heart and Add to cart need their own scope decision (favorites are not approved).
+6. Empty cart state: not in the design; needs a proposal.
+
+Leaning split: CT1 banner + items + summary + service strip reuse; CT2 recommendations.
 
 ## Pending migration
 
