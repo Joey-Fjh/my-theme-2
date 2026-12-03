@@ -6,7 +6,7 @@ Last updated: 2026-12-03.
 
 ## Topics
 
-None. The cart page topic closed on 2026-12-03: parts 1–3 shipped as CT1, part 4 is the CT2 plan in `context.md`, and part 5 is the backlog item "Ship footer default content".
+None. The cart page closed on 2026-12-03 (CT1, CT2). Next: the remaining page designs, once the user uploads them to `docs/design/inputs/`.
 
 ## Pending migration
 
