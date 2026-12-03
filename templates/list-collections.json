@@ -14,10 +14,68 @@
       "type": "collections",
       "settings": {
         "color_scheme": "scheme-1",
-        "padding_top": 32,
-        "padding_bottom": 32
+        "hero_label_line_1": "Experimental Eyewear",
+        "hero_label_line_2": "Architectural Acetate",
+        "hero_title": "All Collections",
+        "hero_subtitle": "Explore the AXIS / LAYR eyewear universe.",
+        "hero_cta_label": "Explore the collections",
+        "hero_cta_url": "#CollectionsGrid",
+        "annotation_1_label": "MODEL",
+        "annotation_1_value": "AL-03",
+        "annotation_2_label": "FRAME",
+        "annotation_2_value": "CLEAR",
+        "annotation_3_label": "LENS",
+        "annotation_3_value": "GREY",
+        "collections_per_page": 6,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "service_strip": {
+      "type": "service-strip",
+      "blocks": {
+        "service_1": {
+          "type": "service_item",
+          "settings": {
+            "icon": "eyewear",
+            "title": "Virtual Try-On",
+            "description": ""
+          }
+        },
+        "service_2": {
+          "type": "service_item",
+          "settings": {
+            "icon": "prescription",
+            "title": "Prescription Ready",
+            "description": ""
+          }
+        },
+        "service_3": {
+          "type": "service_item",
+          "settings": {
+            "icon": "model",
+            "title": "Global Shipping",
+            "description": ""
+          }
+        },
+        "service_4": {
+          "type": "service_item",
+          "settings": {
+            "icon": "returns",
+            "title": "Easy Returns",
+            "description": ""
+          }
+        }
+      },
+      "block_order": ["service_1", "service_2", "service_3", "service_4"],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "layout": "compact",
+        "lead_label": "Designed to fit your life",
+        "padding_top": 0,
+        "padding_bottom": 0
       }
     }
   },
-  "order": ["main"]
+  "order": ["main", "service_strip"]
 }

@@ -1,0 +1,822 @@
+{
+    "tool": "fidelity/1",
+    "batch": "CL1",
+    "generatedAt": "2026-12-03T16:06:48.385Z",
+    "spec": "docs/design/fidelity/CL1/spec.json",
+    "design": "docs/design/inputs/collections-desktop.png",
+    "designHash": "7bc92328a4da26b80882a2192ea56c50b040babeace5446ae046813f4c38f896",
+    "baseUrl": "http://127.0.0.1:9292",
+    "url": "/collections",
+    "diffThreshold": 48,
+    "specHash": "85e265942c0cb99d744c9f46a6e677b9b9617578816def3626df0fc5c1140ede",
+    "sources": {
+        "sections/collections.liquid": "0431d88f16147e2200b1e58565e4bb2bce69b57eda0506e1d268d84e85508296",
+        "snippets/listing-hero.liquid": "a6d0c4009f5477ed92b977836df4d0dca3b76228e8ad48c769860d0df9a4cd0d",
+        "snippets/pagination.liquid": "9d8e3e6042e7806ca2f8ef9dcdf0fb0b7ad95bcddd99beff4a3f61178455591e",
+        "sections/service-strip.liquid": "105b19c795a3e867f1ac1b3c3c9536eb3d9d4f25c4fdfbbae6bbcaaeb298d4b0",
+        "templates/list-collections.json": "606d0b4244fceb6778a7f72e22b29a306a501e99c0b29980efd091bdb586097a",
+        "layout/theme.liquid": "67325f666d02e2ad8c7f6f177f0dba3ea7cc503def68a77c46c2a257f8edccbe",
+        "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
+        "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
+        "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
+        "assets/icon-arrow-right.svg": "361e5c0ec58db30e3dcf397ee5953f24c52a7fdea03cef526098d0314be31a00",
+        "assets/icon-chevron-left.svg": "9472c5233564411093fa6dbbc6dcd4456f10cf303016931775032ff2d38f150d",
+        "assets/icon-chevron-right.svg": "92affbdd673b074d9a805ee44fa14370e14448a421203cdfbf23fb5db20cdb38",
+        "assets/icon-eyewear.svg": "a17e3c43bb6dd712ed3d1e7cc19aff58659921cfa1154646193af300fdeb3949",
+        "assets/icon-prescription.svg": "f3b2923d3f9e74607b3a023a7c9849f201b6d695e48d01802a224dc0d4cf90b8",
+        "assets/icon-3d-model.svg": "77787a983e0057b78e71019bb71df4db75ec84e4f757933bd09731dbc9202be6",
+        "assets/icon-returns.svg": "53cdd2e7caefaf2282df198f15778e656be4cdcea3a9133f0d2627b6af355cc4",
+        "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
+        "config/settings_schema.json": "9473f54cafa157d2bc11219cb8dae811698b013d0e9ae2fb9e8c1170cff2017c",
+        "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
+        "assets/tailwind.output.css": "e51c020307cec223505b2541519c82850a57ad1ae9733908a1e7e9b7622a5d41",
+        "locales/en.default.json": "c732b521759aa792214377ef9aaa01e10230579c5bff2c2a053846f1e12d8e6e"
+    },
+    "artifacts": {
+        "w1440-live.jpg": "e34d6a00c31bbb046afc06031030f0c58e1a5d03b3a42f9bc3ba0b6d8a0ad6a8",
+        "w1440-design.jpg": "37a0fe3ec6dc4aa178d4f624d90c6babfc4263f79965d573fbb64853720a280b",
+        "w1440-side.jpg": "3f2a5d6a11d9000b672e150d3f30cd0ace2b554f263cd90774c50a61dad2392a",
+        "w1440-overlay.jpg": "86f7c72c789e0b1e30bd64e73e669b97d0fa50cfea04a13183b62dadbe7cab0e",
+        "w1440-diff.jpg": "37a7066a061440305dfa0981fb726dcf59c77bbc20aa981470d3e002584d0db1",
+        "w1024-live.jpg": "4065d441808c54a3e7163cd5ab3ac887248dfa8ccd194656f0775375ac251fd8",
+        "w768-live.jpg": "6a9d422c74d441e54604ff8d55b219bc9b5ea0f3aa643f4ebef191163a6d6d5c",
+        "w375-live.jpg": "65d306adb6a4dfff37516be703ed838b05d493f31b2991e570a22152ec1a74be"
+    },
+    "widths": [
+        {
+            "width": 1440,
+            "mode": "compare",
+            "scale": 1.0466,
+            "frame": {
+                "width": 1393,
+                "height": 1754.265625
+            },
+            "clip": {
+                "x": 8,
+                "y": 84,
+                "width": 1410,
+                "height": 1754
+            },
+            "masks": 27,
+            "diffRatio": 0.0366,
+            "comparedPixels": 1075566,
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "banner",
+                    "live": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 1393,
+                        "height": 501.3
+                    },
+                    "design": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 1393,
+                        "height": 501.3
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "banner label",
+                    "live": {
+                        "x": 46,
+                        "y": 43.9,
+                        "width": 252.8,
+                        "height": 44
+                    },
+                    "design": {
+                        "x": 46,
+                        "y": 44,
+                        "width": 247,
+                        "height": 40.8
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": -0.1,
+                        "width": 5.8,
+                        "height": 3.2
+                    }
+                },
+                {
+                    "name": "banner dash",
+                    "live": {
+                        "x": 47.1,
+                        "y": 112.1,
+                        "width": 33.5,
+                        "height": 2
+                    },
+                    "design": {
+                        "x": 47.1,
+                        "y": 112,
+                        "width": 33.5,
+                        "height": 2.1
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": 0.1,
+                        "width": 0,
+                        "height": -0.1
+                    }
+                },
+                {
+                    "name": "banner title",
+                    "live": {
+                        "x": 44.9,
+                        "y": 159.9,
+                        "width": 529.9,
+                        "height": 57.1
+                    },
+                    "design": {
+                        "x": 41.9,
+                        "y": 163.3,
+                        "width": 534.8,
+                        "height": 49.2
+                    },
+                    "delta": {
+                        "x": 3,
+                        "y": -3.4,
+                        "width": -4.9,
+                        "height": 7.9
+                    }
+                },
+                {
+                    "name": "banner subtitle",
+                    "live": {
+                        "x": 44.5,
+                        "y": 232.9,
+                        "width": 534.9,
+                        "height": 103.9
+                    },
+                    "design": {
+                        "x": 44,
+                        "y": 240.7,
+                        "width": 532.7,
+                        "height": 83.7
+                    },
+                    "delta": {
+                        "x": 0.5,
+                        "y": -7.8,
+                        "width": 2.2,
+                        "height": 20.2
+                    }
+                },
+                {
+                    "name": "banner cta",
+                    "live": {
+                        "x": 42.9,
+                        "y": 389.9,
+                        "width": 408.8,
+                        "height": 55.5
+                    },
+                    "design": {
+                        "x": 42.9,
+                        "y": 389.3,
+                        "width": 408.2,
+                        "height": 55.5
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": 0.6,
+                        "width": 0.6,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "banner annotation",
+                    "live": {
+                        "x": 1252.8,
+                        "y": 39.7,
+                        "width": 112,
+                        "height": 59.5
+                    },
+                    "design": {
+                        "x": 1253.8,
+                        "y": 40.8,
+                        "width": 112,
+                        "height": 54.4
+                    },
+                    "delta": {
+                        "x": -1,
+                        "y": -1.1,
+                        "width": 0,
+                        "height": 5.1
+                    }
+                },
+                {
+                    "name": "first card",
+                    "live": {
+                        "x": 0,
+                        "y": 533.8,
+                        "width": 689.7,
+                        "height": 364.3
+                    },
+                    "design": {
+                        "x": 0,
+                        "y": 533.8,
+                        "width": 688.7,
+                        "height": 366.3
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 1,
+                        "height": -2
+                    }
+                },
+                {
+                    "name": "second card",
+                    "live": {
+                        "x": 703.3,
+                        "y": 533.8,
+                        "width": 689.7,
+                        "height": 364.3
+                    },
+                    "design": {
+                        "x": 702.3,
+                        "y": 533.8,
+                        "width": 690.7,
+                        "height": 366.3
+                    },
+                    "delta": {
+                        "x": 1,
+                        "y": 0,
+                        "width": -1,
+                        "height": -2
+                    }
+                },
+                {
+                    "name": "last card",
+                    "live": {
+                        "x": 703.3,
+                        "y": 1292.9,
+                        "width": 689.7,
+                        "height": 364.3
+                    },
+                    "design": {
+                        "x": 702.3,
+                        "y": 1292.5,
+                        "width": 690.7,
+                        "height": 364.2
+                    },
+                    "delta": {
+                        "x": 1,
+                        "y": 0.4,
+                        "width": -1,
+                        "height": 0.1
+                    }
+                },
+                {
+                    "name": "first card index",
+                    "live": {
+                        "x": 43.9,
+                        "y": 556.8,
+                        "width": 48.5,
+                        "height": 28.2
+                    },
+                    "design": {
+                        "x": 44,
+                        "y": 556.8,
+                        "width": 48.1,
+                        "height": 25.1
+                    },
+                    "delta": {
+                        "x": -0.1,
+                        "y": 0,
+                        "width": 0.4,
+                        "height": 3.1
+                    }
+                },
+                {
+                    "name": "first card dash",
+                    "live": {
+                        "x": 50.2,
+                        "y": 827.8,
+                        "width": 29.3,
+                        "height": 1.5
+                    },
+                    "design": {
+                        "x": 50.2,
+                        "y": 829.9,
+                        "width": 29.3,
+                        "height": 1
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": -2.1,
+                        "width": 0,
+                        "height": 0.5
+                    }
+                },
+                {
+                    "name": "first card explore",
+                    "live": {
+                        "x": 50.2,
+                        "y": 853.3,
+                        "width": 155.8,
+                        "height": 20.8
+                    },
+                    "design": {
+                        "x": 52.3,
+                        "y": 856.1,
+                        "width": 151.8,
+                        "height": 15.7
+                    },
+                    "delta": {
+                        "x": -2.1,
+                        "y": -2.8,
+                        "width": 4,
+                        "height": 5.1
+                    }
+                },
+                {
+                    "name": "pagination current",
+                    "live": {
+                        "x": 598,
+                        "y": 1677.1,
+                        "width": 61,
+                        "height": 51
+                    },
+                    "design": {
+                        "x": 585,
+                        "y": 1676.6,
+                        "width": 60.7,
+                        "height": 51.3
+                    },
+                    "delta": {
+                        "x": 13,
+                        "y": 0.5,
+                        "width": 0.3,
+                        "height": -0.3
+                    }
+                },
+                {
+                    "name": "strip lead",
+                    "live": {
+                        "x": 32.4,
+                        "y": 1819,
+                        "width": 343.3,
+                        "height": 25.5
+                    },
+                    "design": {
+                        "x": 32.4,
+                        "y": 1819,
+                        "width": 361.1,
+                        "height": 17.8
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": 0,
+                        "width": -17.8,
+                        "height": 7.7
+                    }
+                }
+            ]
+        },
+        {
+            "width": 1024,
+            "mode": "capture",
+            "frame": {
+                "width": 977,
+                "height": 1245.59375
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "banner",
+                    "live": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 977,
+                        "height": 351.6
+                    }
+                },
+                {
+                    "name": "banner label",
+                    "live": {
+                        "x": 32.5,
+                        "y": 30.8,
+                        "width": 177.2,
+                        "height": 30.8
+                    }
+                },
+                {
+                    "name": "banner dash",
+                    "live": {
+                        "x": 33.3,
+                        "y": 78.6,
+                        "width": 23.5,
+                        "height": 2
+                    }
+                },
+                {
+                    "name": "banner title",
+                    "live": {
+                        "x": 31.8,
+                        "y": 112.2,
+                        "width": 371.6,
+                        "height": 40.1
+                    }
+                },
+                {
+                    "name": "banner subtitle",
+                    "live": {
+                        "x": 31.5,
+                        "y": 163.3,
+                        "width": 375.2,
+                        "height": 72.8
+                    }
+                },
+                {
+                    "name": "banner cta",
+                    "live": {
+                        "x": 30.4,
+                        "y": 273.5,
+                        "width": 286.7,
+                        "height": 38.9
+                    }
+                },
+                {
+                    "name": "banner annotation",
+                    "live": {
+                        "x": 878.4,
+                        "y": 27.8,
+                        "width": 78.5,
+                        "height": 41.7
+                    }
+                },
+                {
+                    "name": "first card",
+                    "live": {
+                        "x": 0,
+                        "y": 374.3,
+                        "width": 483.7,
+                        "height": 255.5
+                    }
+                },
+                {
+                    "name": "second card",
+                    "live": {
+                        "x": 493.3,
+                        "y": 374.3,
+                        "width": 483.7,
+                        "height": 255.5
+                    }
+                },
+                {
+                    "name": "last card",
+                    "live": {
+                        "x": 493.3,
+                        "y": 906.8,
+                        "width": 483.7,
+                        "height": 255.5
+                    }
+                },
+                {
+                    "name": "first card index",
+                    "live": {
+                        "x": 31.1,
+                        "y": 390.8,
+                        "width": 35,
+                        "height": 19.8
+                    }
+                },
+                {
+                    "name": "first card dash",
+                    "live": {
+                        "x": 35.5,
+                        "y": 579.9,
+                        "width": 20.5,
+                        "height": 1.5
+                    }
+                },
+                {
+                    "name": "first card explore",
+                    "live": {
+                        "x": 35.5,
+                        "y": 598.2,
+                        "width": 110,
+                        "height": 14.6
+                    }
+                },
+                {
+                    "name": "pagination current",
+                    "live": {
+                        "x": 390,
+                        "y": 1176.2,
+                        "width": 61,
+                        "height": 51
+                    }
+                },
+                {
+                    "name": "strip lead",
+                    "live": {
+                        "x": 22.8,
+                        "y": 1291,
+                        "width": 240.7,
+                        "height": 17.9
+                    }
+                }
+            ]
+        },
+        {
+            "width": 768,
+            "mode": "capture",
+            "frame": {
+                "width": 721,
+                "height": 932.53125
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "banner",
+                    "live": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 721,
+                        "height": 259.5
+                    }
+                },
+                {
+                    "name": "banner label",
+                    "live": {
+                        "x": 24.3,
+                        "y": 22.7,
+                        "width": 141.8,
+                        "height": 24.3
+                    }
+                },
+                {
+                    "name": "banner dash",
+                    "live": {
+                        "x": 24.9,
+                        "y": 58,
+                        "width": 17.3,
+                        "height": 2
+                    }
+                },
+                {
+                    "name": "banner title",
+                    "live": {
+                        "x": 23.7,
+                        "y": 82.8,
+                        "width": 274.3,
+                        "height": 29.6
+                    }
+                },
+                {
+                    "name": "banner subtitle",
+                    "live": {
+                        "x": 23.5,
+                        "y": 120.5,
+                        "width": 276.9,
+                        "height": 53.8
+                    }
+                },
+                {
+                    "name": "banner cta",
+                    "live": {
+                        "x": 22.7,
+                        "y": 201.8,
+                        "width": 211.6,
+                        "height": 28.7
+                    }
+                },
+                {
+                    "name": "banner annotation",
+                    "live": {
+                        "x": 639.4,
+                        "y": 20.5,
+                        "width": 66.5,
+                        "height": 36.8
+                    }
+                },
+                {
+                    "name": "first card",
+                    "live": {
+                        "x": 0,
+                        "y": 276.3,
+                        "width": 357,
+                        "height": 188.5
+                    }
+                },
+                {
+                    "name": "second card",
+                    "live": {
+                        "x": 364,
+                        "y": 276.3,
+                        "width": 357,
+                        "height": 188.5
+                    }
+                },
+                {
+                    "name": "last card",
+                    "live": {
+                        "x": 364,
+                        "y": 669.2,
+                        "width": 357,
+                        "height": 188.5
+                    }
+                },
+                {
+                    "name": "first card index",
+                    "live": {
+                        "x": 23.2,
+                        "y": 288.6,
+                        "width": 26.3,
+                        "height": 14.6
+                    }
+                },
+                {
+                    "name": "first card dash",
+                    "live": {
+                        "x": 26.4,
+                        "y": 426.9,
+                        "width": 15.2,
+                        "height": 1.5
+                    }
+                },
+                {
+                    "name": "first card explore",
+                    "live": {
+                        "x": 26.4,
+                        "y": 440.8,
+                        "width": 82.8,
+                        "height": 11.1
+                    }
+                },
+                {
+                    "name": "pagination current",
+                    "live": {
+                        "x": 262,
+                        "y": 868,
+                        "width": 61,
+                        "height": 51
+                    }
+                },
+                {
+                    "name": "strip lead",
+                    "live": {
+                        "x": 16.8,
+                        "y": 966,
+                        "width": 177.6,
+                        "height": 13.2
+                    }
+                }
+            ]
+        },
+        {
+            "width": 375,
+            "mode": "capture",
+            "frame": {
+                "width": 328,
+                "height": 968
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "banner",
+                    "live": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 328,
+                        "height": 200
+                    }
+                },
+                {
+                    "name": "banner label",
+                    "live": {
+                        "x": 4,
+                        "y": 14,
+                        "width": 127.7,
+                        "height": 25.3
+                    }
+                },
+                {
+                    "name": "banner dash",
+                    "live": {
+                        "x": 4,
+                        "y": 50.3,
+                        "width": 20,
+                        "height": 1.5
+                    }
+                },
+                {
+                    "name": "banner title",
+                    "live": {
+                        "x": 4,
+                        "y": 71.8,
+                        "width": 171.9,
+                        "height": 20.6
+                    }
+                },
+                {
+                    "name": "banner subtitle",
+                    "live": {
+                        "x": 4,
+                        "y": 100.3,
+                        "width": 178.2,
+                        "height": 33
+                    }
+                },
+                {
+                    "name": "banner cta",
+                    "live": {
+                        "x": -16,
+                        "y": -64,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "banner annotation",
+                    "live": {
+                        "x": -16,
+                        "y": -64,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "first card",
+                    "live": {
+                        "x": 0,
+                        "y": 212,
+                        "width": 160,
+                        "height": 220
+                    }
+                },
+                {
+                    "name": "second card",
+                    "live": {
+                        "x": 168,
+                        "y": 212,
+                        "width": 160,
+                        "height": 220
+                    }
+                },
+                {
+                    "name": "last card",
+                    "live": {
+                        "x": 168,
+                        "y": 672,
+                        "width": 160,
+                        "height": 220
+                    }
+                },
+                {
+                    "name": "first card index",
+                    "live": {
+                        "x": 13,
+                        "y": 225,
+                        "width": 25.4,
+                        "height": 14
+                    }
+                },
+                {
+                    "name": "first card dash",
+                    "live": {
+                        "x": 13,
+                        "y": 379.5,
+                        "width": 20,
+                        "height": 1.5
+                    }
+                },
+                {
+                    "name": "first card explore",
+                    "live": {
+                        "x": 13,
+                        "y": 381,
+                        "width": 81.4,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "pagination current",
+                    "live": {
+                        "x": 96,
+                        "y": 908,
+                        "width": 44,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "strip lead",
+                    "live": {
+                        "x": 0,
+                        "y": 984,
+                        "width": 328,
+                        "height": 16.1
+                    }
+                }
+            ]
+        }
+    ],
+    "integrity": "ca0221ceb7998320fc20af7086e12d6ee193ec48d271c7f36c5c498c9a4ccee0"
+}

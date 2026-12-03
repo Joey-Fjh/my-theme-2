@@ -1,15 +1,18 @@
 {%- liquid
+    assign is_compact = false
+    if section.settings.layout == 'compact'
+        assign is_compact = true
+    endif
+
     assign visible_item_count = 0
     for block in section.blocks
-        assign item_has_title = false
-        if block.settings.title != blank
-            assign item_has_title = true
-        endif
-        assign item_has_description = false
-        if block.settings.description != blank
-            assign item_has_description = true
-        endif
-        if item_has_title or item_has_description
+        assign item_title_check = block.settings.title | strip
+        assign item_desc_check = block.settings.description | strip
+        if is_compact
+            if item_title_check != blank
+                assign visible_item_count = visible_item_count | plus: 1
+            endif
+        elsif item_title_check != blank or item_desc_check != blank
             assign visible_item_count = visible_item_count | plus: 1
         endif
     endfor
@@ -18,98 +21,127 @@
     if visible_item_count > 0
         assign has_any_content = true
     endif
+
+    assign lead_label = section.settings.lead_label | strip
 -%}
 
 {%- if has_any_content -%}
     <section
         data-section-id="{{ section.id }}"
-        class="section service-strip color-{{ section.settings.color_scheme }}"
+        class="section service-strip color-{{ section.settings.color_scheme }}{% if is_compact %} service-strip--compact{% endif %}"
         style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
         aria-label="{{ 'sections.service-strip.accessibility.region' | t }}"
     >
         <div class="service-strip__frame">
-            <ul class="service-strip__grid" data-count="{{ visible_item_count }}" role="list">
-                {%- for block in section.blocks -%}
-                    {%- liquid
-                        assign item_title = block.settings.title | strip
-                        assign item_desc = block.settings.description | strip
-                        assign item_has_content = false
-                        if item_title != blank or item_desc != blank
-                            assign item_has_content = true
-                        endif
+            {%- if is_compact -%}
+                <div
+                    class="service-strip__rule service-strip__rule--top"
+                    aria-hidden="true"
+                ></div>
+                {%- render 'crosshair',
+                    x: '0.5px',
+                    y: '0.5px',
+                    class: 'service-strip__crosshair service-strip__corner'
+                -%}
+                {%- render 'crosshair',
+                    x: 'calc(100% - 0.5px)',
+                    y: '0.5px',
+                    class: 'service-strip__crosshair service-strip__corner'
+                -%}
+            {%- endif -%}
+            <div
+                class="service-strip__inner{% if lead_label != blank %} service-strip__inner--with-lead{% endif %}"
+            >
+                {%- if lead_label != blank -%}
+                    <p class="service-strip__lead">{{- lead_label | escape -}}</p>
+                {%- endif -%}
+                <ul class="service-strip__grid" data-count="{{ visible_item_count }}" role="list">
+                    {%- for block in section.blocks -%}
+                        {%- liquid
+                            assign item_title = block.settings.title | strip
+                            assign item_desc = block.settings.description | strip
+                            assign item_has_content = false
+                            if is_compact
+                                if item_title != blank
+                                    assign item_has_content = true
+                                endif
+                            elsif item_title != blank or item_desc != blank
+                                assign item_has_content = true
+                            endif
 
-                        assign icon_file = ''
-                        case block.settings.icon
-                            when 'eyewear'
-                                assign icon_file = 'icon-eyewear'
-                            when 'prescription'
-                                assign icon_file = 'icon-prescription'
-                            when 'returns'
-                                assign icon_file = 'icon-returns'
-                            when 'check'
-                                assign icon_file = 'icon-check-circle'
-                            when 'info'
-                                assign icon_file = 'icon-info-circle'
-                            when 'model'
-                                assign icon_file = 'icon-3d-model'
-                        endcase
+                            assign icon_file = ''
+                            case block.settings.icon
+                                when 'eyewear'
+                                    assign icon_file = 'icon-eyewear'
+                                when 'prescription'
+                                    assign icon_file = 'icon-prescription'
+                                when 'returns'
+                                    assign icon_file = 'icon-returns'
+                                when 'check'
+                                    assign icon_file = 'icon-check-circle'
+                                when 'info'
+                                    assign icon_file = 'icon-info-circle'
+                                when 'model'
+                                    assign icon_file = 'icon-3d-model'
+                            endcase
 
-                        assign item_has_link = false
-                        if block.settings.link != blank and item_has_content
-                            assign item_has_link = true
-                        endif
-                    -%}
+                            assign item_has_link = false
+                            if block.settings.link != blank and item_has_content
+                                assign item_has_link = true
+                            endif
+                        -%}
 
-                    {%- if item_has_content -%}
-                        <li class="service-strip__item" {{ block.shopify_attributes }}>
-                            {%- if item_has_link -%}
-                                <a
-                                    class="service-strip__card service-strip__card--link"
-                                    href="{{ block.settings.link }}"
-                                >
-                                    {%- if icon_file != blank -%}
-                                        <span class="service-strip__icon" aria-hidden="true">
-                                            {% render 'icons', icon: icon_file, size: 'md' %}
-                                        </span>
-                                    {%- endif -%}
-                                    <span class="service-strip__copy">
-                                        {%- if item_title != blank -%}
-                                            <span class="service-strip__title">
-                                                {{- item_title | escape -}}
+                        {%- if item_has_content -%}
+                            <li class="service-strip__item" {{ block.shopify_attributes }}>
+                                {%- if item_has_link -%}
+                                    <a
+                                        class="service-strip__card service-strip__card--link"
+                                        href="{{ block.settings.link }}"
+                                    >
+                                        {%- if icon_file != blank -%}
+                                            <span class="service-strip__icon" aria-hidden="true">
+                                                {% render 'icons', icon: icon_file, size: 'md' %}
                                             </span>
                                         {%- endif -%}
-                                        {%- if item_desc != blank -%}
-                                            <span class="service-strip__desc">
-                                                {{- item_desc | escape -}}
+                                        <span class="service-strip__copy">
+                                            {%- if item_title != blank -%}
+                                                <span class="service-strip__title">
+                                                    {{- item_title | escape -}}
+                                                </span>
+                                            {%- endif -%}
+                                            {%- if item_desc != blank and is_compact == false -%}
+                                                <span class="service-strip__desc">
+                                                    {{- item_desc | escape -}}
+                                                </span>
+                                            {%- endif -%}
+                                        </span>
+                                    </a>
+                                {%- else -%}
+                                    <div class="service-strip__card">
+                                        {%- if icon_file != blank -%}
+                                            <span class="service-strip__icon" aria-hidden="true">
+                                                {% render 'icons', icon: icon_file, size: 'md' %}
                                             </span>
                                         {%- endif -%}
-                                    </span>
-                                </a>
-                            {%- else -%}
-                                <div class="service-strip__card">
-                                    {%- if icon_file != blank -%}
-                                        <span class="service-strip__icon" aria-hidden="true">
-                                            {% render 'icons', icon: icon_file, size: 'md' %}
-                                        </span>
-                                    {%- endif -%}
-                                    <div class="service-strip__copy">
-                                        {%- if item_title != blank -%}
-                                            <p class="service-strip__title">
-                                                {{- item_title | escape -}}
-                                            </p>
-                                        {%- endif -%}
-                                        {%- if item_desc != blank -%}
-                                            <p class="service-strip__desc">
-                                                {{- item_desc | escape -}}
-                                            </p>
-                                        {%- endif -%}
+                                        <div class="service-strip__copy">
+                                            {%- if item_title != blank -%}
+                                                <p class="service-strip__title">
+                                                    {{- item_title | escape -}}
+                                                </p>
+                                            {%- endif -%}
+                                            {%- if item_desc != blank and is_compact == false -%}
+                                                <p class="service-strip__desc">
+                                                    {{- item_desc | escape -}}
+                                                </p>
+                                            {%- endif -%}
+                                        </div>
                                     </div>
-                                </div>
-                            {%- endif -%}
-                        </li>
-                    {%- endif -%}
-                {%- endfor -%}
-            </ul>
+                                {%- endif -%}
+                            </li>
+                        {%- endif -%}
+                    {%- endfor -%}
+                </ul>
+            </div>
             <div class="service-strip__rule" aria-hidden="true"></div>
             {%- render 'crosshair',
                 x: '0.5px',
@@ -272,6 +304,79 @@
         pointer-events: none;
     }
 
+    .service-strip__rule--top {
+        inset-block-start: 0;
+        inset-block-end: auto;
+    }
+
+    .service-strip__lead {
+        margin: 0;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.54cqi, 2.2rem));
+        line-height: calc(var(--font-body-line-height) * 0.85);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+        white-space: nowrap;
+    }
+
+    .service-strip--compact .service-strip__inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: center;
+        min-height: 11.12cqi;
+    }
+
+    .service-strip--compact .service-strip__inner--with-lead {
+        grid-template-columns: 29.1cqi minmax(0, 1fr);
+    }
+
+    .service-strip--compact .service-strip__lead {
+        justify-self: start;
+        width: fit-content;
+        margin-inline-start: 2.329cqi;
+    }
+
+    .service-strip--compact .service-strip__grid {
+        min-height: 11.12cqi;
+    }
+
+    .service-strip--compact .service-strip__item + .service-strip__item::before {
+        height: 4.5cqi;
+    }
+
+    .service-strip--compact .service-strip__card {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.05cqi;
+        padding-inline: 1cqi;
+        padding-block: 1.4cqi;
+        text-align: center;
+    }
+
+    .service-strip--compact .service-strip__icon {
+        height: 2.85cqi;
+    }
+
+    .service-strip--compact .service-strip__copy {
+        align-items: center;
+        gap: 0;
+    }
+
+    .service-strip--compact .service-strip__title {
+        align-self: center;
+        max-width: 13ch;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.15cqi, 1.65rem));
+        line-height: calc(var(--font-body-line-height) * 0.88);
+        letter-spacing: 0.04em;
+        text-align: center;
+        text-wrap: balance;
+    }
+
     @container service-strip-frame (max-width: 90rem) {
         .service-strip__grid,
         .service-strip__grid[data-count='3'] {
@@ -341,6 +446,94 @@
         }
     }
 
+    @container service-strip-frame (max-width: 90rem) {
+        .service-strip--compact .service-strip__inner--with-lead {
+            grid-template-columns: 29.1cqi minmax(0, 1fr);
+        }
+
+        .service-strip--compact .service-strip__grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            min-height: 11.12cqi;
+        }
+
+        .service-strip--compact .service-strip__item:nth-child(even) {
+            border-inline-start: 0;
+        }
+
+        .service-strip--compact .service-strip__item:nth-child(n + 3) {
+            border-block-start: 0;
+        }
+
+        .service-strip--compact .service-strip__item + .service-strip__item::before {
+            content: '';
+            height: 4.5cqi;
+        }
+
+        .service-strip--compact .service-strip__card {
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.05cqi;
+            padding-inline: 0.8cqi;
+            padding-block: 1.4cqi;
+        }
+
+        .service-strip--compact .service-strip__icon {
+            height: 2.85cqi;
+        }
+
+        .service-strip--compact .service-strip__title {
+            font-size: calc(var(--font-body-scale) * clamp(0.95rem, 1.15cqi, 1.65rem));
+            line-height: calc(var(--font-body-line-height) * 0.88);
+        }
+    }
+
+    @container service-strip-frame (max-width: 56rem) {
+        .service-strip--compact .service-strip__inner,
+        .service-strip--compact .service-strip__inner--with-lead {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 1.4rem;
+            min-height: 0;
+            padding-block: 1.6rem 1.8rem;
+        }
+
+        .service-strip--compact .service-strip__lead {
+            margin-inline-start: 0;
+            width: auto;
+            font-size: calc(var(--font-body-scale) * 1.35rem);
+            white-space: normal;
+        }
+
+        .service-strip--compact .service-strip__grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            min-height: 0;
+        }
+
+        .service-strip--compact .service-strip__item + .service-strip__item::before {
+            content: '';
+            height: 3.6rem;
+        }
+
+        .service-strip--compact .service-strip__card {
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.6rem 0.4rem;
+        }
+
+        .service-strip--compact .service-strip__icon {
+            height: 2.2rem;
+        }
+
+        .service-strip--compact .service-strip__title {
+            max-width: none;
+            font-size: calc(var(--font-body-scale) * 0.9rem);
+            line-height: calc(var(--font-body-line-height) * 0.88);
+            letter-spacing: 0.02em;
+        }
+    }
+
     @media (prefers-reduced-motion: reduce) {
         .service-strip__card--link,
         .service-strip__title {
@@ -364,6 +557,31 @@
             "id": "color_scheme",
             "label": "t:sections.service-strip.settings.color_scheme",
             "default": "scheme-1"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.service-strip.content.layout"
+        },
+        {
+            "type": "select",
+            "id": "layout",
+            "label": "t:sections.service-strip.settings.layout",
+            "options": [
+                {
+                    "value": "default",
+                    "label": "t:sections.service-strip.options.layout.default"
+                },
+                {
+                    "value": "compact",
+                    "label": "t:sections.service-strip.options.layout.compact"
+                }
+            ],
+            "default": "default"
+        },
+        {
+            "type": "text",
+            "id": "lead_label",
+            "label": "t:sections.service-strip.settings.lead_label"
         },
         {
             "type": "header",

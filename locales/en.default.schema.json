@@ -454,11 +454,41 @@
         "collections": {
             "settings": {
                 "color_scheme": "Color scheme",
+                "hero_label_line_1": "Label line 1",
+                "hero_label_line_2": "Label line 2",
+                "hero_title": "Title",
+                "hero_subtitle": "Subtitle",
+                "hero_cta_label": "Button label",
+                "hero_cta_url": "Button link",
+                "hero_image": "Banner image",
+                "annotation_1_label": "Row 1 label",
+                "annotation_1_value": "Row 1 value",
+                "annotation_2_label": "Row 2 label",
+                "annotation_2_value": "Row 2 value",
+                "annotation_3_label": "Row 3 label",
+                "annotation_3_value": "Row 3 value",
+                "collections_per_page": "Collections per page",
                 "padding_top": "Padding top",
                 "padding_bottom": "Padding bottom"
             },
             "content": {
+                "banner": "Banner",
+                "annotation": "Technical annotation",
+                "grid": "Collection grid",
                 "padding": "Padding"
+            },
+            "defaults": {
+                "hero_label_line_1": "Experimental Eyewear",
+                "hero_label_line_2": "Architectural Acetate",
+                "hero_title": "All Collections",
+                "hero_subtitle": "Explore the AXIS / LAYR eyewear universe.",
+                "hero_cta_label": "Explore the collections",
+                "annotation_1_label": "MODEL",
+                "annotation_1_value": "AL-03",
+                "annotation_2_label": "FRAME",
+                "annotation_2_value": "CLEAR",
+                "annotation_3_label": "LENS",
+                "annotation_3_value": "GREY"
             }
         },
         "custom-section": {
@@ -574,12 +604,21 @@
         "service-strip": {
             "name": "Service strip",
             "content": {
+                "layout": "Layout",
                 "padding": "Padding"
             },
             "settings": {
                 "color_scheme": "Color scheme",
+                "layout": "Layout style",
+                "lead_label": "Lead label",
                 "padding_top": "Padding top",
                 "padding_bottom": "Padding bottom"
+            },
+            "options": {
+                "layout": {
+                    "default": "Default",
+                    "compact": "Compact (titles only)"
+                }
             },
             "blocks": {
                 "service_item": {

@@ -1,43 +1,450 @@
+{%- liquid
+    assign hero_label_line_1 = section.settings.hero_label_line_1 | strip
+    if hero_label_line_1 == blank
+        assign hero_label_line_1 = 'collections.hero_label_line_1' | t
+    endif
+
+    assign hero_label_line_2 = section.settings.hero_label_line_2 | strip
+    if hero_label_line_2 == blank
+        assign hero_label_line_2 = 'collections.hero_label_line_2' | t
+    endif
+
+    assign hero_title = section.settings.hero_title | strip
+    if hero_title == blank
+        assign hero_title = 'collections.list_heading' | t
+    endif
+
+    assign hero_subtitle = section.settings.hero_subtitle | strip
+    if hero_subtitle == blank
+        assign hero_subtitle = 'collections.hero_subtitle' | t
+    endif
+
+    assign hero_cta_label = section.settings.hero_cta_label | strip
+    if hero_cta_label == blank
+        assign hero_cta_label = 'collections.hero_cta_label' | t
+    endif
+
+    assign collections_per_page = section.settings.collections_per_page | default: 6
+-%}
+
 <div
     data-section-id="{{ section.id }}"
-    class="section color-{{ section.settings.color_scheme }}"
+    class="section collections-section color-{{ section.settings.color_scheme }}"
     style="
         --section-padding-top: {{ section.settings.padding_top }}px;
         --section-padding-bottom: {{ section.settings.padding_bottom }}px;
     "
 >
-    <h1 class="title-2xl">{{ 'collections.list_heading' | t }}</h1>
+    <div class="collections-page">
+        {%- render 'listing-hero',
+            label_line_1: hero_label_line_1,
+            label_line_2: hero_label_line_2,
+            title: hero_title,
+            subtitle: hero_subtitle,
+            cta_label: hero_cta_label,
+            cta_url: section.settings.hero_cta_url,
+            image: section.settings.hero_image,
+            annotation_1_label: section.settings.annotation_1_label,
+            annotation_1_value: section.settings.annotation_1_value,
+            annotation_2_label: section.settings.annotation_2_label,
+            annotation_2_value: section.settings.annotation_2_value,
+            annotation_3_label: section.settings.annotation_3_label,
+            annotation_3_value: section.settings.annotation_3_value,
+            heading_level: '1'
+        -%}
 
-    {%- paginate collections by 12 -%}
-        <div class="grid-list" data-collection-grid>
-            {%- for collection in collections -%}
-                <a href="{{ collection.url }}">
-                    {%- assign image_loading = 'lazy' -%}
-                    {%- if forloop.first -%}
-                        {%- assign image_loading = 'eager' -%}
-                    {%- endif -%}
-                    {%- assign collection_card_image = collection.featured_image -%}
-                    {%- assign image_alt = collection_card_image.alt
-                        | default: collection.title
-                        | escape
-                    -%}
-                    {%- render 'image',
-                        image: collection_card_image,
-                        placeholder_key: 'collection-1',
-                        alt: image_alt,
-                        width: collection_card_image.width,
-                        sizes: '(min-width: 1200px) 33vw, (min-width: 800px) 50vw, 100vw',
-                        widths: '400,700,1000,1200,1600',
-                        loading: image_loading
-                    -%}
-                    <span class="copy-l">{{ collection.title }}</span>
-                </a>
-            {%- endfor -%}
-        </div>
+        {%- paginate collections by collections_per_page -%}
+            {%- if collections.size == 0 -%}
+                <div class="collections-page__empty-wrap">
+                    <p class="collections-page__empty">{{ 'collections.empty' | t }}</p>
+                </div>
+            {%- else -%}
+                <ul
+                    id="CollectionsGrid"
+                    class="collections-grid"
+                    data-collection-grid
+                    role="list"
+                >
+                    {%- for collection in collections -%}
+                        {%- liquid
+                            assign tile_number = paginate.current_offset | plus: forloop.index
+                            assign tile_index = tile_number | append: ''
+                            if tile_number < 10
+                                assign tile_index = '0' | append: tile_index
+                            endif
 
-        {%- render 'pagination', paginate_obj: paginate -%}
-    {% endpaginate %}
+                            assign tile_image = collection.image
+                            if tile_image == blank and collection.products_count > 0
+                                assign first_product = collection.products.first
+                                if first_product != blank
+                                    if first_product.featured_image != blank
+                                        assign tile_image = first_product.featured_image
+                                    elsif first_product.media.size > 0
+                                        assign tile_image = first_product.media.first.preview_image
+                                    endif
+                                endif
+                            endif
+
+                            assign tile_placeholder_index = forloop.index0 | modulo: 6 | plus: 1
+                            assign tile_placeholder_key = 'collection-' | append: tile_placeholder_index
+                            assign tile_description = collection.description | strip_html | strip
+
+                            assign tile_loading = 'lazy'
+                            if forloop.index <= 2
+                                assign tile_loading = 'eager'
+                            endif
+                        -%}
+                        <li class="collection-tile">
+                            {%- render 'crosshair',
+                                x: '0.5px',
+                                y: '0.5px',
+                                size: 'sm',
+                                class: 'collection-tile__corner'
+                            -%}
+                            {%- render 'crosshair',
+                                x: 'calc(100% - 0.5px)',
+                                y: '0.5px',
+                                size: 'sm',
+                                class: 'collection-tile__corner'
+                            -%}
+                            {%- render 'crosshair',
+                                x: '0.5px',
+                                y: 'calc(100% - 0.5px)',
+                                size: 'sm',
+                                class: 'collection-tile__corner'
+                            -%}
+                            {%- render 'crosshair',
+                                x: 'calc(100% - 0.5px)',
+                                y: 'calc(100% - 0.5px)',
+                                size: 'sm',
+                                class: 'collection-tile__corner'
+                            -%}
+
+                            <div class="collection-tile__header">
+                                <span class="collection-tile__index" aria-hidden="true">
+                                    {{- tile_index }} /
+                                </span>
+                                <h2 class="collection-tile__title">
+                                    {{- collection.title | escape -}}
+                                </h2>
+                            </div>
+
+                            <div class="collection-tile__media">
+                                {%- render 'image',
+                                    image: tile_image,
+                                    placeholder_key: tile_placeholder_key,
+                                    placeholder_style: 'plain',
+                                    mode: 'frame',
+                                    fit: 'contain',
+                                    alt: '',
+                                    sizes: '(min-width: 1024px) 44vw, 46vw',
+                                    widths: '320,480,640,800,1000',
+                                    loading: tile_loading,
+                                    wrapper_class: 'collection-tile__image'
+                                -%}
+                            </div>
+
+                            <div class="collection-tile__footer">
+                                {%- if tile_description != blank -%}
+                                    <p class="collection-tile__description">
+                                        {{- tile_description | escape -}}
+                                    </p>
+                                {%- endif -%}
+
+                                <span class="collection-tile__dash" aria-hidden="true"></span>
+
+                                <a
+                                    href="{{ collection.url }}"
+                                    class="collection-tile__link"
+                                    aria-label="{{ 'collections.explore_collection' | t: title: collection.title | escape }}"
+                                >
+                                    <span>{{- 'collections.explore' | t -}}</span>
+                                    {%- render 'icons',
+                                        icon: 'icon-arrow-right',
+                                        size: 'sm',
+                                        class: 'collection-tile__arrow'
+                                    -%}
+                                </a>
+                            </div>
+                        </li>
+                    {%- endfor -%}
+                </ul>
+            {%- endif -%}
+
+            {%- if paginate.pages > 1 -%}
+                <div class="collections-page__pagination">
+                    {%- render 'pagination', paginate_obj: paginate -%}
+                </div>
+            {%- endif -%}
+        {%- endpaginate -%}
+    </div>
 </div>
+
+{% stylesheet %}
+    .section.collections-section {
+        overflow-x: clip;
+    }
+
+    .collections-page {
+        container-type: inline-size;
+        container-name: collections-page;
+        position: relative;
+    }
+
+    .collections-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 0.977cqi;
+        row-gap: 1.1cqi;
+        margin: 0;
+        margin-block-start: 2.329cqi;
+        padding: 0;
+        list-style: none;
+    }
+
+    .collection-tile {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        height: 26.15cqi;
+        padding-block: 1.58cqi 1.65cqi;
+        padding-inline: 3.08cqi 3.08cqi;
+        border: 1px solid var(--color-line);
+        background-color: rgb(var(--color-background));
+    }
+
+    .collection-tile__corner {
+        --crosshair-span: 1.4rem;
+        z-index: 3;
+        color: var(--color-line-strong);
+    }
+
+    .collection-tile__header {
+        display: flex;
+        align-items: baseline;
+        gap: 0.55cqi;
+        min-width: 0;
+    }
+
+    .collection-tile__index {
+        flex-shrink: 0;
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-bold);
+        font-size: calc(var(--font-heading-scale) * clamp(1.3rem, 2.02cqi, 2.85rem));
+        line-height: calc(var(--font-heading-line-height) * 0.91);
+        letter-spacing: calc(var(--font-heading-letter-spacing) + 0.03em);
+        color: rgb(var(--color-accent-background));
+        white-space: nowrap;
+    }
+
+    .collection-tile__title {
+        margin: 0;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-bold);
+        font-size: calc(var(--font-heading-scale) * clamp(1.3rem, 2.02cqi, 2.85rem));
+        line-height: calc(var(--font-heading-line-height) * 0.91);
+        letter-spacing: calc(var(--font-heading-letter-spacing) + 0.01em);
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .collection-tile__media {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-block: 1.3cqi 1.2cqi;
+        padding-inline: 2.4cqi;
+    }
+
+    .collection-tile__media .svg-placeholder {
+        color: var(--color-faint);
+    }
+
+    .collection-tile__image {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+    }
+
+    .collection-tile__image[data-image-mode='frame'] {
+        height: 100%;
+    }
+
+    .collection-tile__footer {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        flex-shrink: 0;
+        padding-inline-start: 0.45cqi;
+    }
+
+    .collection-tile__description {
+        margin: 0;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-family: var(--font-body-family);
+        font-weight: var(--font-body-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.2cqi, 1.7rem));
+        line-height: calc(var(--font-body-line-height) * 0.93);
+        color: rgb(var(--color-foreground));
+    }
+
+    .collection-tile__dash {
+        display: block;
+        width: 2.104cqi;
+        height: 1.5px;
+        margin-block-start: 1.35cqi;
+        background-color: rgb(var(--color-foreground));
+    }
+
+    .collection-tile__link {
+        display: inline-flex;
+        align-items: center;
+        gap: 2.05cqi;
+        margin-block-start: 1.72cqi;
+        font-family: var(--font-body-family);
+        font-weight: var(--font-body-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.48cqi, 2.1rem));
+        line-height: calc(var(--font-body-line-height) * 0.72);
+        letter-spacing: calc(var(--font-body-letter-spacing) + 0.025em);
+        text-transform: uppercase;
+        text-decoration: none;
+        color: rgb(var(--color-foreground));
+        white-space: nowrap;
+    }
+
+    .collection-tile__link::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+    }
+
+    .collection-tile__link:focus-visible {
+        outline: 2px solid rgb(var(--color-accent-background));
+        outline-offset: 3px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .collection-tile__link:hover {
+            color: rgb(var(--color-accent-background));
+        }
+    }
+
+    .collection-tile__arrow {
+        width: 2.35cqi;
+        height: 1cqi;
+        flex-shrink: 0;
+    }
+
+    .collection-tile__arrow svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .collections-page__empty-wrap {
+        margin-block-start: 2.329cqi;
+        padding-block: 4.8rem;
+        padding-inline: 3.2rem;
+        border: 1px solid var(--color-line);
+        text-align: center;
+    }
+
+    .collections-page__empty {
+        margin: 0;
+        font-family: var(--font-body-family);
+        font-size: calc(var(--font-body-scale) * var(--type-step-0));
+        color: var(--color-subtle);
+    }
+
+    .collections-page__pagination {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-block: 1.43cqi 1.88cqi;
+    }
+
+    @container collections-page (max-width: 48rem) {
+        .collections-grid {
+            column-gap: 0.8rem;
+            row-gap: 1rem;
+            margin-block-start: 1.2rem;
+        }
+
+        .collection-tile {
+            height: auto;
+            min-height: 22rem;
+            padding-block: 1.2rem 0.6rem;
+            padding-inline: 1.2rem;
+        }
+
+        .collection-tile__corner {
+            --crosshair-span: 1rem;
+        }
+
+        .collection-tile__header {
+            gap: 0.4rem;
+        }
+
+        .collection-tile__index,
+        .collection-tile__title {
+            font-size: calc(var(--font-heading-scale) * 1.4rem);
+        }
+
+        .collection-tile__media {
+            flex: 0 0 auto;
+            aspect-ratio: 16 / 9;
+            margin-block: 1rem;
+            padding-inline: 0.4rem;
+        }
+
+        .collection-tile__footer {
+            padding-inline-start: 0;
+            margin-block-start: auto;
+        }
+
+        .collection-tile__description {
+            white-space: normal;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            font-size: calc(var(--font-body-scale) * 1.15rem);
+            line-height: calc(var(--font-body-line-height) * 0.96);
+        }
+
+        .collection-tile__dash {
+            width: 2rem;
+            margin-block-start: 0.8rem;
+        }
+
+        .collection-tile__link {
+            min-height: 4.4rem;
+            margin-block-start: 0;
+            gap: 1rem;
+            font-size: calc(var(--font-body-scale) * 1.15rem);
+        }
+
+        .collection-tile__arrow {
+            width: 1.8rem;
+            height: 0.9rem;
+        }
+
+        .collections-page__pagination {
+            min-height: 6.4rem;
+            padding-block: 1.6rem;
+        }
+    }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -55,6 +462,103 @@
         },
         {
             "type": "header",
+            "content": "t:sections.collections.content.banner"
+        },
+        {
+            "type": "text",
+            "id": "hero_label_line_1",
+            "label": "t:sections.collections.settings.hero_label_line_1",
+            "default": "t:sections.collections.defaults.hero_label_line_1"
+        },
+        {
+            "type": "text",
+            "id": "hero_label_line_2",
+            "label": "t:sections.collections.settings.hero_label_line_2",
+            "default": "t:sections.collections.defaults.hero_label_line_2"
+        },
+        {
+            "type": "text",
+            "id": "hero_title",
+            "label": "t:sections.collections.settings.hero_title",
+            "default": "t:sections.collections.defaults.hero_title"
+        },
+        {
+            "type": "text",
+            "id": "hero_subtitle",
+            "label": "t:sections.collections.settings.hero_subtitle",
+            "default": "t:sections.collections.defaults.hero_subtitle"
+        },
+        {
+            "type": "text",
+            "id": "hero_cta_label",
+            "label": "t:sections.collections.settings.hero_cta_label",
+            "default": "t:sections.collections.defaults.hero_cta_label"
+        },
+        {
+            "type": "url",
+            "id": "hero_cta_url",
+            "label": "t:sections.collections.settings.hero_cta_url"
+        },
+        {
+            "type": "image_picker",
+            "id": "hero_image",
+            "label": "t:sections.collections.settings.hero_image"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.collections.content.annotation"
+        },
+        {
+            "type": "text",
+            "id": "annotation_1_label",
+            "label": "t:sections.collections.settings.annotation_1_label",
+            "default": "t:sections.collections.defaults.annotation_1_label"
+        },
+        {
+            "type": "text",
+            "id": "annotation_1_value",
+            "label": "t:sections.collections.settings.annotation_1_value",
+            "default": "t:sections.collections.defaults.annotation_1_value"
+        },
+        {
+            "type": "text",
+            "id": "annotation_2_label",
+            "label": "t:sections.collections.settings.annotation_2_label",
+            "default": "t:sections.collections.defaults.annotation_2_label"
+        },
+        {
+            "type": "text",
+            "id": "annotation_2_value",
+            "label": "t:sections.collections.settings.annotation_2_value",
+            "default": "t:sections.collections.defaults.annotation_2_value"
+        },
+        {
+            "type": "text",
+            "id": "annotation_3_label",
+            "label": "t:sections.collections.settings.annotation_3_label",
+            "default": "t:sections.collections.defaults.annotation_3_label"
+        },
+        {
+            "type": "text",
+            "id": "annotation_3_value",
+            "label": "t:sections.collections.settings.annotation_3_value",
+            "default": "t:sections.collections.defaults.annotation_3_value"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.collections.content.grid"
+        },
+        {
+            "type": "range",
+            "id": "collections_per_page",
+            "min": 2,
+            "max": 24,
+            "step": 2,
+            "label": "t:sections.collections.settings.collections_per_page",
+            "default": 6
+        },
+        {
+            "type": "header",
             "content": "t:sections.collections.content.padding"
         },
         {
@@ -65,7 +569,7 @@
             "step": 4,
             "unit": "px",
             "label": "t:sections.collections.settings.padding_top",
-            "default": 32
+            "default": 0
         },
         {
             "type": "range",
@@ -75,7 +579,7 @@
             "step": 4,
             "unit": "px",
             "label": "t:sections.collections.settings.padding_bottom",
-            "default": 32
+            "default": 0
         }
     ]
 }

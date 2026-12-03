@@ -1,0 +1,174 @@
+{
+    "batch": "CL1",
+    "url": "/collections",
+    "design": "docs/design/inputs/collections-desktop.png",
+    "frame": {
+        "selector": ".collections-page",
+        "designBox": [88, 68, 1419, 1744]
+    },
+    "pad": [8, 0],
+    "compareWidths": [
+        1440
+    ],
+    "captureWidths": [
+        1024,
+        768,
+        375
+    ],
+    "masks": [
+        {
+            "selector": ".listing-hero__media"
+        },
+        {
+            "designBox": [655, 69, 1419, 546]
+        },
+        {
+            "selector": ".collection-tile__title"
+        },
+        {
+            "selector": ".collection-tile__media"
+        },
+        {
+            "selector": ".collection-tile__description"
+        },
+        {
+            "designBox": [192, 594, 740, 630]
+        },
+        {
+            "designBox": [866, 594, 1410, 630]
+        },
+        {
+            "designBox": [192, 961, 740, 997]
+        },
+        {
+            "designBox": [866, 961, 1410, 997]
+        },
+        {
+            "designBox": [192, 1318, 740, 1356]
+        },
+        {
+            "designBox": [866, 1318, 1410, 1356]
+        },
+        {
+            "designBox": [100, 650, 740, 845]
+        },
+        {
+            "designBox": [770, 650, 1410, 845]
+        },
+        {
+            "designBox": [100, 1015, 740, 1212]
+        },
+        {
+            "designBox": [770, 1015, 1410, 1212]
+        },
+        {
+            "designBox": [100, 1370, 740, 1572]
+        },
+        {
+            "designBox": [770, 1370, 1410, 1572]
+        },
+        {
+            "designBox": [720, 1660, 940, 1730]
+        }
+    ],
+    "measure": [
+        {
+            "name": "banner",
+            "selector": ".listing-hero",
+            "designBox": [88, 68, 1419, 547]
+        },
+        {
+            "name": "banner label",
+            "selector": ".listing-hero__label",
+            "designBox": [132, 110, 368, 149]
+        },
+        {
+            "name": "banner dash",
+            "selector": ".listing-hero__dash",
+            "designBox": [133, 175, 165, 177]
+        },
+        {
+            "name": "banner title",
+            "selector": ".listing-hero__title",
+            "designBox": [128, 224, 639, 271]
+        },
+        {
+            "name": "banner subtitle",
+            "selector": ".listing-hero__subtitle",
+            "designBox": [130, 298, 639, 378]
+        },
+        {
+            "name": "banner cta",
+            "selector": ".listing-hero__cta",
+            "designBox": [129, 440, 519, 493]
+        },
+        {
+            "name": "banner annotation",
+            "selector": ".listing-hero__annotation",
+            "designBox": [1286, 107, 1393, 159]
+        },
+        {
+            "name": "first card",
+            "selector": ".collection-tile:first-child",
+            "designBox": [88, 578, 746, 928]
+        },
+        {
+            "name": "second card",
+            "selector": ".collection-tile:nth-child(2)",
+            "designBox": [759, 578, 1419, 928]
+        },
+        {
+            "name": "last card",
+            "selector": ".collection-tile:nth-child(6)",
+            "designBox": [759, 1303, 1419, 1651]
+        },
+        {
+            "name": "first card index",
+            "selector": ".collection-tile:first-child .collection-tile__index",
+            "designBox": [130, 600, 176, 624]
+        },
+        {
+            "name": "first card dash",
+            "selector": ".collection-tile:first-child .collection-tile__dash",
+            "designBox": [136, 861, 164, 862]
+        },
+        {
+            "name": "first card explore",
+            "selector": ".collection-tile:first-child .collection-tile__link",
+            "designBox": [138, 886, 283, 901]
+        },
+        {
+            "name": "pagination current",
+            "selector": ".pagination__link--current",
+            "designBox": [647, 1670, 705, 1719]
+        },
+        {
+            "name": "strip lead",
+            "selector": ".service-strip__lead",
+            "designBox": [119, 1806, 464, 1823]
+        }
+    ],
+    "sources": [
+        "sections/collections.liquid",
+        "snippets/listing-hero.liquid",
+        "snippets/pagination.liquid",
+        "sections/service-strip.liquid",
+        "templates/list-collections.json",
+        "layout/theme.liquid",
+        "snippets/image.liquid",
+        "snippets/crosshair.liquid",
+        "snippets/icons.liquid",
+        "assets/icon-arrow-right.svg",
+        "assets/icon-chevron-left.svg",
+        "assets/icon-chevron-right.svg",
+        "assets/icon-eyewear.svg",
+        "assets/icon-prescription.svg",
+        "assets/icon-3d-model.svg",
+        "assets/icon-returns.svg",
+        "snippets/css-variables.liquid",
+        "config/settings_schema.json",
+        "tailwind/tailwind.typography.css",
+        "assets/tailwind.output.css",
+        "locales/en.default.json"
+    ]
+}
