@@ -1,0 +1,633 @@
+{
+    "tool": "fidelity/1",
+    "batch": "FQ1",
+    "generatedAt": "2026-12-03T18:20:32.211Z",
+    "spec": "docs/design/fidelity/FQ1/spec.json",
+    "design": "docs/design/inputs/faq-desktop.png",
+    "designHash": "6e56559f5a8c0b46aa068b2fe37f301700786292c92e855f7c31ab5b65dff22d",
+    "baseUrl": "http://127.0.0.1:9292",
+    "url": "/pages/faq?view=faq",
+    "diffThreshold": 48,
+    "specHash": "4ba160dc994295d7879fe5da895edf9488f0a130273477c6a91dd9b271d5c798",
+    "sources": {
+        "sections/page.liquid": "9879ceab583579bf3c4311249458b7c88d0b4adeb6f7e277d0e1738e5f79f25a",
+        "sections/faq.liquid": "a78c3c3bb22a380382b0a136a9d2129656db433ca16cc31f523da24cb38ae9fa",
+        "sections/help-banner.liquid": "c4a00c94964f03bbf98fc3ae2c8d0ddfcf4bed92c73b4800e48ef58bd37a9f48",
+        "sections/service-strip.liquid": "dd57597fc37958e3f485550c17ceaeb9046bfe8102c1c3e83cc78b4ad1514abb",
+        "snippets/listing-hero.liquid": "94b38f7fe92effdc22cbd7872d9230ba7ef0e1f735964ad547b224e9de07c064",
+        "snippets/accordion.liquid": "a3e84d5c35356447aaf413be6bbf854d77511b5aea25aa3055768790005b8509",
+        "assets/accordion.js": "93b8b1c534488bda5464b092db6ddba488e7e25690a08582f2d187db109edd91",
+        "templates/page.faq.json": "e2169965caa351613d4fdc60b64b980f19c41e69ddd5621011497131f2c72f13",
+        "layout/theme.liquid": "67325f666d02e2ad8c7f6f177f0dba3ea7cc503def68a77c46c2a257f8edccbe",
+        "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
+        "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
+        "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
+        "assets/icon-arrow-right.svg": "361e5c0ec58db30e3dcf397ee5953f24c52a7fdea03cef526098d0314be31a00",
+        "assets/icon-plus.svg": "250659ff866354d0d46fee336778cfac1514ca6ac8e34f3e207c94d93faae4b6",
+        "assets/icon-minus.svg": "4093e4d3a8642ea6f9d33e20ec0628b9c202263a353fcd036f96b35f160b1ddd",
+        "assets/icon-eyewear.svg": "a17e3c43bb6dd712ed3d1e7cc19aff58659921cfa1154646193af300fdeb3949",
+        "assets/icon-prescription.svg": "f3b2923d3f9e74607b3a023a7c9849f201b6d695e48d01802a224dc0d4cf90b8",
+        "assets/icon-3d-model.svg": "77787a983e0057b78e71019bb71df4db75ec84e4f757933bd09731dbc9202be6",
+        "assets/icon-returns.svg": "53cdd2e7caefaf2282df198f15778e656be4cdcea3a9133f0d2627b6af355cc4",
+        "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
+        "config/settings_schema.json": "9473f54cafa157d2bc11219cb8dae811698b013d0e9ae2fb9e8c1170cff2017c",
+        "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
+        "assets/tailwind.output.css": "e51c020307cec223505b2541519c82850a57ad1ae9733908a1e7e9b7622a5d41",
+        "locales/en.default.json": "d1f3db7f1171ad5d4b78b8a9ca2e5ab1e9718a02e92e03a0655465aca3433ff0"
+    },
+    "artifacts": {
+        "w1440-live.jpg": "ada9455485a29ac57441228b1caea717b1ae2ef01ad5c163e1fc24f64427c15a",
+        "w1440-design.jpg": "fd04f31dd49cf115ac825e7b5235d286b14a67e76d1af025150ae309a997c89b",
+        "w1440-side.jpg": "5b28dfe064d34e6faa35d0b4797cc8ce65a9f4e9f4707ab9f8944b1f68300331",
+        "w1440-overlay.jpg": "b859487a5cb123d761f788624f8552003eb35d75e5082dffdb7acf5a97c24a38",
+        "w1440-diff.jpg": "2481ebba379f636257b4d034bf86d01d83d4b5dd41cab7d752affef8d0ddfe0d",
+        "w1024-live.jpg": "0f8bb150e71ac1da89aac3a52f03f6c8be5e74c4a11c97d7c5a931c259a63d92",
+        "w768-live.jpg": "4ee15defca3b7c30eca7bf89c155b7329e192797103130b04a831010e30f145a",
+        "w375-live.jpg": "e892d496c120cb6aa2d5df24b1f342b307995558c0adec340b37639b9c167ed0"
+    },
+    "widths": [
+        {
+            "width": 1440,
+            "mode": "compare",
+            "scale": 1.0747,
+            "frame": {
+                "width": 1425,
+                "height": 2241.484375
+            },
+            "clip": {
+                "x": 0,
+                "y": 84,
+                "width": 1425,
+                "height": 2300
+            },
+            "masks": 21,
+            "diffRatio": 0.0667,
+            "comparedPixels": 1677409,
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "banner",
+                    "live": {
+                        "x": 16,
+                        "y": 0,
+                        "width": 1393,
+                        "height": 571.8
+                    },
+                    "design": {
+                        "x": 16.1,
+                        "y": 0,
+                        "width": 1392.8,
+                        "height": 571.7
+                    },
+                    "delta": {
+                        "x": -0.1,
+                        "y": 0,
+                        "width": 0.2,
+                        "height": 0.1
+                    }
+                },
+                {
+                    "name": "breadcrumb",
+                    "live": {
+                        "x": 48.8,
+                        "y": 60.3,
+                        "width": 210.1,
+                        "height": 27.4
+                    },
+                    "design": {
+                        "x": 50.5,
+                        "y": 64.5,
+                        "width": 206.3,
+                        "height": 23.6
+                    },
+                    "delta": {
+                        "x": -1.7,
+                        "y": -4.2,
+                        "width": 3.8,
+                        "height": 3.8
+                    }
+                },
+                {
+                    "name": "title",
+                    "live": {
+                        "x": 46.5,
+                        "y": 169.2,
+                        "width": 207.6,
+                        "height": 99.9
+                    },
+                    "design": {
+                        "x": 48.4,
+                        "y": 175.2,
+                        "width": 209.6,
+                        "height": 91.3
+                    },
+                    "delta": {
+                        "x": -1.9,
+                        "y": -6,
+                        "width": -2,
+                        "height": 8.6
+                    }
+                },
+                {
+                    "name": "subtitle",
+                    "live": {
+                        "x": 47.1,
+                        "y": 297.5,
+                        "width": 573.9,
+                        "height": 141.6
+                    },
+                    "design": {
+                        "x": 46.2,
+                        "y": 303.1,
+                        "width": 534.1,
+                        "height": 126.8
+                    },
+                    "delta": {
+                        "x": 0.9,
+                        "y": -5.6,
+                        "width": 39.8,
+                        "height": 14.8
+                    }
+                },
+                {
+                    "name": "annotation lower left",
+                    "live": {
+                        "x": 557.8,
+                        "y": 412,
+                        "width": 144.2,
+                        "height": 75.2
+                    },
+                    "design": {
+                        "x": 558.8,
+                        "y": 415.9,
+                        "width": 144,
+                        "height": 69.9
+                    },
+                    "delta": {
+                        "x": -1,
+                        "y": -3.9,
+                        "width": 0.2,
+                        "height": 5.3
+                    }
+                },
+                {
+                    "name": "first question row",
+                    "live": {
+                        "x": 16,
+                        "y": 621.8,
+                        "width": 1393,
+                        "height": 197.8
+                    },
+                    "design": {
+                        "x": 16.1,
+                        "y": 620.1,
+                        "width": 1392.8,
+                        "height": 265.4
+                    },
+                    "delta": {
+                        "x": -0.1,
+                        "y": 1.7,
+                        "width": 0.2,
+                        "height": -67.6
+                    }
+                },
+                {
+                    "name": "second question row",
+                    "live": {
+                        "x": 16,
+                        "y": 834.6,
+                        "width": 1393,
+                        "height": 77.2
+                    },
+                    "design": {
+                        "x": 16.1,
+                        "y": 899.5,
+                        "width": 1392.8,
+                        "height": 77.4
+                    },
+                    "delta": {
+                        "x": -0.1,
+                        "y": -64.9,
+                        "width": 0.2,
+                        "height": -0.2
+                    }
+                },
+                {
+                    "name": "last question row",
+                    "live": {
+                        "x": 16,
+                        "y": 1477.7,
+                        "width": 1393,
+                        "height": 77.2
+                    },
+                    "design": {
+                        "x": 16.1,
+                        "y": 1537.8,
+                        "width": 1392.8,
+                        "height": 75.2
+                    },
+                    "delta": {
+                        "x": -0.1,
+                        "y": -60.1,
+                        "width": 0.2,
+                        "height": 2
+                    }
+                },
+                {
+                    "name": "help panel",
+                    "live": {
+                        "x": 16,
+                        "y": 1838.2,
+                        "width": 1393,
+                        "height": 363.3
+                    },
+                    "design": {
+                        "x": 16.1,
+                        "y": 1897.9,
+                        "width": 1392.8,
+                        "height": 363.2
+                    },
+                    "delta": {
+                        "x": -0.1,
+                        "y": -59.7,
+                        "width": 0.2,
+                        "height": 0.1
+                    }
+                },
+                {
+                    "name": "help heading",
+                    "live": {
+                        "x": 81.5,
+                        "y": 1882.1,
+                        "width": 570.7,
+                        "height": 59.8
+                    },
+                    "design": {
+                        "x": 80.6,
+                        "y": 1951.6,
+                        "width": 569.6,
+                        "height": 47.3
+                    },
+                    "delta": {
+                        "x": 0.9,
+                        "y": -69.5,
+                        "width": 1.1,
+                        "height": 12.5
+                    }
+                },
+                {
+                    "name": "help cta",
+                    "live": {
+                        "x": 81.5,
+                        "y": 2044.1,
+                        "width": 382.6,
+                        "height": 67.7
+                    },
+                    "design": {
+                        "x": 80.6,
+                        "y": 2134.3,
+                        "width": 382.6,
+                        "height": 67.7
+                    },
+                    "delta": {
+                        "x": 0.9,
+                        "y": -90.2,
+                        "width": 0,
+                        "height": 0
+                    }
+                }
+            ]
+        },
+        {
+            "width": 1024,
+            "mode": "capture",
+            "frame": {
+                "width": 1009,
+                "height": 1588.5
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "banner",
+                    "live": {
+                        "x": 16,
+                        "y": 0,
+                        "width": 977,
+                        "height": 401
+                    }
+                },
+                {
+                    "name": "breadcrumb",
+                    "live": {
+                        "x": 39.3,
+                        "y": 42.3,
+                        "width": 152.2,
+                        "height": 20
+                    }
+                },
+                {
+                    "name": "title",
+                    "live": {
+                        "x": 37.7,
+                        "y": 118.7,
+                        "width": 145.6,
+                        "height": 70.1
+                    }
+                },
+                {
+                    "name": "subtitle",
+                    "live": {
+                        "x": 38.1,
+                        "y": 208.7,
+                        "width": 402.5,
+                        "height": 99.3
+                    }
+                },
+                {
+                    "name": "annotation lower left",
+                    "live": {
+                        "x": 396.3,
+                        "y": 289,
+                        "width": 101.1,
+                        "height": 52.7
+                    }
+                },
+                {
+                    "name": "first question row",
+                    "live": {
+                        "x": 16,
+                        "y": 436.6,
+                        "width": 977,
+                        "height": 139.6
+                    }
+                },
+                {
+                    "name": "second question row",
+                    "live": {
+                        "x": 16,
+                        "y": 586.7,
+                        "width": 977,
+                        "height": 54.8
+                    }
+                },
+                {
+                    "name": "last question row",
+                    "live": {
+                        "x": 16,
+                        "y": 1040.7,
+                        "width": 977,
+                        "height": 54.8
+                    }
+                },
+                {
+                    "name": "help panel",
+                    "live": {
+                        "x": 16,
+                        "y": 1305.3,
+                        "width": 977,
+                        "height": 254.8
+                    }
+                },
+                {
+                    "name": "help heading",
+                    "live": {
+                        "x": 62.2,
+                        "y": 1336.3,
+                        "width": 400.7,
+                        "height": 42
+                    }
+                },
+                {
+                    "name": "help cta",
+                    "live": {
+                        "x": 62.2,
+                        "y": 1450,
+                        "width": 268.4,
+                        "height": 47.5
+                    }
+                }
+            ]
+        },
+        {
+            "width": 768,
+            "mode": "capture",
+            "frame": {
+                "width": 753,
+                "height": 1186.578125
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "banner",
+                    "live": {
+                        "x": 16,
+                        "y": 0,
+                        "width": 721,
+                        "height": 296
+                    }
+                },
+                {
+                    "name": "breadcrumb",
+                    "live": {
+                        "x": 33.4,
+                        "y": 31.2,
+                        "width": 112.3,
+                        "height": 14.8
+                    }
+                },
+                {
+                    "name": "title",
+                    "live": {
+                        "x": 32.3,
+                        "y": 87.6,
+                        "width": 107.5,
+                        "height": 51.7
+                    }
+                },
+                {
+                    "name": "subtitle",
+                    "live": {
+                        "x": 32.6,
+                        "y": 154,
+                        "width": 297,
+                        "height": 73.3
+                    }
+                },
+                {
+                    "name": "annotation lower left",
+                    "live": {
+                        "x": 288.1,
+                        "y": 216.3,
+                        "width": 79,
+                        "height": 40.8
+                    }
+                },
+                {
+                    "name": "first question row",
+                    "live": {
+                        "x": 16,
+                        "y": 322.6,
+                        "width": 721,
+                        "height": 103.8
+                    }
+                },
+                {
+                    "name": "second question row",
+                    "live": {
+                        "x": 16,
+                        "y": 434.2,
+                        "width": 721,
+                        "height": 40.9
+                    }
+                },
+                {
+                    "name": "last question row",
+                    "live": {
+                        "x": 16,
+                        "y": 771.8,
+                        "width": 721,
+                        "height": 40.9
+                    }
+                },
+                {
+                    "name": "help panel",
+                    "live": {
+                        "x": 16,
+                        "y": 977.2,
+                        "width": 721,
+                        "height": 188
+                    }
+                },
+                {
+                    "name": "help heading",
+                    "live": {
+                        "x": 50.4,
+                        "y": 1000.4,
+                        "width": 295.7,
+                        "height": 31
+                    }
+                },
+                {
+                    "name": "help cta",
+                    "live": {
+                        "x": 50.4,
+                        "y": 1085.2,
+                        "width": 198,
+                        "height": 35
+                    }
+                }
+            ]
+        },
+        {
+            "width": 375,
+            "mode": "capture",
+            "frame": {
+                "width": 360,
+                "height": 1422.34375
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "banner",
+                    "live": {
+                        "x": 16,
+                        "y": 0,
+                        "width": 328,
+                        "height": 384.2
+                    }
+                },
+                {
+                    "name": "breadcrumb",
+                    "live": {
+                        "x": 20,
+                        "y": 16,
+                        "width": 100.5,
+                        "height": 13.4
+                    }
+                },
+                {
+                    "name": "title",
+                    "live": {
+                        "x": 20,
+                        "y": 57.4,
+                        "width": 69.5,
+                        "height": 37.6
+                    }
+                },
+                {
+                    "name": "subtitle",
+                    "live": {
+                        "x": 20,
+                        "y": 103,
+                        "width": 320,
+                        "height": 43.2
+                    }
+                },
+                {
+                    "name": "annotation lower left",
+                    "live": {
+                        "x": 28,
+                        "y": 328.8,
+                        "width": 87.8,
+                        "height": 41.4
+                    }
+                },
+                {
+                    "name": "first question row",
+                    "live": {
+                        "x": 16,
+                        "y": 397.2,
+                        "width": 328,
+                        "height": 148.3
+                    }
+                },
+                {
+                    "name": "second question row",
+                    "live": {
+                        "x": 16,
+                        "y": 557.5,
+                        "width": 328,
+                        "height": 50
+                    }
+                },
+                {
+                    "name": "last question row",
+                    "live": {
+                        "x": 16,
+                        "y": 1028.7,
+                        "width": 328,
+                        "height": 59.9
+                    }
+                },
+                {
+                    "name": "help panel",
+                    "live": {
+                        "x": 16,
+                        "y": 1231.9,
+                        "width": 328,
+                        "height": 180
+                    }
+                },
+                {
+                    "name": "help heading",
+                    "live": {
+                        "x": 33,
+                        "y": 1252.9,
+                        "width": 190.5,
+                        "height": 19.6
+                    }
+                },
+                {
+                    "name": "help cta",
+                    "live": {
+                        "x": 33,
+                        "y": 1328.2,
+                        "width": 145,
+                        "height": 44
+                    }
+                }
+            ]
+        }
+    ],
+    "integrity": "db1e7726248f6bf517f44d861d8e0e418e320ee5766ca474c99160adcba22660"
+}

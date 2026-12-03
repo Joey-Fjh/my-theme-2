@@ -1,0 +1,434 @@
+{%- liquid
+    assign heading_text = section.settings.heading | strip
+    assign copy_text = section.settings.copy | strip
+    assign cta_label = section.settings.cta_label | strip
+    assign cta_url = section.settings.cta_url | strip
+
+    assign has_image = false
+    if section.settings.image != blank
+        assign has_image = true
+    endif
+
+    assign show_media = false
+    if has_image or request.design_mode
+        assign show_media = true
+    endif
+
+    assign has_content = false
+    if heading_text != blank or copy_text != blank or cta_url != blank
+        assign has_content = true
+    endif
+
+    assign image_alt = section.settings.image.alt | default: heading_text | escape
+    assign heading_id = 'HelpBannerHeading-' | append: section.id
+-%}
+
+{%- if has_content or request.design_mode -%}
+    <section
+        data-section-id="{{ section.id }}"
+        class="section help-banner color-{{ section.settings.color_scheme }}"
+        style="
+            --section-padding-top: {{ section.settings.padding_top }}px;
+            --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+        "
+        {% if heading_text != blank %}
+            aria-labelledby="{{ heading_id }}"
+        {% endif %}
+    >
+        <div class="help-banner__frame">
+            <div
+                class="help-banner__panel{% unless show_media %} help-banner__panel--text-only{% endunless %}"
+            >
+                <span
+                    class="help-banner__bracket help-banner__bracket--tl"
+                    aria-hidden="true"
+                ></span>
+                <span
+                    class="help-banner__bracket help-banner__bracket--br"
+                    aria-hidden="true"
+                ></span>
+
+                {%- render 'crosshair', class: 'help-banner__mark help-banner__mark--bottom' -%}
+                {%- render 'crosshair', class: 'help-banner__mark help-banner__mark--top' -%}
+
+                <div class="help-banner__content">
+                    {%- if heading_text != blank -%}
+                        <h2 id="{{ heading_id }}" class="help-banner__heading">
+                            {{- heading_text | escape -}}
+                        </h2>
+                    {%- endif -%}
+
+                    {%- if copy_text != blank -%}
+                        <p class="help-banner__copy">{{- copy_text | escape -}}</p>
+                    {%- endif -%}
+
+                    {%- if cta_url != blank and cta_label != blank -%}
+                        <a href="{{ cta_url }}" class="help-banner__cta">
+                            <span>{{- cta_label | escape -}}</span>
+                            {%- render 'icons',
+                                icon: 'icon-arrow-right',
+                                size: 'sm',
+                                class: 'help-banner__cta-arrow'
+                            -%}
+                        </a>
+                    {%- endif -%}
+                </div>
+
+                {%- if show_media -%}
+                    <div class="help-banner__media">
+                        {%- if has_image -%}
+                            {%- render 'image',
+                                image: section.settings.image,
+                                mode: 'frame',
+                                fit: 'cover',
+                                loading: 'lazy',
+                                alt: image_alt,
+                                widths: '360,540,720,960,1200',
+                                sizes: '(min-width: 1024px) 44vw, 100vw',
+                                wrapper_class: 'help-banner__image'
+                            -%}
+                        {%- else -%}
+                            {%- render 'image',
+                                mode: 'frame',
+                                placeholder_key: 'lifestyle-1',
+                                placeholder_style: 'plain',
+                                wrapper_class: 'help-banner__image'
+                            -%}
+                        {%- endif -%}
+                    </div>
+                {%- endif -%}
+            </div>
+        </div>
+    </section>
+{%- endif -%}
+
+{% stylesheet %}
+    .help-banner__frame {
+        container-type: inline-size;
+        container-name: help-banner-frame;
+        position: relative;
+        padding-block: 2.469cqi 2.778cqi;
+    }
+
+    .help-banner__panel {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 56%) minmax(0, 44%);
+        align-items: stretch;
+        min-height: 26.08cqi;
+        overflow: hidden;
+        border: 1px solid var(--color-line);
+        border-radius: 1.4rem;
+        background:
+            linear-gradient(180deg, var(--color-veil) 0%, var(--color-surface-muted) 100%),
+            rgb(var(--color-background));
+        box-shadow: var(--shadow-sm);
+    }
+
+    .help-banner__panel::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background-image: radial-gradient(
+            ellipse 42% 90% at 88% 72%,
+            rgb(var(--color-accent-background)) 0%,
+            transparent 74%
+        );
+        opacity: 0.16;
+        pointer-events: none;
+    }
+
+    .help-banner__panel--text-only {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .help-banner__bracket {
+        position: absolute;
+        z-index: 3;
+        width: 6.2cqi;
+        height: 5.5cqi;
+        pointer-events: none;
+    }
+
+    .help-banner__bracket--tl {
+        inset-inline-start: 0;
+        inset-block-start: 0;
+        border-inline-start: 2px solid rgb(var(--color-accent-background));
+        border-block-start: 2px solid rgb(var(--color-accent-background));
+        border-start-start-radius: 1.4rem;
+    }
+
+    .help-banner__bracket--br {
+        inset-inline-end: 0;
+        inset-block-end: 0;
+        border-inline-end: 2px solid rgb(var(--color-accent-background));
+        border-block-end: 2px solid rgb(var(--color-accent-background));
+        border-end-end-radius: 1.4rem;
+    }
+
+    .help-banner__mark {
+        --crosshair-span: 2.6rem;
+        z-index: 2;
+        color: var(--color-line-strong);
+    }
+
+    .help-banner__mark--bottom {
+        --crosshair-x: 50.6cqi;
+        --crosshair-y: 23.4cqi;
+    }
+
+    .help-banner__mark--top {
+        --crosshair-x: 91.6cqi;
+        --crosshair-y: 8.2cqi;
+    }
+
+    .help-banner__content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-block: 3.08cqi 4.61cqi;
+        padding-inline: 4.63cqi 3.2cqi;
+    }
+
+    .help-banner__heading {
+        margin: 0;
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-bold);
+        font-style: italic;
+        font-size: calc(var(--font-heading-scale) * clamp(2.4rem, 4.6cqi, 6.4rem));
+        line-height: calc(var(--font-heading-line-height) * 0.85);
+        letter-spacing: calc(var(--font-heading-letter-spacing) + 0.018em);
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .help-banner__copy {
+        margin: 0;
+        margin-block-start: 2.1cqi;
+        max-width: 31.5cqi;
+        font-family: var(--font-body-family);
+        font-weight: var(--font-body-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.4rem, 1.85cqi, 2.6rem));
+        line-height: calc(var(--font-body-line-height) * 0.96);
+        color: rgb(var(--color-foreground));
+    }
+
+    .help-banner__panel--text-only .help-banner__copy {
+        max-width: 56cqi;
+    }
+
+    .help-banner__cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2cqi;
+        min-width: 27.469cqi;
+        height: 4.861cqi;
+        margin-block-start: 2.75cqi;
+        padding-inline: 2.4cqi 2cqi;
+        border: 1px solid rgb(var(--color-foreground));
+        border-radius: 0;
+        background-color: rgb(var(--color-background));
+        font-family: var(--font-body-family);
+        font-weight: var(--font-body-weight-bold);
+        font-size: calc(var(--font-body-scale) * clamp(1.2rem, 1.48cqi, 2.1rem));
+        line-height: calc(var(--font-body-line-height) * 0.72);
+        letter-spacing: calc(var(--font-body-letter-spacing) + 0.05em);
+        text-transform: uppercase;
+        text-decoration: none;
+        color: rgb(var(--color-foreground));
+        white-space: nowrap;
+    }
+
+    .help-banner__cta:focus-visible {
+        outline: 2px solid rgb(var(--color-accent-background));
+        outline-offset: 2px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .help-banner__cta:hover {
+            background-color: rgb(var(--color-foreground));
+            color: rgb(var(--color-background));
+        }
+    }
+
+    .help-banner__cta-arrow {
+        width: 2.2cqi;
+        height: 1cqi;
+        flex-shrink: 0;
+    }
+
+    .help-banner__cta-arrow svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .help-banner__media {
+        position: relative;
+        z-index: 1;
+        min-width: 0;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .help-banner__media > .help-banner__image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+    }
+
+    @container help-banner-frame (max-width: 48rem) {
+        .help-banner__frame {
+            padding-block: 2rem 2.4rem;
+        }
+
+        .help-banner__panel {
+            grid-template-columns: minmax(0, 62%) minmax(0, 38%);
+            min-height: 18rem;
+            border-radius: 1rem;
+        }
+
+        .help-banner__panel--text-only {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .help-banner__bracket {
+            width: 3.6rem;
+            height: 3.2rem;
+        }
+
+        .help-banner__bracket--tl {
+            border-start-start-radius: 1rem;
+        }
+
+        .help-banner__bracket--br {
+            border-end-end-radius: 1rem;
+        }
+
+        .help-banner__mark {
+            --crosshair-span: 1.8rem;
+        }
+
+        .help-banner__mark--top {
+            --crosshair-x: 90%;
+            --crosshair-y: 22%;
+        }
+
+        .help-banner__mark--bottom {
+            --crosshair-x: 84%;
+            --crosshair-y: 84%;
+        }
+
+        .help-banner__content {
+            padding-block: 2rem;
+            padding-inline: 1.6rem 1rem;
+        }
+
+        .help-banner__heading {
+            font-size: calc(var(--font-heading-scale) * 2.1rem);
+        }
+
+        .help-banner__copy,
+        .help-banner__panel--text-only .help-banner__copy {
+            max-width: none;
+            margin-block-start: 0.8rem;
+            font-size: calc(var(--font-body-scale) * 1.25rem);
+        }
+
+        .help-banner__cta {
+            min-width: 0;
+            height: 4.4rem;
+            margin-block-start: 1.4rem;
+            padding-inline: 1.4rem;
+            gap: 1.2rem;
+            font-size: calc(var(--font-body-scale) * 1.2rem);
+        }
+
+        .help-banner__cta-arrow {
+            width: 1.8rem;
+            height: 0.9rem;
+        }
+    }
+{% endstylesheet %}
+
+{% schema %}
+{
+    "name": "t:sections.help-banner.name",
+    "tag": "section",
+    "class": "section-help-banner",
+    "disabled_on": {
+        "groups": ["header", "footer"]
+    },
+    "settings": [
+        {
+            "type": "color_scheme",
+            "id": "color_scheme",
+            "label": "t:sections.help-banner.settings.color_scheme",
+            "default": "scheme-1"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.help-banner.content.copy"
+        },
+        {
+            "type": "text",
+            "id": "heading",
+            "label": "t:sections.help-banner.settings.heading"
+        },
+        {
+            "type": "textarea",
+            "id": "copy",
+            "label": "t:sections.help-banner.settings.copy"
+        },
+        {
+            "type": "text",
+            "id": "cta_label",
+            "label": "t:sections.help-banner.settings.cta_label"
+        },
+        {
+            "type": "url",
+            "id": "cta_url",
+            "label": "t:sections.help-banner.settings.cta_url"
+        },
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "t:sections.help-banner.settings.image"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.help-banner.content.padding"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 100,
+            "step": 4,
+            "unit": "px",
+            "label": "t:sections.help-banner.settings.padding_top",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 100,
+            "step": 4,
+            "unit": "px",
+            "label": "t:sections.help-banner.settings.padding_bottom",
+            "default": 0
+        }
+    ],
+    "presets": [
+        {
+            "name": "t:sections.help-banner.presets.help_banner"
+        }
+    ]
+}
+{% endschema %}

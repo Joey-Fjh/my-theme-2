@@ -1,0 +1,153 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+
+{
+  "sections": {
+    "main": {
+      "type": "page",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "show_banner": true,
+        "breadcrumb_parent": "Support",
+        "breadcrumb_current": "FAQ",
+        "banner_title": "FAQ",
+        "banner_subtitle": "Answers on fit, shipping, returns, and optical support.",
+        "annotation_1_label": "MODEL",
+        "annotation_1_value": "AL-01",
+        "annotation_2_label": "FRAME",
+        "annotation_2_value": "CRYSTAL",
+        "annotation_3_label": "LENS",
+        "annotation_3_value": "CLEAR",
+        "secondary_annotation_1": "[ AL-01 ]",
+        "secondary_annotation_2": "CRYSTAL CLEAR",
+        "secondary_annotation_3": "52 □ 20 – 145",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>Orders are processed within 1–2 business days. Standard delivery takes 3–7 business days depending on your destination, and expedited options are available at checkout.</p>",
+            "open_by_default": true
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship internationally?",
+            "answer": "<p>Yes, we ship to most countries worldwide. Shipping rates and estimated delivery times are calculated at checkout based on your delivery address.</p>",
+            "open_by_default": false
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>We accept returns within 30 days of delivery for items in original, unused condition with all packaging included. Start a return through our support team for prepaid return instructions.</p>",
+            "open_by_default": true
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "How can I track my order?",
+            "answer": "<p>As soon as your order ships, you will receive an email confirmation with a tracking link. Tracking updates typically appear within 24 hours of dispatch.</p>",
+            "open_by_default": true
+          }
+        },
+        "q_5": {
+          "type": "question",
+          "settings": {
+            "question": "Which payment methods do you accept?",
+            "answer": "<p>We accept major credit and debit cards as well as express checkout options displayed at checkout.</p>",
+            "open_by_default": false
+          }
+        },
+        "q_6": {
+          "type": "question",
+          "settings": {
+            "question": "How do I contact customer service?",
+            "answer": "<p>Reach our support team anytime through our contact page and we will respond within one business day.</p>",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": ["q_1", "q_2", "q_3", "q_4", "q_5", "q_6"],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "service_strip": {
+      "type": "service-strip",
+      "blocks": {
+        "service_1": {
+          "type": "service_item",
+          "settings": {
+            "icon": "eyewear",
+            "title": "Virtual Try-On",
+            "description": ""
+          }
+        },
+        "service_2": {
+          "type": "service_item",
+          "settings": {
+            "icon": "prescription",
+            "title": "Prescription Ready",
+            "description": ""
+          }
+        },
+        "service_3": {
+          "type": "service_item",
+          "settings": {
+            "icon": "model",
+            "title": "Global Shipping",
+            "description": ""
+          }
+        },
+        "service_4": {
+          "type": "service_item",
+          "settings": {
+            "icon": "returns",
+            "title": "Easy Returns",
+            "description": ""
+          }
+        }
+      },
+      "block_order": ["service_1", "service_2", "service_3", "service_4"],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "layout": "compact",
+        "lead_label": "",
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "help_banner": {
+      "type": "help-banner",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "Still need help?",
+        "copy": "Contact our support team for personalized assistance.",
+        "cta_label": "Contact us",
+        "cta_url": "/pages/contact",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": ["main", "faq", "service_strip", "help_banner"]
+}

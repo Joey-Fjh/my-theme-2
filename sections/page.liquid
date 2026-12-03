@@ -1,3 +1,18 @@
+{%- liquid
+    assign show_banner = section.settings.show_banner | default: false
+    assign banner_title = section.settings.banner_title | strip
+    if banner_title == blank
+        assign banner_title = page.title
+    endif
+
+    assign breadcrumb_current = section.settings.breadcrumb_current | strip
+    if breadcrumb_current == blank
+        assign breadcrumb_current = banner_title
+    endif
+
+    assign page_content_stripped = page.content | strip_html | strip
+-%}
+
 <div
     data-section-id="{{ section.id }}"
     class="section color-{{ section.settings.color_scheme }}"
@@ -6,9 +21,38 @@
         --section-padding-bottom: {{ section.settings.padding_bottom }}px;
     "
 >
-    <h1 class="title-2xl">{{ page.title }}</h1>
-    <div class="rte">{{ page.content }}</div>
+    {%- if show_banner -%}
+        {%- render 'listing-hero',
+            breadcrumb_parent: section.settings.breadcrumb_parent,
+            breadcrumb_current: breadcrumb_current,
+            title: banner_title,
+            subtitle: section.settings.banner_subtitle,
+            image: section.settings.banner_image,
+            annotation_1_label: section.settings.annotation_1_label,
+            annotation_1_value: section.settings.annotation_1_value,
+            annotation_2_label: section.settings.annotation_2_label,
+            annotation_2_value: section.settings.annotation_2_value,
+            annotation_3_label: section.settings.annotation_3_label,
+            annotation_3_value: section.settings.annotation_3_value,
+            secondary_annotation_1: section.settings.secondary_annotation_1,
+            secondary_annotation_2: section.settings.secondary_annotation_2,
+            secondary_annotation_3: section.settings.secondary_annotation_3,
+            heading_level: '1'
+        -%}
+        {%- if page_content_stripped != blank -%}
+            <div class="page-section__content rte">{{ page.content }}</div>
+        {%- endif -%}
+    {%- else -%}
+        <h1 class="title-2xl">{{ page.title }}</h1>
+        <div class="rte">{{ page.content }}</div>
+    {%- endif -%}
 </div>
+
+{% stylesheet %}
+    .page-section__content {
+        margin-block-start: var(--spacing-section);
+    }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -23,6 +67,94 @@
             "id": "color_scheme",
             "label": "t:sections.page.settings.color_scheme",
             "default": "scheme-1"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.page.content.banner"
+        },
+        {
+            "type": "checkbox",
+            "id": "show_banner",
+            "label": "t:sections.page.settings.show_banner",
+            "default": false
+        },
+        {
+            "type": "text",
+            "id": "breadcrumb_parent",
+            "label": "t:sections.page.settings.breadcrumb_parent"
+        },
+        {
+            "type": "text",
+            "id": "breadcrumb_current",
+            "label": "t:sections.page.settings.breadcrumb_current"
+        },
+        {
+            "type": "text",
+            "id": "banner_title",
+            "label": "t:sections.page.settings.banner_title"
+        },
+        {
+            "type": "text",
+            "id": "banner_subtitle",
+            "label": "t:sections.page.settings.banner_subtitle"
+        },
+        {
+            "type": "image_picker",
+            "id": "banner_image",
+            "label": "t:sections.page.settings.banner_image"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.page.content.annotation"
+        },
+        {
+            "type": "text",
+            "id": "annotation_1_label",
+            "label": "t:sections.page.settings.annotation_1_label"
+        },
+        {
+            "type": "text",
+            "id": "annotation_1_value",
+            "label": "t:sections.page.settings.annotation_1_value"
+        },
+        {
+            "type": "text",
+            "id": "annotation_2_label",
+            "label": "t:sections.page.settings.annotation_2_label"
+        },
+        {
+            "type": "text",
+            "id": "annotation_2_value",
+            "label": "t:sections.page.settings.annotation_2_value"
+        },
+        {
+            "type": "text",
+            "id": "annotation_3_label",
+            "label": "t:sections.page.settings.annotation_3_label"
+        },
+        {
+            "type": "text",
+            "id": "annotation_3_value",
+            "label": "t:sections.page.settings.annotation_3_value"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.page.content.secondary_annotation"
+        },
+        {
+            "type": "text",
+            "id": "secondary_annotation_1",
+            "label": "t:sections.page.settings.secondary_annotation_1"
+        },
+        {
+            "type": "text",
+            "id": "secondary_annotation_2",
+            "label": "t:sections.page.settings.secondary_annotation_2"
+        },
+        {
+            "type": "text",
+            "id": "secondary_annotation_3",
+            "label": "t:sections.page.settings.secondary_annotation_3"
         },
         {
             "type": "header",

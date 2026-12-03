@@ -1,0 +1,427 @@
+{%- liquid
+    assign visible_count = 0
+    for block in section.blocks
+        assign q_text = block.settings.question | strip
+        assign a_text = block.settings.answer | strip_html | strip
+        if q_text != blank and a_text != blank
+            assign visible_count = visible_count | plus: 1
+        endif
+    endfor
+-%}
+
+{%- if visible_count > 0 or request.design_mode -%}
+    <div
+        data-section-id="{{ section.id }}"
+        class="section faq-section color-{{ section.settings.color_scheme }}"
+        style="
+            --section-padding-top: {{ section.settings.padding_top }}px;
+            --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+        "
+    >
+        <div class="faq__frame">
+            {%- if visible_count > 0 -%}
+                <div class="faq__list">
+                    {%- for block in section.blocks -%}
+                        {%- liquid
+                            assign q_text = block.settings.question | strip
+                            assign a_text = block.settings.answer | strip_html | strip
+                            if q_text == blank or a_text == blank
+                                continue
+                            endif
+
+                            assign is_open = block.settings.open_by_default | default: false
+                            assign panel_id = 'FaqPanel-' | append: section.id | append: '-' | append: block.id
+                            assign link_label = block.settings.link_label | strip
+                            assign link_url = block.settings.link_url | strip
+                        -%}
+                        <div
+                            class="faq__item"
+                            x-data="accordion"
+                            data-module-id="accordion"
+                            data-initial-active="{% if is_open %}0{% else %}null{% endif %}"
+                            {{ block.shopify_attributes }}
+                        >
+                            <h2 class="faq__heading">
+                                <button
+                                    type="button"
+                                    class="faq__trigger"
+                                    data-index="0"
+                                    aria-expanded="{% if is_open %}true{% else %}false{% endif %}"
+                                    :aria-expanded="isActive($el.dataset.index)"
+                                    aria-controls="{{ panel_id }}"
+                                    @click="toggle($el.dataset.index)"
+                                >
+                                    <span class="faq__question">{{- q_text | escape -}}</span>
+                                    <span class="faq__icon" aria-hidden="true">
+                                        <span
+                                            class="faq__icon-minus"
+                                            {% unless is_open %}
+                                                hidden
+                                            {% endunless %}
+                                            :hidden="!isActive($el.dataset.index)"
+                                            data-index="0"
+                                        >
+                                            {%- render 'icons', icon: 'icon-minus', size: 'sm' -%}
+                                        </span>
+                                        <span
+                                            class="faq__icon-plus"
+                                            {% if is_open %}
+                                                hidden
+                                            {% endif %}
+                                            :hidden="isActive($el.dataset.index)"
+                                            data-index="0"
+                                        >
+                                            {%- render 'icons', icon: 'icon-plus', size: 'sm' -%}
+                                        </span>
+                                    </span>
+                                </button>
+                            </h2>
+
+                            <div
+                                id="{{ panel_id }}"
+                                class="faq__panel{% unless is_open %} is-collapsed{% endunless %}"
+                                data-index="0"
+                                {% unless is_open %}
+                                    inert
+                                    aria-hidden="true"
+                                {% endunless %}
+                                :class="{ 'is-collapsed': !isActive($el.dataset.index) }"
+                                :inert="!isActive($el.dataset.index)"
+                                :aria-hidden="(!isActive($el.dataset.index)).toString()"
+                            >
+                                <div class="faq__panel-inner">
+                                    <div class="faq__body">
+                                        <div class="faq__rule" aria-hidden="true"></div>
+                                        <div class="faq__answer rte">
+                                            {{- block.settings.answer -}}
+                                        </div>
+                                        {%- if link_url != blank and link_label != blank -%}
+                                            <a href="{{ link_url }}" class="faq__link">
+                                                <span>{{- link_label | escape -}}</span>
+                                                {%- render 'icons',
+                                                    icon: 'icon-arrow-right',
+                                                    size: 'sm',
+                                                    class: 'faq__link-arrow'
+                                                -%}
+                                            </a>
+                                        {%- endif -%}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {%- endfor -%}
+                </div>
+            {%- else -%}
+                <p class="faq__editor-hint">{{- 'sections.faq.editor_empty' | t -}}</p>
+            {%- endif -%}
+        </div>
+    </div>
+{%- endif -%}
+
+{% stylesheet %}
+    .faq__frame {
+        container-type: inline-size;
+        container-name: faq-frame;
+        position: relative;
+        padding-block-start: 3.472cqi;
+    }
+
+    .faq__list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.08cqi;
+    }
+
+    .faq__item {
+        border: 1px solid var(--color-line-strong);
+        border-radius: 0;
+        background-color: rgb(var(--color-background));
+    }
+
+    .faq__heading {
+        margin: 0;
+    }
+
+    .faq__trigger {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2.4rem;
+        width: 100%;
+        min-height: 5.4cqi;
+        padding-block: 0.75cqi;
+        padding-inline: 3.01cqi 3.28cqi;
+        border: 0;
+        background: transparent;
+        text-align: start;
+        cursor: pointer;
+        color: rgb(var(--color-foreground));
+    }
+
+    .faq__trigger:focus-visible {
+        outline: 2px solid rgb(var(--color-accent-background));
+        outline-offset: -2px;
+    }
+
+    .faq__question {
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-bold);
+        font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 2.38cqi, 3.4rem));
+        line-height: calc(var(--font-heading-line-height) * 1.1);
+        letter-spacing: calc(var(--font-heading-letter-spacing) + 0.04em);
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .faq__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 3.85cqi;
+        height: 3.85cqi;
+        color: rgb(var(--color-foreground));
+    }
+
+    .faq__icon-minus,
+    .faq__icon-plus {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+    }
+
+    .faq__icon-minus[hidden],
+    .faq__icon-plus[hidden] {
+        display: none;
+    }
+
+    .faq__icon .icons,
+    .faq__icon svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .faq__panel {
+        display: grid;
+        grid-template-rows: 1fr;
+    }
+
+    .faq__panel.is-collapsed {
+        grid-template-rows: 0fr;
+    }
+
+    .faq__panel-inner {
+        overflow: hidden;
+    }
+
+    .faq__body {
+        padding-block-end: 2cqi;
+    }
+
+    .faq__rule {
+        height: 1px;
+        margin-inline: 0.93cqi;
+        background-color: var(--color-line);
+    }
+
+    .faq__answer {
+        margin-block-start: 1.85cqi;
+        padding-inline: 3.01cqi;
+        max-width: 85cqi;
+        font-family: var(--font-body-family);
+        font-weight: var(--font-body-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.35rem, 1.9cqi, 2.7rem));
+        line-height: calc(var(--font-body-line-height) * 0.89);
+        letter-spacing: calc(var(--font-body-letter-spacing) + 0.015em);
+        color: rgb(var(--color-foreground));
+    }
+
+    .faq__link {
+        display: inline-flex;
+        align-items: center;
+        gap: 2.3cqi;
+        margin-block-start: 1.9cqi;
+        margin-inline-start: 3.01cqi;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.15rem, 1.68cqi, 2.35rem));
+        line-height: calc(var(--font-body-line-height) * 0.8);
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: rgb(var(--color-accent-background));
+    }
+
+    .faq__link:focus-visible {
+        outline: 2px solid rgb(var(--color-accent-background));
+        outline-offset: 3px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .faq__link:hover {
+            text-decoration: underline;
+            text-underline-offset: 0.3em;
+        }
+    }
+
+    .faq__link-arrow {
+        width: 1.93cqi;
+        height: 1.08cqi;
+        flex-shrink: 0;
+    }
+
+    .faq__link-arrow svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .faq__editor-hint {
+        margin: 0;
+        padding-block: 2.4rem;
+        padding-inline: 2rem;
+        border: 1px solid var(--color-line);
+        font-family: var(--font-mono-family);
+        font-size: calc(var(--font-body-scale) * var(--type-step--1));
+        color: var(--color-subtle);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+
+    @container faq-frame (max-width: 48rem) {
+        .faq__frame {
+            padding-block-start: 2rem;
+        }
+
+        .faq__list {
+            gap: 1.2rem;
+        }
+
+        .faq__trigger {
+            min-height: 4.8rem;
+            padding-block: 1.2rem;
+            padding-inline: 1.4rem;
+            gap: 1.2rem;
+        }
+
+        .faq__question {
+            font-size: calc(var(--font-heading-scale) * 1.4rem);
+        }
+
+        .faq__icon {
+            width: 2rem;
+            height: 2rem;
+        }
+
+        .faq__rule {
+            margin-inline: 1rem;
+        }
+
+        .faq__body {
+            padding-block-end: 1.6rem;
+        }
+
+        .faq__answer {
+            max-width: none;
+            margin-block-start: 1.4rem;
+            padding-inline: 1.4rem;
+            font-size: calc(var(--font-body-scale) * 1.35rem);
+        }
+
+        .faq__link {
+            min-height: 4.4rem;
+            margin-block-start: 0.8rem;
+            margin-inline-start: 1.4rem;
+            gap: 1rem;
+            font-size: calc(var(--font-body-scale) * 1.15rem);
+        }
+
+        .faq__link-arrow {
+            width: 1.8rem;
+            height: 0.9rem;
+        }
+    }
+{% endstylesheet %}
+
+{% schema %}
+{
+    "name": "t:sections.faq.name",
+    "tag": "section",
+    "class": "section-faq",
+    "enabled_on": {
+        "templates": ["page", "product"]
+    },
+    "settings": [
+        {
+            "type": "color_scheme",
+            "id": "color_scheme",
+            "label": "t:sections.faq.settings.color_scheme",
+            "default": "scheme-1"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.faq.content.padding"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 100,
+            "step": 4,
+            "unit": "px",
+            "label": "t:sections.faq.settings.padding_top",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 100,
+            "step": 4,
+            "unit": "px",
+            "label": "t:sections.faq.settings.padding_bottom",
+            "default": 0
+        }
+    ],
+    "blocks": [
+        {
+            "type": "question",
+            "name": "t:sections.faq.blocks.question.name",
+            "settings": [
+                {
+                    "type": "text",
+                    "id": "question",
+                    "label": "t:sections.faq.blocks.question.settings.question"
+                },
+                {
+                    "type": "richtext",
+                    "id": "answer",
+                    "label": "t:sections.faq.blocks.question.settings.answer"
+                },
+                {
+                    "type": "text",
+                    "id": "link_label",
+                    "label": "t:sections.faq.blocks.question.settings.link_label"
+                },
+                {
+                    "type": "url",
+                    "id": "link_url",
+                    "label": "t:sections.faq.blocks.question.settings.link_url"
+                },
+                {
+                    "type": "checkbox",
+                    "id": "open_by_default",
+                    "label": "t:sections.faq.blocks.question.settings.open_by_default",
+                    "default": false
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "t:sections.faq.presets.faq"
+        }
+    ]
+}
+{% endschema %}

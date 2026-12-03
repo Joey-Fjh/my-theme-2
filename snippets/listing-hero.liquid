@@ -6,6 +6,8 @@
 
     @param {string} [label_line_1] - First uppercase mono label line.
     @param {string} [label_line_2] - Second uppercase mono label line.
+    @param {string} [breadcrumb_parent] - Optional breadcrumb parent label (enables breadcrumb form).
+    @param {string} [breadcrumb_current] - Optional breadcrumb current label (enables breadcrumb form).
     @param {string} [title] - Main display heading text.
     @param {string} [subtitle] - Secondary italic subtitle text.
     @param {string} [cta_label] - Optional CTA button label.
@@ -18,6 +20,9 @@
     @param {string} [annotation_2_value] - Second annotation row value (row hides when blank).
     @param {string} [annotation_3_label] - Third annotation row label.
     @param {string} [annotation_3_value] - Third annotation row value (row hides when blank).
+    @param {string} [secondary_annotation_1] - Optional lower-left media annotation line 1.
+    @param {string} [secondary_annotation_2] - Optional lower-left media annotation line 2.
+    @param {string} [secondary_annotation_3] - Optional lower-left media annotation line 3.
     @param {string} [heading_level] - Heading level `'1'`–`'6'` (default `'1'`).
     @param {string} [class] - Optional extra class on the root `.listing-hero` element.
 
@@ -48,6 +53,13 @@
         assign has_label = true
     endif
 
+    assign crumb_parent = breadcrumb_parent | strip
+    assign crumb_current = breadcrumb_current | strip
+    assign has_breadcrumb = false
+    if crumb_parent != blank or crumb_current != blank
+        assign has_breadcrumb = true
+    endif
+
     assign resolved_title = title | strip
     assign resolved_subtitle = subtitle | strip
     assign resolved_cta_label = cta_label | strip
@@ -65,8 +77,19 @@
         assign has_annotation = true
     endif
 
+    assign sec_ann_1 = secondary_annotation_1 | strip
+    assign sec_ann_2 = secondary_annotation_2 | strip
+    assign sec_ann_3 = secondary_annotation_3 | strip
+    assign has_secondary_annotation = false
+    if sec_ann_1 != blank or sec_ann_2 != blank or sec_ann_3 != blank
+        assign has_secondary_annotation = true
+    endif
+
     assign resolved_image_alt = image_alt | default: image.alt | default: resolved_title | escape
     assign root_class = 'listing-hero'
+    if has_breadcrumb
+        assign root_class = root_class | append: ' listing-hero--breadcrumb'
+    endif
     if class != blank
         assign root_class = root_class | append: ' ' | append: class
     endif
@@ -102,7 +125,20 @@
         -%}
 
         <div class="listing-hero__copy">
-            {%- if has_label -%}
+            {%- if has_breadcrumb -%}
+                <p class="listing-hero__breadcrumb">
+                    {%- if crumb_parent != blank -%}
+                        <span>{{- crumb_parent | escape -}}</span>
+                    {%- endif -%}
+                    {%- if crumb_parent != blank and crumb_current != blank -%}
+                        <span class="listing-hero__breadcrumb-slash" aria-hidden="true">/</span>
+                    {%- endif -%}
+                    {%- if crumb_current != blank -%}
+                        <span>{{- crumb_current | escape -}}</span>
+                    {%- endif -%}
+                </p>
+                <span class="listing-hero__breadcrumb-rule" aria-hidden="true"></span>
+            {%- elsif has_label -%}
                 <p class="listing-hero__label">
                     {%- if label_1 != blank -%}
                         <span class="listing-hero__label-line">{{- label_1 | escape -}}</span>
@@ -122,6 +158,10 @@
 
             {%- if resolved_subtitle != blank -%}
                 <p class="listing-hero__subtitle">{{- resolved_subtitle | escape -}}</p>
+            {%- endif -%}
+
+            {%- if has_breadcrumb and resolved_cta_url == blank -%}
+                <span class="listing-hero__dash" aria-hidden="true"></span>
             {%- endif -%}
 
             {%- if resolved_cta_url != blank and resolved_cta_label != blank -%}
@@ -155,6 +195,13 @@
             {%- endif -%}
 
             <span class="listing-hero__arc" aria-hidden="true"></span>
+            {%- if has_breadcrumb -%}
+                <span class="listing-hero__ring" aria-hidden="true"></span>
+                <span
+                    class="listing-hero__arc listing-hero__arc--br"
+                    aria-hidden="true"
+                ></span>
+            {%- endif -%}
 
             {%- render 'crosshair',
                 x: '2.7cqi',
@@ -197,6 +244,25 @@
                     </dl>
                     <span class="listing-hero__annotation-dash" aria-hidden="true"></span>
                 </div>
+            {%- endif -%}
+            {%- if has_secondary_annotation -%}
+                <p class="listing-hero__annotation-secondary">
+                    {%- if sec_ann_1 != blank -%}
+                        <span class="listing-hero__annotation-secondary-line">
+                            {{- sec_ann_1 | escape -}}
+                        </span>
+                    {%- endif -%}
+                    {%- if sec_ann_2 != blank -%}
+                        <span class="listing-hero__annotation-secondary-line">
+                            {{- sec_ann_2 | escape -}}
+                        </span>
+                    {%- endif -%}
+                    {%- if sec_ann_3 != blank -%}
+                        <span class="listing-hero__annotation-secondary-line">
+                            {{- sec_ann_3 | escape -}}
+                        </span>
+                    {%- endif -%}
+                </p>
             {%- endif -%}
         </div>
     </div>
@@ -435,6 +501,154 @@
         background-color: rgb(var(--color-foreground));
     }
 
+    .listing-hero__breadcrumb {
+        position: absolute;
+        inset-inline-start: 2.28cqi;
+        inset-block-start: 4.33cqi;
+        display: inline-flex;
+        align-items: baseline;
+        gap: 1.35cqi;
+        margin: 0;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.83cqi, 2.45rem));
+        line-height: calc(var(--font-body-line-height) * 0.8);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+        white-space: nowrap;
+    }
+
+    .listing-hero__breadcrumb-slash {
+        color: rgb(var(--color-accent-background));
+        font-weight: var(--font-mono-weight-bold);
+    }
+
+    .listing-hero__breadcrumb-rule {
+        position: absolute;
+        inset-inline-start: 2.469cqi;
+        inset-block-start: 7.716cqi;
+        display: block;
+        width: 5.324cqi;
+        height: 3px;
+        background-color: rgb(var(--color-accent-background));
+    }
+
+    .listing-hero__annotation-secondary {
+        position: absolute;
+        z-index: 3;
+        inset-inline-start: 2.02cqi;
+        inset-block-start: 29.58cqi;
+        display: flex;
+        flex-direction: column;
+        gap: 0.42cqi;
+        margin: 0;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight-bold);
+        font-size: calc(var(--font-body-scale) * clamp(0.95rem, 1.18cqi, 1.65rem));
+        line-height: calc(var(--font-body-line-height) * 0.92);
+        letter-spacing: 0.075em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+        pointer-events: none;
+    }
+
+    .listing-hero__annotation-secondary-line {
+        display: block;
+        white-space: nowrap;
+    }
+
+    .listing-hero__ring {
+        position: absolute;
+        z-index: 1;
+        inset-inline-start: 8cqi;
+        inset-block-start: 2cqi;
+        width: 39cqi;
+        aspect-ratio: 1 / 1;
+        border-radius: 9999px;
+        border: 1px solid var(--color-line);
+        pointer-events: none;
+    }
+
+    .listing-hero__arc--br {
+        inset-inline-start: 3.68cqi;
+        inset-block-start: -4.1cqi;
+        width: 45.05cqi;
+        background: conic-gradient(
+            transparent 0 106.5deg,
+            rgb(var(--color-accent-background)) 106.5deg 155.2deg,
+            transparent 155.2deg
+        );
+    }
+
+    .listing-hero--breadcrumb .listing-hero__inner {
+        height: 41.049cqi;
+    }
+
+    .listing-hero--breadcrumb .listing-hero__copy {
+        width: 44cqi;
+    }
+
+    .listing-hero--breadcrumb .listing-hero__title {
+        inset-inline-start: 2.12cqi;
+        inset-block-start: 12.15cqi;
+        max-width: 40cqi;
+        font-size: calc(var(--font-heading-scale) * clamp(3.2rem, 8.15cqi, 11.4rem));
+        line-height: calc(var(--font-heading-line-height) * 0.8);
+    }
+
+    .listing-hero--breadcrumb .listing-hero__subtitle {
+        inset-inline-start: 2.16cqi;
+        inset-block-start: 21.36cqi;
+        max-width: 41.2cqi;
+        font-size: calc(var(--font-heading-scale) * clamp(1.6rem, 3.02cqi, 4.25rem));
+        line-height: calc(var(--font-heading-line-height) * 1.02);
+        letter-spacing: calc(var(--font-heading-letter-spacing) + 0.008em);
+    }
+
+    .listing-hero--breadcrumb .listing-hero__dash {
+        inset-inline-start: 2.469cqi;
+        inset-block-start: 35.031cqi;
+        width: 2.701cqi;
+    }
+
+    .listing-hero--breadcrumb .listing-hero__media {
+        inset-inline-start: 36.806cqi;
+        border-inline-start: 0;
+    }
+
+    .listing-hero--breadcrumb .listing-hero__arc:not(.listing-hero__arc--br) {
+        inset-inline-start: 3.93cqi;
+        inset-block-start: 1.16cqi;
+        width: 44.75cqi;
+        background: conic-gradient(
+            transparent 0 293deg,
+            rgb(var(--color-accent-background)) 293deg 344.5deg,
+            transparent 344.5deg
+        );
+    }
+
+    .listing-hero--breadcrumb .listing-hero__annotation-wrap {
+        inset-inline-end: 2.55cqi;
+        inset-block-start: 2.78cqi;
+    }
+
+    @container listing-hero (min-width: 48.01rem) and (max-width: 90rem) {
+        .listing-hero--breadcrumb .listing-hero__ring,
+        .listing-hero--breadcrumb .listing-hero__arc:not(.listing-hero__arc--br),
+        .listing-hero--breadcrumb .listing-hero__arc--br {
+            inset-inline-start: 14cqi;
+            inset-block-start: 2cqi;
+            width: 36cqi;
+        }
+
+        .listing-hero--breadcrumb .listing-hero__annotation-secondary {
+            inset-inline-start: 0.8cqi;
+            inset-block-start: 30cqi;
+            font-size: calc(var(--font-body-scale) * 0.9rem);
+        }
+    }
+
     @container listing-hero (max-width: 48rem) {
         .listing-hero__inner {
             display: grid;
@@ -520,6 +734,78 @@
             --crosshair-span: 2rem;
             --crosshair-x: 1.6rem;
             --crosshair-y: 2.2rem;
+        }
+
+        .listing-hero--breadcrumb .listing-hero__inner {
+            display: flex;
+            flex-direction: column;
+            height: auto;
+            min-height: 0;
+        }
+
+        .listing-hero--breadcrumb .listing-hero__copy {
+            width: 100%;
+            padding-block: 1.6rem 1.8rem;
+            padding-inline: 0.4rem;
+        }
+
+        .listing-hero--breadcrumb .listing-hero__breadcrumb,
+        .listing-hero--breadcrumb .listing-hero__breadcrumb-rule {
+            position: static;
+            inset: auto;
+        }
+
+        .listing-hero--breadcrumb .listing-hero__breadcrumb {
+            gap: 0.8rem;
+            font-size: calc(var(--font-body-scale) * 1.2rem);
+        }
+
+        .listing-hero--breadcrumb .listing-hero__breadcrumb-rule {
+            width: 4.8rem;
+            height: 2px;
+            margin-block-start: 0.8rem;
+        }
+
+        .listing-hero--breadcrumb .listing-hero__title {
+            margin-block-start: 1.8rem;
+            font-style: italic;
+            font-size: calc(var(--font-heading-scale) * 3.8rem);
+            line-height: calc(var(--font-heading-line-height) * 0.9);
+        }
+
+        .listing-hero--breadcrumb .listing-hero__subtitle {
+            margin-block-start: 0.8rem;
+            max-width: none;
+            font-size: calc(var(--font-heading-scale) * 1.8rem);
+            line-height: calc(var(--font-heading-line-height) * 1.09);
+        }
+
+        .listing-hero--breadcrumb .listing-hero__dash {
+            display: none;
+        }
+
+        .listing-hero--breadcrumb .listing-hero__media {
+            position: relative;
+            inset: auto;
+            width: 100%;
+            min-height: 22rem;
+        }
+
+        .listing-hero--breadcrumb .listing-hero__ring,
+        .listing-hero--breadcrumb .listing-hero__arc:not(.listing-hero__arc--br),
+        .listing-hero--breadcrumb .listing-hero__arc--br {
+            inset-inline-start: auto;
+            inset-inline-end: 1rem;
+            inset-block-start: 1rem;
+            width: 19rem;
+            transform: none;
+        }
+
+        .listing-hero--breadcrumb .listing-hero__annotation-secondary {
+            inset-inline-start: 1.2rem;
+            inset-block-start: auto;
+            inset-block-end: 1.4rem;
+            font-size: calc(var(--font-body-scale) * 1rem);
         }
     }
 {% endstylesheet %}

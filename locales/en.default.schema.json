@@ -749,13 +749,77 @@
                 "padding": "Padding"
             }
         },
-        "page": {
+        "help-banner": {
+            "name": "Help banner",
+            "content": {
+                "copy": "Content",
+                "padding": "Padding"
+            },
+            "settings": {
+                "color_scheme": "Color scheme",
+                "heading": "Heading",
+                "copy": "Body text",
+                "cta_label": "Button label",
+                "cta_url": "Button link",
+                "image": "Image",
+                "padding_top": "Padding top",
+                "padding_bottom": "Padding bottom"
+            },
+            "presets": {
+                "help_banner": "Help banner"
+            }
+        },
+        "faq": {
+            "name": "FAQ",
+            "content": {
+                "padding": "Padding"
+            },
             "settings": {
                 "color_scheme": "Color scheme",
                 "padding_top": "Padding top",
                 "padding_bottom": "Padding bottom"
             },
+            "blocks": {
+                "question": {
+                    "name": "Question",
+                    "settings": {
+                        "question": "Question",
+                        "answer": "Answer",
+                        "link_label": "Link label",
+                        "link_url": "Link URL",
+                        "open_by_default": "Open by default"
+                    }
+                }
+            },
+            "presets": {
+                "faq": "FAQ"
+            }
+        },
+        "page": {
+            "settings": {
+                "color_scheme": "Color scheme",
+                "show_banner": "Show banner",
+                "breadcrumb_parent": "Breadcrumb parent",
+                "breadcrumb_current": "Breadcrumb current",
+                "banner_title": "Banner title",
+                "banner_subtitle": "Banner subtitle",
+                "banner_image": "Banner image",
+                "annotation_1_label": "Row 1 label",
+                "annotation_1_value": "Row 1 value",
+                "annotation_2_label": "Row 2 label",
+                "annotation_2_value": "Row 2 value",
+                "annotation_3_label": "Row 3 label",
+                "annotation_3_value": "Row 3 value",
+                "secondary_annotation_1": "Line 1",
+                "secondary_annotation_2": "Line 2",
+                "secondary_annotation_3": "Line 3",
+                "padding_top": "Padding top",
+                "padding_bottom": "Padding bottom"
+            },
             "content": {
+                "banner": "Banner",
+                "annotation": "Technical annotation",
+                "secondary_annotation": "Lower-left annotation",
                 "padding": "Padding"
             }
         },

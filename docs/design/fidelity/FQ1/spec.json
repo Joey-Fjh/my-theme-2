@@ -1,0 +1,150 @@
+{
+    "batch": "FQ1",
+    "url": "/pages/faq?view=faq",
+    "design": "docs/design/inputs/faq-desktop.png",
+    "frame": {
+        "selector": "#MainContent",
+        "designBox": [108, 79, 1434, 2219]
+    },
+    "compareWidths": [
+        1440
+    ],
+    "captureWidths": [
+        1024,
+        768,
+        375
+    ],
+    "masks": [
+        {
+            "selector": ".listing-hero__media"
+        },
+        {
+            "designBox": [600, 80, 1418, 610]
+        },
+        {
+            "selector": ".help-banner__media"
+        },
+        {
+            "designBox": [800, 1845, 1404, 2183]
+        },
+        {
+            "selector": ".faq__question"
+        },
+        {
+            "selector": ".faq__panel:not(.is-collapsed) .faq__answer"
+        },
+        {
+            "selector": ".faq__panel:not(.is-collapsed) .faq__link"
+        },
+        {
+            "designBox": [160, 672, 1320, 710]
+        },
+        {
+            "designBox": [160, 742, 1200, 880]
+        },
+        {
+            "designBox": [160, 930, 1320, 972]
+        },
+        {
+            "designBox": [160, 1015, 1320, 1055]
+        },
+        {
+            "designBox": [160, 1085, 1200, 1150]
+        },
+        {
+            "designBox": [160, 1194, 1320, 1234]
+        },
+        {
+            "designBox": [160, 1262, 1200, 1400]
+        },
+        {
+            "designBox": [160, 1442, 1320, 1484]
+        },
+        {
+            "designBox": [160, 1524, 1320, 1566]
+        }
+    ],
+    "measure": [
+        {
+            "name": "banner",
+            "selector": ".listing-hero",
+            "designBox": [123, 79, 1419, 611]
+        },
+        {
+            "name": "breadcrumb",
+            "selector": ".listing-hero__breadcrumb",
+            "designBox": [155, 139, 347, 161]
+        },
+        {
+            "name": "title",
+            "selector": ".listing-hero__title",
+            "designBox": [153, 242, 348, 327]
+        },
+        {
+            "name": "subtitle",
+            "selector": ".listing-hero__subtitle",
+            "designBox": [151, 361, 648, 479]
+        },
+        {
+            "name": "annotation lower left",
+            "selector": ".listing-hero__annotation-secondary",
+            "designBox": [628, 466, 762, 531]
+        },
+        {
+            "name": "first question row",
+            "selector": ".faq__item:first-child",
+            "designBox": [123, 656, 1419, 903]
+        },
+        {
+            "name": "second question row",
+            "selector": ".faq__item:nth-child(2)",
+            "designBox": [123, 916, 1419, 988]
+        },
+        {
+            "name": "last question row",
+            "selector": ".faq__item:last-child",
+            "designBox": [123, 1510, 1419, 1580]
+        },
+        {
+            "name": "help panel",
+            "selector": ".help-banner__panel",
+            "designBox": [123, 1845, 1419, 2183]
+        },
+        {
+            "name": "help heading",
+            "selector": ".help-banner__heading",
+            "designBox": [183, 1895, 713, 1939]
+        },
+        {
+            "name": "help cta",
+            "selector": ".help-banner__cta",
+            "designBox": [183, 2065, 539, 2128]
+        }
+    ],
+    "sources": [
+        "sections/page.liquid",
+        "sections/faq.liquid",
+        "sections/help-banner.liquid",
+        "sections/service-strip.liquid",
+        "snippets/listing-hero.liquid",
+        "snippets/accordion.liquid",
+        "assets/accordion.js",
+        "templates/page.faq.json",
+        "layout/theme.liquid",
+        "snippets/image.liquid",
+        "snippets/crosshair.liquid",
+        "snippets/icons.liquid",
+        "assets/icon-arrow-right.svg",
+        "assets/icon-plus.svg",
+        "assets/icon-minus.svg",
+        "assets/icon-eyewear.svg",
+        "assets/icon-prescription.svg",
+        "assets/icon-3d-model.svg",
+        "assets/icon-returns.svg",
+        "snippets/css-variables.liquid",
+        "config/settings_schema.json",
+        "tailwind/tailwind.typography.css",
+        "assets/tailwind.output.css",
+        "locales/en.default.json"
+    ]
+}
