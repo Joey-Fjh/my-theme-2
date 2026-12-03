@@ -1,12 +1,12 @@
 # Fidelity report — FF1
 
-Generated 2026-12-01T17:11:06.327Z from `docs/design/fidelity/FF1/spec.json` against `docs/design/inputs/home-desktop.png` at http://127.0.0.1:9292/.
+Generated 2026-12-03T13:16:35.490Z from `docs/design/fidelity/FF1/spec.json` against `docs/design/inputs/home-desktop.png` at http://127.0.0.1:9292/.
 
 Spec hash `073872803747d29ef4a744bbd6f900677ff9ffaca7bd762754b9a453eabdc64f`. Design image hash `186f8d3c712a715f7dd624f174ea165b57298a85145562c9de692ab93958145d`.
 
 | Width | Mode | Diff ratio | Frame (CSS px) | Horizontal overflow |
 | --- | --- | --- | --- | --- |
-| 1440 | compare | 0.0367 | 1333×539 | no |
+| 1440 | compare | 0.0392 | 1333×539 | no |
 | 1024 | capture | — | 917×1156 | no |
 | 768 | capture | — | 721×942 | no |
 | 375 | capture | — | 328×639 | no |

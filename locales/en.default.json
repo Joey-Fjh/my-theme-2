@@ -263,6 +263,12 @@
                 "region": "Storefront services"
             }
         },
+        "cart-recommendations": {
+            "heading": "You may also like",
+            "view_all": "View all",
+            "view_all_label": "View all products",
+            "editor_hint": "Shows related products for the first item in the cart. Set a fallback product to show them on an empty cart."
+        },
         "frame-geometry": {
             "accessibility": {
                 "region": "Frame geometry and fit",

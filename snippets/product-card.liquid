@@ -5,7 +5,7 @@
 
     @param {object} [product] - Shopify product object. When blank, renders preview copy for `preview_index`.
     @param {number} [preview_index] - 1-based preview slot (1..3) used when `product` is blank.
-    @param {number} [card_index] - 1-based card position (1..3) for mobile `0N / FRAME` label and placeholder key.
+    @param {number} [card_index] - 1-based card position (1..4) for mobile `0N / FRAME` label and placeholder key.
     @param {boolean} [show_badge] - Show the top-left badge when eligible (default: true).
     @param {string} [badge_tag] - Product tag required for badge display on live products (default: 'virtual-try-on').
     @param {string} [badge_label] - Badge text (falls back to locale default).
@@ -38,7 +38,7 @@
     endif
 
     assign slot_num = card_index | default: preview_index | default: 1 | plus: 0
-    if slot_num < 1 or slot_num > 3
+    if slot_num < 1 or slot_num > 4
         assign slot_num = 1
     endif
     assign slot_prefix = slot_num | prepend: '0'

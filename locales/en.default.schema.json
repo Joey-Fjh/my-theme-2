@@ -420,6 +420,27 @@
                 "padding": "Padding"
             }
         },
+        "cart-recommendations": {
+            "name": "Cart recommendations",
+            "settings": {
+                "color_scheme": "Color scheme",
+                "heading": "Heading",
+                "product": "Fallback product",
+                "view_all_url": "View all link",
+                "padding_top": "Padding top",
+                "padding_bottom": "Padding bottom"
+            },
+            "info": {
+                "heading": "Leave blank to use the default heading.",
+                "product": "Used to find related products when the cart is empty. Leave blank to hide recommendations on an empty cart."
+            },
+            "content": {
+                "padding": "Padding"
+            },
+            "presets": {
+                "name": "Cart recommendations"
+            }
+        },
         "collection": {
             "settings": {
                 "content_color_scheme": "Content color scheme",

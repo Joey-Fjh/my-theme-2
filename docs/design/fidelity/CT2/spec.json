@@ -1,0 +1,60 @@
+{
+    "batch": "CT2",
+    "url": "/cart/add?id[]=42213835538506&id[]=42213835440202&return_to=/cart",
+    "design": "docs/design/inputs/cart-desktop.png",
+    "frame": {
+        "selector": ".cart-recommendations__frame",
+        "designBox": [93, 1280, 1427, 1837]
+    },
+    "pad": [8, 0],
+    "compareWidths": [1440],
+    "captureWidths": [1024, 768, 375],
+    "masks": [
+        { "selector": ".product-card__media" },
+        { "selector": ".product-card__badge" },
+        { "selector": ".product-card__title" },
+        { "selector": ".product-card__subtitle" },
+        { "selector": ".product-card__rating" },
+        { "selector": ".product-card__price" },
+        { "selector": ".product-card__swatches" },
+        { "selector": ".product-card__link" },
+        { "designBox": [378, 1372, 413, 1404] },
+        { "designBox": [704, 1372, 739, 1404] },
+        { "designBox": [1026, 1372, 1061, 1404] },
+        { "designBox": [1355, 1372, 1391, 1404] },
+        { "designBox": [135, 1616, 313, 1718] },
+        { "designBox": [466, 1616, 644, 1718] },
+        { "designBox": [790, 1616, 968, 1718] },
+        { "designBox": [1114, 1616, 1292, 1718] },
+        { "designBox": [136, 1735, 415, 1786] },
+        { "designBox": [466, 1735, 741, 1786] },
+        { "designBox": [790, 1735, 1064, 1786] },
+        { "designBox": [1115, 1735, 1391, 1786] }
+    ],
+    "measure": [
+        { "name": "heading slashes", "selector": ".cart-recommendations__slashes", "designBox": [125, 1308, 143, 1327] },
+        { "name": "heading", "selector": ".cart-recommendations__heading-text", "designBox": [159, 1309, 415, 1327] },
+        { "name": "view all", "selector": ".cart-recommendations__view-all", "designBox": [1291, 1314, 1396, 1324] },
+        { "name": "grid", "selector": ".cart-recommendations__grid", "designBox": [113, 1354, 1408, 1811] },
+        { "name": "first card", "selector": ".cart-recommendations__grid > :first-child", "designBox": [113, 1354, 433, 1811] },
+        { "name": "last card", "selector": ".cart-recommendations__grid > :last-child", "designBox": [1092, 1354, 1408, 1811] }
+    ],
+    "sources": [
+        "sections/cart-recommendations.liquid",
+        "assets/cart-recommendations.js",
+        "snippets/product-card.liquid",
+        "sections/featured-frames.liquid",
+        "templates/cart.json",
+        "layout/theme.liquid",
+        "snippets/scripts.liquid",
+        "snippets/image.liquid",
+        "snippets/crosshair.liquid",
+        "snippets/icons.liquid",
+        "assets/icon-arrow-right.svg",
+        "snippets/css-variables.liquid",
+        "config/settings_schema.json",
+        "tailwind/tailwind.typography.css",
+        "assets/tailwind.output.css",
+        "locales/en.default.json"
+    ]
+}

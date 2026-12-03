@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "FF1",
-    "generatedAt": "2026-12-01T17:11:06.327Z",
+    "generatedAt": "2026-12-03T13:16:35.490Z",
     "spec": "docs/design/fidelity/FF1/spec.json",
     "design": "docs/design/inputs/home-desktop.png",
     "designHash": "186f8d3c712a715f7dd624f174ea165b57298a85145562c9de692ab93958145d",
@@ -10,9 +10,9 @@
     "diffThreshold": 48,
     "specHash": "073872803747d29ef4a744bbd6f900677ff9ffaca7bd762754b9a453eabdc64f",
     "sources": {
-        "sections/featured-frames.liquid": "0bca14901b509082e4eee21db51c18f2cba111e8248004023e8cef7f3c5847c5",
+        "sections/featured-frames.liquid": "a8126a8175f50b8a7ec3e2f4ef1e6d3c204e286a6822658e4cea72b97cc050b0",
         "blocks/_product-card.liquid": "91eceaa0e6ee6b324a88057a4b6cbecfe58eb4e8bd633914cb82b16874c690e6",
-        "snippets/product-card.liquid": "40df4d2e66cb79c5381d60245852aa652f205ec210d6977bc91921764c7a92e4",
+        "snippets/product-card.liquid": "b082ef3e7888ce8a49d971c358b0df4c700ede3b49576127cdae36d05ac4f66d",
         "snippets/section-header.liquid": "eb4842a68e8cad3bfe3f1aadb84ed3773d01fc8c5ff27a7349f1d3e66a7ae0e8",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
@@ -20,19 +20,19 @@
         "config/settings_schema.json": "9473f54cafa157d2bc11219cb8dae811698b013d0e9ae2fb9e8c1170cff2017c",
         "templates/index.json": "25710f379923a7fdf579fa2f20de3e84ccde2b84be95acac1f19eee932db9d55",
         "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
-        "assets/tailwind.output.css": "92265e5e7dfd5c2f0af46058dde71cb85c0d84f66d531f10d3ac3cb6ed934b5e",
-        "locales/en.default.json": "c8b1fd9b25de5583d6bc98bfa3ef122bb690a44be0023cf30a0ee8039cc6af6f",
-        "locales/en.default.schema.json": "5c05193f505d0d1855bb77f7c942bcaa9800424e08eb03ad45605b6e9f49b601"
+        "assets/tailwind.output.css": "e03925e961c7eb2e12d060c0933487f77b77b51c910488cb5a63f4001ebc7846",
+        "locales/en.default.json": "29ef5aa5644c8afb5b226e0fc4fedba8639e8cadb4bf90d80ba2bdb30d143bee",
+        "locales/en.default.schema.json": "94e56589c9fa29cb600da6f59dc3a054e5d0c447723a99805a3ca30be3132e10"
     },
     "artifacts": {
-        "w1440-live.jpg": "6e241e60a4600a77fe05ab2327f756ad54cac775ae69cadde3bc08b90027f858",
+        "w1440-live.jpg": "55da145db5c2727cb1f52f490288b8e64c3e3fd3cd0881472cde1d2d1fc2b937",
         "w1440-design.jpg": "995f3b07ed8a022ea44ae3d50ca47872ce9bee535cbdc99db9bcb68cd313d320",
-        "w1440-side.jpg": "580fa30a92a0844c8a12ff932713a31aed491e65444838f0f424b6861ce5e2fd",
-        "w1440-overlay.jpg": "ad78c6751bf11864e93566c47292527735c438885d813311d2137d4b6e17efdd",
-        "w1440-diff.jpg": "31df5a4067d6dcf53263be382f9f377d5f42463f5d358f595b8d9c5fa49fd0d3",
-        "w1024-live.jpg": "b3dae3038cb5c1be3e9c186b09ef882f6f739fffe01aeb88dc5ec68d17aabf62",
-        "w768-live.jpg": "1a9d505fed58cd754052be29a8295271eb6e612e2a4bf2d7936db4d2a043fef0",
-        "w375-live.jpg": "87654fa724a99028d893feca3f4ae9f40ac50a4a4693ad58fb76bac4eb14640e"
+        "w1440-side.jpg": "1a513d45763f232ad695cca24c0580697035dc0c52ead33d9bc6a7e017e28653",
+        "w1440-overlay.jpg": "095d75701cf0c7c1f5dbe6d7e270e32d9aa489d8251f4ddb9be417a077036e7e",
+        "w1440-diff.jpg": "82416e6ee5f837ade788366a5d064e7ab567872c5ba15896270c8514dde288f3",
+        "w1024-live.jpg": "3ea2c5c5e2efc19117ca0bd65e3d9ebeebba8e200b136d6678f86daf80e3fee9",
+        "w768-live.jpg": "0d106f2593e8394484a70ca0a52754a1252f725679ed1173fd707505e45eec31",
+        "w375-live.jpg": "1625c6d853b62cedb8c467f8f6f3fa900c2509a130eb1866f625ded7441c90a8"
     },
     "widths": [
         {
@@ -45,12 +45,12 @@
             },
             "clip": {
                 "x": 54,
-                "y": 2078,
+                "y": 2091,
                 "width": 1371,
                 "height": 575
             },
             "masks": 0,
-            "diffRatio": 0.0367,
+            "diffRatio": 0.0392,
             "comparedPixels": 788325,
             "horizontalOverflow": false,
             "measures": [
@@ -333,7 +333,7 @@
                     "name": "card 1 badge",
                     "live": {
                         "x": -76,
-                        "y": -2241.7,
+                        "y": -2266.2,
                         "width": 0,
                         "height": 0
                     }
@@ -434,7 +434,7 @@
                     "name": "card 1 badge",
                     "live": {
                         "x": -16,
-                        "y": -2560.4,
+                        "y": -2565.4,
                         "width": 0,
                         "height": 0
                     }
@@ -535,7 +535,7 @@
                     "name": "card 1 badge",
                     "live": {
                         "x": -16,
-                        "y": -1942.9,
+                        "y": -1947.9,
                         "width": 0,
                         "height": 0
                     }
@@ -570,5 +570,5 @@
             ]
         }
     ],
-    "integrity": "3b303993d04681eebb1786e26ced39fd36fc570975ff0f51f0b215c7ed1f08cc"
+    "integrity": "95f90fdf095fa8ec114f19b26413a90ac551760dd7b9491b85039f7fab540f48"
 }
