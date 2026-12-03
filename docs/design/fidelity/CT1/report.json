@@ -1,0 +1,820 @@
+{
+    "tool": "fidelity/1",
+    "batch": "CT1",
+    "generatedAt": "2026-12-03T10:54:16.696Z",
+    "spec": "docs/design/fidelity/CT1/spec.json",
+    "design": "docs/design/inputs/cart-desktop.png",
+    "designHash": "0f79988bcc4e805a425c5400659eba0c7ecf23111d8bf2fb4cfe7aaf1f29f98e",
+    "baseUrl": "http://127.0.0.1:9292",
+    "url": "/cart/add?id[]=42213835538506&id[]=42693390663754&return_to=/cart",
+    "diffThreshold": 48,
+    "specHash": "39c244b80d238af0a825db468addf991a48be6b969019759a191718dd72256ad",
+    "sources": {
+        "sections/cart.liquid": "10b2f8ffbffe477848b754c8f97384b4dbdec81f09eb17f122745cbb5ebc6fb8",
+        "assets/cart-page.js": "4713ecf3b5df8d4f67846afbc15b6694edf16cac6745728c6bda6fb309feb0b0",
+        "templates/cart.json": "6c2d4f3f563058a4802a0d025eade0abc854b6175204f355ce50d5b8b88778e8",
+        "layout/theme.liquid": "67325f666d02e2ad8c7f6f177f0dba3ea7cc503def68a77c46c2a257f8edccbe",
+        "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
+        "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
+        "snippets/quantity-selector.liquid": "b3b50896c282c7d069c52710b2323aa196cb5b4856590139e88d8d77082b6a94",
+        "snippets/unit-price.liquid": "7293700f5ae57eef36160423fcb57117dd3587e5472cc478a7899d2e7d68ebde",
+        "snippets/product-tax-note.liquid": "d00a31c75f4e62881e24ac6c37b355c66e9ca6c2ccac51c7e7362c132df93fdc",
+        "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
+        "assets/icon-arrow-right.svg": "361e5c0ec58db30e3dcf397ee5953f24c52a7fdea03cef526098d0314be31a00",
+        "assets/icon-trash.svg": "f4cda0aaca519a1fc301585b296e8e8bf8bf81f91d8d63434daa49e0459e8743",
+        "assets/icon-minus.svg": "4093e4d3a8642ea6f9d33e20ec0628b9c202263a353fcd036f96b35f160b1ddd",
+        "assets/icon-plus.svg": "250659ff866354d0d46fee336778cfac1514ca6ac8e34f3e207c94d93faae4b6",
+        "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
+        "config/settings_schema.json": "9473f54cafa157d2bc11219cb8dae811698b013d0e9ae2fb9e8c1170cff2017c",
+        "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
+        "assets/tailwind.output.css": "e51c020307cec223505b2541519c82850a57ad1ae9733908a1e7e9b7622a5d41",
+        "locales/en.default.json": "cd45dc08ba21c89f08cfa6758acb5c1109faf9bc1cc4a3cf4c20c02cbbec0982"
+    },
+    "artifacts": {
+        "w1440-live.jpg": "fc185a32a2d4a0331e44f8df34fc610f5b8230a6a301d1a3ac3a18d5ebd2a4ab",
+        "w1440-design.jpg": "3db5e562b028b161cfa61971c2c49cf14d4229337fc9a5bdf2725b81e58bd3f4",
+        "w1440-side.jpg": "51951544edc86de5a057de30705ed6a6d2f42341a8d34ac457494e07e5ab1535",
+        "w1440-overlay.jpg": "36601e64e64eaaf19b4386b568c6ebb9b7607b5b1e804fcf3789efb9a017ed42",
+        "w1440-diff.jpg": "b9fffba4ad7c5e54ccb494e125e15ea2df2102249305e38ccadd8019b5680e54",
+        "w1024-live.jpg": "28c329254f80b09f382fbd42c7648f4c8630f537a5c55c708afc9345e311217c",
+        "w768-live.jpg": "ef3d2c0188a2d42bb85249bfcb70b37a226ff0787d73f05a535f56746834c369",
+        "w375-live.jpg": "06d16731924a0ad7ead55d8bab88f11fc58471dcba99f2e26d0856a64515a42c"
+    },
+    "widths": [
+        {
+            "width": 1440,
+            "mode": "compare",
+            "scale": 1.045,
+            "frame": {
+                "width": 1393,
+                "height": 1088.875
+            },
+            "clip": {
+                "x": 8,
+                "y": 84,
+                "width": 1410,
+                "height": 1089
+            },
+            "masks": 14,
+            "diffRatio": 0.049,
+            "comparedPixels": 1013489,
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "hero label",
+                    "live": {
+                        "x": 44.9,
+                        "y": 59.5,
+                        "width": 85.1,
+                        "height": 22.6
+                    },
+                    "design": {
+                        "x": 43.9,
+                        "y": 58.5,
+                        "width": 87.8,
+                        "height": 25.1
+                    },
+                    "delta": {
+                        "x": 1,
+                        "y": 1,
+                        "width": -2.7,
+                        "height": -2.5
+                    }
+                },
+                {
+                    "name": "hero title",
+                    "live": {
+                        "x": 52.5,
+                        "y": 126.5,
+                        "width": 491.1,
+                        "height": 75.5
+                    },
+                    "design": {
+                        "x": 60.6,
+                        "y": 129.6,
+                        "width": 482.8,
+                        "height": 69
+                    },
+                    "delta": {
+                        "x": -8.1,
+                        "y": -3.1,
+                        "width": 8.3,
+                        "height": 6.5
+                    }
+                },
+                {
+                    "name": "hero copy",
+                    "live": {
+                        "x": 52.4,
+                        "y": 240.5,
+                        "width": 392.1,
+                        "height": 61.7
+                    },
+                    "design": {
+                        "x": 53.3,
+                        "y": 244.5,
+                        "width": 387.7,
+                        "height": 51.2
+                    },
+                    "delta": {
+                        "x": -0.9,
+                        "y": -4,
+                        "width": 4.4,
+                        "height": 10.5
+                    }
+                },
+                {
+                    "name": "hero dash",
+                    "live": {
+                        "x": 53.2,
+                        "y": 331.3,
+                        "width": 37.6,
+                        "height": 2
+                    },
+                    "design": {
+                        "x": 52.3,
+                        "y": 330.2,
+                        "width": 37.6,
+                        "height": 2.1
+                    },
+                    "delta": {
+                        "x": 0.9,
+                        "y": 1.1,
+                        "width": 0,
+                        "height": -0.1
+                    }
+                },
+                {
+                    "name": "items panel",
+                    "live": {
+                        "x": 0,
+                        "y": 410.7,
+                        "width": 863.2,
+                        "height": 678.2
+                    },
+                    "design": {
+                        "x": 0,
+                        "y": 410.7,
+                        "width": 863.2,
+                        "height": 678.2
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "summary panel",
+                    "live": {
+                        "x": 891.4,
+                        "y": 410.7,
+                        "width": 501.6,
+                        "height": 678.2
+                    },
+                    "design": {
+                        "x": 891.4,
+                        "y": 410.7,
+                        "width": 502.7,
+                        "height": 678.2
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": 0,
+                        "width": -1.1,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "items heading",
+                    "live": {
+                        "x": 33.4,
+                        "y": 436.8,
+                        "width": 159.2,
+                        "height": 24
+                    },
+                    "design": {
+                        "x": 32.4,
+                        "y": 437.9,
+                        "width": 160.9,
+                        "height": 23
+                    },
+                    "delta": {
+                        "x": 1,
+                        "y": -1.1,
+                        "width": -1.7,
+                        "height": 1
+                    }
+                },
+                {
+                    "name": "continue link",
+                    "live": {
+                        "x": 627.9,
+                        "y": 436.7,
+                        "width": 201.9,
+                        "height": 24
+                    },
+                    "design": {
+                        "x": 627,
+                        "y": 443.1,
+                        "width": 203.8,
+                        "height": 12.5
+                    },
+                    "delta": {
+                        "x": 0.9,
+                        "y": -6.4,
+                        "width": -1.9,
+                        "height": 11.5
+                    }
+                },
+                {
+                    "name": "first line media",
+                    "live": {
+                        "x": 26.1,
+                        "y": 520.3,
+                        "width": 283.2,
+                        "height": 223.6
+                    },
+                    "design": {
+                        "x": 25.1,
+                        "y": 518.3,
+                        "width": 283.2,
+                        "height": 223.6
+                    },
+                    "delta": {
+                        "x": 1,
+                        "y": 2,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "first line title",
+                    "live": {
+                        "x": 339.5,
+                        "y": 532,
+                        "width": 267.9,
+                        "height": 25.2
+                    },
+                    "design": {
+                        "x": 338.6,
+                        "y": 531.9,
+                        "width": 185,
+                        "height": 18.8
+                    },
+                    "delta": {
+                        "x": 0.9,
+                        "y": 0.1,
+                        "width": 82.9,
+                        "height": 6.4
+                    }
+                },
+                {
+                    "name": "first line quantity",
+                    "live": {
+                        "x": 617.7,
+                        "y": 665.9,
+                        "width": 152.6,
+                        "height": 43.9
+                    },
+                    "design": {
+                        "x": 617.6,
+                        "y": 663.6,
+                        "width": 152.6,
+                        "height": 43.9
+                    },
+                    "delta": {
+                        "x": 0.1,
+                        "y": 2.3,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "first line remove icon",
+                    "live": {
+                        "x": 803.8,
+                        "y": 675.3,
+                        "width": 21.9,
+                        "height": 25.1
+                    },
+                    "design": {
+                        "x": 804.7,
+                        "y": 673,
+                        "width": 21.9,
+                        "height": 25.1
+                    },
+                    "delta": {
+                        "x": -0.9,
+                        "y": 2.3,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "summary heading",
+                    "live": {
+                        "x": 922.7,
+                        "y": 436.8,
+                        "width": 271.3,
+                        "height": 24
+                    },
+                    "design": {
+                        "x": 921.7,
+                        "y": 437.9,
+                        "width": 273.8,
+                        "height": 19.9
+                    },
+                    "delta": {
+                        "x": 1,
+                        "y": -1.1,
+                        "width": -2.5,
+                        "height": 4.1
+                    }
+                },
+                {
+                    "name": "total label",
+                    "live": {
+                        "x": 922.7,
+                        "y": 721.9,
+                        "width": 65.7,
+                        "height": 28.6
+                    },
+                    "design": {
+                        "x": 922.7,
+                        "y": 723.1,
+                        "width": 69,
+                        "height": 21.9
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": -1.2,
+                        "width": -3.3,
+                        "height": 6.7
+                    }
+                },
+                {
+                    "name": "checkout button",
+                    "live": {
+                        "x": 922.7,
+                        "y": 797.9,
+                        "width": 439,
+                        "height": 64.8
+                    },
+                    "design": {
+                        "x": 921.7,
+                        "y": 797.3,
+                        "width": 442,
+                        "height": 64.8
+                    },
+                    "delta": {
+                        "x": 1,
+                        "y": 0.6,
+                        "width": -3,
+                        "height": 0
+                    }
+                }
+            ]
+        },
+        {
+            "width": 1024,
+            "mode": "capture",
+            "frame": {
+                "width": 977,
+                "height": 763.703125
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "hero label",
+                    "live": {
+                        "x": 31.8,
+                        "y": 42,
+                        "width": 60.5,
+                        "height": 15.8
+                    }
+                },
+                {
+                    "name": "hero title",
+                    "live": {
+                        "x": 37.1,
+                        "y": 89,
+                        "width": 344.4,
+                        "height": 53
+                    }
+                },
+                {
+                    "name": "hero copy",
+                    "live": {
+                        "x": 37,
+                        "y": 168.9,
+                        "width": 285.1,
+                        "height": 43.3
+                    }
+                },
+                {
+                    "name": "hero dash",
+                    "live": {
+                        "x": 37.6,
+                        "y": 232.6,
+                        "width": 26.4,
+                        "height": 2
+                    }
+                },
+                {
+                    "name": "items panel",
+                    "live": {
+                        "x": 0,
+                        "y": 288,
+                        "width": 605.4,
+                        "height": 475.7
+                    }
+                },
+                {
+                    "name": "summary panel",
+                    "live": {
+                        "x": 625.2,
+                        "y": 288,
+                        "width": 351.8,
+                        "height": 475.7
+                    }
+                },
+                {
+                    "name": "items heading",
+                    "live": {
+                        "x": 23.7,
+                        "y": 306.6,
+                        "width": 114.5,
+                        "height": 16.8
+                    }
+                },
+                {
+                    "name": "continue link",
+                    "live": {
+                        "x": 430.7,
+                        "y": 303,
+                        "width": 150.9,
+                        "height": 24
+                    }
+                },
+                {
+                    "name": "first line media",
+                    "live": {
+                        "x": 18.6,
+                        "y": 365.5,
+                        "width": 198.6,
+                        "height": 156.8
+                    }
+                },
+                {
+                    "name": "first line title",
+                    "live": {
+                        "x": 238.4,
+                        "y": 373.3,
+                        "width": 191.1,
+                        "height": 24
+                    }
+                },
+                {
+                    "name": "first line quantity",
+                    "live": {
+                        "x": 432.9,
+                        "y": 467.6,
+                        "width": 107,
+                        "height": 30.8
+                    }
+                },
+                {
+                    "name": "first line remove icon",
+                    "live": {
+                        "x": 563.5,
+                        "y": 474.2,
+                        "width": 15.4,
+                        "height": 17.6
+                    }
+                },
+                {
+                    "name": "summary heading",
+                    "live": {
+                        "x": 647.4,
+                        "y": 306.6,
+                        "width": 193.1,
+                        "height": 16.8
+                    }
+                },
+                {
+                    "name": "total label",
+                    "live": {
+                        "x": 647.4,
+                        "y": 507.2,
+                        "width": 47.5,
+                        "height": 20
+                    }
+                },
+                {
+                    "name": "checkout button",
+                    "live": {
+                        "x": 647.4,
+                        "y": 560,
+                        "width": 307.3,
+                        "height": 45.4
+                    }
+                }
+            ]
+        },
+        {
+            "width": 768,
+            "mode": "capture",
+            "frame": {
+                "width": 721,
+                "height": 1004.515625
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "hero label",
+                    "live": {
+                        "x": 23.7,
+                        "y": 31.3,
+                        "width": 49.5,
+                        "height": 13
+                    }
+                },
+                {
+                    "name": "hero title",
+                    "live": {
+                        "x": 27.7,
+                        "y": 66,
+                        "width": 254.2,
+                        "height": 39.1
+                    }
+                },
+                {
+                    "name": "hero copy",
+                    "live": {
+                        "x": 27.6,
+                        "y": 124.9,
+                        "width": 240.9,
+                        "height": 36.1
+                    }
+                },
+                {
+                    "name": "hero dash",
+                    "live": {
+                        "x": 28,
+                        "y": 171.9,
+                        "width": 19.5,
+                        "height": 2
+                    }
+                },
+                {
+                    "name": "items panel",
+                    "live": {
+                        "x": 0,
+                        "y": 218.5,
+                        "width": 721,
+                        "height": 424
+                    }
+                },
+                {
+                    "name": "summary panel",
+                    "live": {
+                        "x": 0,
+                        "y": 666.5,
+                        "width": 721,
+                        "height": 338
+                    }
+                },
+                {
+                    "name": "items heading",
+                    "live": {
+                        "x": 21,
+                        "y": 238.5,
+                        "width": 95.7,
+                        "height": 14
+                    }
+                },
+                {
+                    "name": "continue link",
+                    "live": {
+                        "x": 550.6,
+                        "y": 233.5,
+                        "width": 149.4,
+                        "height": 24
+                    }
+                },
+                {
+                    "name": "first line media",
+                    "live": {
+                        "x": 21,
+                        "y": 292.5,
+                        "width": 180,
+                        "height": 144
+                    }
+                },
+                {
+                    "name": "first line title",
+                    "live": {
+                        "x": 221,
+                        "y": 297.8,
+                        "width": 189,
+                        "height": 24
+                    }
+                },
+                {
+                    "name": "first line quantity",
+                    "live": {
+                        "x": 510.3,
+                        "y": 392.5,
+                        "width": 132,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "first line remove icon",
+                    "live": {
+                        "x": 668,
+                        "y": 403.5,
+                        "width": 20,
+                        "height": 22
+                    }
+                },
+                {
+                    "name": "summary heading",
+                    "live": {
+                        "x": 21,
+                        "y": 686.5,
+                        "width": 161.1,
+                        "height": 14
+                    }
+                },
+                {
+                    "name": "total label",
+                    "live": {
+                        "x": 21,
+                        "y": 885.5,
+                        "width": 43,
+                        "height": 18
+                    }
+                },
+                {
+                    "name": "checkout button",
+                    "live": {
+                        "x": 21,
+                        "y": 927.5,
+                        "width": 679,
+                        "height": 52
+                    }
+                }
+            ]
+        },
+        {
+            "width": 375,
+            "mode": "capture",
+            "frame": {
+                "width": 328,
+                "height": 793.125
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "hero label",
+                    "live": {
+                        "x": 0,
+                        "y": 20,
+                        "width": 63.2,
+                        "height": 16
+                    }
+                },
+                {
+                    "name": "hero title",
+                    "live": {
+                        "x": 0,
+                        "y": 48,
+                        "width": 180.2,
+                        "height": 35.2
+                    }
+                },
+                {
+                    "name": "hero copy",
+                    "live": {
+                        "x": 0,
+                        "y": 95.2,
+                        "width": 315.7,
+                        "height": 37.3
+                    }
+                },
+                {
+                    "name": "hero dash",
+                    "live": {
+                        "x": 0,
+                        "y": 144.5,
+                        "width": 48,
+                        "height": 2
+                    }
+                },
+                {
+                    "name": "items panel",
+                    "live": {
+                        "x": 0,
+                        "y": 170.5,
+                        "width": 328,
+                        "height": 382.5
+                    }
+                },
+                {
+                    "name": "summary panel",
+                    "live": {
+                        "x": 0,
+                        "y": 577,
+                        "width": 328,
+                        "height": 216.1
+                    }
+                },
+                {
+                    "name": "items heading",
+                    "live": {
+                        "x": 0,
+                        "y": 181,
+                        "width": 92.7,
+                        "height": 14
+                    }
+                },
+                {
+                    "name": "continue link",
+                    "live": {
+                        "x": 173,
+                        "y": 166,
+                        "width": 155,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "first line media",
+                    "live": {
+                        "x": 13,
+                        "y": 230.5,
+                        "width": 96,
+                        "height": 96
+                    }
+                },
+                {
+                    "name": "first line title",
+                    "live": {
+                        "x": 121,
+                        "y": 222.5,
+                        "width": 192.2,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "first line quantity",
+                    "live": {
+                        "x": 121,
+                        "y": 338.4,
+                        "width": 134,
+                        "height": 46
+                    }
+                },
+                {
+                    "name": "first line remove icon",
+                    "live": {
+                        "x": 283,
+                        "y": 350.4,
+                        "width": 20,
+                        "height": 22
+                    }
+                },
+                {
+                    "name": "summary heading",
+                    "live": {
+                        "x": -16,
+                        "y": -64,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "total label",
+                    "live": {
+                        "x": 0,
+                        "y": 707.1,
+                        "width": 58.2,
+                        "height": 18
+                    }
+                },
+                {
+                    "name": "checkout button",
+                    "live": {
+                        "x": 0,
+                        "y": 745.1,
+                        "width": 328,
+                        "height": 48
+                    }
+                }
+            ]
+        }
+    ],
+    "integrity": "6f4f6ec5bf58f62acbb91421765a5a6b29da8c300e7a978762fc5ab18cbb4306"
+}

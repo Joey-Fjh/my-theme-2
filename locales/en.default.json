@@ -48,11 +48,26 @@
         "read_more": "Read more"
     },
     "cart": {
-        "checkout": "Checkout",
+        "checkout": "Proceed to checkout",
         "title": "Cart",
+        "heading": "Your Cart",
+        "hero_copy_html": "Review your items, adjust quantities,<br>and proceed to checkout.",
+        "items_heading": "Items ({{ count }})",
+        "continue_shopping": "Continue shopping",
+        "order_summary": "Order summary",
+        "subtotal_items": {
+            "one": "Subtotal ({{ count }} item)",
+            "other": "Subtotal ({{ count }} items)"
+        },
+        "shipping": "Shipping",
+        "tax": "Tax",
+        "tax_included": "Included",
+        "calculated_at_checkout": "Calculated at checkout",
+        "browse_collections": "Browse Collections",
+        "express_checkout_divider": "Or express checkout",
         "update": "Update",
         "shop_more": "Shop More",
-        "estimate_total": "Estimate Total",
+        "estimate_total": "Total",
         "taxes_note": "Taxes, discounts and shipping calculated at checkout.",
         "taxes_included_note": "Tax included. Discounts and shipping calculated at checkout.",
         "empty": "Your cart is empty.",

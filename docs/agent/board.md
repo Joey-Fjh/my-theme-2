@@ -14,16 +14,19 @@ Evidence: `docs/design/inputs/cart-desktop.png` (1440 × 2160) and `cart-mobile/
 
 The design has: a banner (`/ CART`, `YOUR CART`, copy, a product image on the right); an items panel (thumbnail, title, variant, `Frame Only`, colour swatches, quantity, remove); an order summary (subtotal, shipping and tax "calculated at checkout", total with currency, checkout button, Shop Pay, express buttons); the service strip; "You may also like" with four product cards (heart, rating, swatches, Add to cart).
 
-Decisions to make, one at a time:
+User split (2026-12-03):
 
-1. Role of `cart-desktop.png`: fidelity target (as the homepage and 404) or direction.
-2. Swatches on cart lines: changing a line's variant is a new capability; leaning to show only the chosen variant's options as text.
-3. Summary: the desktop design (calculated at checkout) over the mobile one (`FREE`, `$0`), which is demo data. Express buttons come from Shopify (`content_for_additional_checkout_buttons`), not drawn by the theme.
-4. Banner: a new section with an image setting (merchant content), or no image.
-5. "You may also like": Shopify product recommendations are a new capability; leaning to a separate batch, reusing `snippets/product-card.liquid`; heart and Add to cart need their own scope decision (favorites are not approved).
-6. Empty cart state: not in the design; needs a proposal.
+1. **Banner.** Left side (label, title, copy, dash) reproduced. Right side: the ring as on the homepage Hero, the image fitted to the ring's circle (its left edge follows the arc). The background planes and grid lines may be attempted as decoration, not tied to any setting. Corners square as on the homepage (the design's rounding is noise).
+2. **Items and order summary.** Reproduced, with square corners. The payment buttons (Shop Pay, Apple Pay, Google Pay, PayPal) are Shopify output (`content_for_additional_checkout_buttons`, shown only when the store enables them): masked, not drawn. The summary follows the desktop design (shipping and tax calculated at checkout); the mobile `FREE` / `$0` is demo data.
+3. **Service strip.** The homepage `service-strip` section reused as is (its schema only excludes the header and footer groups). Adding it to `templates/cart.json` is a merchant-file change and needs authorization.
+4. **You may also like.** Researched (Shopify Dev MCP, my-theme-1): feasible. The `recommendations` object is populated only when a section is fetched from `routes.product_recommendations_url` with `product_id` and `section_id`; Shopify's cart-drawer example seeds `product_id` with `cart.items.first.product_id`. Shopify excludes products already in the cart, out-of-stock and zero-price products. my-theme-1 `sections/product-recommendations.liquid` and `snippets/product-recommendations-section.liquid` implement the fetch with loading, empty, timeout and error states, for the product page only (`enabled_on` product). On the cart page the list must refetch when the first item changes or is removed, and needs a rule for an empty cart. Cards reuse `snippets/product-card.liquid`; the heart (favorites) and Add to cart on a card are not approved capabilities.
+5. **Footer.** No cart-specific work: the footer is shared. The grey bars are `.footer__placeholder-bar`, shown in the editor because `sections/footer-group.json` stores an empty `menu` in all three columns. Covered by the backlog item "Ship footer default content".
 
-Leaning split: CT1 banner + items + summary + service strip reuse; CT2 recommendations.
+Leaning batches: **CT1** banner, items and summary (fidelity target at 1440 for these three parts, payment buttons and images masked; mobile as direction), plus the service strip in `templates/cart.json` under authorization. **CT2** cart recommendations (new section and JS, Ask). Footer defaults stay their own backlog batch.
+
+Parts 1–3 (banner, items and summary, service strip) and their decisions moved into the CT1 plan in `docs/agent/context.md` (2026-12-03). Part 5 stays the footer backlog item.
+
+Open for CT2 (part 4), after CT1: empty-cart behaviour (no `product_id`: hide, or a fallback collection), intent (related), refetch when the first line changes, and card actions (heart and Add to cart not approved).
 
 ## Pending migration
 
