@@ -24,9 +24,9 @@ User split (2026-12-03):
 
 Leaning batches: **CT1** banner, items and summary (fidelity target at 1440 for these three parts, payment buttons and images masked; mobile as direction), plus the service strip in `templates/cart.json` under authorization. **CT2** cart recommendations (new section and JS, Ask). Footer defaults stay their own backlog batch.
 
-Parts 1–3 (banner, items and summary, service strip) and their decisions moved into the CT1 plan in `docs/agent/context.md` (2026-12-03). Part 5 stays the footer backlog item.
+Parts 1–3 (banner, items and summary, service strip) shipped as CT1 (`2b70987`, 2026-12-03). Part 5 stays the footer backlog item.
 
-Open for CT2 (part 4), after CT1: empty-cart behaviour (no `product_id`: hide, or a fallback collection), intent (related), refetch when the first line changes, and card actions (heart and Add to cart not approved).
+Open for CT2 (part 4), next: empty-cart behaviour (no `product_id`: hide, or a fallback collection), intent (related), refetch when the first line changes, and card actions (heart and Add to cart not approved).
 
 ## Pending migration
 
