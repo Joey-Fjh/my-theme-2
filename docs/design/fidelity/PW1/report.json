@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "PW1",
-    "generatedAt": "2026-12-08T12:53:32.602Z",
+    "generatedAt": "2026-12-08T14:19:38.663Z",
     "spec": "docs/design/fidelity/PW1/spec.json",
     "design": "docs/design/inputs/password-desktop.png",
     "designHash": "666a9c18c81811c360f203108a85d4363b28753d0405bb035bbd7a5e7b89240c",
@@ -20,9 +20,9 @@
         "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
         "config/settings_schema.json": "9473f54cafa157d2bc11219cb8dae811698b013d0e9ae2fb9e8c1170cff2017c",
         "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
-        "assets/tailwind.output.css": "e51c020307cec223505b2541519c82850a57ad1ae9733908a1e7e9b7622a5d41",
-        "locales/en.default.json": "2a562a9e9bef7bf9e7e0a5c91ebe44ce3231050ca7c9f98c19dacd6328d90db9",
-        "locales/en.default.schema.json": "1ee0aac6bd222d123bc37db7c0e79e022f2c04fec5d8844b75dc47ad54450d6b"
+        "assets/tailwind.output.css": "1f3b5f52b3d45fa2c6f1813dbb82287b77ac56da88517bfe0e611782f0c781c2",
+        "locales/en.default.json": "3c24c3aead2c6c56b4b8ec4362723bb7cc15d493c909d9892ffabe38ae4dcdcb",
+        "locales/en.default.schema.json": "ff302d4886f9cf808d79fba9d8291052ab3ae37570705b8f2bebe22b0b9144fe"
     },
     "artifacts": {
         "w1440-live.jpg": "8c978bc3df3326c62205f160c8d2b318dcdb2b77dabdc94b7d6acc84a6319699",
@@ -666,5 +666,5 @@
             ]
         }
     ],
-    "integrity": "321576e27670cab12e941caf1e35f48336864075788329e4d071c009038cf4b7"
+    "integrity": "b6e32db134732ca3e8e3dc38f3e43e81366749a18b5fb2d5870665a2746d5283"
 }

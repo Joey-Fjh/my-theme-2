@@ -656,7 +656,8 @@
             "options": {
                 "layout": {
                     "default": "Default",
-                    "compact": "Compact (titles only)"
+                    "compact": "Compact (titles only)",
+                    "inline": "Inline (icon left, italic subtitle)"
                 }
             },
             "blocks": {
@@ -815,11 +816,39 @@
             "name": "Contact us",
             "settings": {
                 "color_scheme": "Color scheme",
+                "heading": "Heading",
+                "copy": "Description",
+                "inquiry_options": "Inquiry type options",
+                "inquiry_options_info": "One option per line or separated by commas.",
+                "submit_label": "Submit button label",
+                "channels_heading": "Channels heading",
                 "padding_top": "Padding top",
                 "padding_bottom": "Padding bottom"
             },
             "content": {
+                "form": "Form",
+                "channels": "Other channels",
                 "padding": "Padding"
+            },
+            "blocks": {
+                "channel": {
+                    "name": "Channel",
+                    "settings": {
+                        "kind": "Channel type",
+                        "title": "Title",
+                        "value": "Value",
+                        "value_info": "Email and phone default to the store contact details when blank.",
+                        "link": "Link"
+                    },
+                    "options": {
+                        "kind": {
+                            "email": "Email",
+                            "phone": "Phone",
+                            "chat": "Live chat",
+                            "custom": "Custom"
+                        }
+                    }
+                }
             }
         },
         "help-banner": {
@@ -1001,6 +1030,32 @@
             },
             "content": {
                 "padding": "Padding"
+            }
+        },
+        "support-cards": {
+            "name": "Support cards",
+            "content": {
+                "header": "Header",
+                "padding": "Padding"
+            },
+            "settings": {
+                "color_scheme": "Color scheme",
+                "heading": "Heading",
+                "padding_top": "Padding top",
+                "padding_bottom": "Padding bottom"
+            },
+            "blocks": {
+                "card": {
+                    "name": "Card",
+                    "settings": {
+                        "image": "Image",
+                        "title": "Title",
+                        "link": "Link"
+                    }
+                }
+            },
+            "presets": {
+                "support_cards": "Support cards"
             }
         }
     }

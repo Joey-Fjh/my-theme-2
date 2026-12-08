@@ -13,12 +13,12 @@
     @param {string} [image_sizes] - Responsive `sizes` attribute for the portrait image.
     @param {string} [placeholder_key] - Shopify placeholder key shown in design mode (default: `'lifestyle-1'`).
     @param {boolean} [show_bottom_tick] - Renders `<span class="<prefix>__ring-tick">` inside the ring (default: `false`).
-    @param {string} [spec_1_label] - First top-right spec row label.
-    @param {string} [spec_1_value] - First top-right spec row value (row hides when blank).
-    @param {string} [spec_2_label] - Second top-right spec row label.
-    @param {string} [spec_2_value] - Second top-right spec row value (row hides when blank).
-    @param {string} [spec_3_label] - Third top-right spec row label.
-    @param {string} [spec_3_value] - Third top-right spec row value (row hides when blank).
+    @param {string} [spec_1_label] - First top-right spec row label (row renders when label or value is set).
+    @param {string} [spec_1_value] - First top-right spec row value.
+    @param {string} [spec_2_label] - Second top-right spec row label (row renders when label or value is set).
+    @param {string} [spec_2_value] - Second top-right spec row value.
+    @param {string} [spec_3_label] - Third top-right spec row label (row renders when label or value is set).
+    @param {string} [spec_3_value] - Third top-right spec row value.
     @param {string} [focus_line_1] - Optional lower-left focus annotation line 1.
     @param {string} [focus_line_2] - Optional lower-left focus annotation line 2.
     @param {string} [focus_line_3] - Optional lower-left focus annotation line 3.
@@ -58,7 +58,7 @@
     assign s3_label = spec_3_label | strip
     assign s3_value = spec_3_value | strip
     assign has_specs = false
-    if s1_value != blank or s2_value != blank or s3_value != blank
+    if s1_label != blank or s1_value != blank or s2_label != blank or s2_value != blank or s3_label != blank or s3_value != blank
         assign has_specs = true
     endif
 
@@ -109,34 +109,46 @@
     {%- if has_specs -%}
         <div class="{{ resolved_prefix }}__specs" aria-hidden="true">
             <dl class="{{ resolved_prefix }}__specs-list">
-                {%- if s1_value != blank -%}
-                    <div class="{{ resolved_prefix }}__specs-row">
-                        <dt class="{{ resolved_prefix }}__specs-term">
-                            {{- s1_label | escape -}}
-                        </dt>
-                        <dd class="{{ resolved_prefix }}__specs-val">
-                            {{- s1_value | escape -}}
-                        </dd>
+                {%- if s1_label != blank or s1_value != blank -%}
+                    <div class="{{ resolved_prefix }}__specs-row{% if s1_value == blank %} {{ resolved_prefix }}__specs-row--solo{% endif %}">
+                        {%- if s1_label != blank or s1_value != blank -%}
+                            <dt class="{{ resolved_prefix }}__specs-term">
+                                {{- s1_label | escape -}}
+                            </dt>
+                        {%- endif -%}
+                        {%- if s1_value != blank -%}
+                            <dd class="{{ resolved_prefix }}__specs-val">
+                                {{- s1_value | escape -}}
+                            </dd>
+                        {%- endif -%}
                     </div>
                 {%- endif -%}
-                {%- if s2_value != blank -%}
-                    <div class="{{ resolved_prefix }}__specs-row">
-                        <dt class="{{ resolved_prefix }}__specs-term">
-                            {{- s2_label | escape -}}
-                        </dt>
-                        <dd class="{{ resolved_prefix }}__specs-val">
-                            {{- s2_value | escape -}}
-                        </dd>
+                {%- if s2_label != blank or s2_value != blank -%}
+                    <div class="{{ resolved_prefix }}__specs-row{% if s2_value == blank %} {{ resolved_prefix }}__specs-row--solo{% endif %}">
+                        {%- if s2_label != blank or s2_value != blank -%}
+                            <dt class="{{ resolved_prefix }}__specs-term">
+                                {{- s2_label | escape -}}
+                            </dt>
+                        {%- endif -%}
+                        {%- if s2_value != blank -%}
+                            <dd class="{{ resolved_prefix }}__specs-val">
+                                {{- s2_value | escape -}}
+                            </dd>
+                        {%- endif -%}
                     </div>
                 {%- endif -%}
-                {%- if s3_value != blank -%}
-                    <div class="{{ resolved_prefix }}__specs-row">
-                        <dt class="{{ resolved_prefix }}__specs-term">
-                            {{- s3_label | escape -}}
-                        </dt>
-                        <dd class="{{ resolved_prefix }}__specs-val">
-                            {{- s3_value | escape -}}
-                        </dd>
+                {%- if s3_label != blank or s3_value != blank -%}
+                    <div class="{{ resolved_prefix }}__specs-row{% if s3_value == blank %} {{ resolved_prefix }}__specs-row--solo{% endif %}">
+                        {%- if s3_label != blank or s3_value != blank -%}
+                            <dt class="{{ resolved_prefix }}__specs-term">
+                                {{- s3_label | escape -}}
+                            </dt>
+                        {%- endif -%}
+                        {%- if s3_value != blank -%}
+                            <dd class="{{ resolved_prefix }}__specs-val">
+                                {{- s3_value | escape -}}
+                            </dd>
+                        {%- endif -%}
                     </div>
                 {%- endif -%}
             </dl>

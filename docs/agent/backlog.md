@@ -4,8 +4,7 @@ Accepted work that no batch has taken yet. One line per item: `- <item>. Source:
 
 Last updated: 2026-12-08.
 
-- Page order after PW1 (user, 2026-12-08), one batch each, each opened as a board topic with scope options first: about (done, AB1), contact, blog, article, search, collection, then the product page topic. Search builds the product grid that the collection page reuses with filters and sort. Source: 2026-12-08 user decision. Surface: see the lines below.
-- Contact page to `docs/design/inputs/page-contact-desktop.png` (mobile `page-contact-mobile/`). Source: 2026-12-08 user decision. Surface: `templates/page.contact.json`, `sections/main-page-contact.liquid`, locales.
+- Page order after PW1 (user, 2026-12-08), one batch each, each opened as a board topic with scope options first: about (done, AB1), contact (done, CN1), blog, article, search, collection, then the product page topic. Search builds the product grid that the collection page reuses with filters and sort. Source: 2026-12-08 user decision. Surface: see the lines below.
 - Blog page to `docs/design/inputs/blog-desktop.png` (mobile `blog-mobile/`). Source: 2026-12-08 user decision. Surface: `templates/blog.json`, `sections/blog.liquid`, locales.
 - Article page to `docs/design/inputs/article-desktop.png`; no mobile input, so mobile follows the blog mobile image as direction. Source: 2026-12-08 user decision. Surface: `templates/article.json`, `sections/article.liquid`, locales.
 - Search page to `docs/design/inputs/search-desktop.png` (mobile `search-mobile/`), reusing CL1's `snippets/listing-hero.liquid`. Source: 2026-12-08 user decision. Surface: `templates/search.json`, `sections/search.liquid`, locales.

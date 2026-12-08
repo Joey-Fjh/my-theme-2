@@ -7,16 +7,172 @@
  * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
-
 {
-  "sections": {
-    "main": {
-      "type": "main-page-contact",
-      "settings": {
-        "padding_top": 32,
-        "padding_bottom": 32
-      }
-    }
-  },
-  "order": ["main"]
+    "sections": {
+        "brand_hero": {
+            "type": "brand-hero",
+            "settings": {
+                "color_scheme": "scheme-1",
+                "breadcrumb_parent": "SUPPORT",
+                "breadcrumb_current": "CONTACT",
+                "title_primary": "CONTACT US",
+                "title_secondary": "WE'RE HERE TO HELP.",
+                "spec_line_1": "[ CONTACT ]",
+                "spec_line_2": "",
+                "spec_line_3": "",
+                "spec_line_4": "H / MON – FRI, 9:00 – 18:00 (EST)",
+                "spec_line_5": "",
+                "stage_spec_1_label": "OPTICAL SUPPORT",
+                "stage_spec_1_value": "",
+                "stage_spec_2_label": "FOR A BETTER FIT.",
+                "stage_spec_2_value": "",
+                "stage_spec_3_label": "",
+                "stage_spec_3_value": "",
+                "readout": "ø 142.0 mm",
+                "intro": "",
+                "padding_top": 0,
+                "padding_bottom": 0
+            }
+        },
+        "main": {
+            "type": "main-page-contact",
+            "blocks": {
+                "channel_email": {
+                    "type": "channel",
+                    "settings": {
+                        "kind": "email",
+                        "title": "EMAIL",
+                        "value": "",
+                        "link": ""
+                    }
+                },
+                "channel_phone": {
+                    "type": "channel",
+                    "settings": {
+                        "kind": "phone",
+                        "title": "PHONE",
+                        "value": "",
+                        "link": ""
+                    }
+                },
+                "channel_chat": {
+                    "type": "channel",
+                    "settings": {
+                        "kind": "chat",
+                        "title": "LIVE CHAT",
+                        "value": "MON – FRI, 9:00 – 18:00 (EST)",
+                        "link": ""
+                    }
+                }
+            },
+            "block_order": ["channel_email", "channel_phone", "channel_chat"],
+            "settings": {
+                "color_scheme": "scheme-1",
+                "heading": "SEND US\nA MESSAGE",
+                "copy": "Have a question or need assistance? Fill out the form below and we'll get back to you soon.",
+                "inquiry_options": "Orders & shipping\nReturns & exchanges\nProduct & fit\nPrescription (Rx)\nGeneral inquiry",
+                "submit_label": "SEND MESSAGE",
+                "channels_heading": "OTHER WAYS\nTO REACH US",
+                "padding_top": 0,
+                "padding_bottom": 0
+            }
+        },
+        "support_cards": {
+            "type": "support-cards",
+            "blocks": {
+                "card_orders": {
+                    "type": "card",
+                    "settings": {
+                        "title": "ORDERS & SHIPPING",
+                        "link": ""
+                    }
+                },
+                "card_returns": {
+                    "type": "card",
+                    "settings": {
+                        "title": "RETURNS & EXCHANGES",
+                        "link": ""
+                    }
+                },
+                "card_fit": {
+                    "type": "card",
+                    "settings": {
+                        "title": "PRODUCT & FIT",
+                        "link": ""
+                    }
+                }
+            },
+            "block_order": ["card_orders", "card_returns", "card_fit"],
+            "settings": {
+                "color_scheme": "scheme-1",
+                "heading": "FREQUENT\nSUPPORT",
+                "padding_top": 0,
+                "padding_bottom": 0
+            }
+        },
+        "service_strip": {
+            "type": "service-strip",
+            "blocks": {
+                "item_tryon": {
+                    "type": "service_item",
+                    "settings": {
+                        "icon": "eyewear",
+                        "title": "VIRTUAL TRY-ON",
+                        "description": "Preview the fit on your face.",
+                        "link": ""
+                    }
+                },
+                "item_rx": {
+                    "type": "service_item",
+                    "settings": {
+                        "icon": "prescription",
+                        "title": "PRESCRIPTION READY",
+                        "description": "Rx lenses available.",
+                        "link": ""
+                    }
+                },
+                "item_shipping": {
+                    "type": "service_item",
+                    "settings": {
+                        "icon": "model",
+                        "title": "GLOBAL SHIPPING",
+                        "description": "Fast, secure, and tracked.",
+                        "link": ""
+                    }
+                },
+                "item_returns": {
+                    "type": "service_item",
+                    "settings": {
+                        "icon": "returns",
+                        "title": "EASY RETURNS",
+                        "description": "30-day returns, no hassle.",
+                        "link": ""
+                    }
+                }
+            },
+            "block_order": ["item_tryon", "item_rx", "item_shipping", "item_returns"],
+            "settings": {
+                "color_scheme": "scheme-1",
+                "layout": "inline",
+                "lead_label": "",
+                "padding_top": 0,
+                "padding_bottom": 0
+            }
+        },
+        "philosophy": {
+            "type": "optician-endorsement",
+            "settings": {
+                "color_scheme": "scheme-1",
+                "section_number": "05",
+                "kicker": "OUR SUPPORT PHILOSOPHY",
+                "quote": "A RARE BALANCE OF\nFORM, FIT, AND OPTICAL PRECISION.",
+                "body": "We're committed to giving you a seamless, thoughtful experience —\nfrom finding the right fit to post-purchase support.",
+                "author_name": "",
+                "author_role": "",
+                "padding_top": 32,
+                "padding_bottom": 28
+            }
+        }
+    },
+    "order": ["brand_hero", "main", "support_cards", "service_strip", "philosophy"]
 }

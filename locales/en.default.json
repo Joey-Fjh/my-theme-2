@@ -104,16 +104,15 @@
         }
     },
     "contact": {
-        "first_name": "First name",
-        "first_name_placeholder": "Enter your first name",
-        "last_name": "Last name",
-        "last_name_placeholder": "Enter your last name",
-        "email": "Email",
-        "email_placeholder": "Enter your email address",
-        "phone": "Phone",
-        "phone_placeholder": "Enter your phone number",
-        "message": "Message",
-        "message_placeholder": "Enter your message"
+        "name": "Full name",
+        "name_placeholder": "Full name",
+        "email": "Email address",
+        "email_placeholder": "Email address",
+        "inquiry_type": "Inquiry type",
+        "inquiry_type_placeholder": "Inquiry type",
+        "message": "Your message",
+        "message_placeholder": "Your message",
+        "error_heading": "Please adjust the following:"
     },
     "collections": {
         "no_products": "No products found.",
@@ -335,10 +334,18 @@
                 "empty": "Add step blocks to display the process timeline."
             }
         },
+        "support-cards": {
+            "accessibility": {
+                "region": "Frequent support"
+            },
+            "placeholders": {
+                "empty": "Add card blocks to display support topics."
+            }
+        },
         "main-page-contact": {
             "defaults": {
                 "success_message": "Thank you for your message. We will get back to you soon.",
-                "button_text": "Send"
+                "button_text": "Send message"
             }
         }
     },

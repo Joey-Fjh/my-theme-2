@@ -1,7 +1,10 @@
 {%- liquid
     assign is_compact = false
+    assign is_inline = false
     if section.settings.layout == 'compact'
         assign is_compact = true
+    elsif section.settings.layout == 'inline'
+        assign is_inline = true
     endif
 
     assign visible_item_count = 0
@@ -28,26 +31,28 @@
 {%- if has_any_content -%}
     <section
         data-section-id="{{ section.id }}"
-        class="section service-strip color-{{ section.settings.color_scheme }}{% if is_compact %} service-strip--compact{% endif %}"
+        class="section service-strip color-{{ section.settings.color_scheme }}{% if is_compact %} service-strip--compact{% elsif is_inline %} service-strip--inline{% endif %}"
         style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
         aria-label="{{ 'sections.service-strip.accessibility.region' | t }}"
     >
         <div class="service-strip__frame">
-            {%- if is_compact -%}
+            {%- if is_compact or is_inline -%}
                 <div
                     class="service-strip__rule service-strip__rule--top"
                     aria-hidden="true"
                 ></div>
-                {%- render 'crosshair',
-                    x: '0.5px',
-                    y: '0.5px',
-                    class: 'service-strip__crosshair service-strip__corner'
-                -%}
-                {%- render 'crosshair',
-                    x: 'calc(100% - 0.5px)',
-                    y: '0.5px',
-                    class: 'service-strip__crosshair service-strip__corner'
-                -%}
+                {%- if is_compact -%}
+                    {%- render 'crosshair',
+                        x: '0.5px',
+                        y: '0.5px',
+                        class: 'service-strip__crosshair service-strip__corner'
+                    -%}
+                    {%- render 'crosshair',
+                        x: 'calc(100% - 0.5px)',
+                        y: '0.5px',
+                        class: 'service-strip__crosshair service-strip__corner'
+                    -%}
+                {%- endif -%}
             {%- endif -%}
             <div
                 class="service-strip__inner{% if lead_label != blank %} service-strip__inner--with-lead{% endif %}"
@@ -539,6 +544,81 @@
         }
     }
 
+    .service-strip--inline .service-strip__grid {
+        min-height: 8.28cqi;
+    }
+
+    .service-strip--inline .service-strip__card {
+        gap: 1.55cqi;
+        padding-inline: 1.2cqi;
+        padding-block: 1.4cqi;
+    }
+
+    .service-strip--inline .service-strip__copy {
+        gap: 0.45cqi;
+    }
+
+    .service-strip--inline .service-strip__desc {
+        font-style: italic;
+    }
+
+    .service-strip--inline .service-strip__corner {
+        display: none;
+    }
+
+    @container service-strip-frame (max-width: 76rem) {
+        .service-strip--inline .service-strip__grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            min-height: 0;
+        }
+
+        .service-strip--inline .service-strip__item:nth-child(even) {
+            border-inline-start: 0;
+        }
+
+        .service-strip--inline .service-strip__item:nth-child(n + 3) {
+            border-block-start: 0;
+        }
+
+        .service-strip--inline .service-strip__item + .service-strip__item::before {
+            content: '';
+            height: 4rem;
+        }
+
+        .service-strip--inline .service-strip__card {
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            padding: 1.6rem 0.6rem;
+            text-align: center;
+        }
+
+        .service-strip--inline .service-strip__icon {
+            height: 2.6rem;
+        }
+
+        .service-strip--inline .service-strip__copy {
+            align-items: center;
+            gap: 0;
+        }
+
+        .service-strip--inline .service-strip__title {
+            align-self: center;
+            font-family: var(--font-body-family);
+            font-weight: var(--font-body-weight);
+            font-size: calc(var(--font-body-scale) * 0.92rem);
+            line-height: calc(var(--font-body-line-height) * 0.9);
+            letter-spacing: var(--font-body-letter-spacing);
+            text-transform: none;
+            text-align: center;
+        }
+
+        .service-strip--inline .service-strip__desc {
+            display: none;
+        }
+    }
+
     @media (prefers-reduced-motion: reduce) {
         .service-strip__card--link,
         .service-strip__title {
@@ -579,6 +659,10 @@
                 {
                     "value": "compact",
                     "label": "t:sections.service-strip.options.layout.compact"
+                },
+                {
+                    "value": "inline",
+                    "label": "t:sections.service-strip.options.layout.inline"
                 }
             ],
             "default": "default"

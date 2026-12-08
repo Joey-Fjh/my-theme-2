@@ -374,6 +374,16 @@
         column-gap: 0.95cqi;
     }
 
+    .brand-hero__specs-row--solo {
+        grid-template-columns: auto;
+        column-gap: 0;
+    }
+
+    .brand-hero__specs:has(.brand-hero__specs-row--solo) {
+        inset-inline-start: auto;
+        inset-inline-end: 3.15cqi;
+    }
+
     .brand-hero__specs-term,
     .brand-hero__specs-val {
         margin: 0;
