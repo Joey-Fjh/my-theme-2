@@ -1,6 +1,6 @@
 # Fidelity report — CN1
 
-Generated 2026-12-08T15:28:00.822Z from `docs/design/fidelity/CN1/spec.json` against `docs/design/inputs/page-contact-desktop.png` at http://127.0.0.1:9292/pages/contact?view=contact.
+Generated 2026-12-08T16:35:24.167Z from `docs/design/fidelity/CN1/spec.json` against `docs/design/inputs/page-contact-desktop.png` at http://127.0.0.1:9292/pages/contact?view=contact.
 
 Spec hash `e7e53f450f5f8ad5d52a66e7e052a1c5bc8724bcc8bdf34f5952593ea6452321`. Design image hash `00ad1ac2375b61f288032bdd968a4af5013adb10e9ab108222eedca4ed6c5a4b`.
 

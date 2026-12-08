@@ -567,31 +567,6 @@
         var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-2)
     );
   }
-  .title-s {
-    font-family: var(--font-heading-family);
-    font-style: var(--font-heading-style);
-    font-weight: var(--font-heading-weight);
-    line-height: var(--font-heading-line-height);
-    letter-spacing: var(--font-heading-letter-spacing);
-    text-transform: var(--font-heading-text-transform);
-    word-break: break-word;
-    text-wrap: balance;
-    color: rgb(var(--color-foreground));
-    --font-heading-tier-size: clamp(
-        calc(var(--font-heading-scale) * var(--font-heading-floor-0)),
-        min(
-            calc(var(--font-heading-scale) * var(--type-step-1)),
-            calc(var(--font-heading-scale) * var(--font-heading-cap-1) * 1cqi)
-        ),
-        calc(var(--font-heading-scale) * var(--type-step-1))
-    );
-    font-size: var(--font-heading-tier-size);
-    letter-spacing: var(--font-heading-tier-tracking);
-    line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-1)));
-    --font-heading-tier-tracking: calc(
-        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-1)
-    );
-  }
   .title-xl {
     font-family: var(--font-heading-family);
     font-style: var(--font-heading-style);

@@ -1,211 +1,837 @@
+{%- liquid
+    assign crumb_parent = section.settings.breadcrumb_parent | strip
+    if crumb_parent == blank and blog != blank
+        assign crumb_parent = blog.title | strip
+    endif
+    assign crumb_current = section.settings.breadcrumb_current | strip
+    assign has_breadcrumb = false
+    if crumb_parent != blank or crumb_current != blank
+        assign has_breadcrumb = true
+    endif
+
+    assign title_raw = article.title | strip
+    assign has_colon = false
+    assign title_lead = title_raw
+    assign title_sub = ''
+    if title_raw contains ':'
+        assign title_parts = title_raw | split: ':'
+        assign lead_with_colon = title_parts.first | append: ':'
+        assign candidate_sub = title_raw | remove_first: lead_with_colon | strip
+        if candidate_sub != blank
+            assign has_colon = true
+            assign title_lead = title_parts.first | strip | append: ':'
+            assign title_sub = candidate_sub
+        endif
+    endif
+
+    assign first_tag = article.tags | first | strip
+    assign has_date = false
+    if article.published_at != blank
+        assign has_date = true
+    endif
+
+    assign read_time_text = ''
+    if section.settings.show_read_time
+        assign content_words = article.content | strip_html | strip | split: ' '
+        assign word_count = 0
+        for word in content_words
+            assign word_clean = word | strip
+            if word_clean != blank
+                assign word_count = word_count | plus: 1
+            endif
+        endfor
+        assign read_minutes = word_count | divided_by: 200
+        if read_minutes < 1
+            assign read_minutes = 1
+        endif
+        assign read_time_text = 'blog.read_time' | t: count: read_minutes
+    endif
+
+    assign has_meta = false
+    if first_tag != blank or has_date or read_time_text != blank
+        assign has_meta = true
+    endif
+
+    assign article_image_alt = article.image.alt | default: article.title | escape
+    assign comment_errors_id = 'CommentFormErrors-' | append: section.id
+    assign comment_errors_heading_id = 'CommentFormErrorsHeading-' | append: section.id
+-%}
+
 <div
     data-section-id="{{ section.id }}"
-    class="section color-{{ section.settings.color_scheme }}"
+    class="section article-page color-{{ section.settings.color_scheme }}"
     style="
         --section-padding-top: {{ section.settings.padding_top }}px;
         --section-padding-bottom: {{ section.settings.padding_bottom }}px;
     "
 >
-    <article>
-        {%- capture sizes -%}
-            (min-width: 80rem) 100vw, (min-width: 48rem) 1280px, 768px
-        {%- endcapture -%}
-        {%- capture widths -%}
-            400,768,1280,1536,2560
-        {%- endcapture -%}
-
-        {%- if article.image != blank -%}
-            {%- render 'image',
-                image: article.image,
-                alt: article.image.alt,
-                width: article.image.width,
-                sizes: sizes,
-                widths: widths
-            -%}
-        {%- endif -%}
-
-        <header>
-            <h1 class="title-2xl">{{ article.title }}</h1>
-            {%- assign date = article.published_at | time_tag: format: 'date' -%}
-            <p class="copy-l">
-                {{ 'blog.article_metadata_html' | t: date: date, author: article.author }}
-            </p>
-        </header>
-
-        <div class="rte">{{ article.content }}</div>
-
-        {%- if blog.comments_enabled? -%}
-            <section
-                id="ArticleComments-{{ section.id }}"
-                aria-labelledby="ArticleCommentsHeading-{{ section.id }}"
-            >
-                <h2 id="ArticleCommentsHeading-{{ section.id }}" class="title-s">
-                    {{ 'blog.comments_count_heading' | t: count: article.comments_count }}
-                </h2>
-
-                {% paginate article.comments by 5 %}
-                    {%- if article.comments.size > 0 -%}
-                        <ol>
-                            {%- for comment in article.comments -%}
-                                <li>
-                                    <article id="comment-{{ comment.id }}">
-                                        <div class="rte copy-l">{{ comment.content }}</div>
-                                        <p class="copy-s">
-                                            {%- liquid
-                                                assign comment_author = comment.author | escape
-                                                assign comment_date = comment.created_at | time_tag: format: 'date'
-                                            -%}
-                                            {{
-                                                'blog.comment_metadata_html'
-                                                | t: author: comment_author, date: comment_date
-                                            }}
-                                        </p>
-                                    </article>
-                                </li>
-                            {%- endfor -%}
-                        </ol>
-                        {% render 'pagination', paginate_obj: paginate %}
-                    {%- endif -%}
-                {% endpaginate %}
-
-                <h3 class="title-xs">{{ 'blog.comment_form_title' | t }}</h3>
-
-                {%- form 'new_comment', article -%}
-                    {%- if form.posted_successfully? -%}
-                        <div role="status" aria-live="polite" tabindex="-1" autofocus>
-                            {%- if blog.moderated? -%}
-                                {{ 'blog.comment_pending_moderation' | t }}
-                            {%- else -%}
-                                {{ 'blog.comment_posted_success' | t }}
+    <div class="article-page__container">
+        <article class="article-page__column">
+            <header class="article-page__header">
+                {%- if has_breadcrumb -%}
+                    <nav
+                        class="article-page__breadcrumb-nav"
+                        aria-label="{{ 'blog.breadcrumb_label' | t }}"
+                    >
+                        <div class="article-page__breadcrumb">
+                            {%- if crumb_parent != blank -%}
+                                {%- if blog.url != blank -%}
+                                    <a
+                                        href="{{ blog.url }}"
+                                        class="article-page__breadcrumb-link"
+                                    >
+                                        {{- crumb_parent | escape -}}
+                                    </a>
+                                {%- else -%}
+                                    <span class="article-page__breadcrumb-parent">
+                                        {{- crumb_parent | escape -}}
+                                    </span>
+                                {%- endif -%}
+                            {%- endif -%}
+                            {%- if crumb_parent != blank and crumb_current != blank -%}
+                                <span class="article-page__breadcrumb-sep" aria-hidden="true">
+                                    /
+                                </span>
+                            {%- endif -%}
+                            {%- if crumb_current != blank -%}
+                                <span class="article-page__breadcrumb-current">
+                                    {{- crumb_current | escape -}}
+                                </span>
                             {%- endif -%}
                         </div>
-                    {%- endif -%}
+                        <span class="article-page__breadcrumb-rule" aria-hidden="true"></span>
+                    </nav>
+                {%- endif -%}
 
-                    {%- if form.errors -%}
-                        <div
-                            id="CommentFormErrors-{{ section.id }}"
-                            role="alert"
-                            tabindex="-1"
-                            autofocus
-                        >
-                            <h4 class="title-xs">{{ 'blog.comment_form_error_title' | t }}</h4>
-                            <ul class="copy-m">
-                                {%- for field in form.errors -%}
-                                    {%- if field == 'form' -%}
-                                        <li>{{ form.errors.messages[field] }}</li>
-                                    {%- else -%}
-                                        <li>
-                                            {%- if field == 'author' -%}
-                                                <a
-                                                    href="#CommentFormAuthor-{{ section.id }}"
-                                                    class="underline underline-offset-4"
-                                                >
-                                                    {{ form.errors.translated_fields[field] }}:
-                                                    {{ form.errors.messages[field] }}
-                                                </a>
-                                            {%- elsif field == 'email' -%}
-                                                <a
-                                                    href="#CommentFormEmail-{{ section.id }}"
-                                                    class="underline underline-offset-4"
-                                                >
-                                                    {{ form.errors.translated_fields[field] }}:
-                                                    {{ form.errors.messages[field] }}
-                                                </a>
-                                            {%- elsif field == 'body' -%}
-                                                <a
-                                                    href="#CommentFormBody-{{ section.id }}"
-                                                    class="underline underline-offset-4"
-                                                >
-                                                    {{ form.errors.translated_fields[field] }}:
-                                                    {{ form.errors.messages[field] }}
-                                                </a>
-                                            {%- else -%}
-                                                {{ form.errors.translated_fields[field] }}:
-                                                {{ form.errors.messages[field] }}
-                                            {%- endif -%}
-                                        </li>
-                                    {%- endif -%}
+                <h1 class="article-page__title">
+                    <span class="sr-only">{{- title_raw | escape -}}</span>
+                    <span class="article-page__title-lead" aria-hidden="true">
+                        {{- title_lead | escape -}}
+                    </span>
+                    {%- if has_colon -%}
+                        <span class="article-page__title-sub" aria-hidden="true">
+                            {{- title_sub | escape -}}
+                        </span>
+                    {%- endif -%}
+                </h1>
+
+                {%- if has_meta -%}
+                    <p class="article-page__meta">
+                        {%- assign meta_printed = false -%}
+                        {%- if first_tag != blank -%}
+                            <span class="article-page__meta-group">
+                                <span class="article-page__meta-item">
+                                    {{- first_tag | escape -}}
+                                </span>
+                            </span>
+                            {%- assign meta_printed = true -%}
+                        {%- endif -%}
+                        {%- if has_date -%}
+                            <span class="article-page__meta-group">
+                                {%- if meta_printed -%}
+                                    <span class="article-page__meta-sep" aria-hidden="true">/</span>
+                                {%- endif -%}
+                                <span class="article-page__meta-item article-page__meta-date">
+                                    {{-
+                                        article.published_at
+                                        | time_tag: format: 'abbreviated_date'
+                                    -}}
+                                </span>
+                            </span>
+                            {%- assign meta_printed = true -%}
+                        {%- endif -%}
+                        {%- if read_time_text != blank -%}
+                            <span class="article-page__meta-group">
+                                {%- if meta_printed -%}
+                                    <span class="article-page__meta-sep" aria-hidden="true">/</span>
+                                {%- endif -%}
+                                <span class="article-page__meta-item">
+                                    {{- read_time_text | escape -}}
+                                </span>
+                            </span>
+                        {%- endif -%}
+                    </p>
+                {%- endif -%}
+            </header>
+
+            {%- if article.image != blank -%}
+                <div class="article-page__media">
+                    {%- render 'image',
+                        image: article.image,
+                        alt: article_image_alt,
+                        mode: 'natural',
+                        fit: 'cover',
+                        aspect_ratio: 'adapt',
+                        loading: 'eager',
+                        decoding: 'sync',
+                        fetchpriority: 'high',
+                        sizes: '(min-width: 1216px) 780px, 100vw',
+                        widths: '400,768,1280,1536,2048',
+                        wrapper_class: 'article-page__media-image'
+                    -%}
+                </div>
+            {%- endif -%}
+
+            <div class="article-page__content rte">
+                {{- article.content -}}
+            </div>
+
+            {%- if blog.comments_enabled? -%}
+                <section
+                    id="ArticleComments-{{ section.id }}"
+                    class="article-comments"
+                    aria-labelledby="ArticleCommentsHeading-{{ section.id }}"
+                >
+                    <h2
+                        id="ArticleCommentsHeading-{{ section.id }}"
+                        class="article-comments__heading"
+                    >
+                        {{- 'blog.comments_count_heading' | t: count: article.comments_count -}}
+                    </h2>
+
+                    {% paginate article.comments by 5 %}
+                        {%- if article.comments.size > 0 -%}
+                            <ol class="article-comments__list">
+                                {%- for comment in article.comments -%}
+                                    <li class="article-comments__item">
+                                        <article
+                                            id="comment-{{ comment.id }}"
+                                            class="article-comments__card"
+                                        >
+                                            <div class="article-comments__body rte">
+                                                {{- comment.content -}}
+                                            </div>
+                                            <p class="article-comments__meta">
+                                                {%- liquid
+                                                    assign comment_author = comment.author | escape
+                                                    assign comment_date = comment.created_at | time_tag: format: 'date'
+                                                -%}
+                                                {{
+                                                    'blog.comment_metadata_html'
+                                                    | t: author: comment_author, date: comment_date
+                                                }}
+                                            </p>
+                                        </article>
+                                    </li>
                                 {%- endfor -%}
-                            </ul>
+                            </ol>
+                            <div class="article-comments__pagination">
+                                {% render 'pagination', paginate_obj: paginate %}
+                            </div>
+                        {%- endif -%}
+                    {% endpaginate %}
+
+                    <h3 class="article-comments__form-title">
+                        {{- 'blog.comment_form_title' | t -}}
+                    </h3>
+
+                    {%- form 'new_comment', article, class: 'article-comments__form' -%}
+                        <div class="article-comments__fields">
+                            {%- if form.posted_successfully? -%}
+                                <div
+                                    class="article-comments__status"
+                                    role="status"
+                                    aria-live="polite"
+                                    tabindex="-1"
+                                    autofocus
+                                >
+                                    {%- if blog.moderated? -%}
+                                        {{- 'blog.comment_pending_moderation' | t -}}
+                                    {%- else -%}
+                                        {{- 'blog.comment_posted_success' | t -}}
+                                    {%- endif -%}
+                                </div>
+                            {%- endif -%}
+
+                            {%- if form.errors -%}
+                                <div
+                                    id="{{ comment_errors_id }}"
+                                    class="article-comments__errors"
+                                    role="alert"
+                                    aria-labelledby="{{ comment_errors_heading_id }}"
+                                    tabindex="-1"
+                                    autofocus
+                                >
+                                    <h4
+                                        id="{{ comment_errors_heading_id }}"
+                                        class="article-comments__errors-heading"
+                                    >
+                                        {{- 'blog.comment_form_error_title' | t -}}
+                                    </h4>
+                                    <ul class="article-comments__errors-list">
+                                        {%- for field in form.errors -%}
+                                            {%- if field == 'form' -%}
+                                                <li>{{- form.errors.messages[field] -}}</li>
+                                            {%- else -%}
+                                                <li>
+                                                    {%- if field == 'author' -%}
+                                                        <a href="#CommentFormAuthor-{{ section.id }}">
+                                                            {{ form.errors.translated_fields[field] -}}
+                                                            :
+                                                            {{ form.errors.messages[field] }}
+                                                        </a>
+                                                    {%- elsif field == 'email' -%}
+                                                        <a href="#CommentFormEmail-{{ section.id }}">
+                                                            {{ form.errors.translated_fields[field] -}}
+                                                            :
+                                                            {{ form.errors.messages[field] }}
+                                                        </a>
+                                                    {%- elsif field == 'body' -%}
+                                                        <a href="#CommentFormBody-{{ section.id }}">
+                                                            {{ form.errors.translated_fields[field] -}}
+                                                            :
+                                                            {{ form.errors.messages[field] }}
+                                                        </a>
+                                                    {%- else -%}
+                                                        {{ form.errors.translated_fields[field] }}:
+                                                        {{ form.errors.messages[field] }}
+                                                    {%- endif -%}
+                                                </li>
+                                            {%- endif -%}
+                                        {%- endfor -%}
+                                    </ul>
+                                </div>
+                            {%- endif -%}
+
+                            <div class="article-comments__field">
+                                <label
+                                    class="article-comments__label"
+                                    for="CommentFormAuthor-{{ section.id }}"
+                                >
+                                    {{- 'blog.comment_form_name' | t -}}
+                                </label>
+                                <input
+                                    type="text"
+                                    id="CommentFormAuthor-{{ section.id }}"
+                                    name="comment[author]"
+                                    value="{{ form.author | escape }}"
+                                    autocomplete="name"
+                                    required
+                                    class="article-comments__control field"
+                                    {% if form.errors contains 'author' %}
+                                        aria-invalid="true"
+                                        aria-describedby="CommentFormAuthor-error-{{ section.id }}"
+                                    {% endif %}
+                                >
+                                {%- if form.errors contains 'author' -%}
+                                    <p
+                                        id="CommentFormAuthor-error-{{ section.id }}"
+                                        class="article-comments__field-error"
+                                    >
+                                        {{- form.errors.messages.author -}}
+                                    </p>
+                                {%- endif -%}
+                            </div>
+
+                            <div class="article-comments__field">
+                                <label
+                                    class="article-comments__label"
+                                    for="CommentFormEmail-{{ section.id }}"
+                                >
+                                    {{- 'blog.comment_form_email' | t -}}
+                                </label>
+                                <input
+                                    type="email"
+                                    id="CommentFormEmail-{{ section.id }}"
+                                    name="comment[email]"
+                                    value="{{ form.email | escape }}"
+                                    autocomplete="email"
+                                    required
+                                    class="article-comments__control field"
+                                    {% if form.errors contains 'email' %}
+                                        aria-invalid="true"
+                                        aria-describedby="CommentFormEmail-error-{{ section.id }}"
+                                    {% endif %}
+                                >
+                                {%- if form.errors contains 'email' -%}
+                                    <p
+                                        id="CommentFormEmail-error-{{ section.id }}"
+                                        class="article-comments__field-error"
+                                    >
+                                        {{- form.errors.messages.email -}}
+                                    </p>
+                                {%- endif -%}
+                            </div>
+
+                            <div class="article-comments__field">
+                                <label
+                                    class="article-comments__label"
+                                    for="CommentFormBody-{{ section.id }}"
+                                >
+                                    {{- 'blog.comment_form_body' | t -}}
+                                </label>
+                                <textarea
+                                    id="CommentFormBody-{{ section.id }}"
+                                    name="comment[body]"
+                                    rows="5"
+                                    required
+                                    class="article-comments__control article-comments__control--message field-textarea"
+                                    {% if form.errors contains 'body' %}
+                                        aria-invalid="true"
+                                        aria-describedby="CommentFormBody-error-{{ section.id }}"
+                                    {% endif %}
+                                >{{- form.body | escape -}}</textarea>
+                                {%- if form.errors contains 'body' -%}
+                                    <p
+                                        id="CommentFormBody-error-{{ section.id }}"
+                                        class="article-comments__field-error"
+                                    >
+                                        {{- form.errors.messages.body -}}
+                                    </p>
+                                {%- endif -%}
+                            </div>
+
+                            <button type="submit" class="article-comments__submit">
+                                {{- 'blog.comment_form_submit' | t -}}
+                            </button>
                         </div>
-                    {%- endif -%}
-
-                    <div>
-                        <label for="CommentFormAuthor-{{ section.id }}">
-                            {{ 'blog.comment_form_name' | t }}
-                        </label>
-                        <input
-                            type="text"
-                            id="CommentFormAuthor-{{ section.id }}"
-                            name="comment[author]"
-                            value="{{ form.author | escape }}"
-                            autocomplete="name"
-                            required
-                            class="field"
-                            {% if form.errors contains 'author' %}
-                                aria-invalid="true"
-                                aria-describedby="CommentFormAuthor-error-{{ section.id }}"
-                            {% endif %}
-                        >
-                        {%- if form.errors contains 'author' -%}
-                            <p id="CommentFormAuthor-error-{{ section.id }}" class="copy-m">
-                                {{ form.errors.messages.author }}
-                            </p>
-                        {%- endif -%}
-                    </div>
-
-                    <div>
-                        <label for="CommentFormEmail-{{ section.id }}">
-                            {{ 'blog.comment_form_email' | t }}
-                        </label>
-                        <input
-                            type="email"
-                            id="CommentFormEmail-{{ section.id }}"
-                            name="comment[email]"
-                            value="{{ form.email | escape }}"
-                            autocomplete="email"
-                            required
-                            class="field"
-                            {% if form.errors contains 'email' %}
-                                aria-invalid="true"
-                                aria-describedby="CommentFormEmail-error-{{ section.id }}"
-                            {% endif %}
-                        >
-                        {%- if form.errors contains 'email' -%}
-                            <p id="CommentFormEmail-error-{{ section.id }}" class="copy-m">
-                                {{ form.errors.messages.email }}
-                            </p>
-                        {%- endif -%}
-                    </div>
-
-                    <div>
-                        <label for="CommentFormBody-{{ section.id }}">
-                            {{ 'blog.comment_form_body' | t }}
-                        </label>
-                        <textarea
-                            id="CommentFormBody-{{ section.id }}"
-                            name="comment[body]"
-                            rows="5"
-                            required
-                            class="field-textarea"
-                            {% if form.errors contains 'body' %}
-                                aria-invalid="true"
-                                aria-describedby="CommentFormBody-error-{{ section.id }}"
-                            {% endif %}
-                        >{{ form.body | escape }}</textarea>
-                        {%- if form.errors contains 'body' -%}
-                            <p id="CommentFormBody-error-{{ section.id }}" class="copy-m">
-                                {{ form.errors.messages.body }}
-                            </p>
-                        {%- endif -%}
-                    </div>
-
-                    <button type="submit" class="btn">{{ 'blog.comment_form_submit' | t }}</button>
-                {%- endform -%}
-            </section>
-        {%- endif -%}
-    </article>
+                    {%- endform -%}
+                </section>
+            {%- endif -%}
+        </article>
+    </div>
 </div>
+
+{% stylesheet %}
+    .section.article-page {
+        overflow-x: clip;
+    }
+
+    .article-page__container {
+        container-type: inline-size;
+        container-name: article-frame;
+        position: relative;
+        padding-block: 2.4rem 4rem;
+    }
+
+    .article-page__column {
+        width: 100%;
+        margin-inline: auto;
+    }
+
+    @container article-frame (min-width: 76rem) {
+        .article-page__container {
+            padding-block: 4.8rem 6.4rem;
+        }
+
+        .article-page__column {
+            max-width: 78rem;
+        }
+    }
+
+    .article-page__header {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .article-page__breadcrumb-nav {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .article-page__breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * 1.2rem);
+        line-height: calc(var(--font-heading-line-height) * 1.1);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .article-page__breadcrumb-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 4.4rem;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .article-page__breadcrumb-link:focus-visible {
+        outline: 2px solid rgb(var(--color-foreground));
+        outline-offset: 2px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .article-page__breadcrumb-link:hover {
+            color: rgb(var(--color-accent-background));
+        }
+    }
+
+    .article-page__breadcrumb-sep {
+        color: var(--color-subtle);
+    }
+
+    .article-page__breadcrumb-rule {
+        display: block;
+        width: 3.4rem;
+        height: 2px;
+        margin-block-start: -0.6rem;
+        background-color: rgb(var(--color-accent-background));
+    }
+
+    .article-page__title {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        margin: 2rem 0 0;
+        font-family: var(--font-heading-family);
+        font-size: calc(var(--font-heading-scale) * clamp(2.6rem, 4.2cqi, 4.4rem));
+        line-height: calc(var(--font-heading-line-height) * 1.04);
+        letter-spacing: calc(var(--font-heading-letter-spacing) - 0.01em);
+        color: rgb(var(--color-foreground));
+        overflow-wrap: break-word;
+    }
+
+    .article-page__title-lead {
+        display: block;
+        font-weight: var(--font-heading-weight-bold);
+        font-style: normal;
+        text-transform: uppercase;
+    }
+
+    .article-page__title-sub {
+        display: block;
+        font-weight: var(--font-heading-weight-light);
+        font-style: italic;
+        text-transform: uppercase;
+    }
+
+    .article-page__meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        column-gap: 0.8rem;
+        row-gap: 0.4rem;
+        margin: 1.6rem 0 0;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * 1.15rem);
+        line-height: calc(var(--font-heading-line-height) * 1.1);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .article-page__meta-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        white-space: nowrap;
+    }
+
+    .article-page__meta-sep {
+        color: rgb(var(--color-accent-background));
+        font-weight: var(--font-mono-weight-bold);
+    }
+
+    .article-page__media {
+        margin-block-start: 2rem;
+        width: 100%;
+    }
+
+    .article-page__media-image {
+        width: 100%;
+    }
+
+    .article-page__content {
+        margin-block-start: 2.4rem;
+        font-family: var(--font-body-family);
+        font-weight: var(--font-body-weight);
+        font-size: calc(var(--font-body-scale) * 1.55rem);
+        line-height: calc(var(--font-body-line-height) * 1.12);
+        color: rgb(var(--color-foreground));
+    }
+
+    .article-page__content > p:first-of-type {
+        font-size: calc(var(--font-body-scale) * clamp(1.65rem, 1.9cqi, 1.9rem));
+        line-height: calc(var(--font-body-line-height) * 1.08);
+    }
+
+    .article-page__content p {
+        margin: 0 0 1.6rem;
+    }
+
+    .article-page__content h2 {
+        margin: 3.2rem 0 1.2rem;
+        padding-block-start: 2.4rem;
+        border-block-start: 1px solid var(--color-line);
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-bold);
+        font-size: calc(var(--font-heading-scale) * clamp(1.85rem, 2.2cqi, 2.3rem));
+        line-height: calc(var(--font-heading-line-height) * 1.06);
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .article-page__content h3 {
+        margin: 2.4rem 0 1rem;
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-bold);
+        font-size: calc(var(--font-heading-scale) * 1.7rem);
+        line-height: calc(var(--font-heading-line-height) * 1.1);
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .article-page__content h4 {
+        margin: 2rem 0 0.8rem;
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-bold);
+        font-size: calc(var(--font-heading-scale) * 1.5rem);
+        line-height: calc(var(--font-heading-line-height) * 1.1);
+        color: rgb(var(--color-foreground));
+    }
+
+    .article-page__content img {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin-block: 2.4rem;
+    }
+
+    .article-page__content blockquote {
+        margin: 2.4rem 0;
+        padding: 0.4rem 0 0.4rem 2rem;
+        border-inline-start: 2px solid rgb(var(--color-accent-background));
+        font-family: var(--font-heading-family);
+        font-style: italic;
+        font-weight: var(--font-heading-weight-light);
+        font-size: calc(var(--font-heading-scale) * 1.9rem);
+        line-height: calc(var(--font-heading-line-height) * 1.25);
+        color: rgb(var(--color-foreground));
+    }
+
+    .article-page__content ul,
+    .article-page__content ol {
+        margin: 0 0 1.8rem;
+        padding-inline-start: 2.2rem;
+    }
+
+    .article-page__content ul {
+        list-style: disc;
+    }
+
+    .article-page__content ol {
+        list-style: decimal;
+    }
+
+    .article-page__content li {
+        margin-block-end: 0.6rem;
+    }
+
+    .article-page__content a {
+        color: rgb(var(--color-foreground));
+        text-decoration: underline;
+        text-underline-offset: 0.3rem;
+    }
+
+    .article-page__content a:focus-visible {
+        outline: 2px solid rgb(var(--color-foreground));
+        outline-offset: 2px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .article-page__content a:hover {
+            color: rgb(var(--color-accent-background));
+        }
+    }
+
+    .article-comments {
+        margin-block-start: 4.8rem;
+        padding-block-start: 3.2rem;
+        border-block-start: 1px solid var(--color-line);
+    }
+
+    .article-comments__heading {
+        margin: 0 0 2.4rem;
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-bold);
+        font-style: italic;
+        font-size: calc(var(--font-heading-scale) * 2.2rem);
+        line-height: calc(var(--font-heading-line-height) * 1.06);
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .article-comments__list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 1.6rem;
+        margin: 0 0 2.4rem;
+        padding: 0;
+    }
+
+    .article-comments__card {
+        padding: 1.8rem;
+        border: 1px solid var(--color-line);
+        background-color: rgb(var(--color-background));
+    }
+
+    .article-comments__body {
+        font-family: var(--font-body-family);
+        font-size: calc(var(--font-body-scale) * 1.5rem);
+        line-height: var(--font-body-line-height);
+        color: rgb(var(--color-foreground));
+    }
+
+    .article-comments__meta {
+        margin: 1rem 0 0;
+        font-family: var(--font-mono-family);
+        font-size: calc(var(--font-body-scale) * 1.15rem);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--color-subtle);
+    }
+
+    .article-comments__pagination {
+        margin-block-end: 3.2rem;
+    }
+
+    .article-comments__form-title {
+        margin: 0 0 1.6rem;
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-bold);
+        font-size: calc(var(--font-heading-scale) * 1.7rem);
+        line-height: calc(var(--font-heading-line-height) * 1.1);
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .article-comments__fields {
+        display: flex;
+        flex-direction: column;
+        gap: 1.4rem;
+    }
+
+    .article-comments__status {
+        padding: 1.2rem 1.4rem;
+        border: 1px solid rgb(var(--color-success-foreground));
+        background-color: rgb(var(--color-success-background));
+        color: rgb(var(--color-success-foreground));
+        font-family: var(--font-body-family);
+        font-size: calc(var(--font-body-scale) * var(--type-step--1));
+        line-height: var(--font-body-line-height);
+    }
+
+    .article-comments__errors {
+        padding: 1.2rem 1.4rem;
+        border: 1px solid rgb(var(--color-error-foreground));
+        background-color: rgb(var(--color-error-background));
+        color: rgb(var(--color-error-foreground));
+        font-family: var(--font-body-family);
+        font-size: calc(var(--font-body-scale) * var(--type-step--1));
+        line-height: var(--font-body-line-height);
+    }
+
+    .article-comments__status:focus-visible,
+    .article-comments__errors:focus-visible {
+        outline: 2px solid rgb(var(--color-foreground));
+        outline-offset: 2px;
+    }
+
+    .article-comments__errors-heading {
+        margin: 0 0 0.6rem;
+        font-weight: var(--font-body-weight-bold);
+    }
+
+    .article-comments__errors-list {
+        margin: 0;
+        padding-inline-start: 1.6rem;
+    }
+
+    .article-comments__errors-list a {
+        color: currentColor;
+        text-decoration: underline;
+    }
+
+    .article-comments__field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+    }
+
+    .article-comments__label {
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * 1.2rem);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .article-comments__control {
+        display: block;
+        width: 100%;
+        min-height: 4.8rem;
+        padding: 0.75em 1.05em;
+        border: 1px solid var(--color-line);
+        border-radius: 0;
+        background-color: rgb(var(--color-background));
+        color: rgb(var(--color-foreground));
+        font-family: var(--font-body-family);
+        font-weight: var(--font-body-weight);
+        font-size: max(16px, calc(var(--font-body-scale) * 1.5rem));
+        line-height: var(--font-body-line-height);
+    }
+
+    .article-comments__control:focus-visible {
+        outline: 2px solid rgb(var(--color-foreground));
+        outline-offset: -2px;
+    }
+
+    .article-comments__control--message {
+        min-height: 14rem;
+        resize: vertical;
+        padding-block: 0.9em;
+    }
+
+    .article-comments__field-error {
+        margin: 0;
+        font-family: var(--font-body-family);
+        font-size: calc(var(--font-body-scale) * var(--type-step--1));
+        color: rgb(var(--color-error-foreground));
+    }
+
+    .article-comments__submit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 4.8rem;
+        padding-inline: 2rem;
+        border: 1px solid rgb(var(--color-accent-background));
+        border-radius: 0;
+        background-color: rgb(var(--color-accent-background));
+        color: rgb(var(--color-accent-foreground));
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * 1.35rem);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        cursor: pointer;
+    }
+
+    .article-comments__submit:focus-visible {
+        outline: 2px solid rgb(var(--color-foreground));
+        outline-offset: 2px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .article-comments__submit:hover {
+            background-color: rgb(var(--color-foreground));
+            border-color: rgb(var(--color-foreground));
+            color: rgb(var(--color-background));
+        }
+    }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -223,6 +849,27 @@
         },
         {
             "type": "header",
+            "content": "t:sections.article.content.header"
+        },
+        {
+            "type": "text",
+            "id": "breadcrumb_parent",
+            "label": "t:sections.article.settings.breadcrumb_parent",
+            "info": "t:sections.article.settings.breadcrumb_parent_info"
+        },
+        {
+            "type": "text",
+            "id": "breadcrumb_current",
+            "label": "t:sections.article.settings.breadcrumb_current"
+        },
+        {
+            "type": "checkbox",
+            "id": "show_read_time",
+            "label": "t:sections.article.settings.show_read_time",
+            "default": true
+        },
+        {
+            "type": "header",
             "content": "t:sections.article.content.padding"
         },
         {
@@ -233,7 +880,7 @@
             "step": 4,
             "unit": "px",
             "label": "t:sections.article.settings.padding_top",
-            "default": 32
+            "default": 0
         },
         {
             "type": "range",
@@ -243,7 +890,7 @@
             "step": 4,
             "unit": "px",
             "label": "t:sections.article.settings.padding_bottom",
-            "default": 32
+            "default": 0
         }
     ]
 }

@@ -7,17 +7,91 @@
  * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
-
 {
-  "sections": {
-    "main": {
-      "type": "article",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "padding_top": 32,
-        "padding_bottom": 32
-      }
-    }
-  },
-  "order": ["main"]
+    "sections": {
+        "main": {
+            "type": "article",
+            "settings": {
+                "color_scheme": "scheme-1",
+                "breadcrumb_parent": "JOURNAL",
+                "breadcrumb_current": "ARTICLE",
+                "show_read_time": true,
+                "padding_top": 0,
+                "padding_bottom": 0
+            }
+        },
+        "pull_quote": {
+            "type": "optician-endorsement",
+            "settings": {
+                "color_scheme": "scheme-1",
+                "section_number": "",
+                "kicker": "",
+                "quote": "FORM, CLARITY, AND\nMATERIAL IN DIALOGUE.",
+                "body": "Acetate gives us the freedom to build eyewear with both structure and expression — a material that is precise, versatile, and enduring.",
+                "author_name": "AXIS / LAYR DESIGN TEAM",
+                "author_role": "",
+                "padding_top": 24,
+                "padding_bottom": 24
+            }
+        },
+        "read_next": {
+            "type": "article-read-next",
+            "settings": {
+                "color_scheme": "scheme-1",
+                "heading": "",
+                "padding_top": 0,
+                "padding_bottom": 0
+            }
+        },
+        "service_strip": {
+            "type": "service-strip",
+            "blocks": {
+                "item_tryon": {
+                    "type": "service_item",
+                    "settings": {
+                        "icon": "eyewear",
+                        "title": "VIRTUAL TRY-ON",
+                        "description": "Preview the fit on your face.",
+                        "link": ""
+                    }
+                },
+                "item_rx": {
+                    "type": "service_item",
+                    "settings": {
+                        "icon": "prescription",
+                        "title": "PRESCRIPTION READY",
+                        "description": "Rx lenses available.",
+                        "link": ""
+                    }
+                },
+                "item_shipping": {
+                    "type": "service_item",
+                    "settings": {
+                        "icon": "model",
+                        "title": "GLOBAL SHIPPING",
+                        "description": "Fast, secure, and tracked.",
+                        "link": ""
+                    }
+                },
+                "item_returns": {
+                    "type": "service_item",
+                    "settings": {
+                        "icon": "returns",
+                        "title": "EASY RETURNS",
+                        "description": "30-day returns, no hassle.",
+                        "link": ""
+                    }
+                }
+            },
+            "block_order": ["item_tryon", "item_rx", "item_shipping", "item_returns"],
+            "settings": {
+                "color_scheme": "scheme-1",
+                "layout": "inline",
+                "lead_label": "",
+                "padding_top": 0,
+                "padding_bottom": 0
+            }
+        }
+    },
+    "order": ["main", "read_next", "pull_quote", "service_strip"]
 }

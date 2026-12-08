@@ -36,7 +36,8 @@
     "blog": {
         "comments_count_heading": "Comments ({{ count }})",
         "comment_metadata_html": "By {{ author }} · {{ date }}",
-        "article_metadata_html": "{{ date }} by {{ author }}",
+        "breadcrumb_label": "Breadcrumb",
+        "read_time": "{{ count }} MIN READ",
         "comment_form_body": "Comment",
         "comment_form_email": "Email",
         "comment_form_error_title": "Please correct the following:",
@@ -202,6 +203,11 @@
         "no_results_html": "No results found for {{ terms }}"
     },
     "sections": {
+        "article-read-next": {
+            "defaults": {
+                "heading": "Read next"
+            }
+        },
         "footer": {
             "copyright_symbol": "©",
             "accessibility": {

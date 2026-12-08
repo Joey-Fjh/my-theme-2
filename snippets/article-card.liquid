@@ -1,17 +1,26 @@
 {% doc %}
-    Renders a framed journal article card with corner crosshairs, optional inset image,
-    uppercase tag, heading-linked title (single link per card), truncated excerpt,
-    mono publication date in a `<time>` element, and decorative arrow.
+    Renders a framed journal article card in either `grid` (default) or `row` layout.
+    In `grid`, renders corner crosshairs, optional inset image, uppercase tag, heading-linked
+    title (single link per card), truncated excerpt, mono publication date in `<time>`, and arrow.
+    In `row`, renders an optional left fixed-ratio image with a vertical divider, small mono
+    uppercase tag, italic heading-linked title (single link per card), and right arrow.
 
     @param {object} article - Shopify `article` object to render.
-    @param {string} [heading_tag] - Heading element level (`'h2'` default, or `'h3'`).
-    @param {number} [excerpt_words] - Maximum words for the excerpt (default: `18`).
+    @param {string} [layout] - Card layout: `'grid'` (default) or `'row'`.
+    @param {string} [heading_tag] - Heading element level (`'h2'` default, `'h3'`, or `'h4'`).
+    @param {number} [excerpt_words] - Maximum words for the excerpt in `grid` layout (default: `18`).
 
     @example
     {% render 'article-card', article: article, heading_tag: 'h2' %}
+    {% render 'article-card', article: article, layout: 'row', heading_tag: 'h3' %}
 {% enddoc %}
 
 {%- liquid
+    assign resolved_layout = layout | default: 'grid'
+    if resolved_layout != 'row'
+        assign resolved_layout = 'grid'
+    endif
+
     assign resolved_heading_tag = heading_tag | default: 'h2'
     if resolved_heading_tag != 'h2' and resolved_heading_tag != 'h3' and resolved_heading_tag != 'h4'
         assign resolved_heading_tag = 'h2'
@@ -23,50 +32,40 @@
     assign article_image_alt = article.image.alt | default: article.title | escape
 -%}
 
-<article class="article-card">
-    {%- render 'crosshair', x: '0', y: '0', size: 'sm', class: 'article-card__crosshair' -%}
-    {%- render 'crosshair', x: '100%', y: '0', size: 'sm', class: 'article-card__crosshair' -%}
-    {%- render 'crosshair', x: '0', y: '100%', size: 'sm', class: 'article-card__crosshair' -%}
-    {%- render 'crosshair', x: '100%', y: '100%', size: 'sm', class: 'article-card__crosshair' -%}
-
-    {%- if article.image != blank -%}
-        <div class="article-card__media">
-            {%- render 'image',
-                image: article.image,
-                mode: 'frame',
-                fit: 'cover',
-                aspect_ratio: 'landscape',
-                alt: article_image_alt,
-                loading: 'lazy',
-                widths: '360,540,720,960',
-                sizes: '(min-width: 1216px) 46vw, 100vw',
-                wrapper_class: 'article-card__media-image'
-            -%}
-        </div>
-    {%- endif -%}
-
-    <div class="article-card__body">
-        {%- if first_tag != blank -%}
-            <p class="article-card__tag">{{- first_tag | escape -}}</p>
+{%- if resolved_layout == 'row' -%}
+    <article class="article-card article-card--row">
+        {%- if article.image != blank -%}
+            <div class="article-card__media article-card__media--row">
+                {%- render 'image',
+                    image: article.image,
+                    mode: 'frame',
+                    fit: 'cover',
+                    aspect_ratio: 'landscape',
+                    alt: article_image_alt,
+                    loading: 'lazy',
+                    widths: '240,360,540',
+                    sizes: '(min-width: 1216px) 220px, 34vw',
+                    wrapper_class: 'article-card__media-image'
+                -%}
+            </div>
         {%- endif -%}
 
-        <{{ resolved_heading_tag }} class="article-card__title">
-            <a class="article-card__link" href="{{ article.url }}">
-                {{- article.title | escape -}}
-            </a>
-        </{{ resolved_heading_tag }}>
+        <div class="article-card__body article-card__body--row">
+            <div class="article-card__row-copy">
+                {%- if first_tag != blank -%}
+                    <p class="article-card__tag article-card__tag--row">
+                        {{- first_tag | escape -}}
+                    </p>
+                {%- endif -%}
 
-        {%- if article_excerpt != blank -%}
-            <p class="article-card__excerpt">{{- article_excerpt | escape_once -}}</p>
-        {%- endif -%}
+                <{{ resolved_heading_tag }} class="article-card__title article-card__title--row">
+                    <a class="article-card__link article-card__link--row" href="{{ article.url }}">
+                        {{- article.title | escape -}}
+                    </a>
+                </{{ resolved_heading_tag }}>
+            </div>
 
-        <div class="article-card__footer">
-            {%- if article.published_at != blank -%}
-                <span class="article-card__date">
-                    {{- article.published_at | time_tag: format: 'abbreviated_date' -}}
-                </span>
-            {%- endif -%}
-            <span class="article-card__arrow" aria-hidden="true">
+            <span class="article-card__arrow article-card__arrow--row" aria-hidden="true">
                 {%- render 'icons',
                     icon: 'icon-arrow-right',
                     size: 'sm',
@@ -74,5 +73,272 @@
                 -%}
             </span>
         </div>
-    </div>
-</article>
+    </article>
+{%- else -%}
+    <article class="article-card">
+        {%- render 'crosshair', x: '0', y: '0', size: 'sm', class: 'article-card__crosshair' -%}
+        {%- render 'crosshair', x: '100%', y: '0', size: 'sm', class: 'article-card__crosshair' -%}
+        {%- render 'crosshair', x: '0', y: '100%', size: 'sm', class: 'article-card__crosshair' -%}
+        {%- render 'crosshair',
+            x: '100%',
+            y: '100%',
+            size: 'sm',
+            class: 'article-card__crosshair'
+        -%}
+
+        {%- if article.image != blank -%}
+            <div class="article-card__media">
+                {%- render 'image',
+                    image: article.image,
+                    mode: 'frame',
+                    fit: 'cover',
+                    aspect_ratio: 'landscape',
+                    alt: article_image_alt,
+                    loading: 'lazy',
+                    widths: '360,540,720,960',
+                    sizes: '(min-width: 1216px) 46vw, 100vw',
+                    wrapper_class: 'article-card__media-image'
+                -%}
+            </div>
+        {%- endif -%}
+
+        <div class="article-card__body">
+            {%- if first_tag != blank -%}
+                <p class="article-card__tag">{{- first_tag | escape -}}</p>
+            {%- endif -%}
+
+            <{{ resolved_heading_tag }} class="article-card__title">
+                <a class="article-card__link" href="{{ article.url }}">
+                    {{- article.title | escape -}}
+                </a>
+            </{{ resolved_heading_tag }}>
+
+            {%- if article_excerpt != blank -%}
+                <p class="article-card__excerpt">{{- article_excerpt | escape_once -}}</p>
+            {%- endif -%}
+
+            <div class="article-card__footer">
+                {%- if article.published_at != blank -%}
+                    <span class="article-card__date">
+                        {{- article.published_at | time_tag: format: 'abbreviated_date' -}}
+                    </span>
+                {%- endif -%}
+                <span class="article-card__arrow" aria-hidden="true">
+                    {%- render 'icons',
+                        icon: 'icon-arrow-right',
+                        size: 'sm',
+                        class: 'article-card__arrow-svg'
+                    -%}
+                </span>
+            </div>
+        </div>
+    </article>
+{%- endif -%}
+
+{% stylesheet %}
+    .article-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--color-line);
+        background-color: rgb(var(--color-background));
+    }
+
+    .article-card__media {
+        width: 100%;
+        height: 17.19cqi;
+        overflow: hidden;
+        background-color: var(--color-surface-muted);
+    }
+
+    .article-card__media-image {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+    }
+
+    .article-card__body {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        padding: 1.15cqi 0.83cqi 0 1.55cqi;
+    }
+
+    .article-card__tag {
+        margin: 0;
+        font-family: var(--font-body-family);
+        font-weight: var(--font-body-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.3rem, 1.45cqi, 2.05rem));
+        line-height: calc(var(--font-heading-line-height) * 1.05);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .article-card__title {
+        margin: 0.55cqi 0 0;
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-bold);
+        font-style: italic;
+        font-size: calc(var(--font-heading-scale) * clamp(1.9rem, 2.38cqi, 3.35rem));
+        line-height: calc(var(--font-heading-line-height) * 0.92);
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .article-card__link {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .article-card__link::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+    }
+
+    .article-card__link:focus-visible {
+        outline: 2px solid rgb(var(--color-foreground));
+        outline-offset: 2px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .article-card:hover .article-card__arrow {
+            color: rgb(var(--color-accent-background));
+        }
+    }
+
+    .article-card__excerpt {
+        margin: 0.75cqi 0 0;
+        font-family: var(--font-body-family);
+        font-weight: var(--font-body-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.3rem, 1.24cqi, 1.75rem));
+        line-height: calc(var(--font-body-line-height) * 0.96);
+        color: rgb(var(--color-foreground));
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .article-card__footer {
+        margin-block-start: auto;
+        padding-block-start: 1.25cqi;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1.2rem;
+    }
+
+    .article-card__date time {
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.25rem, 1.42cqi, 2.05rem));
+        line-height: var(--font-heading-line-height);
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: var(--color-subtle);
+    }
+
+    .article-card__arrow {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.11cqi;
+        height: 1.28cqi;
+        min-width: 2.4rem;
+        min-height: 1.5rem;
+        flex-shrink: 0;
+        color: rgb(var(--color-foreground));
+    }
+
+    .article-card__arrow-svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .article-card__arrow-svg svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .article-card--row {
+        flex-direction: row;
+        align-items: stretch;
+        padding: 0;
+        min-height: 9.6rem;
+    }
+
+    .article-card__media--row {
+        flex: 0 0 clamp(10.8rem, 34%, 18rem);
+        width: auto;
+        height: auto;
+        padding: 0.8rem;
+        border-inline-end: 1px solid var(--color-line);
+        background-color: transparent;
+    }
+
+    .article-card__media--row .article-card__media-image {
+        aspect-ratio: 16 / 10;
+        height: 100%;
+    }
+
+    .article-card__body--row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.6rem;
+        padding: 1.4rem 1.8rem;
+        min-width: 0;
+    }
+
+    .article-card__row-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .article-card__tag--row {
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * 1.1rem);
+        line-height: calc(var(--font-heading-line-height) * 1.05);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .article-card__title--row {
+        margin: 0;
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-regular);
+        font-style: italic;
+        font-size: calc(var(--font-heading-scale) * clamp(1.5rem, 1.8vw, 2rem));
+        line-height: calc(var(--font-heading-line-height) * 1.12);
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+        -webkit-line-clamp: 3;
+    }
+
+    .article-card__link--row {
+        display: inline-flex;
+        align-items: center;
+        min-height: 4.4rem;
+    }
+
+    .article-card__arrow--row {
+        width: 2.4rem;
+        height: 1.4rem;
+        min-width: 2.4rem;
+        min-height: 1.4rem;
+    }
+{% endstylesheet %}

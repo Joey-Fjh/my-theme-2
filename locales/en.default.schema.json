@@ -392,11 +392,32 @@
         "article": {
             "settings": {
                 "content_color_scheme": "Content color scheme",
+                "breadcrumb_parent": "Breadcrumb parent",
+                "breadcrumb_parent_info": "Falls back to the blog title when blank.",
+                "breadcrumb_current": "Breadcrumb current",
+                "show_read_time": "Show read time",
                 "padding_top": "Padding top",
                 "padding_bottom": "Padding bottom"
             },
             "content": {
+                "header": "Header",
                 "padding": "Padding"
+            }
+        },
+        "article-read-next": {
+            "name": "Article read next",
+            "content": {
+                "header": "Header",
+                "padding": "Padding"
+            },
+            "settings": {
+                "color_scheme": "Color scheme",
+                "heading": "Heading",
+                "padding_top": "Padding top",
+                "padding_bottom": "Padding bottom"
+            },
+            "presets": {
+                "article_read_next": "Article read next"
             }
         },
         "blog": {

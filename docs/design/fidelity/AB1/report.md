@@ -1,6 +1,6 @@
 # Fidelity report — AB1
 
-Generated 2026-12-08T15:27:21.912Z from `docs/design/fidelity/AB1/spec.json` against `docs/design/inputs/page-about-desktop.png` at http://127.0.0.1:9292/pages/about?view=about.
+Generated 2026-12-08T16:34:51.323Z from `docs/design/fidelity/AB1/spec.json` against `docs/design/inputs/page-about-desktop.png` at http://127.0.0.1:9292/pages/about?view=about.
 
 Spec hash `4b5ca5370efaa9e616b430cf0c0366b922d2174bfa6733f70a9c742d52bcaa15`. Design image hash `0042dcd3ba47fba8db0effb632f20305eebf66707420957ce5cc63e314dd11a4`.
 

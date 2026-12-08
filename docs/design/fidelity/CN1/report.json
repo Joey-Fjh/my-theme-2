@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "CN1",
-    "generatedAt": "2026-12-08T15:28:00.822Z",
+    "generatedAt": "2026-12-08T16:35:24.167Z",
     "spec": "docs/design/fidelity/CN1/spec.json",
     "design": "docs/design/inputs/page-contact-desktop.png",
     "designHash": "00ad1ac2375b61f288032bdd968a4af5013adb10e9ab108222eedca4ed6c5a4b",
@@ -32,9 +32,9 @@
         "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
         "config/settings_schema.json": "9473f54cafa157d2bc11219cb8dae811698b013d0e9ae2fb9e8c1170cff2017c",
         "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
-        "assets/tailwind.output.css": "d683bbfb5e1159b53a9728f8a1ae1d9e34be3de06df5c44289867aaeb9198a23",
-        "locales/en.default.json": "77db4ebf8b5906f4b37401334966b3d5002eae8eae631d22955cfe01112185b6",
-        "locales/en.default.schema.json": "f5a88bc7fc551c667978230797398f91d6b0f9f93d40698d10d1f98a16a174ee"
+        "assets/tailwind.output.css": "4bcea5c205c23fb7eefbfa7959c64bcdc372edce00f62b56b0f11d133a88bf83",
+        "locales/en.default.json": "8dd412f5fd0bb8d49bf15df989b4c10239d323db81734b456a78442a3efb5364",
+        "locales/en.default.schema.json": "f378ec69891a473a7ee3eb173a0d8f4cf40789def3fc6559930dfa671172a1c1"
     },
     "artifacts": {
         "w1440-live.jpg": "16fcc37f05639d55c14308049192efc8af2369a8566e0deda734c1af156555e1",
@@ -774,5 +774,5 @@
             ]
         }
     ],
-    "integrity": "8c4e24d5b755c6e015bfe39ddb70eed8f05a0a0d2ff32ecd2696aece4db03b61"
+    "integrity": "857a6a0d0e5ba06b8aeffcb03d7f840b72e0534224a55fd27f735f62448d00ad"
 }

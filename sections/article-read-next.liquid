@@ -1,0 +1,177 @@
+{%- liquid
+    assign prev_article = blog.previous_article
+    assign next_article = blog.next_article
+    assign has_neighbours = false
+    if prev_article != blank or next_article != blank
+        assign has_neighbours = true
+    endif
+
+    assign heading_text = section.settings.heading | strip
+    if heading_text == blank
+        assign heading_text = 'sections.article-read-next.defaults.heading' | t
+    endif
+-%}
+
+{%- if has_neighbours -%}
+    <section
+        data-section-id="{{ section.id }}"
+        class="section article-read-next color-{{ section.settings.color_scheme }}"
+        style="
+            --section-padding-top: {{ section.settings.padding_top }}px;
+            --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+        "
+        aria-labelledby="ArticleReadNextHeading-{{ section.id }}"
+    >
+        <div class="article-read-next__container">
+            <div class="article-read-next__column">
+                <div class="article-read-next__header">
+                    <span class="article-read-next__rule" aria-hidden="true"></span>
+                    <h2
+                        id="ArticleReadNextHeading-{{ section.id }}"
+                        class="article-read-next__heading"
+                    >
+                        {{- heading_text | escape -}}
+                    </h2>
+                </div>
+
+                <div class="article-read-next__grid">
+                    {%- if prev_article != blank -%}
+                        {%- render 'article-card',
+                            article: prev_article,
+                            layout: 'row',
+                            heading_tag: 'h3'
+                        -%}
+                    {%- endif -%}
+                    {%- if next_article != blank -%}
+                        {%- render 'article-card',
+                            article: next_article,
+                            layout: 'row',
+                            heading_tag: 'h3'
+                        -%}
+                    {%- endif -%}
+                </div>
+            </div>
+        </div>
+    </section>
+{%- endif -%}
+
+{% stylesheet %}
+    .section.article-read-next {
+        overflow-x: clip;
+    }
+
+    .article-read-next__container {
+        container-type: inline-size;
+        container-name: article-read-next-frame;
+        position: relative;
+        padding-block: 2.4rem 3.2rem;
+    }
+
+    .article-read-next__column {
+        width: 100%;
+        margin-inline: auto;
+    }
+
+    .article-read-next__header {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        margin-block-end: 1.6rem;
+    }
+
+    .article-read-next__rule {
+        display: block;
+        width: 3.4rem;
+        height: 2px;
+        flex-shrink: 0;
+        background-color: rgb(var(--color-accent-background));
+    }
+
+    .article-read-next__heading {
+        margin: 0;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * 1.2rem);
+        line-height: calc(var(--font-heading-line-height) * 1.1);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .article-read-next__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.2rem;
+    }
+
+    @container article-read-next-frame (min-width: 76rem) {
+        .article-read-next__container {
+            padding-block: 3.2rem 4.8rem;
+        }
+
+        .article-read-next__column {
+            max-width: 78rem;
+        }
+
+        .article-read-next__grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.6rem;
+        }
+    }
+{% endstylesheet %}
+
+{% schema %}
+{
+    "name": "t:sections.article-read-next.name",
+    "tag": "div",
+    "enabled_on": {
+        "templates": ["article"]
+    },
+    "settings": [
+        {
+            "type": "color_scheme",
+            "id": "color_scheme",
+            "label": "t:sections.article-read-next.settings.color_scheme",
+            "default": "scheme-1"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.article-read-next.content.header"
+        },
+        {
+            "type": "text",
+            "id": "heading",
+            "label": "t:sections.article-read-next.settings.heading"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.article-read-next.content.padding"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 100,
+            "step": 4,
+            "unit": "px",
+            "label": "t:sections.article-read-next.settings.padding_top",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 100,
+            "step": 4,
+            "unit": "px",
+            "label": "t:sections.article-read-next.settings.padding_bottom",
+            "default": 0
+        }
+    ],
+    "presets": [
+        {
+            "name": "t:sections.article-read-next.presets.article_read_next"
+        }
+    ]
+}
+{% endschema %}
