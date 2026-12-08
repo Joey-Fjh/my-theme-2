@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "SS1",
-    "generatedAt": "2026-12-08T14:16:53.374Z",
+    "generatedAt": "2026-12-08T15:28:21.448Z",
     "spec": "docs/design/fidelity/SS1/spec.json",
     "design": "docs/design/inputs/home-desktop.png",
     "designHash": "186f8d3c712a715f7dd624f174ea165b57298a85145562c9de692ab93958145d",
@@ -10,19 +10,19 @@
     "diffThreshold": 48,
     "specHash": "14146ff775fafd98cc5c737c9371c857491f58d8b717a766c55359b47ce5a5e0",
     "sources": {
-        "sections/service-strip.liquid": "0082838300e340e64de7f3bcc2b4acb15c468a3b394dfb11aeba6b013d41df83",
+        "sections/service-strip.liquid": "73afbfb9a26cda95013c697b66f6f8fdfb9961587f850d3380122c3c49382882",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
         "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
         "config/settings_schema.json": "9473f54cafa157d2bc11219cb8dae811698b013d0e9ae2fb9e8c1170cff2017c",
         "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
-        "assets/tailwind.output.css": "1f3b5f52b3d45fa2c6f1813dbb82287b77ac56da88517bfe0e611782f0c781c2",
+        "assets/tailwind.output.css": "d683bbfb5e1159b53a9728f8a1ae1d9e34be3de06df5c44289867aaeb9198a23",
         "assets/icon-eyewear.svg": "a17e3c43bb6dd712ed3d1e7cc19aff58659921cfa1154646193af300fdeb3949",
         "assets/icon-prescription.svg": "f3b2923d3f9e74607b3a023a7c9849f201b6d695e48d01802a224dc0d4cf90b8",
         "assets/icon-returns.svg": "53cdd2e7caefaf2282df198f15778e656be4cdcea3a9133f0d2627b6af355cc4",
         "assets/icon-3d-model.svg": "77787a983e0057b78e71019bb71df4db75ec84e4f757933bd09731dbc9202be6",
-        "locales/en.default.json": "3c24c3aead2c6c56b4b8ec4362723bb7cc15d493c909d9892ffabe38ae4dcdcb",
-        "locales/en.default.schema.json": "ff302d4886f9cf808d79fba9d8291052ab3ae37570705b8f2bebe22b0b9144fe"
+        "locales/en.default.json": "77db4ebf8b5906f4b37401334966b3d5002eae8eae631d22955cfe01112185b6",
+        "locales/en.default.schema.json": "f5a88bc7fc551c667978230797398f91d6b0f9f93d40698d10d1f98a16a174ee"
     },
     "artifacts": {
         "w1440-live.jpg": "e5d851e63b461f76571d267b7ff824642fccbe79177a8c9e6ee343f70c5e68ea",
@@ -602,5 +602,5 @@
             ]
         }
     ],
-    "integrity": "0fc6144825bd722865f3d7922efaca0a6842cffdebd291107de31adf99ddcd34"
+    "integrity": "bce20a03e742d282fbd05cd6f7584323a2cd93e233224f4b104fe281f02dccf9"
 }

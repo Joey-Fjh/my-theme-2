@@ -402,6 +402,7 @@
         "blog": {
             "settings": {
                 "content_color_scheme": "Content color scheme",
+                "articles_per_page": "Articles per page",
                 "padding_top": "Padding top",
                 "padding_bottom": "Padding bottom"
             },
@@ -513,6 +514,7 @@
                 "specs": "Technical specification",
                 "media": "Portrait",
                 "stage_specs": "Stage annotation",
+                "focus": "Focus annotation",
                 "intro": "Introduction",
                 "padding": "Padding"
             },
@@ -523,6 +525,7 @@
                 "breadcrumb_current_info": "Falls back to the page title when blank.",
                 "title_primary": "Title (heavy italic)",
                 "title_secondary": "Title (light italic)",
+                "lede": "Lede",
                 "spec_line_1": "Line 1",
                 "spec_line_2": "Line 2",
                 "spec_line_3": "Line 3",
@@ -535,6 +538,10 @@
                 "stage_spec_2_value": "Row 2 value",
                 "stage_spec_3_label": "Row 3 label",
                 "stage_spec_3_value": "Row 3 value",
+                "focus_line_1": "Focus line 1",
+                "focus_line_2": "Focus line 2",
+                "focus_line_3": "Focus line 3",
+                "focus_line_4": "Focus line 4",
                 "readout": "Readout",
                 "intro": "Introduction text",
                 "padding_top": "Padding top",
@@ -677,7 +684,9 @@
                             "model": "3D model",
                             "returns": "Returns",
                             "check": "Check circle",
-                            "info": "Info circle"
+                            "info": "Info circle",
+                            "document": "Document",
+                            "eye": "Eye"
                         }
                     }
                 }

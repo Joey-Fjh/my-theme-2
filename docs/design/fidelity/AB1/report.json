@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "AB1",
-    "generatedAt": "2026-12-08T14:16:34.709Z",
+    "generatedAt": "2026-12-08T15:27:21.912Z",
     "spec": "docs/design/fidelity/AB1/spec.json",
     "design": "docs/design/inputs/page-about-desktop.png",
     "designHash": "0042dcd3ba47fba8db0effb632f20305eebf66707420957ce5cc63e314dd11a4",
@@ -11,7 +11,7 @@
     "specHash": "4b5ca5370efaa9e616b430cf0c0366b922d2174bfa6733f70a9c742d52bcaa15",
     "sources": {
         "templates/page.about.json": "a59b3dcf0dde527f395840028916c034f00f198f914b920d6d1a1b314ffab247",
-        "sections/brand-hero.liquid": "8bf47b0952ff43d78c33cf40e92c38cb3820bdc7e71ac3dd1c82608c1dbbb887",
+        "sections/brand-hero.liquid": "b4764cd0d82585d0fd43fd280ff21bc8faebdd4ca595258dde8f43a4e8864ff6",
         "sections/link-cards.liquid": "54718b8910050e52ac23cb561c2a5f8b3b11f17012b3b8316f353338e733c951",
         "sections/process-steps.liquid": "fd75af7f322e33bdb3c62aecfc8388b289b857ff557124e80b64dff6b1c7e5c8",
         "sections/optician-endorsement.liquid": "6f0d6422501faf7babb9eddd45c13cf2a6914a2120578c8bcbee5ba03304caeb",
@@ -28,9 +28,9 @@
         "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
         "config/settings_schema.json": "9473f54cafa157d2bc11219cb8dae811698b013d0e9ae2fb9e8c1170cff2017c",
         "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
-        "assets/tailwind.output.css": "1f3b5f52b3d45fa2c6f1813dbb82287b77ac56da88517bfe0e611782f0c781c2",
-        "locales/en.default.json": "3c24c3aead2c6c56b4b8ec4362723bb7cc15d493c909d9892ffabe38ae4dcdcb",
-        "locales/en.default.schema.json": "ff302d4886f9cf808d79fba9d8291052ab3ae37570705b8f2bebe22b0b9144fe"
+        "assets/tailwind.output.css": "d683bbfb5e1159b53a9728f8a1ae1d9e34be3de06df5c44289867aaeb9198a23",
+        "locales/en.default.json": "77db4ebf8b5906f4b37401334966b3d5002eae8eae631d22955cfe01112185b6",
+        "locales/en.default.schema.json": "f5a88bc7fc551c667978230797398f91d6b0f9f93d40698d10d1f98a16a174ee"
     },
     "artifacts": {
         "w1440-live.jpg": "128515d9c2e412032e4df58ec3f78258d5f3bdcd40b75d8d68b01422ff392f35",
@@ -722,5 +722,5 @@
             ]
         }
     ],
-    "integrity": "7c1d42edb4e7d0f5fa9bb7d885cf8717529774ef839d63f60af34099be02cfa9"
+    "integrity": "ba0cfe8359ee1be94e4cac9fda9aa5ae26e393ddba4a3448fa8432e6f94c64b2"
 }

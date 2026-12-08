@@ -1,0 +1,731 @@
+{
+    "tool": "fidelity/1",
+    "batch": "BL1",
+    "generatedAt": "2026-12-08T15:42:39.136Z",
+    "spec": "docs/design/fidelity/BL1/spec.json",
+    "design": "docs/design/inputs/blog-desktop.png",
+    "designHash": "ed144f16f627114d1e55b2260baff6928e9fca969fdefeb056e3dd07561353a9",
+    "baseUrl": "http://127.0.0.1:9292",
+    "url": "/blogs/news",
+    "diffThreshold": 48,
+    "specHash": "4d9bfbf3a1ebd8e1bf54a9adcf3ece0f7cbc603671def56f449127ecfb012a46",
+    "sources": {
+        "templates/blog.json": "e21bd3d7a9c7383b39c789152d4b30cbf242f93e4bdc7e0aee19eff9c87c0900",
+        "sections/blog.liquid": "0bb3d07013cb4384c11d1ea5eb7561984d156ada3126d88973681f4acfe1fd6d",
+        "snippets/article-card.liquid": "e21382ed81afa6f219d24558cafc9300dd1984b349451b4093a3b052cb36bebd",
+        "assets/blog-tabs.js": "7f6051fc4cb043b5ea4887c0766979dc4d3d751b8f5698aaf956c315a7e25f29",
+        "snippets/scripts.liquid": "f8b2ecede650c98b757328947e8fb293866e9aefd90696e695dec8e945bca9d1",
+        "sections/brand-hero.liquid": "b4764cd0d82585d0fd43fd280ff21bc8faebdd4ca595258dde8f43a4e8864ff6",
+        "snippets/ring-stage.liquid": "6d263d44b1a7b2562297c5361bae480d20b8e1c48999fd4c749ac7140b45cfca",
+        "snippets/pagination.liquid": "9d8e3e6042e7806ca2f8ef9dcdf0fb0b7ad95bcddd99beff4a3f61178455591e",
+        "sections/service-strip.liquid": "73afbfb9a26cda95013c697b66f6f8fdfb9961587f850d3380122c3c49382882",
+        "sections/optician-endorsement.liquid": "6f0d6422501faf7babb9eddd45c13cf2a6914a2120578c8bcbee5ba03304caeb",
+        "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
+        "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
+        "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
+        "assets/icon-arrow-right.svg": "361e5c0ec58db30e3dcf397ee5953f24c52a7fdea03cef526098d0314be31a00",
+        "assets/icon-chevron-left.svg": "9472c5233564411093fa6dbbc6dcd4456f10cf303016931775032ff2d38f150d",
+        "assets/icon-chevron-right.svg": "92affbdd673b074d9a805ee44fa14370e14448a421203cdfbf23fb5db20cdb38",
+        "assets/icon-eyewear.svg": "a17e3c43bb6dd712ed3d1e7cc19aff58659921cfa1154646193af300fdeb3949",
+        "assets/icon-3d-model.svg": "77787a983e0057b78e71019bb71df4db75ec84e4f757933bd09731dbc9202be6",
+        "assets/icon-eye.svg": "cb441da63c32f7552f1f5940c48bbda42abe1f265e13e6b878f0adfcaa1313c4",
+        "assets/icon-document.svg": "f071debaed784b0b0be9e4c4d04bddda3ce20aaafdb2810f4e84e133abca5c8f",
+        "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
+        "config/settings_schema.json": "9473f54cafa157d2bc11219cb8dae811698b013d0e9ae2fb9e8c1170cff2017c",
+        "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
+        "assets/tailwind.output.css": "d683bbfb5e1159b53a9728f8a1ae1d9e34be3de06df5c44289867aaeb9198a23",
+        "locales/en.default.json": "77db4ebf8b5906f4b37401334966b3d5002eae8eae631d22955cfe01112185b6",
+        "locales/en.default.schema.json": "f5a88bc7fc551c667978230797398f91d6b0f9f93d40698d10d1f98a16a174ee"
+    },
+    "artifacts": {
+        "w1440-live.jpg": "2a5b2be4fb58aaf94bb3d2a55b5850deaa6ac826c8a1ca32f89a4df42723176c",
+        "w1440-design.jpg": "4a36232e526955e033299d39fcb7e2d018389e87572c7fb66c4ddc90340b39bf",
+        "w1440-side.jpg": "19ca788e6b4d0d9b0bc5d174d735d43a1fb39378425b29022f1fe80a5f069c65",
+        "w1440-overlay.jpg": "b3dbbc6ba3d7cfdd6fdab5dc7b4f758052d7aa8fc00ca12d80c638be8fd37526",
+        "w1440-diff.jpg": "9c9a4fc7954fd8e010061d7c74fd1a42e1afaaa3888b9e1b935b606c818b3a0e",
+        "w1024-live.jpg": "970c0e9208086320d28c11040b3a39580194627c6e5254ce317c133e24bf0b33",
+        "w768-live.jpg": "15d05648f2f92d6d9afe4aeee54a33c5ebafd5a0600dbdb3910c8000beb7d960",
+        "w375-live.jpg": "b0bcb78f94a13741d5bbb4335cb42cd10aa866c75eca399b2825586457b87409"
+    },
+    "widths": [
+        {
+            "width": 1440,
+            "mode": "compare",
+            "scale": 1.0509,
+            "frame": {
+                "width": 1425,
+                "height": 2278.734375
+            },
+            "clip": {
+                "x": 0,
+                "y": 84,
+                "width": 1425,
+                "height": 1988
+            },
+            "masks": 21,
+            "diffRatio": 0.0869,
+            "comparedPixels": 1082326,
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "hero",
+                    "live": {
+                        "x": 16,
+                        "y": 0,
+                        "width": 1393,
+                        "height": 628.7
+                    },
+                    "design": {
+                        "x": 15.8,
+                        "y": 0,
+                        "width": 1393.5,
+                        "height": 539.1
+                    },
+                    "delta": {
+                        "x": 0.2,
+                        "y": 0,
+                        "width": -0.5,
+                        "height": 89.6
+                    }
+                },
+                {
+                    "name": "divider",
+                    "live": {
+                        "x": 571,
+                        "y": -12.7,
+                        "width": 1,
+                        "height": 654
+                    },
+                    "design": {
+                        "x": 526.5,
+                        "y": -15.8,
+                        "width": 1.1,
+                        "height": 674.7
+                    },
+                    "delta": {
+                        "x": 44.5,
+                        "y": 3.1,
+                        "width": -0.1,
+                        "height": -20.7
+                    }
+                },
+                {
+                    "name": "breadcrumb rule",
+                    "live": {
+                        "x": 56.7,
+                        "y": 82.2,
+                        "width": 57.8,
+                        "height": 4.2
+                    },
+                    "design": {
+                        "x": 53.6,
+                        "y": 83,
+                        "width": 58.8,
+                        "height": 3.2
+                    },
+                    "delta": {
+                        "x": 3.1,
+                        "y": -0.8,
+                        "width": -1,
+                        "height": 1
+                    }
+                },
+                {
+                    "name": "dash",
+                    "live": {
+                        "x": 75.6,
+                        "y": 568.9,
+                        "width": 27.3,
+                        "height": 1
+                    },
+                    "design": {
+                        "x": 50.4,
+                        "y": 472.9,
+                        "width": 29.4,
+                        "height": 2.1
+                    },
+                    "delta": {
+                        "x": 25.2,
+                        "y": 96,
+                        "width": -2.1,
+                        "height": -1.1
+                    }
+                },
+                {
+                    "name": "tab indicator",
+                    "live": {
+                        "x": 28.5,
+                        "y": 690.7,
+                        "width": 88.2,
+                        "height": 4.2
+                    },
+                    "design": {
+                        "x": 28.4,
+                        "y": 601.1,
+                        "width": 88.3,
+                        "height": 4.2
+                    },
+                    "delta": {
+                        "x": 0.1,
+                        "y": 89.6,
+                        "width": -0.1,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "tab rule",
+                    "live": {
+                        "x": 5.6,
+                        "y": 693.8,
+                        "width": 1404.5,
+                        "height": 1
+                    },
+                    "design": {
+                        "x": 5.3,
+                        "y": 604.3,
+                        "width": 1405,
+                        "height": 1.1
+                    },
+                    "delta": {
+                        "x": 0.3,
+                        "y": 89.5,
+                        "width": -0.5,
+                        "height": -0.1
+                    }
+                },
+                {
+                    "name": "cell 1",
+                    "live": {
+                        "x": 16,
+                        "y": 721.1,
+                        "width": 670.2,
+                        "height": 438.4
+                    },
+                    "design": {
+                        "x": 15.8,
+                        "y": 630.5,
+                        "width": 670.5,
+                        "height": 454
+                    },
+                    "delta": {
+                        "x": 0.2,
+                        "y": 90.6,
+                        "width": -0.3,
+                        "height": -15.6
+                    }
+                },
+                {
+                    "name": "cell 2",
+                    "live": {
+                        "x": 709.3,
+                        "y": 721.1,
+                        "width": 699.7,
+                        "height": 438.4
+                    },
+                    "design": {
+                        "x": 709.3,
+                        "y": 630.5,
+                        "width": 699.9,
+                        "height": 454
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": 90.6,
+                        "width": -0.2,
+                        "height": -15.6
+                    }
+                },
+                {
+                    "name": "cell 3",
+                    "live": {
+                        "x": 16,
+                        "y": 1180.5,
+                        "width": 670.2,
+                        "height": 438.4
+                    },
+                    "design": {
+                        "x": 15.8,
+                        "y": 1105.5,
+                        "width": 670.5,
+                        "height": 406.7
+                    },
+                    "delta": {
+                        "x": 0.2,
+                        "y": 75,
+                        "width": -0.3,
+                        "height": 31.7
+                    }
+                },
+                {
+                    "name": "cell 4",
+                    "live": {
+                        "x": 709.3,
+                        "y": 1180.5,
+                        "width": 699.7,
+                        "height": 438.4
+                    },
+                    "design": {
+                        "x": 709.3,
+                        "y": 1105.5,
+                        "width": 699.9,
+                        "height": 406.7
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": 75,
+                        "width": -0.2,
+                        "height": 31.7
+                    }
+                },
+                {
+                    "name": "card image 1",
+                    "live": {
+                        "x": 33.8,
+                        "y": 737.9,
+                        "width": 634.5,
+                        "height": 239.5
+                    },
+                    "design": {
+                        "x": 33.6,
+                        "y": 647.3,
+                        "width": 635.8,
+                        "height": 239.6
+                    },
+                    "delta": {
+                        "x": 0.2,
+                        "y": 90.6,
+                        "width": -1.3,
+                        "height": -0.1
+                    }
+                },
+                {
+                    "name": "pagination current",
+                    "live": {
+                        "x": 614,
+                        "y": 1644.1,
+                        "width": 61,
+                        "height": 51
+                    },
+                    "design": {
+                        "x": 612.7,
+                        "y": 1537.4,
+                        "width": 43.1,
+                        "height": 42
+                    },
+                    "delta": {
+                        "x": 1.3,
+                        "y": 106.7,
+                        "width": 17.9,
+                        "height": 9
+                    }
+                },
+                {
+                    "name": "journal panel",
+                    "live": {
+                        "x": 16,
+                        "y": 1865.7,
+                        "width": 1393,
+                        "height": 389
+                    },
+                    "design": {
+                        "x": 13.7,
+                        "y": 1721.3,
+                        "width": 1395.6,
+                        "height": 242.8
+                    },
+                    "delta": {
+                        "x": 2.3,
+                        "y": 144.4,
+                        "width": -2.6,
+                        "height": 146.2
+                    }
+                }
+            ]
+        },
+        {
+            "width": 1024,
+            "mode": "capture",
+            "frame": {
+                "width": 1009,
+                "height": 1651.78125
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "hero",
+                    "live": {
+                        "x": 16,
+                        "y": 0,
+                        "width": 977,
+                        "height": 440.9
+                    }
+                },
+                {
+                    "name": "divider",
+                    "live": {
+                        "x": 405.5,
+                        "y": -8.9,
+                        "width": 1,
+                        "height": 458.7
+                    }
+                },
+                {
+                    "name": "breadcrumb rule",
+                    "live": {
+                        "x": 44.8,
+                        "y": 57.6,
+                        "width": 40.5,
+                        "height": 3
+                    }
+                },
+                {
+                    "name": "dash",
+                    "live": {
+                        "x": 58.1,
+                        "y": 399.6,
+                        "width": 19.1,
+                        "height": 1
+                    }
+                },
+                {
+                    "name": "tab indicator",
+                    "live": {
+                        "x": 24.8,
+                        "y": 491.7,
+                        "width": 61.8,
+                        "height": 3
+                    }
+                },
+                {
+                    "name": "tab rule",
+                    "live": {
+                        "x": 8.7,
+                        "y": 493.7,
+                        "width": 985.1,
+                        "height": 1
+                    }
+                },
+                {
+                    "name": "cell 1",
+                    "live": {
+                        "x": 16,
+                        "y": 513.1,
+                        "width": 470,
+                        "height": 315.2
+                    }
+                },
+                {
+                    "name": "cell 2",
+                    "live": {
+                        "x": 502.2,
+                        "y": 513.1,
+                        "width": 490.7,
+                        "height": 315.2
+                    }
+                },
+                {
+                    "name": "cell 3",
+                    "live": {
+                        "x": 16,
+                        "y": 843.1,
+                        "width": 470,
+                        "height": 315.2
+                    }
+                },
+                {
+                    "name": "cell 4",
+                    "live": {
+                        "x": 502.2,
+                        "y": 843.1,
+                        "width": 490.7,
+                        "height": 315.2
+                    }
+                },
+                {
+                    "name": "card image 1",
+                    "live": {
+                        "x": 28.8,
+                        "y": 525.2,
+                        "width": 444.4,
+                        "height": 167.9
+                    }
+                },
+                {
+                    "name": "pagination current",
+                    "live": {
+                        "x": 406,
+                        "y": 1175.9,
+                        "width": 61,
+                        "height": 51
+                    }
+                },
+                {
+                    "name": "journal panel",
+                    "live": {
+                        "x": 16,
+                        "y": 1354.9,
+                        "width": 977,
+                        "height": 272.8
+                    }
+                }
+            ]
+        },
+        {
+            "width": 768,
+            "mode": "capture",
+            "frame": {
+                "width": 753,
+                "height": 3136.0625
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "hero",
+                    "live": {
+                        "x": 16,
+                        "y": 0,
+                        "width": 721,
+                        "height": 337.5
+                    }
+                },
+                {
+                    "name": "divider",
+                    "live": {
+                        "x": 303.7,
+                        "y": -6.5,
+                        "width": 1,
+                        "height": 350.6
+                    }
+                },
+                {
+                    "name": "breadcrumb rule",
+                    "live": {
+                        "x": 37.5,
+                        "y": 44.2,
+                        "width": 29.9,
+                        "height": 3
+                    }
+                },
+                {
+                    "name": "dash",
+                    "live": {
+                        "x": 47.3,
+                        "y": 324.9,
+                        "width": 14.1,
+                        "height": 1
+                    }
+                },
+                {
+                    "name": "tab indicator",
+                    "live": {
+                        "x": 16,
+                        "y": 383.5,
+                        "width": 44,
+                        "height": 3
+                    }
+                },
+                {
+                    "name": "tab rule",
+                    "live": {
+                        "x": 16,
+                        "y": 385.5,
+                        "width": 721,
+                        "height": 1
+                    }
+                },
+                {
+                    "name": "cell 1",
+                    "live": {
+                        "x": 16,
+                        "y": 406.5,
+                        "width": 721,
+                        "height": 559.6
+                    }
+                },
+                {
+                    "name": "cell 2",
+                    "live": {
+                        "x": 16,
+                        "y": 986.1,
+                        "width": 721,
+                        "height": 559.6
+                    }
+                },
+                {
+                    "name": "cell 3",
+                    "live": {
+                        "x": 16,
+                        "y": 1565.7,
+                        "width": 721,
+                        "height": 559.6
+                    }
+                },
+                {
+                    "name": "cell 4",
+                    "live": {
+                        "x": 16,
+                        "y": 2145.3,
+                        "width": 721,
+                        "height": 559.6
+                    }
+                },
+                {
+                    "name": "card image 1",
+                    "live": {
+                        "x": 29,
+                        "y": 419.5,
+                        "width": 695,
+                        "height": 390.9
+                    }
+                },
+                {
+                    "name": "pagination current",
+                    "live": {
+                        "x": 278,
+                        "y": 2729,
+                        "width": 61,
+                        "height": 51
+                    }
+                },
+                {
+                    "name": "journal panel",
+                    "live": {
+                        "x": 16,
+                        "y": 2909.6,
+                        "width": 721,
+                        "height": 202.5
+                    }
+                }
+            ]
+        },
+        {
+            "width": 375,
+            "mode": "capture",
+            "frame": {
+                "width": 360,
+                "height": 2196.515625
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "hero",
+                    "live": {
+                        "x": 16,
+                        "y": 0,
+                        "width": 328,
+                        "height": 258.8
+                    }
+                },
+                {
+                    "name": "divider",
+                    "live": {
+                        "x": 0,
+                        "y": -64,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "breadcrumb rule",
+                    "live": {
+                        "x": 16,
+                        "y": 38.8,
+                        "width": 32,
+                        "height": 2
+                    }
+                },
+                {
+                    "name": "dash",
+                    "live": {
+                        "x": 0,
+                        "y": -64,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "tab indicator",
+                    "live": {
+                        "x": 16,
+                        "y": 304.8,
+                        "width": 44,
+                        "height": 3
+                    }
+                },
+                {
+                    "name": "tab rule",
+                    "live": {
+                        "x": 16,
+                        "y": 306.8,
+                        "width": 328,
+                        "height": 1
+                    }
+                },
+                {
+                    "name": "cell 1",
+                    "live": {
+                        "x": 16,
+                        "y": 327.8,
+                        "width": 328,
+                        "height": 338.6
+                    }
+                },
+                {
+                    "name": "cell 2",
+                    "live": {
+                        "x": 16,
+                        "y": 686.3,
+                        "width": 328,
+                        "height": 338.6
+                    }
+                },
+                {
+                    "name": "cell 3",
+                    "live": {
+                        "x": 16,
+                        "y": 1044.9,
+                        "width": 328,
+                        "height": 338.6
+                    }
+                },
+                {
+                    "name": "cell 4",
+                    "live": {
+                        "x": 16,
+                        "y": 1403.5,
+                        "width": 328,
+                        "height": 338.6
+                    }
+                },
+                {
+                    "name": "card image 1",
+                    "live": {
+                        "x": 29,
+                        "y": 340.8,
+                        "width": 302,
+                        "height": 169.9
+                    }
+                },
+                {
+                    "name": "pagination current",
+                    "live": {
+                        "x": 112,
+                        "y": 1766,
+                        "width": 44,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "journal panel",
+                    "live": {
+                        "x": 16,
+                        "y": 1951.2,
+                        "width": 328,
+                        "height": 221.3
+                    }
+                }
+            ]
+        }
+    ],
+    "integrity": "92ee5818cb7c9974243231bf53355b11dd45af53e3ba3705a7628b870d65db9f"
+}

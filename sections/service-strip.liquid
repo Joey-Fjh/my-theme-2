@@ -88,6 +88,10 @@
                                     assign icon_file = 'icon-info-circle'
                                 when 'model'
                                     assign icon_file = 'icon-3d-model'
+                                when 'document'
+                                    assign icon_file = 'icon-document'
+                                when 'eye'
+                                    assign icon_file = 'icon-eye'
                             endcase
 
                             assign item_has_link = false
@@ -734,6 +738,14 @@
                         {
                             "value": "info",
                             "label": "t:sections.service-strip.blocks.service_item.options.icon.info"
+                        },
+                        {
+                            "value": "document",
+                            "label": "t:sections.service-strip.blocks.service_item.options.icon.document"
+                        },
+                        {
+                            "value": "eye",
+                            "label": "t:sections.service-strip.blocks.service_item.options.icon.eye"
                         }
                     ],
                     "default": "none"

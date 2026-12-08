@@ -1,0 +1,78 @@
+{% doc %}
+    Renders a framed journal article card with corner crosshairs, optional inset image,
+    uppercase tag, heading-linked title (single link per card), truncated excerpt,
+    mono publication date in a `<time>` element, and decorative arrow.
+
+    @param {object} article - Shopify `article` object to render.
+    @param {string} [heading_tag] - Heading element level (`'h2'` default, or `'h3'`).
+    @param {number} [excerpt_words] - Maximum words for the excerpt (default: `18`).
+
+    @example
+    {% render 'article-card', article: article, heading_tag: 'h2' %}
+{% enddoc %}
+
+{%- liquid
+    assign resolved_heading_tag = heading_tag | default: 'h2'
+    if resolved_heading_tag != 'h2' and resolved_heading_tag != 'h3' and resolved_heading_tag != 'h4'
+        assign resolved_heading_tag = 'h2'
+    endif
+
+    assign max_excerpt_words = excerpt_words | default: 18
+    assign first_tag = article.tags | first | strip
+    assign article_excerpt = article.excerpt_or_content | strip_html | strip | truncatewords: max_excerpt_words
+    assign article_image_alt = article.image.alt | default: article.title | escape
+-%}
+
+<article class="article-card">
+    {%- render 'crosshair', x: '0', y: '0', size: 'sm', class: 'article-card__crosshair' -%}
+    {%- render 'crosshair', x: '100%', y: '0', size: 'sm', class: 'article-card__crosshair' -%}
+    {%- render 'crosshair', x: '0', y: '100%', size: 'sm', class: 'article-card__crosshair' -%}
+    {%- render 'crosshair', x: '100%', y: '100%', size: 'sm', class: 'article-card__crosshair' -%}
+
+    {%- if article.image != blank -%}
+        <div class="article-card__media">
+            {%- render 'image',
+                image: article.image,
+                mode: 'frame',
+                fit: 'cover',
+                aspect_ratio: 'landscape',
+                alt: article_image_alt,
+                loading: 'lazy',
+                widths: '360,540,720,960',
+                sizes: '(min-width: 1216px) 46vw, 100vw',
+                wrapper_class: 'article-card__media-image'
+            -%}
+        </div>
+    {%- endif -%}
+
+    <div class="article-card__body">
+        {%- if first_tag != blank -%}
+            <p class="article-card__tag">{{- first_tag | escape -}}</p>
+        {%- endif -%}
+
+        <{{ resolved_heading_tag }} class="article-card__title">
+            <a class="article-card__link" href="{{ article.url }}">
+                {{- article.title | escape -}}
+            </a>
+        </{{ resolved_heading_tag }}>
+
+        {%- if article_excerpt != blank -%}
+            <p class="article-card__excerpt">{{- article_excerpt | escape_once -}}</p>
+        {%- endif -%}
+
+        <div class="article-card__footer">
+            {%- if article.published_at != blank -%}
+                <span class="article-card__date">
+                    {{- article.published_at | time_tag: format: 'abbreviated_date' -}}
+                </span>
+            {%- endif -%}
+            <span class="article-card__arrow" aria-hidden="true">
+                {%- render 'icons',
+                    icon: 'icon-arrow-right',
+                    size: 'sm',
+                    class: 'article-card__arrow-svg'
+                -%}
+            </span>
+        </div>
+    </div>
+</article>

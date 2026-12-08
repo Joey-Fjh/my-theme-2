@@ -7,17 +7,110 @@
  * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
-
 {
-  "sections": {
-    "main": {
-      "type": "blog",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "padding_top": 32,
-        "padding_bottom": 32
-      }
-    }
-  },
-  "order": ["main"]
+    "sections": {
+        "brand_hero": {
+            "type": "brand-hero",
+            "settings": {
+                "color_scheme": "scheme-1",
+                "breadcrumb_parent": "JOURNAL",
+                "breadcrumb_current": "EDITORIAL",
+                "title_primary": "JOURNAL",
+                "title_secondary": "INSIGHTS ON DESIGN, TECHNOLOGY AND VISION.",
+                "lede": "In-depth stories, ideas, and perspectives from across the world of eyewear.",
+                "spec_line_1": "",
+                "spec_line_2": "",
+                "spec_line_3": "",
+                "spec_line_4": "",
+                "spec_line_5": "",
+                "stage_spec_1_label": "OPTICAL",
+                "stage_spec_1_value": "",
+                "stage_spec_2_label": "PERSPECTIVE",
+                "stage_spec_2_value": "",
+                "stage_spec_3_label": "FOR A BETTER FIT.",
+                "stage_spec_3_value": "",
+                "focus_line_1": "[ FOCUS ]",
+                "focus_line_2": "f 50.0 mm",
+                "focus_line_3": "Δ f/2.8",
+                "focus_line_4": "ISO 100",
+                "readout": "ø 142.0 mm",
+                "intro": "",
+                "padding_top": 0,
+                "padding_bottom": 0
+            }
+        },
+        "main": {
+            "type": "blog",
+            "settings": {
+                "color_scheme": "scheme-1",
+                "articles_per_page": 4,
+                "padding_top": 0,
+                "padding_bottom": 0
+            }
+        },
+        "service_strip": {
+            "type": "service-strip",
+            "blocks": {
+                "item_editorial": {
+                    "type": "service_item",
+                    "settings": {
+                        "icon": "eyewear",
+                        "title": "EDITORIAL INSIGHTS",
+                        "description": "",
+                        "link": ""
+                    }
+                },
+                "item_design": {
+                    "type": "service_item",
+                    "settings": {
+                        "icon": "document",
+                        "title": "DESIGN STORIES",
+                        "description": "",
+                        "link": ""
+                    }
+                },
+                "item_tech": {
+                    "type": "service_item",
+                    "settings": {
+                        "icon": "model",
+                        "title": "TECHNOLOGY UPDATES",
+                        "description": "",
+                        "link": ""
+                    }
+                },
+                "item_brand": {
+                    "type": "service_item",
+                    "settings": {
+                        "icon": "eye",
+                        "title": "BRAND PERSPECTIVE",
+                        "description": "",
+                        "link": ""
+                    }
+                }
+            },
+            "block_order": ["item_editorial", "item_design", "item_tech", "item_brand"],
+            "settings": {
+                "color_scheme": "scheme-1",
+                "layout": "inline",
+                "lead_label": "",
+                "padding_top": 0,
+                "padding_bottom": 0
+            }
+        },
+        "journal_panel": {
+            "type": "optician-endorsement",
+            "settings": {
+                "color_scheme": "scheme-1",
+                "section_number": "",
+                "kicker": "AXIS / LAYR JOURNAL",
+                "quote": "A RARE BALANCE OF\nFORM, FIT, AND OPTICAL PRECISION.",
+                "body": "In-depth perspectives on eyewear, from design and materials\nto technology, culture, and beyond.",
+                "author_name": "",
+                "author_role": "",
+                "padding_top": 28,
+                "padding_bottom": 24
+            }
+        }
+    },
+    "order": ["brand_hero", "main", "service_strip", "journal_panel"]
 }

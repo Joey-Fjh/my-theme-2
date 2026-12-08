@@ -1,6 +1,6 @@
 # Fidelity report — CL1
 
-Generated 2026-12-08T14:17:10.542Z from `docs/design/fidelity/CL1/spec.json` against `docs/design/inputs/collections-desktop.png` at http://127.0.0.1:9292/collections.
+Generated 2026-12-08T15:28:37.407Z from `docs/design/fidelity/CL1/spec.json` against `docs/design/inputs/collections-desktop.png` at http://127.0.0.1:9292/collections.
 
 Spec hash `85e265942c0cb99d744c9f46a6e677b9b9617578816def3626df0fc5c1140ede`. Design image hash `7bc92328a4da26b80882a2192ea56c50b040babeace5446ae046813f4c38f896`.
 
