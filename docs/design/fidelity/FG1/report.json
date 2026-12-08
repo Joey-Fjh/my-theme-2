@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "FG1",
-    "generatedAt": "2026-12-01T13:36:15.881Z",
+    "generatedAt": "2026-12-08T08:20:41.267Z",
     "spec": "docs/design/fidelity/FG1/spec.json",
     "design": "docs/design/inputs/home-desktop.png",
     "designHash": "186f8d3c712a715f7dd624f174ea165b57298a85145562c9de692ab93958145d",
@@ -10,25 +10,25 @@
     "diffThreshold": 48,
     "specHash": "5008a747996f611338ff2c4063d5a9787cfa540789418067cc92568b40479370",
     "sources": {
-        "sections/frame-geometry.liquid": "d5c612271265af280b35ab05ea03ee1c613dbca52ebf831b4cd42ac024d91af0",
+        "sections/frame-geometry.liquid": "0314ad244136b150b4322bba48c85bd79ab8d5d8e26e3717f2e3106163137b8b",
         "blocks/_fit-option.liquid": "5c91324c1cdc9693372dd4dd95adf522047bb0345cad782167eeeff03ea8c776",
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
         "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
         "config/settings_schema.json": "9473f54cafa157d2bc11219cb8dae811698b013d0e9ae2fb9e8c1170cff2017c",
-        "templates/index.json": "fd422386674f331c1a67c7a60f9424fbef94f87400745f0c131134e334a60b45",
+        "templates/index.json": "25710f379923a7fdf579fa2f20de3e84ccde2b84be95acac1f19eee932db9d55",
         "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
-        "assets/tailwind.output.css": "66b9dcffe6f1c5ced1586970c1ca22f93614e14f7f4530544fbd5d640f1b61f6",
-        "locales/en.default.schema.json": "428de7c444824ffc36aeca61df7815ea24fa8d4e587a0a240a4b2ec39bc7b56e"
+        "assets/tailwind.output.css": "e51c020307cec223505b2541519c82850a57ad1ae9733908a1e7e9b7622a5d41",
+        "locales/en.default.schema.json": "069092f764bb83f156d129462363295a30d1fea7ea19a369e6f6e5d658413716"
     },
     "artifacts": {
-        "w1440-live.jpg": "bf35f2b187e3a787f0ccc79567a74874e0cac8d51d083c2b6a181fb5105a42ea",
-        "w1440-design.jpg": "8d03cd440b60b178beda36d1f17ed51476c8af63f3623814c538b784182f5868",
-        "w1440-side.jpg": "5737f9d2ad46cd84c1d013fbe5f60e523687ff44a90b51a3cafae208f6556c0f",
-        "w1440-overlay.jpg": "67fa9f0e91ba78737f5b60a1b459593b927602d47308116f89aae46f780a7e07",
-        "w1440-diff.jpg": "e649862cefc62f8c07179ef8fbe7d05c067ed964122881963f9388a35f7d6849",
-        "w1024-live.jpg": "96b2dfcf2d58c2fa5221770ad8a3d859e4d7770fc7a00542872c93c96f32e145",
-        "w768-live.jpg": "3618bdf2a12361d35e38b2fe340c6d577de84eae9c309ee275d61fa41137a3d2",
-        "w375-live.jpg": "16d82313b65d66ecca19dc42f3e12ebcb239e2bbd53e3877ca7c164b5c4c4ad2"
+        "w1440-live.jpg": "77d76bddf135912942c8fd3e7569dd50e66cf2eead5e964531d923f0fb4e9a0b",
+        "w1440-design.jpg": "a03bc372578ac145a5a5f4c85dc92695bcc8db82650f18bfb7a0ab9140cc87ef",
+        "w1440-side.jpg": "6c46a3e672488c103bd9a691737e0fb11a05f784693bdcbce51139d9c805a9b5",
+        "w1440-overlay.jpg": "cb08158676fca697d7b84c7169f7431d4c03e9b848aec258f7a4d8a6cb71d879",
+        "w1440-diff.jpg": "c05114612c0977d1ce443c5b2668e4ab2c46fad9c3e0eca3c8bd3d9f5a3c519a",
+        "w1024-live.jpg": "2a020f1b06a20c290666074d035f977413a0e19b1199ff09b76f4982b2c626c6",
+        "w768-live.jpg": "2995bde8562738915a217f1cccce6698dd584a5a1b598dd091744c88a3e1fce9",
+        "w375-live.jpg": "3a5bcf3c54bfe2d9870b2d71c3f91b42292da759196a0c923ef7aa4afbeabdf9"
     },
     "widths": [
         {
@@ -41,12 +41,12 @@
             },
             "clip": {
                 "x": 54,
-                "y": 829,
+                "y": 842,
                 "width": 1371,
                 "height": 641
             },
             "masks": 0,
-            "diffRatio": 0.0438,
+            "diffRatio": 0.0476,
             "comparedPixels": 878811,
             "horizontalOverflow": false,
             "measures": [
@@ -566,5 +566,5 @@
             ]
         }
     ],
-    "integrity": "d5979d944a189d089d285d9a633138282b8ca6873f3b45ca577dd1826c28c769"
+    "integrity": "e2d5ee9ebcfd1b17a779f5d850d5a8b4e05deb169da284510611ced59e926b8f"
 }

@@ -1,0 +1,670 @@
+{
+    "tool": "fidelity/1",
+    "batch": "PW1",
+    "generatedAt": "2026-12-08T09:21:19.716Z",
+    "spec": "docs/design/fidelity/PW1/spec.json",
+    "design": "docs/design/inputs/password-desktop.png",
+    "designHash": "666a9c18c81811c360f203108a85d4363b28753d0405bb035bbd7a5e7b89240c",
+    "baseUrl": "http://127.0.0.1:9292",
+    "url": "/password",
+    "diffThreshold": 48,
+    "specHash": "97847309ad1f0ced97e131ee565a6ed4690d58d25f9b2c57b108b76865501f4f",
+    "sources": {
+        "layout/password.liquid": "78900f3075ef1d99cbe58c1e47b68ea83e37c426c61fa60102f927404f22f91e",
+        "sections/password.liquid": "b784b19aaaaa5cfa01e247c61df342cd54b4ad21827f16e7d8939066e7576730",
+        "templates/password.json": "c3bcd0709dd4a5859f4f9b987e8ed6a0f2ba24391320fa2400135906972bd25f",
+        "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
+        "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
+        "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
+        "assets/icon-arrow-right.svg": "361e5c0ec58db30e3dcf397ee5953f24c52a7fdea03cef526098d0314be31a00",
+        "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
+        "config/settings_schema.json": "9473f54cafa157d2bc11219cb8dae811698b013d0e9ae2fb9e8c1170cff2017c",
+        "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
+        "assets/tailwind.output.css": "e51c020307cec223505b2541519c82850a57ad1ae9733908a1e7e9b7622a5d41",
+        "locales/en.default.json": "a6199598eee354328bb37984ad0f4edb9e49246c85c4e071c0b24fe7c59a63b7",
+        "locales/en.default.schema.json": "069092f764bb83f156d129462363295a30d1fea7ea19a369e6f6e5d658413716"
+    },
+    "artifacts": {
+        "w1440-live.jpg": "a9607aabc431dcce29af0f075b7981a68d0402d65354d33cdbf10cea74a667c6",
+        "w1440-design.jpg": "d42ee9bed94dc90022671a1dcf2b9e441ddd394b2d26ce9ece93fd6f006f0e72",
+        "w1440-side.jpg": "9b6aad57b534dd1ce5186cddb75bddc24737c5a07f53b15fe152914258abb38b",
+        "w1440-overlay.jpg": "a1d339102b42f1640122e04ed8324efb4ad98e918e815ef4edbc5d85807a7a1a",
+        "w1440-diff.jpg": "82e4aa783ce23e99cf1479fdaa06c60b265f3817008b655b43d17d72587b06ad",
+        "w1024-live.jpg": "58c783634c7943f0af9d38b14ce8c948cf85334a87578874fdbe4955feba46c6",
+        "w768-live.jpg": "0f5a8731890c0b72796f71483442023048a0e99aea0661abea69ff9b670566af",
+        "w375-live.jpg": "f22210fec506cfa6911882267ffa5f6e1403cbb0e69dd59fcb45600b23719d99"
+    },
+    "widths": [
+        {
+            "width": 1440,
+            "mode": "compare",
+            "scale": 1.0521,
+            "frame": {
+                "width": 1393,
+                "height": 840.671875
+            },
+            "clip": {
+                "x": 1,
+                "y": 70,
+                "width": 1422,
+                "height": 868
+            },
+            "masks": 1,
+            "diffRatio": 0.0565,
+            "comparedPixels": 668040,
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "label",
+                    "live": {
+                        "x": 32.9,
+                        "y": 73.8,
+                        "width": 277,
+                        "height": 55.3
+                    },
+                    "design": {
+                        "x": 34.7,
+                        "y": 78.9,
+                        "width": 270.4,
+                        "height": 45.2
+                    },
+                    "delta": {
+                        "x": -1.8,
+                        "y": -5.1,
+                        "width": 6.6,
+                        "height": 10.1
+                    }
+                },
+                {
+                    "name": "dash",
+                    "live": {
+                        "x": 38.9,
+                        "y": 160,
+                        "width": 41.1,
+                        "height": 2
+                    },
+                    "design": {
+                        "x": 38.9,
+                        "y": 157.8,
+                        "width": 41,
+                        "height": 2.1
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": 2.2,
+                        "width": 0.1,
+                        "height": -0.1
+                    }
+                },
+                {
+                    "name": "title",
+                    "live": {
+                        "x": 35.1,
+                        "y": 225.4,
+                        "width": 476.5,
+                        "height": 76
+                    },
+                    "design": {
+                        "x": 33.7,
+                        "y": 231.5,
+                        "width": 473.5,
+                        "height": 68.4
+                    },
+                    "delta": {
+                        "x": 1.4,
+                        "y": -6.1,
+                        "width": 3,
+                        "height": 7.6
+                    }
+                },
+                {
+                    "name": "subtitle",
+                    "live": {
+                        "x": 34.4,
+                        "y": 318.8,
+                        "width": 390,
+                        "height": 172.1
+                    },
+                    "design": {
+                        "x": 37.9,
+                        "y": 331.4,
+                        "width": 354.6,
+                        "height": 146.2
+                    },
+                    "delta": {
+                        "x": -3.5,
+                        "y": -12.6,
+                        "width": 35.4,
+                        "height": 25.9
+                    }
+                },
+                {
+                    "name": "message",
+                    "live": {
+                        "x": 37.9,
+                        "y": 537.2,
+                        "width": 466.6,
+                        "height": 122.2
+                    },
+                    "design": {
+                        "x": 37.9,
+                        "y": 546,
+                        "width": 419.8,
+                        "height": 97.8
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": -8.8,
+                        "width": 46.8,
+                        "height": 24.4
+                    }
+                },
+                {
+                    "name": "field",
+                    "live": {
+                        "x": 37.9,
+                        "y": 700.5,
+                        "width": 476.5,
+                        "height": 66.3
+                    },
+                    "design": {
+                        "x": 37.9,
+                        "y": 699.7,
+                        "width": 476.6,
+                        "height": 66.3
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": 0.8,
+                        "width": -0.1,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "submit",
+                    "live": {
+                        "x": 429.2,
+                        "y": 700.5,
+                        "width": 85.3,
+                        "height": 66.3
+                    },
+                    "design": {
+                        "x": 429.3,
+                        "y": 699.7,
+                        "width": 85.2,
+                        "height": 66.3
+                    },
+                    "delta": {
+                        "x": -0.1,
+                        "y": 0.8,
+                        "width": 0.1,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "divider",
+                    "live": {
+                        "x": 544,
+                        "y": 0,
+                        "width": 1,
+                        "height": 854.3
+                    },
+                    "design": {
+                        "x": 543.9,
+                        "y": 0,
+                        "width": 1.1,
+                        "height": 853.3
+                    },
+                    "delta": {
+                        "x": 0.1,
+                        "y": 0,
+                        "width": -0.1,
+                        "height": 1
+                    }
+                },
+                {
+                    "name": "ring",
+                    "live": {
+                        "x": 523.9,
+                        "y": 23.1,
+                        "width": 784.3,
+                        "height": 784.3
+                    },
+                    "design": {
+                        "x": 524,
+                        "y": 23.1,
+                        "width": 791.2,
+                        "height": 777.5
+                    },
+                    "delta": {
+                        "x": -0.1,
+                        "y": 0,
+                        "width": -6.9,
+                        "height": 6.8
+                    }
+                },
+                {
+                    "name": "spec annotation",
+                    "live": {
+                        "x": 1228.9,
+                        "y": 50.4,
+                        "width": 125.5,
+                        "height": 75.6
+                    },
+                    "design": {
+                        "x": 1231,
+                        "y": 55.8,
+                        "width": 124.1,
+                        "height": 73.6
+                    },
+                    "delta": {
+                        "x": -2.1,
+                        "y": -5.4,
+                        "width": 1.4,
+                        "height": 2
+                    }
+                },
+                {
+                    "name": "focus annotation",
+                    "live": {
+                        "x": 589.1,
+                        "y": 469.4,
+                        "width": 83.9,
+                        "height": 89.2
+                    },
+                    "design": {
+                        "x": 590.2,
+                        "y": 473.5,
+                        "width": 86.3,
+                        "height": 80
+                    },
+                    "delta": {
+                        "x": -1.1,
+                        "y": -4.1,
+                        "width": -2.4,
+                        "height": 9.2
+                    }
+                },
+                {
+                    "name": "readout",
+                    "live": {
+                        "x": 1218.5,
+                        "y": 563,
+                        "width": 98.5,
+                        "height": 19
+                    },
+                    "design": {
+                        "x": 1219.4,
+                        "y": 566,
+                        "width": 97.8,
+                        "height": 12.6
+                    },
+                    "delta": {
+                        "x": -0.9,
+                        "y": -3,
+                        "width": 0.7,
+                        "height": 6.4
+                    }
+                }
+            ]
+        },
+        {
+            "width": 1024,
+            "mode": "capture",
+            "frame": {
+                "width": 977,
+                "height": 589.609375
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "label",
+                    "live": {
+                        "x": 23.4,
+                        "y": 51.8,
+                        "width": 194.3,
+                        "height": 38.7
+                    }
+                },
+                {
+                    "name": "dash",
+                    "live": {
+                        "x": 27.5,
+                        "y": 112.2,
+                        "width": 28.8,
+                        "height": 2
+                    }
+                },
+                {
+                    "name": "title",
+                    "live": {
+                        "x": 24.9,
+                        "y": 158.6,
+                        "width": 334.2,
+                        "height": 53.3
+                    }
+                },
+                {
+                    "name": "subtitle",
+                    "live": {
+                        "x": 24.4,
+                        "y": 224.1,
+                        "width": 273.5,
+                        "height": 120.7
+                    }
+                },
+                {
+                    "name": "message",
+                    "live": {
+                        "x": 26.9,
+                        "y": 377.3,
+                        "width": 327.3,
+                        "height": 85.7
+                    }
+                },
+                {
+                    "name": "field",
+                    "live": {
+                        "x": 26.9,
+                        "y": 491.8,
+                        "width": 339.5,
+                        "height": 46.5
+                    }
+                },
+                {
+                    "name": "submit",
+                    "live": {
+                        "x": 306.6,
+                        "y": 491.8,
+                        "width": 59.8,
+                        "height": 46.5
+                    }
+                },
+                {
+                    "name": "divider",
+                    "live": {
+                        "x": 381.8,
+                        "y": 0,
+                        "width": 1,
+                        "height": 599.2
+                    }
+                },
+                {
+                    "name": "ring",
+                    "live": {
+                        "x": 367.8,
+                        "y": 16.2,
+                        "width": 550,
+                        "height": 550
+                    }
+                },
+                {
+                    "name": "spec annotation",
+                    "live": {
+                        "x": 862.2,
+                        "y": 35.4,
+                        "width": 88.2,
+                        "height": 53.5
+                    }
+                },
+                {
+                    "name": "focus annotation",
+                    "live": {
+                        "x": 413.5,
+                        "y": 329.2,
+                        "width": 58.9,
+                        "height": 62.5
+                    }
+                },
+                {
+                    "name": "readout",
+                    "live": {
+                        "x": 854.9,
+                        "y": 394.9,
+                        "width": 69,
+                        "height": 13.3
+                    }
+                }
+            ]
+        },
+        {
+            "width": 768,
+            "mode": "capture",
+            "frame": {
+                "width": 721,
+                "height": 435.109375
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "label",
+                    "live": {
+                        "x": 17.5,
+                        "y": 38.2,
+                        "width": 147.9,
+                        "height": 29.4
+                    }
+                },
+                {
+                    "name": "dash",
+                    "live": {
+                        "x": 20.6,
+                        "y": 83.6,
+                        "width": 21.3,
+                        "height": 2
+                    }
+                },
+                {
+                    "name": "title",
+                    "live": {
+                        "x": 18.7,
+                        "y": 118.4,
+                        "width": 246.6,
+                        "height": 39.3
+                    }
+                },
+                {
+                    "name": "subtitle",
+                    "live": {
+                        "x": 18.3,
+                        "y": 166.7,
+                        "width": 201.9,
+                        "height": 89.1
+                    }
+                },
+                {
+                    "name": "message",
+                    "live": {
+                        "x": 20.1,
+                        "y": 279.7,
+                        "width": 241.5,
+                        "height": 63.2
+                    }
+                },
+                {
+                    "name": "field",
+                    "live": {
+                        "x": 20.1,
+                        "y": 364.2,
+                        "width": 250.5,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "submit",
+                    "live": {
+                        "x": 226.5,
+                        "y": 364.2,
+                        "width": 44.1,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "divider",
+                    "live": {
+                        "x": 282,
+                        "y": 0,
+                        "width": 1,
+                        "height": 442.2
+                    }
+                },
+                {
+                    "name": "ring",
+                    "live": {
+                        "x": 271.7,
+                        "y": 12,
+                        "width": 405.9,
+                        "height": 405.9
+                    }
+                },
+                {
+                    "name": "spec annotation",
+                    "live": {
+                        "x": 636.5,
+                        "y": 26.1,
+                        "width": 73.5,
+                        "height": 50.3
+                    }
+                },
+                {
+                    "name": "focus annotation",
+                    "live": {
+                        "x": 305.4,
+                        "y": 243,
+                        "width": 55.8,
+                        "height": 58.1
+                    }
+                },
+                {
+                    "name": "readout",
+                    "live": {
+                        "x": 631.1,
+                        "y": 291.4,
+                        "width": 62,
+                        "height": 12
+                    }
+                }
+            ]
+        },
+        {
+            "width": 375,
+            "mode": "capture",
+            "frame": {
+                "width": 328,
+                "height": 336
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "label",
+                    "live": {
+                        "x": 0,
+                        "y": 20,
+                        "width": 147.9,
+                        "height": 31.6
+                    }
+                },
+                {
+                    "name": "dash",
+                    "live": {
+                        "x": 0,
+                        "y": 63.6,
+                        "width": 24,
+                        "height": 2
+                    }
+                },
+                {
+                    "name": "title",
+                    "live": {
+                        "x": 0,
+                        "y": 85.6,
+                        "width": 141.1,
+                        "height": 22
+                    }
+                },
+                {
+                    "name": "subtitle",
+                    "live": {
+                        "x": 0,
+                        "y": 115.5,
+                        "width": 159.7,
+                        "height": 22.8
+                    }
+                },
+                {
+                    "name": "message",
+                    "live": {
+                        "x": 0,
+                        "y": 154.4,
+                        "width": 170.5,
+                        "height": 78.4
+                    }
+                },
+                {
+                    "name": "field",
+                    "live": {
+                        "x": 0,
+                        "y": 264,
+                        "width": 328,
+                        "height": 48
+                    }
+                },
+                {
+                    "name": "submit",
+                    "live": {
+                        "x": 274,
+                        "y": 264,
+                        "width": 54,
+                        "height": 48
+                    }
+                },
+                {
+                    "name": "divider",
+                    "live": {
+                        "x": -16,
+                        "y": -64,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "ring",
+                    "live": {
+                        "x": 192.6,
+                        "y": 24,
+                        "width": 200,
+                        "height": 200
+                    }
+                },
+                {
+                    "name": "spec annotation",
+                    "live": {
+                        "x": -16,
+                        "y": -64,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "focus annotation",
+                    "live": {
+                        "x": -16,
+                        "y": -64,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "readout",
+                    "live": {
+                        "x": -16,
+                        "y": -64,
+                        "width": 0,
+                        "height": 0
+                    }
+                }
+            ]
+        }
+    ],
+    "integrity": "6d8bac3cdcfbee1433dfa891b0c7a5f6a305bb43299ba77b2f76289eabde4de4"
+}

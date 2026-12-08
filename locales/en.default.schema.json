@@ -826,10 +826,33 @@
         "password": {
             "settings": {
                 "color_scheme": "Color scheme",
+                "label_line_1": "Label line 1",
+                "label_line_2": "Label line 2",
+                "title": "Title",
+                "title_info": "Falls back to the store name when blank.",
+                "subtitle": "Subtitle",
+                "subtitle_info": "Falls back to Opening soon when blank.",
+                "image": "Portrait image",
+                "spec_1_label": "Row 1 label",
+                "spec_1_value": "Row 1 value",
+                "spec_2_label": "Row 2 label",
+                "spec_2_value": "Row 2 value",
+                "spec_3_label": "Row 3 label",
+                "spec_3_value": "Row 3 value",
+                "focus_line_1": "Line 1",
+                "focus_line_2": "Line 2",
+                "focus_line_3": "Line 3",
+                "focus_line_4": "Line 4",
+                "readout": "Readout",
+                "band_image": "Band image",
                 "padding_top": "Padding top",
                 "padding_bottom": "Padding bottom"
             },
             "content": {
+                "hero": "Hero",
+                "specs": "Spec annotation",
+                "focus": "Focus annotation",
+                "band": "Band image",
                 "padding": "Padding"
             }
         },

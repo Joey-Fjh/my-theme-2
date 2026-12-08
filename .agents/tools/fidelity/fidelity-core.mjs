@@ -393,3 +393,15 @@ export function compareMeasure(item, liveRect, frameRect, frameBox, scale) {
     };
     return { name: item.name, live, design: target, delta };
 }
+
+/**
+ * Whether the fidelity tool should attempt to unlock a storefront password gate.
+ * Skips unlock when the spec's target pathname is `/password` (exact path), and requires
+ * unlock when a non-password target lands on a password page.
+ */
+export function shouldUnlockPassword(targetUrl, currentUrl) {
+    const targetPath = new URL(targetUrl, 'http://localhost').pathname.replace(/\/+$/, '') || '/';
+    if (targetPath === '/password') return false;
+    const currentPath = new URL(currentUrl, 'http://localhost').pathname;
+    return currentPath.includes('password');
+}

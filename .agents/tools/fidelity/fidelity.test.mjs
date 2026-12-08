@@ -12,6 +12,7 @@ import {
     designToLive,
     diffPixels,
     sha256,
+    shouldUnlockPassword,
     sourceHash,
     staleSources,
     validateSpec,
@@ -313,4 +314,21 @@ test('verifyReport accepts a real run and rejects forged, stale or edited eviden
     assert.equal(meaningfulReason('、、、！！'), false);
     assert.equal(meaningfulReason('schema labels only'), true);
     assert.equal(meaningfulReason('仅改文案'), true);
+});
+
+test('shouldUnlockPassword skips unlock for /password targets and requires it on redirects', () => {
+    // Target is /password: no unlock and no STOREFRONT_PASSWORD needed.
+    assert.equal(shouldUnlockPassword('http://127.0.0.1:9292/password', 'http://127.0.0.1:9292/password'), false);
+    assert.equal(shouldUnlockPassword('/password', 'http://127.0.0.1:9292/password'), false);
+    assert.equal(shouldUnlockPassword('/password?view=alt', 'http://127.0.0.1:9292/password?view=alt'), false);
+    // Non-password target redirected to /password: unlock required.
+    assert.equal(shouldUnlockPassword('http://127.0.0.1:9292/', 'http://127.0.0.1:9292/password'), true);
+    assert.equal(shouldUnlockPassword('/', 'http://127.0.0.1:9292/password'), true);
+    // Exact path check, not substring: a page containing "password" in its path still unlocks when redirected.
+    assert.equal(
+        shouldUnlockPassword('http://127.0.0.1:9292/pages/password-help', 'http://127.0.0.1:9292/password'),
+        true,
+    );
+    // Normal unlocked page: no unlock needed.
+    assert.equal(shouldUnlockPassword('http://127.0.0.1:9292/', 'http://127.0.0.1:9292/'), false);
 });

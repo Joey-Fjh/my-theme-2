@@ -2,15 +2,15 @@
 
 The board is where work is discussed, researched and planned before it becomes a plan. Each topic carries its evidence, options and current leaning, and a status line (`discussing` or `awaiting user`, with the dates it was opened and last updated). When the user decides, the topic leaves the board in that change: into a plan in `docs/agent/context.md`, one line in `docs/agent/backlog.md`, a line under Pending migration, or deletion. Recording a plan does not authorize implementation. Project identity, scope, and overall status belong in `docs/project.md`; completed execution history belongs in Git.
 
-Last updated: 2026-12-04.
+Last updated: 2026-12-07.
 
 ## Topics
 
 ### Product page
 
-Status: awaiting user · Opened: 2026-12-03 · Updated: 2026-12-03
+Status: awaiting user · Opened: 2026-12-03 · Updated: 2026-12-07
 
-Design input: `docs/design/inputs/product-desktop.png` (1440 × 2558) and `product-mobile/product-mobile.png` (direction). Today `templates/product.json` holds only `sections/product.liquid` (title, price, variant picker, quantity, buy buttons, description blocks; the section also has `collapsible_tab`, vendor, inventory and custom Liquid blocks). The user uploaded 24 more inputs on the same day (collection, collection list, search, about, contact, FAQ, blog, article, password, menu, and four overlays); the product page goes first (coordinator, 2026-12-03).
+Design input: `docs/design/inputs/product-desktop.png` (1440 × 2558) and `product-mobile/product-mobile.png` (direction). Today `templates/product.json` holds only `sections/product.liquid` (title, price, variant picker, quantity, buy buttons, description blocks; the section also has `collapsible_tab`, vendor, inventory and custom Liquid blocks). The user uploaded 24 more inputs on the same day (collection, collection list, search, about, contact, FAQ, blog, article, password, menu, and four overlays). Order changed (user, 2026-12-07): the simpler pages go first (CL1, FQ1, then PW1 the password page); this topic waits until they are done.
 
 Split, top to bottom:
 

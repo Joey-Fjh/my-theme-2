@@ -34,6 +34,7 @@ import {
     TOOL_ID,
     reportIntegrity,
     sha256,
+    shouldUnlockPassword,
     sourceHash,
     specLock,
     validateSpec,
@@ -77,8 +78,8 @@ function writeDataUrl(filePath, url) {
     saveArtifact(filePath, Buffer.from(url.split(',')[1], 'base64'));
 }
 
-async function unlockPassword(page) {
-    if (!new URL(page.url()).pathname.includes('password')) return;
+async function unlockPassword(page, targetUrl) {
+    if (!shouldUnlockPassword(targetUrl, page.url())) return;
     const password = process.env.STOREFRONT_PASSWORD;
     if (!password)
         throw new FatalError('Storefront password page detected. Set STOREFRONT_PASSWORD (never commit it).');
@@ -186,7 +187,7 @@ async function openSection(browser, url, width, spec, imagePage, designUrl) {
         await context.close();
         throw new FatalError(`Cannot reach ${url} (${error.message.split('\n')[0]}). Is shopify:dev running?`);
     }
-    await unlockPassword(page);
+    await unlockPassword(page, url);
     await page.addStyleTag({
         content: '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}',
     });

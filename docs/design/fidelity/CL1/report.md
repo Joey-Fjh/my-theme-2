@@ -1,12 +1,12 @@
 # Fidelity report — CL1
 
-Generated 2026-12-03T18:20:53.806Z from `docs/design/fidelity/CL1/spec.json` against `docs/design/inputs/collections-desktop.png` at http://127.0.0.1:9292/collections.
+Generated 2026-12-08T08:19:30.642Z from `docs/design/fidelity/CL1/spec.json` against `docs/design/inputs/collections-desktop.png` at http://127.0.0.1:9292/collections.
 
 Spec hash `85e265942c0cb99d744c9f46a6e677b9b9617578816def3626df0fc5c1140ede`. Design image hash `7bc92328a4da26b80882a2192ea56c50b040babeace5446ae046813f4c38f896`.
 
 | Width | Mode | Diff ratio | Frame (CSS px) | Horizontal overflow |
 | --- | --- | --- | --- | --- |
-| 1440 | compare | 0.0366 | 1393×1754 | no |
+| 1440 | compare | 0.0367 | 1393×1754 | no |
 | 1024 | capture | — | 977×1246 | no |
 | 768 | capture | — | 721×933 | no |
 | 375 | capture | — | 328×968 | no |

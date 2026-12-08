@@ -1,12 +1,12 @@
 # Fidelity report — TY1
 
-Generated 2026-12-01T11:48:17.626Z from `docs/design/fidelity/TY1/spec.json` against `docs/design/inputs/home-desktop.png` at http://127.0.0.1:9292/.
+Generated 2026-12-08T08:23:05.985Z from `docs/design/fidelity/TY1/spec.json` against `docs/design/inputs/home-desktop.png` at http://127.0.0.1:9292/.
 
 Spec hash `56e3e74a4fecad2bb0181fb26eb1eb432f834ac91806904fcfe40810039316f6`. Design image hash `186f8d3c712a715f7dd624f174ea165b57298a85145562c9de692ab93958145d`.
 
 | Width | Mode | Diff ratio | Frame (CSS px) | Horizontal overflow |
 | --- | --- | --- | --- | --- |
-| 1440 | compare | 0.0802 | 1333×776 | no |
+| 1440 | compare | 0.0818 | 1333×776 | no |
 | 1024 | capture | — | 917×556 | no |
 | 768 | capture | — | 721×464 | no |
 | 375 | capture | — | 328×727 | no |

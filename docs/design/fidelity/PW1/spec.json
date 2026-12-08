@@ -1,0 +1,94 @@
+{
+    "batch": "PW1",
+    "url": "/password",
+    "design": "docs/design/inputs/password-desktop.png",
+    "frame": {
+        "selector": ".password-hero",
+        "designBox": [93, 74, 1417, 873]
+    },
+    "pad": [14, 13],
+    "compareWidths": [1440],
+    "captureWidths": [1024, 768, 375],
+    "masks": [
+        {
+            "selector": ".password-hero__media"
+        }
+    ],
+    "measure": [
+        {
+            "name": "label",
+            "selector": ".password-hero__label",
+            "designBox": [126, 149, 383, 192]
+        },
+        {
+            "name": "dash",
+            "selector": ".password-hero__dash",
+            "designBox": [130, 224, 169, 226]
+        },
+        {
+            "name": "title",
+            "selector": ".password-hero__title",
+            "designBox": [125, 294, 575, 359]
+        },
+        {
+            "name": "subtitle",
+            "selector": ".password-hero__subtitle",
+            "designBox": [129, 389, 466, 528]
+        },
+        {
+            "name": "message",
+            "selector": ".password-hero__message",
+            "designBox": [129, 593, 528, 686]
+        },
+        {
+            "name": "field",
+            "selector": ".password-hero__field",
+            "designBox": [129, 739, 582, 802]
+        },
+        {
+            "name": "submit",
+            "selector": ".password-hero__submit",
+            "designBox": [501, 739, 582, 802]
+        },
+        {
+            "name": "divider",
+            "selector": ".password-hero__divider",
+            "designBox": [610, 74, 611, 885]
+        },
+        {
+            "name": "ring",
+            "selector": ".password-hero__ring",
+            "designBox": [591, 96, 1343, 835]
+        },
+        {
+            "name": "spec annotation",
+            "selector": ".password-hero__specs",
+            "designBox": [1263, 127, 1381, 197]
+        },
+        {
+            "name": "focus annotation",
+            "selector": ".password-hero__focus",
+            "designBox": [654, 524, 736, 600]
+        },
+        {
+            "name": "readout",
+            "selector": ".password-hero__readout",
+            "designBox": [1252, 612, 1345, 624]
+        }
+    ],
+    "sources": [
+        "layout/password.liquid",
+        "sections/password.liquid",
+        "templates/password.json",
+        "snippets/crosshair.liquid",
+        "snippets/image.liquid",
+        "snippets/icons.liquid",
+        "assets/icon-arrow-right.svg",
+        "snippets/css-variables.liquid",
+        "config/settings_schema.json",
+        "tailwind/tailwind.typography.css",
+        "assets/tailwind.output.css",
+        "locales/en.default.json",
+        "locales/en.default.schema.json"
+    ]
+}

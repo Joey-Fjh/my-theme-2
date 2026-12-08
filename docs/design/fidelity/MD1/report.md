@@ -1,12 +1,12 @@
 # Fidelity report — MD1
 
-Generated 2026-12-01T15:38:03.998Z from `docs/design/fidelity/MD1/spec.json` against `docs/design/inputs/home-desktop.png` at http://127.0.0.1:9292/.
+Generated 2026-12-08T08:21:59.536Z from `docs/design/fidelity/MD1/spec.json` against `docs/design/inputs/home-desktop.png` at http://127.0.0.1:9292/.
 
 Spec hash `f7aa21b96778ec2cd37c8636ff3a3fcbbad38522942aab1615a5a2d679c16797`. Design image hash `186f8d3c712a715f7dd624f174ea165b57298a85145562c9de692ab93958145d`.
 
 | Width | Mode | Diff ratio | Frame (CSS px) | Horizontal overflow |
 | --- | --- | --- | --- | --- |
-| 1440 | compare | 0.0523 | 1333×644 | no |
+| 1440 | compare | 0.0525 | 1333×644 | no |
 | 1024 | capture | — | 917×1210 | no |
 | 768 | capture | — | 721×996 | no |
 | 375 | capture | — | 328×565 | no |
