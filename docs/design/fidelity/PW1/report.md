@@ -1,6 +1,6 @@
 # Fidelity report — PW1
 
-Generated 2026-12-08T09:21:19.716Z from `docs/design/fidelity/PW1/spec.json` against `docs/design/inputs/password-desktop.png` at http://127.0.0.1:9292/password.
+Generated 2026-12-08T12:53:32.602Z from `docs/design/fidelity/PW1/spec.json` against `docs/design/inputs/password-desktop.png` at http://127.0.0.1:9292/password.
 
 Spec hash `97847309ad1f0ced97e131ee565a6ed4690d58d25f9b2c57b108b76865501f4f`. Design image hash `666a9c18c81811c360f203108a85d4363b28753d0405bb035bbd7a5e7b89240c`.
 

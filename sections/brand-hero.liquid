@@ -1,0 +1,691 @@
+{%- liquid
+    assign crumb_parent = section.settings.breadcrumb_parent | strip
+    assign crumb_current = section.settings.breadcrumb_current | strip
+    if crumb_current == blank and page != blank
+        assign crumb_current = page.title | strip
+    endif
+    assign has_breadcrumb = false
+    if crumb_parent != blank or crumb_current != blank
+        assign has_breadcrumb = true
+    endif
+
+    assign title_primary = section.settings.title_primary | strip
+    assign title_secondary = section.settings.title_secondary | strip
+    assign has_title = false
+    if title_primary != blank or title_secondary != blank
+        assign has_title = true
+    endif
+
+    assign spec_line_1 = section.settings.spec_line_1 | strip
+    assign spec_line_2 = section.settings.spec_line_2 | strip
+    assign spec_line_3 = section.settings.spec_line_3 | strip
+    assign spec_line_4 = section.settings.spec_line_4 | strip
+    assign spec_line_5 = section.settings.spec_line_5 | strip
+    assign has_spec_lines = false
+    if spec_line_1 != blank or spec_line_2 != blank or spec_line_3 != blank or spec_line_4 != blank or spec_line_5 != blank
+        assign has_spec_lines = true
+    endif
+
+    assign portrait_image = section.settings.image
+    assign portrait_alt = portrait_image.alt | default: page.title | default: shop.name
+
+    assign intro_content = section.settings.intro
+-%}
+
+<div
+    data-section-id="{{ section.id }}"
+    class="section brand-hero color-{{ section.settings.color_scheme }}"
+    style="
+        --section-padding-top: {{ section.settings.padding_top }}px;
+        --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+    "
+>
+    <div class="brand-hero__container">
+        <div class="brand-hero__frame">
+            <span class="brand-hero__divider" aria-hidden="true"></span>
+            <span class="brand-hero__rule" aria-hidden="true"></span>
+
+            <div class="brand-hero__copy">
+                {%- if has_breadcrumb -%}
+                    <div class="brand-hero__breadcrumb-group">
+                        <p class="brand-hero__breadcrumb">
+                            {%- if crumb_parent != blank -%}
+                                <span class="brand-hero__breadcrumb-parent">
+                                    {{- crumb_parent | escape -}}
+                                </span>
+                            {%- endif -%}
+                            {%- if crumb_parent != blank and crumb_current != blank -%}
+                                <span class="brand-hero__breadcrumb-sep" aria-hidden="true">/</span>
+                            {%- endif -%}
+                            {%- if crumb_current != blank -%}
+                                <span class="brand-hero__breadcrumb-current">
+                                    {{- crumb_current | escape -}}
+                                </span>
+                            {%- endif -%}
+                        </p>
+                        <span class="brand-hero__breadcrumb-rule" aria-hidden="true"></span>
+                    </div>
+                {%- endif -%}
+
+                {%- if has_title -%}
+                    <h1 class="brand-hero__title">
+                        {%- if title_primary != blank -%}
+                            <span class="brand-hero__title-primary">
+                                {{- title_primary | escape -}}
+                            </span>
+                        {%- endif -%}
+                        {%- if title_secondary != blank -%}
+                            <span class="brand-hero__title-secondary">
+                                {{- title_secondary | escape -}}
+                            </span>
+                        {%- endif -%}
+                    </h1>
+                {%- endif -%}
+
+                {%- if has_spec_lines -%}
+                    <ul class="brand-hero__spec-list" role="list">
+                        {%- if spec_line_1 != blank -%}
+                            <li>{{- spec_line_1 | escape -}}</li>
+                        {%- endif -%}
+                        {%- if spec_line_2 != blank -%}
+                            <li>{{- spec_line_2 | escape -}}</li>
+                        {%- endif -%}
+                        {%- if spec_line_3 != blank -%}
+                            <li>{{- spec_line_3 | escape -}}</li>
+                        {%- endif -%}
+                        {%- if spec_line_4 != blank -%}
+                            <li>{{- spec_line_4 | escape -}}</li>
+                        {%- endif -%}
+                        {%- if spec_line_5 != blank -%}
+                            <li>{{- spec_line_5 | escape -}}</li>
+                        {%- endif -%}
+                    </ul>
+                {%- endif -%}
+
+                <span class="brand-hero__dash" aria-hidden="true"></span>
+            </div>
+
+            {%- render 'ring-stage',
+                prefix: 'brand-hero',
+                image: portrait_image,
+                image_alt: portrait_alt,
+                image_sizes: '(min-width: 1440px) 620px, (min-width: 768px) 46vw, 220px',
+                show_bottom_tick: true,
+                spec_1_label: section.settings.stage_spec_1_label,
+                spec_1_value: section.settings.stage_spec_1_value,
+                spec_2_label: section.settings.stage_spec_2_label,
+                spec_2_value: section.settings.stage_spec_2_value,
+                spec_3_label: section.settings.stage_spec_3_label,
+                spec_3_value: section.settings.stage_spec_3_value,
+                readout: section.settings.readout
+            -%}
+        </div>
+
+        {%- if intro_content != blank -%}
+            <div class="brand-hero__intro-band">
+                <div class="brand-hero__intro rte">
+                    {{- intro_content -}}
+                </div>
+                <span class="brand-hero__intro-rule" aria-hidden="true"></span>
+                {%- render 'crosshair',
+                    x: '50%',
+                    y: '100%',
+                    size: 'sm',
+                    class: 'brand-hero__intro-crosshair'
+                -%}
+            </div>
+        {%- endif -%}
+    </div>
+</div>
+
+{% stylesheet %}
+    .section.brand-hero {
+        overflow-x: clip;
+    }
+
+    .brand-hero__container {
+        --bh-overhang: 0.91cqi;
+        --bh-split: 39.77cqi;
+        container-type: inline-size;
+        container-name: brand-hero-frame;
+        position: relative;
+    }
+
+    .brand-hero__frame {
+        position: relative;
+        min-height: 45.13cqi;
+        border-inline: 1px solid var(--color-line);
+    }
+
+    .brand-hero__rule {
+        position: absolute;
+        z-index: 2;
+        inset-block-end: 0;
+        inset-inline: calc(-1 * var(--bh-overhang));
+        height: 1px;
+        background-color: var(--color-line);
+        pointer-events: none;
+    }
+
+    .brand-hero__divider {
+        position: absolute;
+        z-index: 1;
+        inset-block-start: calc(-1 * var(--bh-overhang));
+        inset-block-end: calc(-1 * var(--bh-overhang));
+        inset-inline-start: var(--bh-split);
+        width: 1px;
+        background-color: var(--color-line);
+        pointer-events: none;
+    }
+
+    .brand-hero__copy {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-block: 3.05cqi 1.6cqi;
+        padding-inline-start: 2.85cqi;
+        padding-inline-end: 1.2cqi;
+        max-width: 39.5cqi;
+    }
+
+    .brand-hero__breadcrumb-group {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .brand-hero__breadcrumb {
+        display: flex;
+        align-items: baseline;
+        gap: 1.15cqi;
+        margin: 0;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.32cqi, 1.9rem));
+        line-height: calc(var(--font-heading-line-height) * 1.02);
+        letter-spacing: 0.048em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .brand-hero__breadcrumb-rule {
+        display: block;
+        width: 4.15cqi;
+        height: max(3px, 0.3cqi);
+        margin-block-start: 1.37cqi;
+        background-color: rgb(var(--color-accent-background));
+    }
+
+    .brand-hero__title {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25cqi;
+        margin: 2.93cqi 0 0 -0.15cqi;
+        max-width: 37.5cqi;
+        font-family: var(--font-heading-family);
+        font-style: italic;
+        font-size: calc(var(--font-heading-scale) * clamp(2.8rem, 4.5cqi, 6.3rem));
+        line-height: calc(var(--font-heading-line-height) * 1.07);
+        letter-spacing: calc(var(--font-heading-letter-spacing) - 0.015em);
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+        overflow-wrap: normal;
+        word-break: normal;
+    }
+
+    .brand-hero__title-primary {
+        display: block;
+        font-weight: var(--font-heading-weight-bold);
+    }
+
+    .brand-hero__title-secondary {
+        display: block;
+        font-weight: var(--font-heading-weight-light);
+        line-height: calc(var(--font-heading-line-height) * 0.94);
+        letter-spacing: calc(var(--font-heading-letter-spacing) + 0.012em);
+    }
+
+    .brand-hero__spec-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.33cqi;
+        margin: 2.05cqi 0 0 1.36cqi;
+        padding: 0;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.05rem, 1.18cqi, 1.65rem));
+        line-height: calc(var(--font-body-line-height) * 0.95);
+        letter-spacing: 0.085em;
+        color: rgb(var(--color-foreground));
+    }
+
+    .brand-hero__dash {
+        display: block;
+        width: 1.96cqi;
+        height: 1px;
+        margin-block-start: 1.7cqi;
+        margin-inline-start: 1.36cqi;
+        background-color: rgb(var(--color-foreground));
+    }
+
+    .brand-hero__stage {
+        position: absolute;
+        z-index: 2;
+        inset: 0;
+        pointer-events: none;
+    }
+
+    .brand-hero__ring {
+        --bh-ring-size: 44.55cqi;
+        --bh-ring-gap: calc(var(--bh-ring-size) * 1.15 / 60.5);
+        position: absolute;
+        inset-inline-start: 43.32cqi;
+        inset-block-start: 0.38cqi;
+        width: var(--bh-ring-size);
+        aspect-ratio: 1 / 1;
+        padding: var(--bh-ring-gap);
+        border-radius: 9999px;
+        border: 1px solid var(--color-line);
+    }
+
+    .brand-hero__media {
+        width: 100%;
+        height: 100%;
+        border-radius: 9999px;
+        overflow: hidden;
+    }
+
+    .brand-hero__media-image {
+        width: 100%;
+        height: 100%;
+        border-radius: 9999px;
+    }
+
+    .brand-hero__arcs {
+        --bh-arc-width: clamp(3px, 0.32cqi, 5px);
+        position: absolute;
+        inset: -1px;
+        border-radius: 9999px;
+        pointer-events: none;
+        background: conic-gradient(
+            transparent 0 123deg,
+            rgb(var(--color-accent-background)) 123deg 157deg,
+            transparent 157deg 304deg,
+            rgb(var(--color-accent-background)) 304deg 343deg,
+            transparent 343deg
+        );
+        -webkit-mask-image: radial-gradient(
+            closest-side,
+            transparent calc(100% - var(--bh-arc-width)),
+            currentColor calc(100% - var(--bh-arc-width) + 0.5px)
+        );
+        mask-image: radial-gradient(
+            closest-side,
+            transparent calc(100% - var(--bh-arc-width)),
+            currentColor calc(100% - var(--bh-arc-width) + 0.5px)
+        );
+    }
+
+    .brand-hero__crosshair {
+        --crosshair-span: 2.8rem;
+        color: var(--color-line-strong);
+        z-index: 3;
+    }
+
+    .brand-hero__ring-tick {
+        position: absolute;
+        z-index: 3;
+        inset-inline-start: 50%;
+        inset-block-start: 100%;
+        width: 1px;
+        height: 1.5cqi;
+        background-color: var(--color-line-strong);
+        transform: translate(-50%, -0.2cqi);
+        pointer-events: none;
+    }
+
+    .brand-hero__specs {
+        position: absolute;
+        z-index: 3;
+        inset-inline-start: 88.35cqi;
+        inset-block-start: 3.05cqi;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.02cqi, 1.45rem));
+        line-height: calc(var(--font-body-line-height) * 0.96);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .brand-hero__specs-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.1cqi;
+        margin: 0;
+    }
+
+    .brand-hero__specs-row {
+        display: grid;
+        grid-template-columns: minmax(3.9cqi, auto) auto;
+        column-gap: 0.95cqi;
+    }
+
+    .brand-hero__specs-term,
+    .brand-hero__specs-val {
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    .brand-hero__specs-dash {
+        display: block;
+        width: 1.89cqi;
+        height: 1px;
+        margin-block-start: 1.55cqi;
+        background-color: rgb(var(--color-foreground));
+    }
+
+    .brand-hero__readout {
+        position: absolute;
+        z-index: 3;
+        inset-inline-start: 88.5cqi;
+        inset-block-start: 34.25cqi;
+        margin: 0;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.12cqi, 1.6rem));
+        line-height: calc(var(--font-heading-line-height) * 1.09);
+        letter-spacing: 0.02em;
+        color: rgb(var(--color-foreground));
+        white-space: nowrap;
+    }
+
+    .brand-hero__intro-band {
+        position: relative;
+        border-inline: 1px solid var(--color-line);
+        padding-block: 2.15cqi 2.25cqi;
+        padding-inline: 3.15cqi;
+    }
+
+    .brand-hero__intro {
+        font-family: var(--font-body-family);
+        font-weight: var(--font-body-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.5rem, 1.58cqi, 2.25rem));
+        line-height: calc(var(--font-body-line-height) * 0.98);
+        color: rgb(var(--color-foreground));
+        max-width: 93.5cqi;
+    }
+
+    .brand-hero__intro p {
+        margin: 0;
+    }
+
+    .brand-hero__intro-rule {
+        position: absolute;
+        z-index: 2;
+        inset-block-end: 0;
+        inset-inline: calc(-1 * var(--bh-overhang));
+        height: 1px;
+        background-color: var(--color-line);
+        pointer-events: none;
+    }
+
+    .brand-hero__intro-crosshair {
+        z-index: 3;
+    }
+
+    @container brand-hero-frame (max-width: 64rem) {
+        .brand-hero__frame {
+            min-height: 0;
+            border-inline: 0;
+        }
+
+        .brand-hero__divider,
+        .brand-hero__specs,
+        .brand-hero__readout,
+        .brand-hero__ring-tick,
+        .brand-hero__dash {
+            display: none;
+        }
+
+        .brand-hero__rule {
+            inset-inline: 0;
+        }
+
+        .brand-hero__copy {
+            max-width: 50%;
+            padding-block: 1.8rem 2.2rem;
+            padding-inline: 0;
+        }
+
+        .brand-hero__breadcrumb {
+            gap: 0.8rem;
+            font-size: calc(var(--font-body-scale) * 1.1rem);
+            line-height: calc(var(--font-heading-line-height) * 1.14);
+        }
+
+        .brand-hero__breadcrumb-rule {
+            width: 3.2rem;
+            height: 2px;
+            margin-block-start: 0.7rem;
+        }
+
+        .brand-hero__title {
+            gap: 0.2rem;
+            margin: 1.8rem 0 0;
+            max-width: 100%;
+            font-size: calc(var(--font-heading-scale) * clamp(1.65rem, 4.9cqi, 3rem));
+            line-height: calc(var(--font-heading-line-height) * 0.96);
+            letter-spacing: var(--font-heading-letter-spacing);
+        }
+
+        .brand-hero__spec-list {
+            gap: 0.2rem;
+            margin: 1.4rem 0 0;
+            font-size: calc(var(--font-body-scale) * 1.1rem);
+            line-height: calc(var(--font-body-line-height) * 0.96);
+        }
+
+        .brand-hero__stage {
+            inset: 0;
+            overflow: visible;
+        }
+
+        .brand-hero__ring {
+            --bh-ring-size: clamp(13.2rem, 43cqi, 24rem);
+            inset-inline-start: auto;
+            inset-inline-end: 0.8rem;
+            inset-block-start: 2.2rem;
+        }
+
+        .brand-hero__crosshair {
+            --crosshair-span: 1.6rem;
+        }
+
+        .brand-hero__intro-band {
+            border-inline: 0;
+            padding-block: 1.8rem;
+            padding-inline: 0;
+        }
+
+        .brand-hero__intro {
+            max-width: 100%;
+            font-size: calc(var(--font-body-scale) * 1.5rem);
+            line-height: var(--font-body-line-height);
+        }
+
+        .brand-hero__intro-rule {
+            inset-inline: 0;
+        }
+
+        .brand-hero__intro-crosshair {
+            display: none;
+        }
+    }
+{% endstylesheet %}
+
+{% schema %}
+{
+    "name": "t:sections.brand-hero.name",
+    "tag": "section",
+    "limit": 1,
+    "enabled_on": {
+        "templates": ["page"]
+    },
+    "settings": [
+        {
+            "type": "color_scheme",
+            "id": "color_scheme",
+            "label": "t:sections.brand-hero.settings.color_scheme",
+            "default": "scheme-1"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.brand-hero.content.breadcrumb"
+        },
+        {
+            "type": "text",
+            "id": "breadcrumb_parent",
+            "label": "t:sections.brand-hero.settings.breadcrumb_parent"
+        },
+        {
+            "type": "text",
+            "id": "breadcrumb_current",
+            "label": "t:sections.brand-hero.settings.breadcrumb_current",
+            "info": "t:sections.brand-hero.settings.breadcrumb_current_info"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.brand-hero.content.title"
+        },
+        {
+            "type": "text",
+            "id": "title_primary",
+            "label": "t:sections.brand-hero.settings.title_primary"
+        },
+        {
+            "type": "text",
+            "id": "title_secondary",
+            "label": "t:sections.brand-hero.settings.title_secondary"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.brand-hero.content.specs"
+        },
+        {
+            "type": "text",
+            "id": "spec_line_1",
+            "label": "t:sections.brand-hero.settings.spec_line_1"
+        },
+        {
+            "type": "text",
+            "id": "spec_line_2",
+            "label": "t:sections.brand-hero.settings.spec_line_2"
+        },
+        {
+            "type": "text",
+            "id": "spec_line_3",
+            "label": "t:sections.brand-hero.settings.spec_line_3"
+        },
+        {
+            "type": "text",
+            "id": "spec_line_4",
+            "label": "t:sections.brand-hero.settings.spec_line_4"
+        },
+        {
+            "type": "text",
+            "id": "spec_line_5",
+            "label": "t:sections.brand-hero.settings.spec_line_5"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.brand-hero.content.media"
+        },
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "t:sections.brand-hero.settings.image"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.brand-hero.content.stage_specs"
+        },
+        {
+            "type": "text",
+            "id": "stage_spec_1_label",
+            "label": "t:sections.brand-hero.settings.stage_spec_1_label"
+        },
+        {
+            "type": "text",
+            "id": "stage_spec_1_value",
+            "label": "t:sections.brand-hero.settings.stage_spec_1_value"
+        },
+        {
+            "type": "text",
+            "id": "stage_spec_2_label",
+            "label": "t:sections.brand-hero.settings.stage_spec_2_label"
+        },
+        {
+            "type": "text",
+            "id": "stage_spec_2_value",
+            "label": "t:sections.brand-hero.settings.stage_spec_2_value"
+        },
+        {
+            "type": "text",
+            "id": "stage_spec_3_label",
+            "label": "t:sections.brand-hero.settings.stage_spec_3_label"
+        },
+        {
+            "type": "text",
+            "id": "stage_spec_3_value",
+            "label": "t:sections.brand-hero.settings.stage_spec_3_value"
+        },
+        {
+            "type": "text",
+            "id": "readout",
+            "label": "t:sections.brand-hero.settings.readout"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.brand-hero.content.intro"
+        },
+        {
+            "type": "richtext",
+            "id": "intro",
+            "label": "t:sections.brand-hero.settings.intro"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.brand-hero.content.padding"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "t:sections.brand-hero.settings.padding_top",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "t:sections.brand-hero.settings.padding_bottom",
+            "default": 0
+        }
+    ],
+    "presets": [
+        {
+            "name": "t:sections.brand-hero.presets.brand_hero"
+        }
+    ]
+}
+{% endschema %}

@@ -1,0 +1,155 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+    "sections": {
+        "brand_hero": {
+            "type": "brand-hero",
+            "settings": {
+                "color_scheme": "scheme-1",
+                "breadcrumb_parent": "ABOUT",
+                "breadcrumb_current": "BRAND STORY",
+                "title_primary": "ARCHITECTURAL EYEWEAR",
+                "title_secondary": "FOR A MODERN WORLD.",
+                "spec_line_1": "[ BRAND STORY ]",
+                "spec_line_2": "F 50.0 mm",
+                "spec_line_3": "Δ f/2.8",
+                "spec_line_4": "ISO 100",
+                "spec_line_5": "1/250 s",
+                "stage_spec_1_label": "MODEL",
+                "stage_spec_1_value": "AL-03",
+                "stage_spec_2_label": "FRAME",
+                "stage_spec_2_value": "CLEAR",
+                "stage_spec_3_label": "LENS",
+                "stage_spec_3_value": "GREY",
+                "readout": "ø 142.0 mm",
+                "intro": "<p>AXIS / LAYR is an eyewear brand at the intersection of architecture and vision. We combine precise design, exceptional materials, and optical clarity to create frames that are both functional and considered — enduring pieces for modern life.</p>",
+                "padding_top": 0,
+                "padding_bottom": 0
+            }
+        },
+        "link_cards": {
+            "type": "link-cards",
+            "blocks": {
+                "card_story": {
+                    "type": "card",
+                    "settings": {
+                        "icon": "eyewear",
+                        "title": "OUR STORY",
+                        "copy": "Born from a shared interest in architecture, design, and better eyewear.",
+                        "url": ""
+                    }
+                },
+                "card_philosophy": {
+                    "type": "card",
+                    "settings": {
+                        "icon": "frame_focus",
+                        "title": "DESIGN PHILOSOPHY",
+                        "copy": "A balance of structure, perception, and everyday wearability.",
+                        "url": ""
+                    }
+                },
+                "card_materials": {
+                    "type": "card",
+                    "settings": {
+                        "icon": "cube",
+                        "title": "MATERIALS & TECH",
+                        "copy": "Premium acetate, refined constructions, and optical precision.",
+                        "url": ""
+                    }
+                },
+                "card_sustainability": {
+                    "type": "card",
+                    "settings": {
+                        "icon": "leaf",
+                        "title": "SUSTAINABILITY",
+                        "copy": "Thoughtful materials, longer lifecycles, and a more responsible approach.",
+                        "url": ""
+                    }
+                }
+            },
+            "block_order": ["card_story", "card_philosophy", "card_materials", "card_sustainability"],
+            "settings": {
+                "color_scheme": "scheme-1",
+                "padding_top": 0,
+                "padding_bottom": 0
+            }
+        },
+        "manifesto": {
+            "type": "optician-endorsement",
+            "settings": {
+                "color_scheme": "scheme-1",
+                "section_number": "",
+                "kicker": "THE AXIS / LAYR MANIFESTO",
+                "quote": "EYEWEAR AS ARCHITECTURE — PURPOSEFUL, PRECISE, AND LASTING.",
+                "body": "",
+                "author_name": "",
+                "author_role": "",
+                "padding_top": 24,
+                "padding_bottom": 16
+            }
+        },
+        "process_steps": {
+            "type": "process-steps",
+            "blocks": {
+                "step_1": {
+                    "type": "step",
+                    "settings": {
+                        "title": "CONCEPT",
+                        "copy": "Define the vision and design language."
+                    }
+                },
+                "step_2": {
+                    "type": "step",
+                    "settings": {
+                        "title": "MATERIAL STUDY",
+                        "copy": "Explore acetate, metals, and optical innovations."
+                    }
+                },
+                "step_3": {
+                    "type": "step",
+                    "settings": {
+                        "title": "PROTOTYPE",
+                        "copy": "Test, refine, and perfect the fit and feel."
+                    }
+                },
+                "step_4": {
+                    "type": "step",
+                    "settings": {
+                        "title": "REFINEMENT",
+                        "copy": "A considered frame, ready for everyday life."
+                    }
+                },
+                "cta_collection": {
+                    "type": "cta",
+                    "settings": {
+                        "label": "Explore the collection",
+                        "url": "/collections/all"
+                    }
+                },
+                "cta_journal": {
+                    "type": "cta",
+                    "settings": {
+                        "label": "Read the journal",
+                        "url": "/blogs/news"
+                    }
+                }
+            },
+            "block_order": ["step_1", "step_2", "step_3", "step_4", "cta_collection", "cta_journal"],
+            "settings": {
+                "color_scheme": "scheme-1",
+                "label": "OUR PROCESS",
+                "title": "FROM IDEA TO ICON",
+                "padding_top": 0,
+                "padding_bottom": 0
+            }
+        }
+    },
+    "order": ["brand_hero", "link_cards", "manifesto", "process_steps"]
+}

@@ -505,6 +505,45 @@
                 "name": "Container"
             }
         },
+        "brand-hero": {
+            "name": "Brand hero",
+            "content": {
+                "breadcrumb": "Breadcrumb",
+                "title": "Title",
+                "specs": "Technical specification",
+                "media": "Portrait",
+                "stage_specs": "Stage annotation",
+                "intro": "Introduction",
+                "padding": "Padding"
+            },
+            "settings": {
+                "color_scheme": "Color scheme",
+                "breadcrumb_parent": "Breadcrumb parent",
+                "breadcrumb_current": "Breadcrumb current",
+                "breadcrumb_current_info": "Falls back to the page title when blank.",
+                "title_primary": "Title (heavy italic)",
+                "title_secondary": "Title (light italic)",
+                "spec_line_1": "Line 1",
+                "spec_line_2": "Line 2",
+                "spec_line_3": "Line 3",
+                "spec_line_4": "Line 4",
+                "spec_line_5": "Line 5",
+                "image": "Portrait image",
+                "stage_spec_1_label": "Row 1 label",
+                "stage_spec_1_value": "Row 1 value",
+                "stage_spec_2_label": "Row 2 label",
+                "stage_spec_2_value": "Row 2 value",
+                "stage_spec_3_label": "Row 3 label",
+                "stage_spec_3_value": "Row 3 value",
+                "readout": "Readout",
+                "intro": "Introduction text",
+                "padding_top": "Padding top",
+                "padding_bottom": "Padding bottom"
+            },
+            "presets": {
+                "brand_hero": "Brand hero"
+            }
+        },
         "custom-liquid": {
             "name": "Custom Liquid",
             "content": {
@@ -738,6 +777,40 @@
                 "hero": "Hero"
             }
         },
+        "link-cards": {
+            "name": "Link cards",
+            "content": {
+                "padding": "Padding"
+            },
+            "settings": {
+                "color_scheme": "Color scheme",
+                "padding_top": "Padding top",
+                "padding_bottom": "Padding bottom"
+            },
+            "blocks": {
+                "card": {
+                    "name": "Card",
+                    "settings": {
+                        "icon": "Icon",
+                        "title": "Title",
+                        "copy": "Description",
+                        "url": "Link"
+                    },
+                    "options": {
+                        "icon": {
+                            "none": "None",
+                            "eyewear": "Eyewear",
+                            "frame_focus": "Frame focus",
+                            "cube": "Cube",
+                            "leaf": "Leaf"
+                        }
+                    }
+                }
+            },
+            "presets": {
+                "link_cards": "Link cards"
+            }
+        },
         "main-page-contact": {
             "name": "Contact us",
             "settings": {
@@ -854,6 +927,39 @@
                 "focus": "Focus annotation",
                 "band": "Band image",
                 "padding": "Padding"
+            }
+        },
+        "process-steps": {
+            "name": "Process steps",
+            "content": {
+                "header": "Header",
+                "padding": "Padding"
+            },
+            "settings": {
+                "color_scheme": "Color scheme",
+                "label": "Label",
+                "title": "Title",
+                "padding_top": "Padding top",
+                "padding_bottom": "Padding bottom"
+            },
+            "blocks": {
+                "step": {
+                    "name": "Step",
+                    "settings": {
+                        "title": "Title",
+                        "copy": "Description"
+                    }
+                },
+                "cta": {
+                    "name": "Button",
+                    "settings": {
+                        "label": "Label",
+                        "url": "Link"
+                    }
+                }
+            },
+            "presets": {
+                "process_steps": "Process steps"
             }
         },
         "product": {

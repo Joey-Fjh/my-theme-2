@@ -15,7 +15,7 @@
         assign has_real_author = true
     endif
     assign has_required_content = false
-    if has_real_quote and has_real_author
+    if has_real_quote
         assign has_required_content = true
     endif
 
@@ -56,6 +56,10 @@
     if body_text != blank
         assign has_body = true
     endif
+    assign has_author = false
+    if author_name != blank
+        assign has_author = true
+    endif
     assign has_author_role = false
     if author_role != blank
         assign has_author_role = true
@@ -78,7 +82,7 @@
         assign has_portrait = true
     endif
     assign show_media_slot = false
-    if has_portrait or is_editor_preview
+    if has_portrait or request.design_mode
         assign show_media_slot = true
     endif
 
@@ -170,26 +174,28 @@
                             </p>
                         {%- endif -%}
 
-                        <figcaption class="endorsement__attribution">
-                            <span class="endorsement__author">
-                                {%- if has_real_author -%}
-                                    {{-
-                                        'sections.optician-endorsement.attribution_prefix'
-                                        | t: author: author_raw
-                                    -}}
-                                {%- else -%}
-                                    {{-
-                                        'sections.optician-endorsement.attribution_prefix'
-                                        | t: author: author_name
-                                    -}}
-                                {%- endif -%}
-                            </span>
-                            {%- if has_author_role -%}
-                                <span class="endorsement__role">
-                                    {{- author_role -}}
+                        {%- if has_author -%}
+                            <figcaption class="endorsement__attribution">
+                                <span class="endorsement__author">
+                                    {%- if has_real_author -%}
+                                        {{-
+                                            'sections.optician-endorsement.attribution_prefix'
+                                            | t: author: author_raw
+                                        -}}
+                                    {%- else -%}
+                                        {{-
+                                            'sections.optician-endorsement.attribution_prefix'
+                                            | t: author: author_name
+                                        -}}
+                                    {%- endif -%}
                                 </span>
-                            {%- endif -%}
-                        </figcaption>
+                                {%- if has_author_role -%}
+                                    <span class="endorsement__role">
+                                        {{- author_role -}}
+                                    </span>
+                                {%- endif -%}
+                            </figcaption>
+                        {%- endif -%}
                     </figure>
                 </div>
             </div>

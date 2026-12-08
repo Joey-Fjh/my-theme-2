@@ -1,0 +1,428 @@
+{%- liquid
+    assign has_cards = false
+    if section.blocks.size > 0
+        assign has_cards = true
+    endif
+-%}
+
+{%- if has_cards or request.design_mode -%}
+    <section
+        data-section-id="{{ section.id }}"
+        class="section link-cards color-{{ section.settings.color_scheme }}"
+        style="
+            --section-padding-top: {{ section.settings.padding_top }}px;
+            --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+        "
+        aria-label="{{ 'sections.link-cards.accessibility.region' | t }}"
+    >
+        <div class="link-cards__container">
+            <div class="link-cards__frame">
+                {%- if has_cards -%}
+                    <div class="link-cards__grid">
+                        {%- for block in section.blocks -%}
+                            {%- liquid
+                                assign card_title = block.settings.title | strip
+                                assign card_copy = block.settings.copy | strip
+                                assign card_url = block.settings.url
+                                assign card_icon = block.settings.icon | default: 'none'
+                                assign icon_file = ''
+                                case card_icon
+                                    when 'eyewear'
+                                        assign icon_file = 'icon-eyewear'
+                                    when 'frame_focus'
+                                        assign icon_file = 'icon-frame-focus'
+                                    when 'cube'
+                                        assign icon_file = 'icon-cube'
+                                    when 'leaf'
+                                        assign icon_file = 'icon-leaf'
+                                endcase
+                            -%}
+                            {%- if card_url != blank and card_title != blank -%}
+                                <a
+                                    class="link-cards__card link-cards__card--link"
+                                    href="{{ card_url }}"
+                                    aria-label="{{ card_title | escape }}"
+                                    {{ block.shopify_attributes }}
+                                >
+                                    <span class="link-cards__icon" aria-hidden="true">
+                                        {%- if icon_file != blank -%}
+                                            {%- render 'icons',
+                                                icon: icon_file,
+                                                size: 'md',
+                                                class: 'link-cards__icon-svg'
+                                            -%}
+                                        {%- endif -%}
+                                    </span>
+                                    <span class="link-cards__body">
+                                        {%- if card_title != blank -%}
+                                            <span class="link-cards__title">
+                                                {{- card_title | escape -}}
+                                            </span>
+                                        {%- endif -%}
+                                        {%- if card_copy != blank -%}
+                                            <span class="link-cards__copy">
+                                                {{- card_copy | escape -}}
+                                            </span>
+                                        {%- endif -%}
+                                    </span>
+                                    <span class="link-cards__arrow" aria-hidden="true">
+                                        {%- render 'icons',
+                                            icon: 'icon-arrow-right',
+                                            size: 'sm',
+                                            class: 'link-cards__arrow-svg'
+                                        -%}
+                                    </span>
+                                </a>
+                            {%- else -%}
+                                <div
+                                    class="link-cards__card"
+                                    {{ block.shopify_attributes }}
+                                >
+                                    <span class="link-cards__icon" aria-hidden="true">
+                                        {%- if icon_file != blank -%}
+                                            {%- render 'icons',
+                                                icon: icon_file,
+                                                size: 'md',
+                                                class: 'link-cards__icon-svg'
+                                            -%}
+                                        {%- endif -%}
+                                    </span>
+                                    <span class="link-cards__body">
+                                        {%- if card_title != blank -%}
+                                            <span class="link-cards__title">
+                                                {{- card_title | escape -}}
+                                            </span>
+                                        {%- endif -%}
+                                        {%- if card_copy != blank -%}
+                                            <span class="link-cards__copy">
+                                                {{- card_copy | escape -}}
+                                            </span>
+                                        {%- endif -%}
+                                    </span>
+                                </div>
+                            {%- endif -%}
+                        {%- endfor -%}
+                    </div>
+                {%- elsif request.design_mode -%}
+                    <p class="link-cards__empty">
+                        {{- 'sections.link-cards.placeholders.empty' | t -}}
+                    </p>
+                {%- endif -%}
+
+                <span class="link-cards__rule" aria-hidden="true"></span>
+                {%- render 'crosshair',
+                    x: '0',
+                    y: '100%',
+                    size: 'sm',
+                    class: 'link-cards__crosshair'
+                -%}
+                {%- render 'crosshair',
+                    x: '100%',
+                    y: '100%',
+                    size: 'sm',
+                    class: 'link-cards__crosshair'
+                -%}
+            </div>
+        </div>
+    </section>
+{%- endif -%}
+
+{% stylesheet %}
+    .section.link-cards {
+        overflow-x: clip;
+    }
+
+    .link-cards__container {
+        --lc-overhang: 0.91cqi;
+        container-type: inline-size;
+        container-name: link-cards-frame;
+        position: relative;
+    }
+
+    .link-cards__frame {
+        position: relative;
+        border-inline: 1px solid var(--color-line);
+        padding-block: 1.77cqi 2.1cqi;
+        padding-inline: 1.65cqi 1.25cqi;
+    }
+
+    .link-cards__grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 1.08cqi;
+        row-gap: 1.22cqi;
+    }
+
+    .link-cards__card {
+        display: grid;
+        grid-template-columns: 6.8cqi minmax(0, 1fr) auto;
+        align-items: start;
+        column-gap: 1.73cqi;
+        min-height: 9.32cqi;
+        padding-block: 1.55cqi 1.25cqi;
+        padding-inline: 2.79cqi 1.6cqi;
+        border: 1px solid var(--color-line);
+        background-color: rgb(var(--color-background));
+        color: rgb(var(--color-foreground));
+        text-decoration: none;
+    }
+
+    .link-cards__card--link {
+        cursor: pointer;
+    }
+
+    .link-cards__card--link:focus-visible {
+        position: relative;
+        z-index: 2;
+        outline: 2px solid rgb(var(--color-foreground));
+        outline-offset: 2px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .link-cards__card--link:hover {
+            border-color: var(--color-line-strong);
+        }
+    }
+
+    .link-cards__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-start;
+        width: 5cqi;
+        height: 4.2cqi;
+        margin-block-start: 0.05cqi;
+        color: rgb(var(--color-foreground));
+    }
+
+    .link-cards__icon-svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .link-cards__icon-svg svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .link-cards__body {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4cqi;
+        min-width: 0;
+    }
+
+    .link-cards__title {
+        display: block;
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-bold);
+        font-size: calc(var(--font-heading-scale) * clamp(1.5rem, 1.82cqi, 2.55rem));
+        line-height: calc(var(--font-heading-line-height) * 0.96);
+        letter-spacing: 0.015em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .link-cards__copy {
+        display: block;
+        max-width: 28.5cqi;
+        font-family: var(--font-body-family);
+        font-weight: var(--font-body-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.3rem, 1.28cqi, 1.82rem));
+        line-height: calc(var(--font-body-line-height) * 0.95);
+        color: rgb(var(--color-foreground));
+    }
+
+    .link-cards__arrow {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        align-self: center;
+        width: 2.1cqi;
+        height: 2.1cqi;
+        color: rgb(var(--color-accent-background));
+    }
+
+    .link-cards__arrow-svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .link-cards__arrow-svg svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .link-cards__rule {
+        position: absolute;
+        z-index: 2;
+        inset-block-end: 0;
+        inset-inline: calc(-1 * var(--lc-overhang));
+        height: 1px;
+        background-color: var(--color-line);
+        pointer-events: none;
+    }
+
+    .link-cards__crosshair {
+        z-index: 3;
+    }
+
+    .link-cards__empty {
+        margin: 0;
+        padding-block: var(--spacing-step-m);
+        color: var(--color-subtle);
+        font-family: var(--font-body-family);
+        font-size: calc(var(--font-body-scale) * var(--type-step-0));
+    }
+
+    @container link-cards-frame (max-width: 76rem) {
+        .link-cards__frame {
+            border-inline: 0;
+            padding-block: 2rem;
+            padding-inline: 0;
+        }
+
+        .link-cards__grid {
+            grid-template-columns: minmax(0, 1fr);
+            row-gap: 1.2rem;
+        }
+
+        .link-cards__card {
+            grid-template-columns: 4.4rem minmax(0, 1fr) auto;
+            align-items: center;
+            column-gap: 1.4rem;
+            min-height: 8.8rem;
+            padding: 1.6rem;
+        }
+
+        .link-cards__icon {
+            width: 3.6rem;
+            height: 3.6rem;
+            margin-block-start: 0;
+        }
+
+        .link-cards__body {
+            gap: 0.4rem;
+        }
+
+        .link-cards__title {
+            font-size: calc(var(--font-heading-scale) * 1.6rem);
+        }
+
+        .link-cards__copy {
+            max-width: 100%;
+            font-size: calc(var(--font-body-scale) * 1.4rem);
+            line-height: var(--font-body-line-height);
+        }
+
+        .link-cards__arrow {
+            width: 2rem;
+            height: 2rem;
+        }
+
+        .link-cards__rule {
+            inset-inline: 0;
+        }
+
+        .link-cards__crosshair {
+            display: none;
+        }
+    }
+{% endstylesheet %}
+
+{% schema %}
+{
+    "name": "t:sections.link-cards.name",
+    "tag": "div",
+    "enabled_on": {
+        "templates": ["page"]
+    },
+    "settings": [
+        {
+            "type": "color_scheme",
+            "id": "color_scheme",
+            "label": "t:sections.link-cards.settings.color_scheme",
+            "default": "scheme-1"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.link-cards.content.padding"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "t:sections.link-cards.settings.padding_top",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "t:sections.link-cards.settings.padding_bottom",
+            "default": 0
+        }
+    ],
+    "blocks": [
+        {
+            "type": "card",
+            "name": "t:sections.link-cards.blocks.card.name",
+            "settings": [
+                {
+                    "type": "select",
+                    "id": "icon",
+                    "label": "t:sections.link-cards.blocks.card.settings.icon",
+                    "default": "eyewear",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "t:sections.link-cards.blocks.card.options.icon.none"
+                        },
+                        {
+                            "value": "eyewear",
+                            "label": "t:sections.link-cards.blocks.card.options.icon.eyewear"
+                        },
+                        {
+                            "value": "frame_focus",
+                            "label": "t:sections.link-cards.blocks.card.options.icon.frame_focus"
+                        },
+                        {
+                            "value": "cube",
+                            "label": "t:sections.link-cards.blocks.card.options.icon.cube"
+                        },
+                        {
+                            "value": "leaf",
+                            "label": "t:sections.link-cards.blocks.card.options.icon.leaf"
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "id": "title",
+                    "label": "t:sections.link-cards.blocks.card.settings.title"
+                },
+                {
+                    "type": "textarea",
+                    "id": "copy",
+                    "label": "t:sections.link-cards.blocks.card.settings.copy"
+                },
+                {
+                    "type": "url",
+                    "id": "url",
+                    "label": "t:sections.link-cards.blocks.card.settings.url"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "t:sections.link-cards.presets.link_cards"
+        }
+    ]
+}
+{% endschema %}

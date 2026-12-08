@@ -1,0 +1,169 @@
+{% doc %}
+    Renders the circular portrait ring stage used by the password and brand heroes:
+    circular image clip (with editor-only placeholder when blank), ring border, cobalt
+    arcs, horizontal-axis crosshairs, optional bottom tick, top-right spec annotation
+    with dash, optional lower-left focus lines, and diameter readout.
+
+    Every element takes its class from `prefix`, so callers keep their own section
+    namespace (`password-hero__*`, `brand-hero__*`) and own layout/sizing CSS.
+
+    @param {string} [prefix] - BEM class prefix for every element (default: `'ring-stage'`).
+    @param {image} [image] - Optional portrait image clipped inside the ring.
+    @param {string} [image_alt] - Unescaped alt text fallback for the portrait image.
+    @param {string} [image_sizes] - Responsive `sizes` attribute for the portrait image.
+    @param {string} [placeholder_key] - Shopify placeholder key shown in design mode (default: `'lifestyle-1'`).
+    @param {boolean} [show_bottom_tick] - Renders `<span class="<prefix>__ring-tick">` inside the ring (default: `false`).
+    @param {string} [spec_1_label] - First top-right spec row label.
+    @param {string} [spec_1_value] - First top-right spec row value (row hides when blank).
+    @param {string} [spec_2_label] - Second top-right spec row label.
+    @param {string} [spec_2_value] - Second top-right spec row value (row hides when blank).
+    @param {string} [spec_3_label] - Third top-right spec row label.
+    @param {string} [spec_3_value] - Third top-right spec row value (row hides when blank).
+    @param {string} [focus_line_1] - Optional lower-left focus annotation line 1.
+    @param {string} [focus_line_2] - Optional lower-left focus annotation line 2.
+    @param {string} [focus_line_3] - Optional lower-left focus annotation line 3.
+    @param {string} [focus_line_4] - Optional lower-left focus annotation line 4.
+    @param {string} [readout] - Optional diameter readout text.
+
+    @example
+    {% render 'ring-stage',
+        prefix: 'password-hero',
+        image: section.settings.image,
+        image_alt: portrait_alt,
+        spec_1_label: section.settings.spec_1_label,
+        spec_1_value: section.settings.spec_1_value,
+        readout: section.settings.readout
+    %}
+{% enddoc %}
+
+{%- liquid
+    assign resolved_prefix = prefix | default: 'ring-stage' | strip
+    if resolved_prefix == blank
+        assign resolved_prefix = 'ring-stage'
+    endif
+
+    assign resolved_alt = image_alt | default: image.alt | default: '' | escape
+    assign resolved_sizes = image_sizes | default: '(min-width: 1440px) 760px, (min-width: 768px) 56vw, 260px'
+    assign resolved_placeholder = placeholder_key | default: 'lifestyle-1'
+    assign show_tick = show_bottom_tick | default: false
+
+    assign media_image_class = resolved_prefix | append: '__media-image'
+    assign crosshair_start_class = resolved_prefix | append: '__crosshair ' | append: resolved_prefix | append: '__crosshair--start'
+    assign crosshair_end_class = resolved_prefix | append: '__crosshair ' | append: resolved_prefix | append: '__crosshair--end'
+
+    assign s1_label = spec_1_label | strip
+    assign s1_value = spec_1_value | strip
+    assign s2_label = spec_2_label | strip
+    assign s2_value = spec_2_value | strip
+    assign s3_label = spec_3_label | strip
+    assign s3_value = spec_3_value | strip
+    assign has_specs = false
+    if s1_value != blank or s2_value != blank or s3_value != blank
+        assign has_specs = true
+    endif
+
+    assign f1 = focus_line_1 | strip
+    assign f2 = focus_line_2 | strip
+    assign f3 = focus_line_3 | strip
+    assign f4 = focus_line_4 | strip
+    assign has_focus = false
+    if f1 != blank or f2 != blank or f3 != blank or f4 != blank
+        assign has_focus = true
+    endif
+
+    assign readout_text = readout | strip
+-%}
+
+<div class="{{ resolved_prefix }}__stage">
+    <div class="{{ resolved_prefix }}__ring">
+        <div class="{{ resolved_prefix }}__media" aria-hidden="true">
+            {%- if image != blank or request.design_mode -%}
+                {% render 'image',
+                    image: image,
+                    aspect_ratio: 'square',
+                    mode: 'frame',
+                    fit: 'cover',
+                    loading: 'eager',
+                    decoding: 'sync',
+                    fetchpriority: 'high',
+                    alt: resolved_alt,
+                    widths: '360,540,720,960,1200,1440',
+                    sizes: resolved_sizes,
+                    placeholder_key: resolved_placeholder,
+                    placeholder_style: 'plain',
+                    wrapper_class: media_image_class
+                %}
+            {%- endif -%}
+        </div>
+
+        <span class="{{ resolved_prefix }}__arcs" aria-hidden="true"></span>
+
+        {%- render 'crosshair', x: '0', y: '50%', class: crosshair_start_class -%}
+        {%- render 'crosshair', x: '100%', y: '50%', class: crosshair_end_class -%}
+
+        {%- if show_tick -%}
+            <span class="{{ resolved_prefix }}__ring-tick" aria-hidden="true"></span>
+        {%- endif -%}
+    </div>
+
+    {%- if has_specs -%}
+        <div class="{{ resolved_prefix }}__specs" aria-hidden="true">
+            <dl class="{{ resolved_prefix }}__specs-list">
+                {%- if s1_value != blank -%}
+                    <div class="{{ resolved_prefix }}__specs-row">
+                        <dt class="{{ resolved_prefix }}__specs-term">
+                            {{- s1_label | escape -}}
+                        </dt>
+                        <dd class="{{ resolved_prefix }}__specs-val">
+                            {{- s1_value | escape -}}
+                        </dd>
+                    </div>
+                {%- endif -%}
+                {%- if s2_value != blank -%}
+                    <div class="{{ resolved_prefix }}__specs-row">
+                        <dt class="{{ resolved_prefix }}__specs-term">
+                            {{- s2_label | escape -}}
+                        </dt>
+                        <dd class="{{ resolved_prefix }}__specs-val">
+                            {{- s2_value | escape -}}
+                        </dd>
+                    </div>
+                {%- endif -%}
+                {%- if s3_value != blank -%}
+                    <div class="{{ resolved_prefix }}__specs-row">
+                        <dt class="{{ resolved_prefix }}__specs-term">
+                            {{- s3_label | escape -}}
+                        </dt>
+                        <dd class="{{ resolved_prefix }}__specs-val">
+                            {{- s3_value | escape -}}
+                        </dd>
+                    </div>
+                {%- endif -%}
+            </dl>
+            <span class="{{ resolved_prefix }}__specs-dash"></span>
+        </div>
+    {%- endif -%}
+
+    {%- if has_focus -%}
+        <div class="{{ resolved_prefix }}__focus" aria-hidden="true">
+            {%- if f1 != blank -%}
+                <span>{{- f1 | escape -}}</span>
+            {%- endif -%}
+            {%- if f2 != blank -%}
+                <span>{{- f2 | escape -}}</span>
+            {%- endif -%}
+            {%- if f3 != blank -%}
+                <span>{{- f3 | escape -}}</span>
+            {%- endif -%}
+            {%- if f4 != blank -%}
+                <span>{{- f4 | escape -}}</span>
+            {%- endif -%}
+        </div>
+    {%- endif -%}
+
+    {%- if readout_text != blank -%}
+        <p class="{{ resolved_prefix }}__readout" aria-hidden="true">
+            {{- readout_text | escape -}}
+        </p>
+    {%- endif -%}
+</div>

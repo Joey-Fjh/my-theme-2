@@ -1,0 +1,581 @@
+{%- liquid
+    assign label_text = section.settings.label | strip
+    assign title_text = section.settings.title | strip
+
+    assign has_steps = false
+    assign has_ctas = false
+    for block in section.blocks
+        if block.type == 'step'
+            assign has_steps = true
+        elsif block.type == 'cta'
+            assign cta_label_check = block.settings.label | strip
+            if cta_label_check != blank and block.settings.url != blank
+                assign has_ctas = true
+            endif
+        endif
+    endfor
+
+    assign has_header = false
+    if label_text != blank or title_text != blank
+        assign has_header = true
+    endif
+-%}
+
+{%- if has_header or has_steps or has_ctas or request.design_mode -%}
+    <section
+        data-section-id="{{ section.id }}"
+        class="section process-steps color-{{ section.settings.color_scheme }}"
+        style="
+            --section-padding-top: {{ section.settings.padding_top }}px;
+            --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+        "
+        {% if title_text != blank %}
+            aria-labelledby="ProcessStepsHeading-{{ section.id }}"
+        {% else %}
+            aria-label="{{ 'sections.process-steps.accessibility.region' | t }}"
+        {% endif %}
+    >
+        <div class="process-steps__container">
+            <div class="process-steps__frame">
+                <span class="process-steps__top-rule" aria-hidden="true"></span>
+                {%- render 'crosshair',
+                    x: '0',
+                    y: '0',
+                    size: 'sm',
+                    class: 'process-steps__crosshair'
+                -%}
+                {%- render 'crosshair',
+                    x: '100%',
+                    y: '0',
+                    size: 'sm',
+                    class: 'process-steps__crosshair'
+                -%}
+
+                {%- if has_header -%}
+                    <div class="process-steps__header">
+                        {%- if label_text != blank -%}
+                            <p class="process-steps__label">
+                                {{- label_text | escape -}}
+                            </p>
+                        {%- endif -%}
+                        {%- if title_text != blank -%}
+                            <h2
+                                id="ProcessStepsHeading-{{ section.id }}"
+                                class="process-steps__title"
+                            >
+                                {{- title_text | escape -}}
+                            </h2>
+                        {%- endif -%}
+                    </div>
+                {%- endif -%}
+
+                {%- if has_steps -%}
+                    <ol class="process-steps__timeline">
+                        {%- assign step_index = 0 -%}
+                        {%- for block in section.blocks -%}
+                            {%- if block.type == 'step' -%}
+                                {%- liquid
+                                    assign step_index = step_index | plus: 1
+                                    assign step_title = block.settings.title | strip
+                                    assign step_copy = block.settings.copy | strip
+                                -%}
+                                <li
+                                    class="process-steps__step{% if step_index == 1 %} process-steps__step--first{% endif %}"
+                                    {{ block.shopify_attributes }}
+                                >
+                                    <span
+                                        class="process-steps__dot{% if step_index == 1 %} process-steps__dot--active{% endif %}"
+                                        aria-hidden="true"
+                                    ></span>
+                                    <div class="process-steps__step-body">
+                                        {%- if step_title != blank -%}
+                                            <h3 class="process-steps__step-title">
+                                                {{- step_title | escape -}}
+                                            </h3>
+                                        {%- endif -%}
+                                        {%- if step_copy != blank -%}
+                                            <p class="process-steps__step-copy">
+                                                {{- step_copy | escape -}}
+                                            </p>
+                                        {%- endif -%}
+                                    </div>
+                                </li>
+                            {%- endif -%}
+                        {%- endfor -%}
+                    </ol>
+                {%- elsif request.design_mode -%}
+                    <p class="process-steps__empty">
+                        {{- 'sections.process-steps.placeholders.empty' | t -}}
+                    </p>
+                {%- endif -%}
+
+                {%- if has_ctas -%}
+                    <div class="process-steps__ctas">
+                        {%- for block in section.blocks -%}
+                            {%- if block.type == 'cta' -%}
+                                {%- liquid
+                                    assign cta_label = block.settings.label | strip
+                                    assign cta_url = block.settings.url
+                                -%}
+                                {%- if cta_label != blank and cta_url != blank -%}
+                                    <a
+                                        class="process-steps__cta"
+                                        href="{{ cta_url }}"
+                                        {{ block.shopify_attributes }}
+                                    >
+                                        <span class="process-steps__cta-label">
+                                            {{- cta_label | escape -}}
+                                        </span>
+                                        <span class="process-steps__cta-arrow" aria-hidden="true">
+                                            {%- render 'icons',
+                                                icon: 'icon-arrow-right',
+                                                size: 'sm',
+                                                class: 'process-steps__cta-arrow-svg'
+                                            -%}
+                                        </span>
+                                    </a>
+                                {%- endif -%}
+                            {%- endif -%}
+                        {%- endfor -%}
+                    </div>
+                {%- endif -%}
+            </div>
+        </div>
+    </section>
+{%- endif -%}
+
+{% stylesheet %}
+    .section.process-steps {
+        overflow-x: clip;
+    }
+
+    .process-steps__container {
+        --ps-overhang: 0.91cqi;
+        container-type: inline-size;
+        container-name: process-steps-frame;
+        position: relative;
+    }
+
+    .process-steps__frame {
+        position: relative;
+        border-inline: 1px solid var(--color-line);
+        padding-block: 2cqi 3.85cqi;
+    }
+
+    .process-steps__top-rule {
+        position: absolute;
+        z-index: 2;
+        inset-block-start: 0;
+        inset-inline: calc(-1 * var(--ps-overhang));
+        height: 1px;
+        background-color: var(--color-line);
+        pointer-events: none;
+    }
+
+    .process-steps__crosshair {
+        z-index: 3;
+    }
+
+    .process-steps__header {
+        padding-inline: 2.25cqi;
+    }
+
+    .process-steps__label {
+        margin: 0;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.32cqi, 1.9rem));
+        line-height: calc(var(--font-heading-line-height) * 1.02);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .process-steps__title {
+        margin: 0.4cqi 0 0;
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-bold);
+        font-style: italic;
+        font-size: calc(var(--font-heading-scale) * clamp(2.4rem, 3.52cqi, 5rem));
+        line-height: calc(var(--font-heading-line-height) * 0.94);
+        letter-spacing: 0.015em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .process-steps__timeline {
+        --ps-dot-size: 2cqi;
+        position: relative;
+        list-style: none;
+        display: grid;
+        grid-template-columns: 22.42% 25.13% 25.13% 27.32%;
+        column-gap: 0;
+        margin: 2.19cqi 0 0;
+        padding: 0;
+    }
+
+    .process-steps__timeline::before {
+        content: '';
+        position: absolute;
+        z-index: 1;
+        inset-block-start: calc(var(--ps-dot-size) / 2);
+        inset-inline: 4.98cqi 14.49cqi;
+        height: 1px;
+        background-color: rgb(var(--color-foreground));
+        pointer-events: none;
+    }
+
+    .process-steps__step {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-inline-start: 7.32cqi;
+        min-width: 0;
+    }
+
+    .process-steps__step:nth-child(1) {
+        padding-inline-start: 4.08cqi;
+    }
+
+    .process-steps__step:nth-child(2) {
+        padding-inline-start: 6.19cqi;
+    }
+
+    .process-steps__step + .process-steps__step::before {
+        content: '';
+        position: absolute;
+        inset-inline-start: 0;
+        inset-block-start: 4.2cqi;
+        width: 1px;
+        height: 6.04cqi;
+        background-color: var(--color-line);
+        pointer-events: none;
+    }
+
+    .process-steps__dot {
+        display: block;
+        width: var(--ps-dot-size);
+        height: var(--ps-dot-size);
+        margin-inline-start: 3.5cqi;
+        border-radius: 9999px;
+        border: 1.5px solid rgb(var(--color-foreground));
+        background-color: rgb(var(--color-background));
+    }
+
+    .process-steps__step:nth-child(1) .process-steps__dot {
+        margin-inline-start: 0.91cqi;
+    }
+
+    .process-steps__step:nth-child(2) .process-steps__dot {
+        margin-inline-start: 4.75cqi;
+    }
+
+    .process-steps__step:nth-child(3) .process-steps__dot {
+        margin-inline-start: 3.55cqi;
+    }
+
+    .process-steps__step:nth-child(4) .process-steps__dot {
+        margin-inline-start: 3.47cqi;
+    }
+
+    .process-steps__dot--active {
+        border-color: rgb(var(--color-accent-background));
+        background-color: rgb(var(--color-accent-background));
+    }
+
+    .process-steps__step-body {
+        margin-block-start: 1.78cqi;
+        min-width: 0;
+    }
+
+    .process-steps__step-title {
+        margin: 0;
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-bold);
+        font-size: calc(var(--font-heading-scale) * clamp(1.3rem, 1.32cqi, 1.9rem));
+        line-height: calc(var(--font-heading-line-height) * 1.02);
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .process-steps__step-copy {
+        margin: 0.55cqi 0 0;
+        max-width: 12.2cqi;
+        font-family: var(--font-body-family);
+        font-weight: var(--font-body-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.25rem, 1.24cqi, 1.78rem));
+        line-height: calc(var(--font-body-line-height) * 0.94);
+        color: rgb(var(--color-foreground));
+    }
+
+    .process-steps__step:nth-child(1) .process-steps__step-copy {
+        max-width: 10.6cqi;
+    }
+
+    .process-steps__step:nth-child(2) .process-steps__step-copy {
+        max-width: 13.5cqi;
+    }
+
+    .process-steps__step:nth-child(3) .process-steps__step-copy {
+        max-width: 11.4cqi;
+    }
+
+    .process-steps__step:nth-child(4) .process-steps__step-copy {
+        max-width: 12.2cqi;
+    }
+
+    .process-steps__ctas {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 2.7cqi;
+        margin-block-start: 3.93cqi;
+        padding-inline: 1.65cqi;
+    }
+
+    .process-steps__cta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.2rem;
+        min-height: max(4.4rem, 4.23cqi);
+        padding-inline: 2.1cqi 1.9cqi;
+        border: 1px solid var(--color-line-strong);
+        background-color: rgb(var(--color-background));
+        color: rgb(var(--color-foreground));
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .process-steps__cta:focus-visible {
+        position: relative;
+        z-index: 2;
+        outline: 2px solid rgb(var(--color-foreground));
+        outline-offset: 2px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .process-steps__cta:hover {
+            background-color: rgb(var(--color-foreground));
+            border-color: rgb(var(--color-foreground));
+            color: rgb(var(--color-background));
+        }
+    }
+
+    .process-steps__cta-label {
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-bold);
+        font-size: calc(var(--font-body-scale) * clamp(1.25rem, 1.32cqi, 1.9rem));
+        line-height: var(--font-heading-line-height);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    .process-steps__cta-arrow {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        flex-shrink: 0;
+    }
+
+    .process-steps__cta-arrow-svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .process-steps__cta-arrow-svg svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .process-steps__empty {
+        margin: 0;
+        padding: var(--spacing-step-m) 2.34cqi;
+        color: var(--color-subtle);
+        font-family: var(--font-body-family);
+        font-size: calc(var(--font-body-scale) * var(--type-step-0));
+    }
+
+    @container process-steps-frame (max-width: 76rem) {
+        .process-steps__frame {
+            border-inline: 0;
+            padding-block: 2.4rem 3.2rem;
+        }
+
+        .process-steps__top-rule {
+            inset-inline: 0;
+        }
+
+        .process-steps__crosshair {
+            display: none;
+        }
+
+        .process-steps__header {
+            padding-inline: 0;
+        }
+
+        .process-steps__label {
+            font-size: calc(var(--font-body-scale) * 1.1rem);
+        }
+
+        .process-steps__title {
+            margin-block-start: 0.6rem;
+            font-size: calc(var(--font-heading-scale) * clamp(2.2rem, 6.4cqi, 3.2rem));
+        }
+
+        .process-steps__timeline {
+            --ps-dot-size: 1.6rem;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 1.8rem;
+            row-gap: 2.4rem;
+            margin-block-start: 2rem;
+            padding: 0;
+        }
+
+        .process-steps__timeline::before,
+        .process-steps__step + .process-steps__step::before {
+            display: none;
+        }
+
+        .process-steps__step,
+        .process-steps__step:nth-child(n) {
+            padding-inline-start: 0;
+        }
+
+        .process-steps__dot,
+        .process-steps__step:nth-child(n) .process-steps__dot {
+            margin-inline-start: 0;
+        }
+
+        .process-steps__step-body {
+            margin-block-start: 1rem;
+        }
+
+        .process-steps__step-title {
+            font-size: calc(var(--font-heading-scale) * 1.4rem);
+        }
+
+        .process-steps__step-copy,
+        .process-steps__step:nth-child(n) .process-steps__step-copy {
+            max-width: 100%;
+            margin-block-start: 0.4rem;
+            font-size: calc(var(--font-body-scale) * 1.35rem);
+            line-height: var(--font-body-line-height);
+        }
+
+        .process-steps__ctas {
+            grid-template-columns: minmax(0, 1fr);
+            row-gap: 1.2rem;
+            margin-block-start: 2.4rem;
+            padding-inline: 0;
+        }
+
+        .process-steps__cta {
+            min-height: 4.8rem;
+            padding-inline: 1.6rem;
+        }
+
+        .process-steps__cta-label {
+            font-size: calc(var(--font-body-scale) * 1.3rem);
+        }
+    }
+{% endstylesheet %}
+
+{% schema %}
+{
+    "name": "t:sections.process-steps.name",
+    "tag": "div",
+    "enabled_on": {
+        "templates": ["page"]
+    },
+    "settings": [
+        {
+            "type": "color_scheme",
+            "id": "color_scheme",
+            "label": "t:sections.process-steps.settings.color_scheme",
+            "default": "scheme-1"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.process-steps.content.header"
+        },
+        {
+            "type": "text",
+            "id": "label",
+            "label": "t:sections.process-steps.settings.label"
+        },
+        {
+            "type": "text",
+            "id": "title",
+            "label": "t:sections.process-steps.settings.title"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.process-steps.content.padding"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "t:sections.process-steps.settings.padding_top",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 4,
+            "unit": "px",
+            "label": "t:sections.process-steps.settings.padding_bottom",
+            "default": 0
+        }
+    ],
+    "blocks": [
+        {
+            "type": "step",
+            "name": "t:sections.process-steps.blocks.step.name",
+            "settings": [
+                {
+                    "type": "text",
+                    "id": "title",
+                    "label": "t:sections.process-steps.blocks.step.settings.title"
+                },
+                {
+                    "type": "textarea",
+                    "id": "copy",
+                    "label": "t:sections.process-steps.blocks.step.settings.copy"
+                }
+            ]
+        },
+        {
+            "type": "cta",
+            "name": "t:sections.process-steps.blocks.cta.name",
+            "settings": [
+                {
+                    "type": "text",
+                    "id": "label",
+                    "label": "t:sections.process-steps.blocks.cta.settings.label"
+                },
+                {
+                    "type": "url",
+                    "id": "url",
+                    "label": "t:sections.process-steps.blocks.cta.settings.url"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "t:sections.process-steps.presets.process_steps"
+        }
+    ]
+}
+{% endschema %}

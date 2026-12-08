@@ -1,0 +1,55 @@
+{
+    "batch": "AB1",
+    "url": "/pages/about?view=about",
+    "design": "docs/design/inputs/page-about-desktop.png",
+    "frame": {
+        "selector": "#MainContent",
+        "designBox": [78, 70, 1433, 1937]
+    },
+    "compareWidths": [1440],
+    "captureWidths": [1024, 768, 375],
+    "masks": [
+        { "selector": ".brand-hero__media" },
+        { "designBox": [668, 75, 1262, 661] },
+        { "selector": ".endorsement__media" },
+        { "designBox": [100, 1120, 690, 1484] }
+    ],
+    "measure": [
+        { "name": "hero", "selector": ".brand-hero__frame", "designBox": [93, 70, 1418, 668] },
+        { "name": "divider", "selector": ".brand-hero__divider", "designBox": [621, 58, 622, 681] },
+        { "name": "breadcrumb rule", "selector": ".brand-hero__breadcrumb-rule", "designBox": [132, 148, 187, 152] },
+        { "name": "dash", "selector": ".brand-hero__dash", "designBox": [150, 630, 176, 631] },
+        { "name": "ring", "selector": ".brand-hero__ring", "designBox": [668, 75, 1262, 661] },
+        { "name": "card 1", "selector": ".link-cards__card:nth-child(1)", "designBox": [116, 807, 751, 931] },
+        { "name": "card 2", "selector": ".link-cards__card:nth-child(2)", "designBox": [767, 807, 1401, 931] },
+        { "name": "card 3", "selector": ".link-cards__card:nth-child(3)", "designBox": [116, 948, 751, 1071] },
+        { "name": "card 4", "selector": ".link-cards__card:nth-child(4)", "designBox": [767, 948, 1401, 1071] },
+        { "name": "manifesto panel", "selector": ".endorsement__panel", "designBox": [100, 1120, 1418, 1484] },
+        { "name": "first dot", "selector": ".process-steps__dot", "designBox": [159, 1634, 186, 1660] },
+        { "name": "cta 1", "selector": ".process-steps__cta:nth-child(1)", "designBox": [116, 1828, 737, 1884] },
+        { "name": "cta 2", "selector": ".process-steps__cta:nth-child(2)", "designBox": [774, 1828, 1395, 1884] }
+    ],
+    "sources": [
+        "templates/page.about.json",
+        "sections/brand-hero.liquid",
+        "sections/link-cards.liquid",
+        "sections/process-steps.liquid",
+        "sections/optician-endorsement.liquid",
+        "sections/password.liquid",
+        "snippets/ring-stage.liquid",
+        "snippets/crosshair.liquid",
+        "snippets/image.liquid",
+        "snippets/icons.liquid",
+        "assets/icon-eyewear.svg",
+        "assets/icon-frame-focus.svg",
+        "assets/icon-cube.svg",
+        "assets/icon-leaf.svg",
+        "assets/icon-arrow-right.svg",
+        "snippets/css-variables.liquid",
+        "config/settings_schema.json",
+        "tailwind/tailwind.typography.css",
+        "assets/tailwind.output.css",
+        "locales/en.default.json",
+        "locales/en.default.schema.json"
+    ]
+}

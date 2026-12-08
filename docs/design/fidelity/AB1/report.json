@@ -1,0 +1,726 @@
+{
+    "tool": "fidelity/1",
+    "batch": "AB1",
+    "generatedAt": "2026-12-08T12:56:50.477Z",
+    "spec": "docs/design/fidelity/AB1/spec.json",
+    "design": "docs/design/inputs/page-about-desktop.png",
+    "designHash": "0042dcd3ba47fba8db0effb632f20305eebf66707420957ce5cc63e314dd11a4",
+    "baseUrl": "http://127.0.0.1:9292",
+    "url": "/pages/about?view=about",
+    "diffThreshold": 48,
+    "specHash": "4b5ca5370efaa9e616b430cf0c0366b922d2174bfa6733f70a9c742d52bcaa15",
+    "sources": {
+        "templates/page.about.json": "a59b3dcf0dde527f395840028916c034f00f198f914b920d6d1a1b314ffab247",
+        "sections/brand-hero.liquid": "5e34aaad305f3ec5819ad6ad40a1380412b857caf341b24909888f4de321e801",
+        "sections/link-cards.liquid": "54718b8910050e52ac23cb561c2a5f8b3b11f17012b3b8316f353338e733c951",
+        "sections/process-steps.liquid": "fd75af7f322e33bdb3c62aecfc8388b289b857ff557124e80b64dff6b1c7e5c8",
+        "sections/optician-endorsement.liquid": "6f0d6422501faf7babb9eddd45c13cf2a6914a2120578c8bcbee5ba03304caeb",
+        "sections/password.liquid": "05fcc69986b83c16d21b08fe76b80b39dfa0db378254a76c5d5bc3c3caf8bebe",
+        "snippets/ring-stage.liquid": "1d77d3f1db5d48343344af5b038557646be95e5d26bab2c86ab39eb324328834",
+        "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
+        "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
+        "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
+        "assets/icon-eyewear.svg": "a17e3c43bb6dd712ed3d1e7cc19aff58659921cfa1154646193af300fdeb3949",
+        "assets/icon-frame-focus.svg": "566adae7902516b709629b71de6133cd4a2be25d4024df492255bfa8ec777530",
+        "assets/icon-cube.svg": "952a01c9eb51f997fdcddf63586504af14fed6c5b65a82a6c8c9ea676ba89221",
+        "assets/icon-leaf.svg": "1dfd9bdb58bf9032a67454abbb4088c9e00fb76008cc2d1c38d7ed03f2036480",
+        "assets/icon-arrow-right.svg": "361e5c0ec58db30e3dcf397ee5953f24c52a7fdea03cef526098d0314be31a00",
+        "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
+        "config/settings_schema.json": "9473f54cafa157d2bc11219cb8dae811698b013d0e9ae2fb9e8c1170cff2017c",
+        "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
+        "assets/tailwind.output.css": "e51c020307cec223505b2541519c82850a57ad1ae9733908a1e7e9b7622a5d41",
+        "locales/en.default.json": "2a562a9e9bef7bf9e7e0a5c91ebe44ce3231050ca7c9f98c19dacd6328d90db9",
+        "locales/en.default.schema.json": "1ee0aac6bd222d123bc37db7c0e79e022f2c04fec5d8844b75dc47ad54450d6b"
+    },
+    "artifacts": {
+        "w1440-live.jpg": "128515d9c2e412032e4df58ec3f78258d5f3bdcd40b75d8d68b01422ff392f35",
+        "w1440-design.jpg": "49c3764750ba7f58a9a5082aea50abff19cbe27f55ecd60d19e77726a598cc10",
+        "w1440-side.jpg": "b2fed5e6f182aed7e5cd0d3afc8ebdf8c59663f51b9ed76a648773263d8b126d",
+        "w1440-overlay.jpg": "89ec1f7dcfad4257c520b64c8fc611393fe76cf1564f80dbc1f3df7c47eaf9fc",
+        "w1440-diff.jpg": "bd55506d3fe9a31d9fefcabbfdb7fa700f64c803048a31a4c812cb81ddc3815e",
+        "w1024-live.jpg": "8c3c82818f9900cd1791dd1bab16484c3ac433188134d4a7989cc01c3a8b4bce",
+        "w768-live.jpg": "7a1cf583c08d863b2ee42e6279a3eae2199eb39ccd0c0b43c2128d1d4ca84ea4",
+        "w375-live.jpg": "322638988b79d24fc004a1736132462ec6cb22c62265a9743be39e60c3c65771"
+    },
+    "widths": [
+        {
+            "width": 1440,
+            "mode": "compare",
+            "scale": 1.0517,
+            "frame": {
+                "width": 1425,
+                "height": 1961.4375
+            },
+            "clip": {
+                "x": 0,
+                "y": 84,
+                "width": 1425,
+                "height": 1963
+            },
+            "masks": 3,
+            "diffRatio": 0.0753,
+            "comparedPixels": 2174190,
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "hero",
+                    "live": {
+                        "x": 16,
+                        "y": 0,
+                        "width": 1393,
+                        "height": 628.7
+                    },
+                    "design": {
+                        "x": 15.8,
+                        "y": 0,
+                        "width": 1393.5,
+                        "height": 628.9
+                    },
+                    "delta": {
+                        "x": 0.2,
+                        "y": 0,
+                        "width": -0.5,
+                        "height": -0.2
+                    }
+                },
+                {
+                    "name": "divider",
+                    "live": {
+                        "x": 571,
+                        "y": -12.7,
+                        "width": 1,
+                        "height": 654
+                    },
+                    "design": {
+                        "x": 571.1,
+                        "y": -12.6,
+                        "width": 1.1,
+                        "height": 655.2
+                    },
+                    "delta": {
+                        "x": -0.1,
+                        "y": -0.1,
+                        "width": -0.1,
+                        "height": -1.2
+                    }
+                },
+                {
+                    "name": "breadcrumb rule",
+                    "live": {
+                        "x": 56.7,
+                        "y": 82.2,
+                        "width": 57.8,
+                        "height": 4.2
+                    },
+                    "design": {
+                        "x": 56.8,
+                        "y": 82,
+                        "width": 57.8,
+                        "height": 4.2
+                    },
+                    "delta": {
+                        "x": -0.1,
+                        "y": 0.2,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "dash",
+                    "live": {
+                        "x": 75.6,
+                        "y": 587.7,
+                        "width": 27.3,
+                        "height": 1
+                    },
+                    "design": {
+                        "x": 75.7,
+                        "y": 588.9,
+                        "width": 27.3,
+                        "height": 1.1
+                    },
+                    "delta": {
+                        "x": -0.1,
+                        "y": -1.2,
+                        "width": 0,
+                        "height": -0.1
+                    }
+                },
+                {
+                    "name": "ring",
+                    "live": {
+                        "x": 620.4,
+                        "y": 5.3,
+                        "width": 620.6,
+                        "height": 620.6
+                    },
+                    "design": {
+                        "x": 620.5,
+                        "y": 5.3,
+                        "width": 624.7,
+                        "height": 616.3
+                    },
+                    "delta": {
+                        "x": -0.1,
+                        "y": 0,
+                        "width": -4.1,
+                        "height": 4.3
+                    }
+                },
+                {
+                    "name": "card 1",
+                    "live": {
+                        "x": 40,
+                        "y": 775,
+                        "width": 667.8,
+                        "height": 129.8
+                    },
+                    "design": {
+                        "x": 40,
+                        "y": 775.1,
+                        "width": 667.8,
+                        "height": 130.4
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": -0.1,
+                        "width": 0,
+                        "height": -0.6
+                    }
+                },
+                {
+                    "name": "card 2",
+                    "live": {
+                        "x": 722.8,
+                        "y": 775,
+                        "width": 667.8,
+                        "height": 129.8
+                    },
+                    "design": {
+                        "x": 724.6,
+                        "y": 775.1,
+                        "width": 666.8,
+                        "height": 130.4
+                    },
+                    "delta": {
+                        "x": -1.8,
+                        "y": -0.1,
+                        "width": 1,
+                        "height": -0.6
+                    }
+                },
+                {
+                    "name": "card 3",
+                    "live": {
+                        "x": 40,
+                        "y": 921.8,
+                        "width": 667.8,
+                        "height": 129.8
+                    },
+                    "design": {
+                        "x": 40,
+                        "y": 923.4,
+                        "width": 667.8,
+                        "height": 129.4
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": -1.6,
+                        "width": 0,
+                        "height": 0.4
+                    }
+                },
+                {
+                    "name": "card 4",
+                    "live": {
+                        "x": 722.8,
+                        "y": 921.8,
+                        "width": 667.8,
+                        "height": 129.8
+                    },
+                    "design": {
+                        "x": 724.6,
+                        "y": 923.4,
+                        "width": 666.8,
+                        "height": 129.4
+                    },
+                    "delta": {
+                        "x": -1.8,
+                        "y": -1.6,
+                        "width": 1,
+                        "height": 0.4
+                    }
+                },
+                {
+                    "name": "manifesto panel",
+                    "live": {
+                        "x": 16,
+                        "y": 1104.8,
+                        "width": 1393,
+                        "height": 389
+                    },
+                    "design": {
+                        "x": 23.1,
+                        "y": 1104.2,
+                        "width": 1386.1,
+                        "height": 382.8
+                    },
+                    "delta": {
+                        "x": -7.1,
+                        "y": 0.6,
+                        "width": 6.9,
+                        "height": 6.2
+                    }
+                },
+                {
+                    "name": "first dot",
+                    "live": {
+                        "x": 86.5,
+                        "y": 1645.1,
+                        "width": 27.9,
+                        "height": 27.9
+                    },
+                    "design": {
+                        "x": 85.2,
+                        "y": 1644.8,
+                        "width": 28.4,
+                        "height": 27.3
+                    },
+                    "delta": {
+                        "x": 1.3,
+                        "y": 0.3,
+                        "width": -0.5,
+                        "height": 0.6
+                    }
+                },
+                {
+                    "name": "cta 1",
+                    "live": {
+                        "x": 40,
+                        "y": 1848.9,
+                        "width": 653.7,
+                        "height": 58.9
+                    },
+                    "design": {
+                        "x": 40,
+                        "y": 1848.8,
+                        "width": 653.1,
+                        "height": 58.9
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": 0.1,
+                        "width": 0.6,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "cta 2",
+                    "live": {
+                        "x": 731.3,
+                        "y": 1848.9,
+                        "width": 653.7,
+                        "height": 58.9
+                    },
+                    "design": {
+                        "x": 732,
+                        "y": 1848.8,
+                        "width": 653.1,
+                        "height": 58.9
+                    },
+                    "delta": {
+                        "x": -0.7,
+                        "y": 0.1,
+                        "width": 0.6,
+                        "height": 0
+                    }
+                }
+            ]
+        },
+        {
+            "width": 1024,
+            "mode": "capture",
+            "frame": {
+                "width": 1009,
+                "height": 1391.84375
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "hero",
+                    "live": {
+                        "x": 16,
+                        "y": 0,
+                        "width": 977,
+                        "height": 440.9
+                    }
+                },
+                {
+                    "name": "divider",
+                    "live": {
+                        "x": 405.5,
+                        "y": -8.9,
+                        "width": 1,
+                        "height": 458.7
+                    }
+                },
+                {
+                    "name": "breadcrumb rule",
+                    "live": {
+                        "x": 44.8,
+                        "y": 57.6,
+                        "width": 40.5,
+                        "height": 3
+                    }
+                },
+                {
+                    "name": "dash",
+                    "live": {
+                        "x": 58.1,
+                        "y": 412.2,
+                        "width": 19.1,
+                        "height": 1
+                    }
+                },
+                {
+                    "name": "ring",
+                    "live": {
+                        "x": 440.2,
+                        "y": 3.7,
+                        "width": 435.3,
+                        "height": 435.3
+                    }
+                },
+                {
+                    "name": "card 1",
+                    "live": {
+                        "x": 33.1,
+                        "y": 543.5,
+                        "width": 468.1,
+                        "height": 91
+                    }
+                },
+                {
+                    "name": "card 2",
+                    "live": {
+                        "x": 511.7,
+                        "y": 543.5,
+                        "width": 468.1,
+                        "height": 91
+                    }
+                },
+                {
+                    "name": "card 3",
+                    "live": {
+                        "x": 33.1,
+                        "y": 646.5,
+                        "width": 468.1,
+                        "height": 91
+                    }
+                },
+                {
+                    "name": "card 4",
+                    "live": {
+                        "x": 511.7,
+                        "y": 646.5,
+                        "width": 468.1,
+                        "height": 91
+                    }
+                },
+                {
+                    "name": "manifesto panel",
+                    "live": {
+                        "x": 16,
+                        "y": 782,
+                        "width": 977,
+                        "height": 272.8
+                    }
+                },
+                {
+                    "name": "first dot",
+                    "live": {
+                        "x": 65.8,
+                        "y": 1165.7,
+                        "width": 19.5,
+                        "height": 19.5
+                    }
+                },
+                {
+                    "name": "cta 1",
+                    "live": {
+                        "x": 33.1,
+                        "y": 1310.2,
+                        "width": 458.2,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "cta 2",
+                    "live": {
+                        "x": 517.7,
+                        "y": 1310.2,
+                        "width": 458.2,
+                        "height": 44
+                    }
+                }
+            ]
+        },
+        {
+            "width": 768,
+            "mode": "capture",
+            "frame": {
+                "width": 753,
+                "height": 1455.25
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "hero",
+                    "live": {
+                        "x": 16,
+                        "y": 0,
+                        "width": 721,
+                        "height": 332.3
+                    }
+                },
+                {
+                    "name": "divider",
+                    "live": {
+                        "x": 303.7,
+                        "y": -6.5,
+                        "width": 1,
+                        "height": 345.4
+                    }
+                },
+                {
+                    "name": "breadcrumb rule",
+                    "live": {
+                        "x": 37.5,
+                        "y": 44.2,
+                        "width": 29.9,
+                        "height": 3
+                    }
+                },
+                {
+                    "name": "dash",
+                    "live": {
+                        "x": 47.3,
+                        "y": 319.8,
+                        "width": 14.1,
+                        "height": 1
+                    }
+                },
+                {
+                    "name": "ring",
+                    "live": {
+                        "x": 329.3,
+                        "y": 2.7,
+                        "width": 321.2,
+                        "height": 321.2
+                    }
+                },
+                {
+                    "name": "card 1",
+                    "live": {
+                        "x": 16,
+                        "y": 445.8,
+                        "width": 721,
+                        "height": 88
+                    }
+                },
+                {
+                    "name": "card 2",
+                    "live": {
+                        "x": 16,
+                        "y": 545.8,
+                        "width": 721,
+                        "height": 88
+                    }
+                },
+                {
+                    "name": "card 3",
+                    "live": {
+                        "x": 16,
+                        "y": 645.8,
+                        "width": 721,
+                        "height": 88
+                    }
+                },
+                {
+                    "name": "card 4",
+                    "live": {
+                        "x": 16,
+                        "y": 745.8,
+                        "width": 721,
+                        "height": 88
+                    }
+                },
+                {
+                    "name": "manifesto panel",
+                    "live": {
+                        "x": 16,
+                        "y": 877.8,
+                        "width": 721,
+                        "height": 148.9
+                    }
+                },
+                {
+                    "name": "first dot",
+                    "live": {
+                        "x": 16,
+                        "y": 1138.1,
+                        "width": 16,
+                        "height": 16
+                    }
+                },
+                {
+                    "name": "cta 1",
+                    "live": {
+                        "x": 16,
+                        "y": 1315.3,
+                        "width": 721,
+                        "height": 48
+                    }
+                },
+                {
+                    "name": "cta 2",
+                    "live": {
+                        "x": 16,
+                        "y": 1375.3,
+                        "width": 721,
+                        "height": 48
+                    }
+                }
+            ]
+        },
+        {
+            "width": 375,
+            "mode": "capture",
+            "frame": {
+                "width": 360,
+                "height": 1591.21875
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "hero",
+                    "live": {
+                        "x": 16,
+                        "y": 0,
+                        "width": 328,
+                        "height": 247.6
+                    }
+                },
+                {
+                    "name": "divider",
+                    "live": {
+                        "x": 0,
+                        "y": -64,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "breadcrumb rule",
+                    "live": {
+                        "x": 16,
+                        "y": 38.8,
+                        "width": 32,
+                        "height": 2
+                    }
+                },
+                {
+                    "name": "dash",
+                    "live": {
+                        "x": 0,
+                        "y": -64,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "ring",
+                    "live": {
+                        "x": 195,
+                        "y": 22,
+                        "width": 141,
+                        "height": 141
+                    }
+                },
+                {
+                    "name": "card 1",
+                    "live": {
+                        "x": 16,
+                        "y": 429.6,
+                        "width": 328,
+                        "height": 113.7
+                    }
+                },
+                {
+                    "name": "card 2",
+                    "live": {
+                        "x": 16,
+                        "y": 555.3,
+                        "width": 328,
+                        "height": 113.7
+                    }
+                },
+                {
+                    "name": "card 3",
+                    "live": {
+                        "x": 16,
+                        "y": 681,
+                        "width": 328,
+                        "height": 113.7
+                    }
+                },
+                {
+                    "name": "card 4",
+                    "live": {
+                        "x": 16,
+                        "y": 806.6,
+                        "width": 328,
+                        "height": 113.7
+                    }
+                },
+                {
+                    "name": "manifesto panel",
+                    "live": {
+                        "x": 16,
+                        "y": 964.3,
+                        "width": 328,
+                        "height": 170.9
+                    }
+                },
+                {
+                    "name": "first dot",
+                    "live": {
+                        "x": 16,
+                        "y": 1236.3,
+                        "width": 16,
+                        "height": 16
+                    }
+                },
+                {
+                    "name": "cta 1",
+                    "live": {
+                        "x": 16,
+                        "y": 1451.2,
+                        "width": 328,
+                        "height": 48
+                    }
+                },
+                {
+                    "name": "cta 2",
+                    "live": {
+                        "x": 16,
+                        "y": 1511.2,
+                        "width": 328,
+                        "height": 48
+                    }
+                }
+            ]
+        }
+    ],
+    "integrity": "caa817ec12bf73d9786a9a9063b05b1a2d8c1352d119a02d3c923f030afc8063"
+}

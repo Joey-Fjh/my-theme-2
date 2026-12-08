@@ -8,9 +8,9 @@ Last updated: 2026-12-08.
 
 ### Product page
 
-Status: awaiting user · Opened: 2026-12-03 · Updated: 2026-12-07
+Status: awaiting user · Opened: 2026-12-03 · Updated: 2026-12-08
 
-Design input: `docs/design/inputs/product-desktop.png` (1440 × 2558) and `product-mobile/product-mobile.png` (direction). Today `templates/product.json` holds only `sections/product.liquid` (title, price, variant picker, quantity, buy buttons, description blocks; the section also has `collapsible_tab`, vendor, inventory and custom Liquid blocks). The user uploaded 24 more inputs on the same day (collection, collection list, search, about, contact, FAQ, blog, article, password, menu, and four overlays). Order changed (user, 2026-12-07): the simpler pages go first (CL1, FQ1, then PW1 the password page); this topic waits until they are done.
+Design input: `docs/design/inputs/product-desktop.png` (1440 × 2558) and `product-mobile/product-mobile.png` (direction). Today `templates/product.json` holds only `sections/product.liquid` (title, price, variant picker, quantity, buy buttons, description blocks; the section also has `collapsible_tab`, vendor, inventory and custom Liquid blocks). The user uploaded 24 more inputs on the same day (collection, collection list, search, about, contact, FAQ, blog, article, password, menu, and four overlays). Order changed (user, 2026-12-07): the simpler pages go first (CL1, FQ1, then PW1 the password page); this topic waits until they are done. Order after PW1 (user, 2026-12-08): about, contact, blog, article, search, collection, then this topic; the gift card fits in anywhere (lines on `docs/agent/backlog.md`).
 
 Split, top to bottom:
 
