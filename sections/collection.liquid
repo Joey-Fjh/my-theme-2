@@ -1,59 +1,462 @@
-<div
-    data-section-id="{{ section.id }}"
-    class="section color-{{ section.settings.color_scheme }}"
-    style="
-        --section-padding-top: {{ section.settings.padding_top }}px;
-        --section-padding-bottom: {{ section.settings.padding_bottom }}px;
-    "
-    data-pagination-section-id="{{ section.id }}"
-    data-pagination-selectors='["[data-collection-dynamic-content]"]'
-    x-data="sectionPagination()"
-    data-module-id="section-pagination"
-    data-module-lazy
->
-    <h1 class="title-4xl">{{ collection.title }}</h1>
-    {%- if collection.description != blank -%}
-        <div class="rte copy-l">{{ collection.description }}</div>
-    {%- endif -%}
+{%- assign products_per_page = section.settings.products_per_page | default: 12 -%}
+{%- paginate collection.products by products_per_page -%}
+    {%- liquid
+        assign hero_title = section.settings.hero_title | strip
+        if hero_title == blank
+            assign hero_title = collection.title | strip
+        endif
+        if hero_title == blank
+            assign hero_title = 'collections.list_heading' | t
+        endif
 
-    <div class="relative" data-collection-dynamic-content>
-        {% render 'loading' %}
+        assign hero_subtitle = section.settings.hero_subtitle | strip
+        if hero_subtitle == blank
+            assign hero_subtitle = collection.description | strip_html | strip
+        endif
 
-        {% paginate collection.products by 12 %}
-            <div class="grid-list">
-                {%- for product in collection.products -%}
-                    <div>
+        assign hero_image = section.settings.hero_image | default: collection.image
+        assign current_sort = collection.sort_by | default: collection.default_sort_by
+
+        assign has_page_products = false
+        if collection.products.size > 0
+            assign has_page_products = true
+        endif
+
+        assign is_page_out_of_range = false
+        if has_page_products == false and collection.products_count > 0
+            assign is_page_out_of_range = true
+        endif
+
+        assign tabs_menu = section.settings.tabs_menu
+        assign has_tabs = false
+        if tabs_menu != blank and tabs_menu.links.size > 0
+            assign has_tabs = true
+        endif
+
+        assign page_1_url = collection.url
+        if collection.sort_by != blank
+            assign encoded_sort = collection.sort_by | url_encode
+            assign page_1_url = page_1_url | append: '?sort_by=' | append: encoded_sort
+        endif
+    -%}
+
+    <div
+        data-section-id="{{ section.id }}"
+        class="section collection-section color-{{ section.settings.color_scheme }}"
+        style="
+            --section-padding-top: {{ section.settings.padding_top | default: 0 }}px;
+            --section-padding-bottom: {{ section.settings.padding_bottom | default: 0 }}px;
+        "
+        data-pagination-section-id="{{ section.id }}"
+        data-pagination-selectors='[".collection-page__body"]'
+        data-pagination-focus-selector=".collection-page__summary"
+        x-data="sectionPagination()"
+        data-module-id="section-pagination"
+        data-module-lazy
+    >
+        <div class="collection-page">
+            <div class="collection-page__hero-region">
+                {%- render 'listing-hero',
+                    label_line_1: section.settings.hero_label_line_1,
+                    label_line_2: section.settings.hero_label_line_2,
+                    title: hero_title,
+                    title_slash: true,
+                    subtitle: hero_subtitle,
+                    cta_label: section.settings.hero_cta_label,
+                    cta_url: section.settings.hero_cta_url,
+                    image: hero_image,
+                    annotation_1_label: section.settings.annotation_1_label,
+                    annotation_1_value: section.settings.annotation_1_value,
+                    annotation_2_label: section.settings.annotation_2_label,
+                    annotation_2_value: section.settings.annotation_2_value,
+                    annotation_3_label: section.settings.annotation_3_label,
+                    annotation_3_value: section.settings.annotation_3_value,
+                    secondary_annotation_1: section.settings.secondary_annotation_1,
+                    secondary_annotation_2: section.settings.secondary_annotation_2,
+                    secondary_annotation_3: section.settings.secondary_annotation_3,
+                    secondary_annotation_4: section.settings.secondary_annotation_4,
+                    heading_level: '1',
+                    class: 'listing-hero--collection'
+                -%}
+            </div>
+
+            {%- if has_tabs -%}
+                {%- assign tabs_nav_label = 'collections.tabs_label' | t -%}
+                <div class="collection-page__tabs-wrap">
+                    {%- render 'listing-tabs',
+                        prefix: 'collection-page',
+                        nav_label: tabs_nav_label,
+                        links: tabs_menu.links,
+                        current_url: collection.url
+                    -%}
+                </div>
+            {%- endif -%}
+
+            <div class="collection-page__rule" aria-hidden="true"></div>
+
+            <div class="collection-page__body">
+                {%- if has_page_products -%}
+                    <div class="collection-page__toolbar">
+                        <p class="collection-page__summary" tabindex="-1">
+                            {%- if collection.products_count == 1 -%}
+                                {{-
+                                    'collections.products_count.one'
+                                    | t: count: collection.products_count
+                                -}}
+                            {%- else -%}
+                                {{-
+                                    'collections.products_count.other'
+                                    | t: count: collection.products_count
+                                -}}
+                            {%- endif -%}
+                        </p>
+
                         {%- liquid
-                            assign card_loading = 'lazy'
-                            if forloop.first
-                                assign card_loading = 'eager'
-                            endif
+                            assign sort_select_id = 'CollectionSort-' | append: section.id
+                            assign sort_label = 'collections.sort_label' | t
+                            assign sort_prefix = 'collections.sort_prefix' | t
+                            assign sort_apply = 'collections.sort_apply' | t
                         -%}
-                        <a href="{{ product.url }}">
-                            {%- render 'image',
-                                image: product.featured_image,
-                                width: 1600,
-                                alt: '',
-                                sizes: '(min-width: 1200px) 33vw, (min-width: 800px) 50vw, 100vw',
-                                widths: '400,700,1000,1200,1600',
-                                loading: card_loading,
-                                aspect_ratio: settings.product_card_image_ratio
-                            -%}
-                            <h2 class="title-xs">{{ product.title }}</h2>
-                            <span>{{ product.price | money }}</span>
+                        {%- render 'listing-sort',
+                            prefix: 'collection-page',
+                            action: collection.url,
+                            sort_options: collection.sort_options,
+                            current_sort: current_sort,
+                            select_id: sort_select_id,
+                            label: sort_label,
+                            prefix_label: sort_prefix,
+                            apply_label: sort_apply,
+                            auto_width: true
+                        -%}
+                    </div>
+
+                    {%- render 'listing-grid',
+                        products: collection.products,
+                        prefix: 'collection-page',
+                        offset: paginate.current_offset
+                    -%}
+
+                    {%- if paginate.pages > 1 -%}
+                        <div class="collection-page__pagination" @click="onNavClick($event)">
+                            {%- render 'pagination', paginate_obj: paginate -%}
+                        </div>
+                    {%- endif -%}
+                {%- elsif is_page_out_of_range -%}
+                    <div class="collection-page__empty-wrap">
+                        <p class="collection-page__summary collection-page__empty" tabindex="-1">
+                            {{- 'collections.page_out_of_range' | t -}}
+                        </p>
+                        <a href="{{ page_1_url }}" class="collection-page__empty-link">
+                            {{- 'collections.back_to_first_page' | t -}}
                         </a>
                     </div>
                 {%- else -%}
-                    <p class="copy-l">{{ 'collections.no_products' | t }}</p>
-                {%- endfor -%}
+                    <div class="collection-page__empty-wrap">
+                        <p class="collection-page__summary collection-page__empty" tabindex="-1">
+                            {{- 'collections.no_products' | t -}}
+                        </p>
+                    </div>
+                {%- endif -%}
             </div>
-
-            <div @click="onNavClick($event)">
-                {% render 'pagination', paginate_obj: paginate %}
-            </div>
-        {% endpaginate %}
+        </div>
     </div>
-</div>
+{%- endpaginate -%}
+
+{% stylesheet %}
+    .section.collection-section {
+        --cp-line: var(--color-line);
+        --cp-line-strong: var(--color-line-strong);
+        --cp-accent: rgb(var(--color-accent-background));
+        overflow-x: clip;
+    }
+
+    .collection-page {
+        container-type: inline-size;
+        container-name: collection-page;
+        position: relative;
+    }
+
+    /* Collection hero overrides (scoped to .listing-hero--collection; CL1, SR1, FQ1 untouched) */
+    .collection-page .listing-hero--collection .listing-hero__label {
+        inset-inline-start: 3.06cqi;
+        inset-block-start: 3.16cqi;
+    }
+
+    .collection-page .listing-hero--collection .listing-hero__dash {
+        inset-inline-start: 3.06cqi;
+        inset-block-start: 8.5cqi;
+        width: 2.18cqi;
+        height: 1.5px;
+    }
+
+    .collection-page .listing-hero--collection .listing-hero__title {
+        inset-inline-start: 2.84cqi;
+        inset-block-start: 12.56cqi;
+        max-width: 39.5cqi;
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.16em;
+        line-height: calc(var(--font-heading-line-height) * 0.8);
+    }
+
+    .collection-page .listing-hero--collection .listing-hero__title-slash {
+        color: var(--cp-accent);
+        font-weight: var(--font-heading-weight-bold);
+        font-style: italic;
+    }
+
+    .collection-page .listing-hero--collection .listing-hero__subtitle {
+        inset-inline-start: 3.06cqi;
+        inset-block-start: 17.98cqi;
+        max-width: 37.5cqi;
+        text-transform: none;
+        font-size: calc(var(--font-heading-scale) * clamp(1.5rem, 2.35cqi, 3.3rem));
+        line-height: calc(var(--font-heading-line-height) * 1.15);
+        letter-spacing: calc(var(--font-heading-letter-spacing) + 0.005em);
+    }
+
+    .collection-page .listing-hero--collection .listing-hero__cta {
+        inset-inline-start: 3.14cqi;
+        inset-block-start: 28.58cqi;
+        min-width: 28.58cqi;
+        height: 3.76cqi;
+    }
+
+    .collection-page .listing-hero--collection .listing-hero__annotation-wrap {
+        inset-inline-end: 2.48cqi;
+        inset-block-start: 2.71cqi;
+    }
+
+    .collection-page .listing-hero--collection .listing-hero__annotation {
+        column-gap: 2.18cqi;
+    }
+
+    .collection-page .listing-hero--collection .listing-hero__annotation-secondary {
+        inset-inline-start: 1.8cqi;
+        inset-block-start: 24.5cqi;
+        gap: 0.25cqi;
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * clamp(0.95rem, 1.05cqi, 1.45rem));
+        line-height: calc(var(--font-body-line-height) * 0.88);
+        letter-spacing: 0.04em;
+        text-transform: none;
+    }
+
+    /* Menu tabs row (equal-width connected boxes on desktop; scrollable on mobile) */
+    .collection-page__tabs-wrap {
+        margin-block-start: 2.48cqi;
+    }
+
+    .collection-page .collection-page__tabs-list {
+        gap: 0;
+        border-inline-start: 1px solid var(--cp-line-strong);
+    }
+
+    .collection-page .collection-page__tab-item {
+        flex: 1 1 0;
+    }
+
+    .collection-page .collection-page__tab {
+        width: 100%;
+        min-height: max(4.4rem, 3.76cqi);
+        padding-inline: 1.6cqi;
+        border-inline-start: 0;
+        border-radius: 0;
+    }
+
+    /* Full-width bar rule */
+    .collection-page__rule {
+        width: 100%;
+        height: 1px;
+        margin-block-start: 2.26cqi;
+        background-color: var(--cp-line);
+    }
+
+    /* Results body: count + sort toolbar, grid, pagination */
+    .collection-page__body {
+        position: relative;
+    }
+
+    .collection-page__toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5cqi;
+        padding-block: 1.06cqi 0.98cqi;
+        padding-inline-end: 0.83cqi;
+    }
+
+    .collection-page__summary {
+        margin: 0;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.15rem, 1.18cqi, 1.65rem));
+        line-height: var(--font-heading-line-height);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .collection-page__summary:focus {
+        outline: none;
+    }
+
+    .collection-page__summary:focus-visible {
+        outline: 2px solid var(--cp-accent);
+        outline-offset: 2px;
+    }
+
+    .collection-page .collection-page__sort {
+        width: auto;
+        min-width: max(19rem, 15.05cqi);
+        max-width: 100%;
+        height: 2.94cqi;
+        min-height: 4rem;
+        border-radius: 0;
+    }
+
+    .collection-page .collection-page__sort-sizer,
+    .collection-page .collection-page__sort-select {
+        padding-inline: 0.45cqi 1.8cqi;
+    }
+
+    /* Pagination */
+    .collection-page__pagination {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-block: 2.26cqi 2.55cqi;
+    }
+
+    /* Empty states */
+    .collection-page__empty-wrap {
+        margin-block: 3.2rem 4.8rem;
+        padding: 4.8rem 3.2rem;
+        border: 1px solid var(--cp-line);
+        text-align: center;
+    }
+
+    .collection-page__empty {
+        margin: 0;
+        font-family: var(--font-body-family);
+        font-size: calc(var(--font-body-scale) * var(--type-step-0));
+        letter-spacing: var(--font-body-letter-spacing);
+        text-transform: none;
+        color: var(--color-subtle);
+    }
+
+    .collection-page__empty-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 4.4rem;
+        margin-block-start: 2rem;
+        padding-inline: 2.2rem;
+        border: 1px solid rgb(var(--color-foreground));
+        border-radius: 0;
+        background-color: rgb(var(--color-background));
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * 1.2rem);
+        line-height: calc(var(--font-body-line-height) * 0.72);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: rgb(var(--color-foreground));
+    }
+
+    .collection-page__empty-link:focus-visible {
+        outline: 2px solid var(--cp-accent);
+        outline-offset: 2px;
+    }
+
+    /* Tablet */
+    @container collection-page (max-width: 80rem) {
+        .collection-page__toolbar {
+            padding-block: 1.4rem 1.2rem;
+            padding-inline-end: 0;
+        }
+    }
+
+    /* Mobile: scrollable tabs, count + sort toolbar, 1-column row cards via listing-grid */
+    @container collection-page (max-width: 48rem) {
+        .collection-page .listing-hero--collection .listing-hero__title,
+        .collection-page .listing-hero--collection .listing-hero__subtitle,
+        .collection-page .listing-hero--collection .listing-hero__label,
+        .collection-page .listing-hero--collection .listing-hero__dash,
+        .collection-page .listing-hero--collection .listing-hero__cta {
+            inset: auto;
+            max-width: 100%;
+        }
+
+        .collection-page .listing-hero--collection .listing-hero__dash {
+            width: 2.4rem;
+        }
+
+        .collection-page .listing-hero--collection .listing-hero__cta {
+            min-width: 0;
+            height: auto;
+        }
+
+        .collection-page .listing-hero--collection .listing-hero__annotation-secondary {
+            inset-inline-start: 1.4rem;
+            inset-block-start: auto;
+            inset-block-end: 1.2rem;
+            font-size: calc(var(--font-body-scale) * 1rem);
+        }
+
+        .collection-page__tabs-wrap {
+            margin-block-start: 1.4rem;
+        }
+
+        .collection-page .collection-page__tab-item {
+            flex: 0 0 auto;
+        }
+
+        .collection-page .collection-page__tab {
+            width: auto;
+            min-height: 4.4rem;
+            padding-inline: 1.4rem;
+        }
+
+        .collection-page__rule {
+            margin-block-start: 1.4rem;
+        }
+
+        .collection-page__toolbar {
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            padding-block: 1.4rem 1.2rem;
+            padding-inline-end: 0;
+        }
+
+        .collection-page__summary {
+            font-size: calc(var(--font-body-scale) * 1.15rem);
+        }
+
+        .collection-page .collection-page__sort-form {
+            width: auto;
+            max-width: 100%;
+        }
+
+        .collection-page .collection-page__sort {
+            width: auto;
+            min-width: min(100%, 18rem);
+            max-width: 100%;
+            height: 4.4rem;
+            min-height: 4.4rem;
+        }
+
+        .collection-page .collection-page__sort-sizer,
+        .collection-page .collection-page__sort-select {
+            padding-inline: 0.6rem 2.4rem;
+        }
+
+        .collection-page__pagination {
+            padding-block: 2rem 2.4rem;
+        }
+    }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -71,6 +474,129 @@
         },
         {
             "type": "header",
+            "content": "t:sections.collection.content.banner"
+        },
+        {
+            "type": "text",
+            "id": "hero_label_line_1",
+            "label": "t:sections.collection.settings.hero_label_line_1"
+        },
+        {
+            "type": "text",
+            "id": "hero_label_line_2",
+            "label": "t:sections.collection.settings.hero_label_line_2"
+        },
+        {
+            "type": "text",
+            "id": "hero_title",
+            "label": "t:sections.collection.settings.hero_title",
+            "info": "t:sections.collection.settings.hero_title_info"
+        },
+        {
+            "type": "text",
+            "id": "hero_subtitle",
+            "label": "t:sections.collection.settings.hero_subtitle",
+            "info": "t:sections.collection.settings.hero_subtitle_info"
+        },
+        {
+            "type": "text",
+            "id": "hero_cta_label",
+            "label": "t:sections.collection.settings.hero_cta_label"
+        },
+        {
+            "type": "url",
+            "id": "hero_cta_url",
+            "label": "t:sections.collection.settings.hero_cta_url"
+        },
+        {
+            "type": "image_picker",
+            "id": "hero_image",
+            "label": "t:sections.collection.settings.hero_image",
+            "info": "t:sections.collection.settings.hero_image_info"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.collection.content.annotation"
+        },
+        {
+            "type": "text",
+            "id": "annotation_1_label",
+            "label": "t:sections.collection.settings.annotation_1_label"
+        },
+        {
+            "type": "text",
+            "id": "annotation_1_value",
+            "label": "t:sections.collection.settings.annotation_1_value"
+        },
+        {
+            "type": "text",
+            "id": "annotation_2_label",
+            "label": "t:sections.collection.settings.annotation_2_label"
+        },
+        {
+            "type": "text",
+            "id": "annotation_2_value",
+            "label": "t:sections.collection.settings.annotation_2_value"
+        },
+        {
+            "type": "text",
+            "id": "annotation_3_label",
+            "label": "t:sections.collection.settings.annotation_3_label"
+        },
+        {
+            "type": "text",
+            "id": "annotation_3_value",
+            "label": "t:sections.collection.settings.annotation_3_value"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.collection.content.secondary_annotation"
+        },
+        {
+            "type": "text",
+            "id": "secondary_annotation_1",
+            "label": "t:sections.collection.settings.secondary_annotation_1"
+        },
+        {
+            "type": "text",
+            "id": "secondary_annotation_2",
+            "label": "t:sections.collection.settings.secondary_annotation_2"
+        },
+        {
+            "type": "text",
+            "id": "secondary_annotation_3",
+            "label": "t:sections.collection.settings.secondary_annotation_3"
+        },
+        {
+            "type": "text",
+            "id": "secondary_annotation_4",
+            "label": "t:sections.collection.settings.secondary_annotation_4"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.collection.content.navigation"
+        },
+        {
+            "type": "link_list",
+            "id": "tabs_menu",
+            "label": "t:sections.collection.settings.tabs_menu",
+            "info": "t:sections.collection.settings.tabs_menu_info"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.collection.content.grid"
+        },
+        {
+            "type": "range",
+            "id": "products_per_page",
+            "min": 3,
+            "max": 24,
+            "step": 3,
+            "label": "t:sections.collection.settings.products_per_page",
+            "default": 12
+        },
+        {
+            "type": "header",
             "content": "t:sections.collection.content.padding"
         },
         {
@@ -81,7 +607,7 @@
             "step": 4,
             "unit": "px",
             "label": "t:sections.collection.settings.padding_top",
-            "default": 32
+            "default": 0
         },
         {
             "type": "range",
@@ -91,7 +617,7 @@
             "step": 4,
             "unit": "px",
             "label": "t:sections.collection.settings.padding_bottom",
-            "default": 32
+            "default": 0
         }
     ]
 }

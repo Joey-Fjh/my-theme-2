@@ -119,6 +119,16 @@
     },
     "collections": {
         "no_products": "No products found.",
+        "products_count": {
+            "one": "{{ count }} product",
+            "other": "{{ count }} products"
+        },
+        "tabs_label": "Collections",
+        "sort_label": "Sort products",
+        "sort_prefix": "SORT:",
+        "sort_apply": "Apply",
+        "page_out_of_range": "No products on this page.",
+        "back_to_first_page": "Back to page 1",
         "list_heading": "All Collections",
         "hero_label_line_1": "Experimental Eyewear",
         "hero_label_line_2": "Architectural Acetate",
@@ -409,6 +419,14 @@
         "quantity": "Quantity"
     },
     "snippets": {
+        "listing-tabs": {
+            "nav_label": "Categories"
+        },
+        "listing-sort": {
+            "label": "Sort products",
+            "prefix": "SORT:",
+            "apply": "Apply"
+        },
         "product-card": {
             "accessibility": {
                 "rating": "{{ rating }} out of 5, {{ count }} reviews"

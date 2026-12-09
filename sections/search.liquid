@@ -190,74 +190,29 @@
                 {%- if has_any_results or product_type_filter != blank -%}
                     <div class="search-page__controls">
                         {%- if product_type_filter != blank -%}
-                            <nav
-                                class="search-page__tabs"
-                                aria-label="{{ 'search.tabs_label' | t }}"
-                            >
-                                <ul
-                                    class="search-page__tabs-list"
-                                    role="list"
-                                    x-data="blogTabs"
-                                    data-module-id="blog-tabs"
-                                    data-module-lazy
-                                >
-                                    {%- assign is_all_active = false -%}
-                                    {%- if product_type_filter.active_values.size == 0 -%}
-                                        {%- assign is_all_active = true -%}
-                                    {%- endif -%}
-                                    <li class="search-page__tab-item">
-                                        <a
-                                            href="{{ base_search_query }}"
-                                            class="search-page__tab{% if is_all_active %} search-page__tab--current{% endif %}"
-                                            {% if is_all_active %}
-                                                aria-current="page"
-                                            {% endif %}
-                                        >
-                                            {%- if is_all_active -%}
-                                                {{-
-                                                    'search.all_types'
-                                                    | t: count: search.results_count
-                                                -}}
-                                            {%- else -%}
-                                                {{- 'search.all_types_plain' | t -}}
-                                            {%- endif -%}
-                                        </a>
-                                    </li>
-                                    {%- for filter_value in product_type_filter.values -%}
-                                        {%- liquid
-                                            assign is_tab_current = false
-                                            if active_product_type != blank and filter_value.value == active_product_type
-                                                assign is_tab_current = true
-                                            endif
-                                            assign encoded_val = filter_value.value | url_encode
-                                            assign tab_url = base_search_query | append: '&filter.p.product_type=' | append: encoded_val
-                                        -%}
-                                        <li class="search-page__tab-item">
-                                            <a
-                                                href="{{ tab_url }}"
-                                                class="search-page__tab{% if is_tab_current %} search-page__tab--current{% endif %}"
-                                                {% if is_tab_current %}
-                                                    aria-current="page"
-                                                {% endif %}
-                                            >
-                                                {{-
-                                                    'search.type_tab'
-                                                    | t:
-                                                        label: filter_value.label,
-                                                        count: filter_value.count
-                                                -}}
-                                            </a>
-                                        </li>
-                                    {%- endfor -%}
-                                </ul>
-                            </nav>
+                            {%- liquid
+                                assign all_tab_label = 'search.all_types' | t: count: search.results_count
+                                assign all_tab_label_plain = 'search.all_types_plain' | t
+                                assign tabs_nav_label = 'search.tabs_label' | t
+                            -%}
+                            {%- render 'listing-tabs',
+                                prefix: 'search-page',
+                                nav_label: tabs_nav_label,
+                                filter: product_type_filter,
+                                base_url: base_search_query,
+                                all_label: all_tab_label,
+                                all_label_plain: all_tab_label_plain,
+                                active_value: active_product_type
+                            -%}
                         {%- endif -%}
 
-                        <form
-                            action="{{ routes.search_url }}"
-                            method="get"
-                            class="search-page__sort-form"
-                        >
+                        {%- liquid
+                            assign sort_select_id = 'SearchSort-' | append: section.id
+                            assign sort_label = 'search.sort_label' | t
+                            assign sort_prefix = 'search.sort_prefix' | t
+                            assign sort_apply = 'search.sort_apply' | t
+                        -%}
+                        {%- capture sort_hidden_inputs -%}
                             <input type="hidden" name="q" value="{{ terms | escape }}">
                             {%- if is_products_only -%}
                                 <input type="hidden" name="type" value="product">
@@ -277,42 +232,18 @@
                                     >
                                 {%- endfor -%}
                             {%- endif -%}
-                            <label class="sr-only" for="SearchSort-{{ section.id }}">
-                                {{- 'search.sort_label' | t -}}
-                            </label>
-                            <div class="search-page__sort">
-                                <span class="search-page__sort-prefix" aria-hidden="true">
-                                    {{- 'search.sort_prefix' | t -}}
-                                </span>
-                                <select
-                                    id="SearchSort-{{ section.id }}"
-                                    name="sort_by"
-                                    class="search-page__sort-select"
-                                    @change="onFormChange($event)"
-                                >
-                                    {%- for option in search.sort_options -%}
-                                        <option
-                                            value="{{ option.value | escape }}"
-                                            {% if option.value == current_sort %}
-                                                selected
-                                            {% endif %}
-                                        >
-                                            {{- option.name | escape -}}
-                                        </option>
-                                    {%- endfor -%}
-                                </select>
-                                {%- render 'icons',
-                                    icon: 'icon-chevron-down',
-                                    size: 'xs',
-                                    class: 'search-page__sort-chevron'
-                                -%}
-                            </div>
-                            <noscript>
-                                <button type="submit" class="search-page__sort-submit">
-                                    {{- 'search.sort_apply' | t -}}
-                                </button>
-                            </noscript>
-                        </form>
+                        {%- endcapture -%}
+                        {%- render 'listing-sort',
+                            prefix: 'search-page',
+                            action: routes.search_url,
+                            sort_options: search.sort_options,
+                            current_sort: current_sort,
+                            select_id: sort_select_id,
+                            label: sort_label,
+                            prefix_label: sort_prefix,
+                            apply_label: sort_apply,
+                            hidden_inputs: sort_hidden_inputs
+                        -%}
                     </div>
 
                     <div class="search-page__rule" aria-hidden="true">
@@ -356,48 +287,11 @@
                         </p>
 
                         {%- if has_page_products -%}
-                            <ul class="search-page__grid" role="list">
-                                {%- assign card_seq = paginate.current_offset -%}
-                                {%- for item in search.results -%}
-                                    {%- if item.object_type == 'product' -%}
-                                        {%- assign card_seq = card_seq | plus: 1 -%}
-                                        <li class="search-page__item">
-                                            {%- render 'crosshair',
-                                                x: '0px',
-                                                y: '0px',
-                                                size: 'sm',
-                                                class: 'search-page__grid-mark'
-                                            -%}
-                                            {%- render 'crosshair',
-                                                x: '100%',
-                                                y: '0px',
-                                                size: 'sm',
-                                                class: 'search-page__grid-mark'
-                                            -%}
-                                            {%- render 'crosshair',
-                                                x: '0px',
-                                                y: '100%',
-                                                size: 'sm',
-                                                class: 'search-page__grid-mark'
-                                            -%}
-                                            {%- render 'crosshair',
-                                                x: '100%',
-                                                y: '100%',
-                                                size: 'sm',
-                                                class: 'search-page__grid-mark'
-                                            -%}
-                                            {%- render 'product-card',
-                                                product: item,
-                                                card_index: card_seq,
-                                                show_badge: false,
-                                                show_rating: true,
-                                                show_swatches: true,
-                                                show_eyebrow: true
-                                            -%}
-                                        </li>
-                                    {%- endif -%}
-                                {%- endfor -%}
-                            </ul>
+                            {%- render 'listing-grid',
+                                products: search.results,
+                                prefix: 'search-page',
+                                offset: paginate.current_offset
+                            -%}
                         {%- endif -%}
 
                         {%- if has_page_other -%}
@@ -698,154 +592,14 @@
         height: 100%;
     }
 
-    /* Controls bar: tabs + sort */
+    /* Controls bar: tabs + sort (tab and sort styles live in listing-tabs and listing-sort) */
     .search-page__controls {
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        justify-content: flex-end;
         gap: 1.5cqi;
         margin-block-start: 3.316cqi;
         margin-inline: 0.603cqi 1.055cqi;
-    }
-
-    .search-page__tabs {
-        min-width: 0;
-        flex: 1 1 auto;
-    }
-
-    .search-page__tabs-list {
-        display: flex;
-        flex-wrap: nowrap;
-        align-items: center;
-        gap: 1.5cqi;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-        overflow-x: auto;
-        scrollbar-width: none;
-    }
-
-    .search-page__tabs-list::-webkit-scrollbar {
-        display: none;
-    }
-
-    .search-page__tab-item {
-        flex: 0 0 auto;
-    }
-
-    .search-page__tab {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: max(4.4rem, 3.617cqi);
-        padding-inline: 2.2cqi;
-        border: 1px solid var(--sp-line-strong);
-        border-radius: 0.3rem;
-        background-color: rgb(var(--color-background));
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.15rem, 1.15cqi, 1.65rem));
-        line-height: calc(var(--font-body-line-height) * 0.72);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        text-decoration: none;
-        white-space: nowrap;
-        color: rgb(var(--color-foreground));
-    }
-
-    .search-page__tab--current {
-        border-color: var(--sp-accent);
-        background-color: var(--sp-accent);
-        color: rgb(var(--color-accent-foreground));
-    }
-
-    .search-page__tab:focus-visible {
-        outline: 2px solid var(--sp-accent);
-        outline-offset: 2px;
-    }
-
-    .search-page__sort-form {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.8rem;
-        margin-inline-start: auto;
-        flex-shrink: 0;
-    }
-
-    .search-page__sort {
-        position: relative;
-        display: inline-flex;
-        align-items: center;
-        width: 17.483cqi;
-        min-width: 20rem;
-        height: 3.617cqi;
-        min-height: 4.4rem;
-        padding-inline: 1.35cqi 1.1cqi;
-        border: 1px solid var(--sp-line-strong);
-        border-radius: 0.3rem;
-        background-color: rgb(var(--color-background));
-        color: rgb(var(--color-foreground));
-    }
-
-    .search-page__sort-prefix {
-        flex-shrink: 0;
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.22cqi, 1.65rem));
-        line-height: calc(var(--font-body-line-height) * 0.72);
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        pointer-events: none;
-    }
-
-    .search-page__sort-select {
-        flex: 1 1 auto;
-        min-width: 0;
-        height: 100%;
-        padding-inline: 0.5cqi 2.2cqi;
-        border: 0;
-        background: transparent;
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.22cqi, 1.65rem));
-        line-height: calc(var(--font-body-line-height) * 0.72);
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        color: rgb(var(--color-foreground));
-        appearance: none;
-        cursor: pointer;
-    }
-
-    .search-page__sort-select:focus-visible {
-        outline: 2px solid var(--sp-accent);
-        outline-offset: 2px;
-    }
-
-    .search-page .search-page__sort-chevron {
-        position: absolute;
-        inset-inline-end: 0.9cqi;
-        width: 1.5cqi;
-        height: 1.5cqi;
-        min-width: 1.4rem;
-        min-height: 1.4rem;
-        pointer-events: none;
-    }
-
-    .search-page__sort-chevron svg {
-        width: 100%;
-        height: 100%;
-    }
-
-    .search-page__sort-submit {
-        min-height: 4.4rem;
-        padding-inline: 1.4rem;
-        border: 1px solid rgb(var(--color-foreground));
-        background: rgb(var(--color-background));
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * 1.2rem);
-        text-transform: uppercase;
-        color: rgb(var(--color-foreground));
-        cursor: pointer;
     }
 
     /* Bar rule */
@@ -887,296 +641,6 @@
     .search-page__summary:focus-visible {
         outline: 2px solid var(--sp-accent);
         outline-offset: 2px;
-    }
-
-    /* Framed 3-column grid with crosshairs and overshooting rules */
-    .search-page__grid {
-        position: relative;
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        grid-auto-rows: 40.128cqi;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-        border-block-start: 1px solid var(--sp-line);
-        border-inline-start: 1px solid var(--sp-line);
-    }
-
-    .search-page__grid::before,
-    .search-page__grid::after {
-        content: '';
-        position: absolute;
-        inset-inline: -0.6cqi;
-        height: 1px;
-        background-color: var(--sp-line);
-        pointer-events: none;
-    }
-
-    .search-page__grid::before {
-        inset-block-start: -1px;
-    }
-
-    .search-page__grid::after {
-        inset-block-end: 0;
-    }
-
-    .search-page__item {
-        position: relative;
-        display: flex;
-        min-width: 0;
-        height: 100%;
-        border-inline-end: 1px solid var(--sp-line);
-        border-block-end: 1px solid var(--sp-line);
-        background-color: rgb(var(--color-background));
-    }
-
-    .search-page__grid-mark {
-        --crosshair-span: 1.6rem;
-        z-index: 4;
-        color: var(--sp-line-strong);
-    }
-
-    /* Search product card layout (scoped to .search-page; FF1 and CT2 untouched) */
-    .search-page .product-card {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-        height: 100%;
-        min-width: 0;
-        padding: 2.2cqi 2.2cqi 2.1cqi;
-        background-color: rgb(var(--color-background));
-    }
-
-    .search-page .product-card__crosshair,
-    .search-page .product-card__mobile-label,
-    .search-page .product-card__badge {
-        display: none;
-    }
-
-    .search-page .product-card__eyebrow {
-        display: flex;
-        align-items: baseline;
-        gap: 0.45em;
-        margin: 0;
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.15cqi, 1.5rem));
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        color: rgb(var(--color-foreground));
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-
-    .search-page .product-card__eyebrow-slash {
-        color: var(--color-subtle);
-    }
-
-    .search-page .product-card__eyebrow-label {
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-
-    .search-page .product-card .product-card__media[data-image-mode] {
-        width: 100%;
-        height: 14.5cqi;
-        margin-block: 1.8cqi 1.6cqi;
-        aspect-ratio: auto;
-        flex-shrink: 0;
-    }
-
-    .search-page .product-card__media .image_img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-    }
-
-    .search-page .product-card__details {
-        display: flex;
-        flex-direction: column;
-        flex: 1 1 auto;
-        gap: 0.75cqi;
-        min-width: 0;
-    }
-
-    .search-page .product-card__head {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.45cqi;
-        min-width: 0;
-    }
-
-    .search-page .product-card__title {
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
-        overflow: hidden;
-        margin: 0;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 1.48cqi, 2.1rem));
-        line-height: calc(var(--font-heading-line-height) * 0.9);
-        letter-spacing: 0.03em;
-        text-transform: uppercase;
-        color: rgb(var(--color-foreground));
-    }
-
-    .search-page .product-card__title-link {
-        color: inherit;
-        text-decoration: none;
-    }
-
-    .search-page .product-card__title-link::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        z-index: 3;
-    }
-
-    .search-page .product-card__title-link:focus-visible {
-        outline: none;
-    }
-
-    .search-page .product-card__title-link:focus-visible::after {
-        outline: 2px solid var(--sp-accent);
-        outline-offset: -2px;
-    }
-
-    .search-page .product-card__subtitle {
-        margin: 0;
-        max-width: 100%;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.2rem, 1.18cqi, 1.65rem));
-        line-height: calc(var(--font-body-line-height) * 0.85);
-        color: var(--color-subtle);
-    }
-
-    .search-page .product-card__metrics {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.75cqi;
-        margin-block-start: 0.35cqi;
-    }
-
-    .search-page .product-card__rating {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.85cqi;
-    }
-
-    .search-page .product-card__stars {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.18cqi;
-        color: rgb(var(--color-foreground));
-    }
-
-    .search-page .product-card__star {
-        width: 1.05cqi;
-        height: 1.05cqi;
-    }
-
-    .search-page .product-card__star svg {
-        width: 100%;
-        height: 100%;
-    }
-
-    .search-page .product-card__rating-text {
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * clamp(1.05rem, 1cqi, 1.45rem));
-        line-height: calc(var(--font-heading-line-height) * 0.91);
-        color: var(--color-subtle);
-        white-space: nowrap;
-    }
-
-    .search-page .product-card__price {
-        margin: 0;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-size: calc(var(--font-heading-scale) * clamp(1.5rem, 1.65cqi, 2.3rem));
-        line-height: calc(var(--font-heading-line-height) * 0.91);
-        color: rgb(var(--color-foreground));
-        white-space: nowrap;
-    }
-
-    .search-page .product-card__footer {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1.4cqi;
-        margin-block-start: auto;
-        padding-block-start: 0.8cqi;
-    }
-
-    .search-page .product-card__swatches {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.65cqi;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-    }
-
-    .search-page .product-card__swatch {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 1.85cqi;
-        height: 1.85cqi;
-        border-radius: 9999px;
-        border: 1px solid transparent;
-    }
-
-    .search-page .product-card__swatch--selected {
-        width: 2.1cqi;
-        height: 2.1cqi;
-        padding: 0.15cqi;
-        border: 1.5px solid var(--sp-accent);
-    }
-
-    .search-page .product-card__swatch-dot {
-        display: block;
-        width: 100%;
-        height: 100%;
-        border-radius: 9999px;
-        border: 1px solid var(--sp-line);
-        background-color: var(--swatch-color, var(--color-surface-muted));
-        background-image: var(--swatch-image, none);
-        background-size: cover;
-        background-position: center;
-    }
-
-    .search-page .product-card__link {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.75cqi;
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-mono-weight-bold);
-        font-size: calc(var(--font-body-scale) * clamp(1.05rem, 1.22cqi, 1.65rem));
-        line-height: calc(var(--font-heading-line-height) * 0.82);
-        letter-spacing: 0.055em;
-        text-transform: uppercase;
-        white-space: nowrap;
-        color: var(--sp-accent);
-    }
-
-    .search-page .product-card__link-arrow {
-        width: 2.05cqi;
-        height: 1cqi;
-    }
-
-    .search-page .product-card__link-arrow svg {
-        width: 100%;
-        height: 100%;
     }
 
     /* Non-product results list (mixed search without type=product) */
@@ -1274,98 +738,11 @@
         outline-offset: 2px;
     }
 
-    /* Tablet: 2-column grid (768px viewport -> 721px container; 1024px -> 977px stays 3-col) */
+    /* Tablet: wrap controls (grid tablet styles live in listing-grid) */
     @container search-page (max-width: 80rem) {
         .search-page__controls {
             flex-wrap: wrap;
             gap: 1.2rem;
-        }
-
-        .search-page__grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            grid-auto-rows: auto;
-        }
-
-        .search-page .product-card {
-            padding: 2.2rem 2rem 2rem;
-        }
-
-        .search-page .product-card__eyebrow {
-            font-size: calc(var(--font-body-scale) * 1.2rem);
-        }
-
-        .search-page .product-card .product-card__media[data-image-mode] {
-            height: auto;
-            aspect-ratio: 4 / 3;
-            margin-block: 1.6rem 1.4rem;
-        }
-
-        .search-page .product-card__details {
-            gap: 0.8rem;
-        }
-
-        .search-page .product-card__head {
-            gap: 0.4rem;
-        }
-
-        .search-page .product-card__title {
-            font-size: calc(var(--font-heading-scale) * 1.6rem);
-            line-height: var(--font-heading-line-height);
-        }
-
-        .search-page .product-card__subtitle {
-            font-size: calc(var(--font-body-scale) * 1.3rem);
-            line-height: var(--font-body-line-height);
-        }
-
-        .search-page .product-card__metrics {
-            gap: 0.6rem;
-            margin-block-start: 0.4rem;
-        }
-
-        .search-page .product-card__star {
-            width: 1.2rem;
-            height: 1.2rem;
-        }
-
-        .search-page .product-card__rating-text {
-            font-size: calc(var(--font-body-scale) * 1.2rem);
-        }
-
-        .search-page .product-card__price {
-            font-size: calc(var(--font-heading-scale) * 1.8rem);
-            line-height: var(--font-heading-line-height);
-        }
-
-        .search-page .product-card__footer {
-            gap: 1.2rem;
-            padding-block-start: 1rem;
-        }
-
-        .search-page .product-card__swatches {
-            gap: 0.6rem;
-        }
-
-        .search-page .product-card__swatch {
-            width: 2rem;
-            height: 2rem;
-        }
-
-        .search-page .product-card__swatch--selected {
-            width: 2.2rem;
-            height: 2.2rem;
-            padding: 0.2rem;
-        }
-
-        .search-page .product-card__link {
-            gap: 0.8rem;
-            font-size: calc(var(--font-body-scale) * 1.3rem);
-            line-height: var(--font-heading-line-height);
-        }
-
-        .search-page .product-card__link-arrow {
-            width: 2rem;
-            height: 1rem;
         }
     }
 
@@ -1501,47 +878,6 @@
             margin-inline: 0;
         }
 
-        .search-page__tabs {
-            width: 100%;
-        }
-
-        .search-page__tabs-list {
-            gap: 0.8rem;
-        }
-
-        .search-page__tab {
-            min-height: 4.4rem;
-            padding-inline: 1.4rem;
-            font-size: calc(var(--font-body-scale) * 1.15rem);
-        }
-
-        .search-page__sort-form {
-            width: 100%;
-            margin-inline-start: 0;
-        }
-
-        .search-page__sort {
-            width: 100%;
-            min-width: 0;
-            height: 4.4rem;
-            padding-inline: 1.2rem 1rem;
-        }
-
-        .search-page__sort-prefix,
-        .search-page__sort-select {
-            font-size: calc(var(--font-body-scale) * 1.15rem);
-        }
-
-        .search-page__sort-select {
-            padding-inline: 0.6rem 2.2rem;
-        }
-
-        .search-page .search-page__sort-chevron {
-            inset-inline-end: 1rem;
-            width: 1.6rem;
-            height: 1.6rem;
-        }
-
         .search-page__rule {
             margin-block-start: 1.4rem;
         }
@@ -1549,102 +885,6 @@
         .search-page__summary {
             padding-block: 1.6rem 1.2rem;
             font-size: calc(var(--font-body-scale) * 1.15rem);
-        }
-
-        .search-page__grid {
-            grid-template-columns: minmax(0, 1fr);
-            grid-auto-rows: auto;
-            gap: 1.4rem;
-            border: 0;
-        }
-
-        .search-page__grid::before,
-        .search-page__grid::after {
-            display: none;
-        }
-
-        .search-page__item {
-            border: 1px solid var(--sp-line);
-        }
-
-        .search-page .product-card {
-            display: grid;
-            grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
-            column-gap: 1.4rem;
-            align-items: center;
-            height: auto;
-            padding: 1.4rem;
-        }
-
-        .search-page .product-card__eyebrow {
-            display: none;
-        }
-
-        .search-page .product-card .product-card__media[data-image-mode] {
-            width: 100%;
-            height: auto;
-            aspect-ratio: 4 / 3;
-            margin: 0;
-            background-color: var(--color-surface-muted);
-        }
-
-        .search-page .product-card__details {
-            gap: 0.5rem;
-        }
-
-        .search-page .product-card__head {
-            gap: 0.3rem;
-        }
-
-        .search-page .product-card__title {
-            font-size: calc(var(--font-heading-scale) * 1.45rem);
-            line-height: var(--font-heading-line-height);
-        }
-
-        .search-page .product-card__subtitle {
-            font-size: calc(var(--font-body-scale) * 1.2rem);
-            line-height: var(--font-body-line-height);
-            white-space: normal;
-        }
-
-        .search-page .product-card__metrics {
-            gap: 0.4rem;
-            margin-block-start: 0.2rem;
-        }
-
-        .search-page .product-card__rating-text {
-            font-size: calc(var(--font-body-scale) * 1.1rem);
-        }
-
-        .search-page .product-card__price {
-            font-size: calc(var(--font-heading-scale) * 1.6rem);
-            line-height: var(--font-heading-line-height);
-        }
-
-        .search-page .product-card__footer {
-            gap: 0.8rem;
-            padding-block-start: 0.4rem;
-        }
-
-        .search-page .product-card__swatch {
-            width: 1.8rem;
-            height: 1.8rem;
-        }
-
-        .search-page .product-card__swatch--selected {
-            width: 2rem;
-            height: 2rem;
-        }
-
-        .search-page .product-card__link {
-            gap: 0.6rem;
-            min-height: 2.4rem;
-            font-size: calc(var(--font-body-scale) * 1.15rem);
-        }
-
-        .search-page .product-card__link-arrow {
-            width: 1.8rem;
-            height: 0.9rem;
         }
 
         .search-page__pagination {

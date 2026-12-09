@@ -1,0 +1,333 @@
+{% doc %}
+    Renders a GET sort form for listing pages (search, collection) that works without
+    JavaScript via a `<noscript>` submit button and refreshes in place through an
+    ancestor `sectionPagination` component's `onFormChange($event)` handler.
+
+    Each element carries its shared `listing-sort*` class alongside `<prefix>__*`, so
+    callers keep their own section namespace (`search-page__sort`, `collection-page__sort`)
+    and can apply page-specific overrides where needed.
+
+    @param {object} sort_options - Array of Shopify sort option objects (`search.sort_options` or `collection.sort_options`). Renders nothing when blank.
+    @param {string} [action] - Form action URL (e.g. `routes.search_url` or `collection.url`).
+    @param {string} [current_sort] - Currently selected `sort_by` option value.
+    @param {string} [prefix] - BEM class prefix for caller-scoped classes (default: `'listing-sort'`).
+    @param {string} [select_id] - Unique `id` linking `<label for>` and `<select id>` (default: `'ListingSort-' | append: section.id`).
+    @param {string} [label] - Visually hidden `<label>` text (falls back to `'snippets.listing-sort.label' | t`).
+    @param {string} [prefix_label] - Visible uppercase prefix before the select (falls back to `'snippets.listing-sort.prefix' | t`).
+    @param {string} [apply_label] - `<noscript>` submit button label (falls back to `'snippets.listing-sort.apply' | t`).
+    @param {boolean} [auto_width] - Size the box to the selected option label without truncating (default: `false`).
+    @param {string} [hidden_inputs] - Optional pre-rendered `<input type="hidden" ...>` markup for query parameters preserved across sort changes.
+
+    @example
+    {% render 'listing-sort',
+        prefix: 'search-page',
+        action: routes.search_url,
+        sort_options: search.sort_options,
+        current_sort: current_sort,
+        select_id: sort_select_id,
+        label: sort_label,
+        prefix_label: sort_prefix,
+        apply_label: sort_apply,
+        hidden_inputs: sort_hidden_inputs
+    %}
+{% enddoc %}
+
+{%- liquid
+    assign resolved_prefix = prefix | default: 'listing-sort' | strip
+    if resolved_prefix == blank
+        assign resolved_prefix = 'listing-sort'
+    endif
+
+    assign has_custom_prefix = false
+    if resolved_prefix != 'listing-sort'
+        assign has_custom_prefix = true
+    endif
+
+    assign resolved_select_id = select_id | strip
+    if resolved_select_id == blank
+        assign resolved_select_id = 'ListingSort-' | append: section.id
+    endif
+
+    assign resolved_label = label | strip
+    if resolved_label == blank
+        assign resolved_label = 'snippets.listing-sort.label' | t
+    endif
+
+    assign resolved_prefix_label = prefix_label | strip
+    if resolved_prefix_label == blank
+        assign resolved_prefix_label = 'snippets.listing-sort.prefix' | t
+    endif
+
+    assign resolved_apply_label = apply_label | strip
+    if resolved_apply_label == blank
+        assign resolved_apply_label = 'snippets.listing-sort.apply' | t
+    endif
+
+    assign chevron_class = 'listing-sort__chevron'
+    if has_custom_prefix
+        assign chevron_class = chevron_class | append: ' ' | append: resolved_prefix | append: '__sort-chevron'
+    endif
+
+    assign is_auto_width = false
+    if auto_width == true
+        assign is_auto_width = true
+    endif
+
+    assign current_sort_name = ''
+    if is_auto_width and sort_options != blank
+        for option in sort_options
+            if option.value == current_sort
+                assign current_sort_name = option.name
+                break
+            endif
+        endfor
+        if current_sort_name == blank and sort_options.first != blank
+            assign current_sort_name = sort_options.first.name
+        endif
+    endif
+-%}
+
+{%- if sort_options != blank and sort_options.size > 0 -%}
+    <form
+        action="{{ action }}"
+        method="get"
+        class="listing-sort-form{% if has_custom_prefix %} {{ resolved_prefix }}__sort-form{% endif %}"
+    >
+        {%- if hidden_inputs != blank -%}
+            {{- hidden_inputs -}}
+        {%- endif -%}
+        <label class="sr-only" for="{{ resolved_select_id }}">
+            {{- resolved_label | escape -}}
+        </label>
+        <div class="listing-sort{% if is_auto_width %} listing-sort--auto{% endif %}{% if has_custom_prefix %} {{ resolved_prefix }}__sort{% endif %}">
+            <span
+                class="listing-sort__prefix{% if has_custom_prefix %} {{ resolved_prefix }}__sort-prefix{% endif %}"
+                aria-hidden="true"
+            >
+                {{- resolved_prefix_label | escape -}}
+            </span>
+            {%- if is_auto_width -%}
+                <span class="listing-sort__field">
+                    <span
+                        class="listing-sort__sizer{% if has_custom_prefix %} {{ resolved_prefix }}__sort-sizer{% endif %}"
+                        aria-hidden="true"
+                    >
+                        {{- current_sort_name | escape -}}
+                    </span>
+                    <select
+                        id="{{ resolved_select_id }}"
+                        name="sort_by"
+                        class="listing-sort__select{% if has_custom_prefix %} {{ resolved_prefix }}__sort-select{% endif %}"
+                        @change="onFormChange($event)"
+                    >
+                        {%- for option in sort_options -%}
+                            <option
+                                value="{{ option.value | escape }}"
+                                {% if option.value == current_sort %}
+                                    selected
+                                {% endif %}
+                            >
+                                {{- option.name | escape -}}
+                            </option>
+                        {%- endfor -%}
+                    </select>
+                </span>
+            {%- else -%}
+                <select
+                    id="{{ resolved_select_id }}"
+                    name="sort_by"
+                    class="listing-sort__select{% if has_custom_prefix %} {{ resolved_prefix }}__sort-select{% endif %}"
+                    @change="onFormChange($event)"
+                >
+                    {%- for option in sort_options -%}
+                        <option
+                            value="{{ option.value | escape }}"
+                            {% if option.value == current_sort %}
+                                selected
+                            {% endif %}
+                        >
+                            {{- option.name | escape -}}
+                        </option>
+                    {%- endfor -%}
+                </select>
+            {%- endif -%}
+            {%- render 'icons', icon: 'icon-chevron-down', size: 'xs', class: chevron_class -%}
+        </div>
+        <noscript>
+            <button
+                type="submit"
+                class="listing-sort__submit{% if has_custom_prefix %} {{ resolved_prefix }}__sort-submit{% endif %}"
+            >
+                {{- resolved_apply_label | escape -}}
+            </button>
+        </noscript>
+    </form>
+{%- endif -%}
+
+{% stylesheet %}
+    .listing-sort-form {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        flex-shrink: 0;
+    }
+
+    .listing-sort {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        width: 17.483cqi;
+        min-width: 20rem;
+        height: 3.617cqi;
+        min-height: 4.4rem;
+        padding-inline: 1.35cqi 1.1cqi;
+        border: 1px solid var(--color-line-strong);
+        border-radius: 0.3rem;
+        background-color: rgb(var(--color-background));
+        color: rgb(var(--color-foreground));
+    }
+
+    .listing-sort__prefix {
+        flex-shrink: 0;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.22cqi, 1.65rem));
+        line-height: calc(var(--font-body-line-height) * 0.72);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        pointer-events: none;
+    }
+
+    .listing-sort__select {
+        flex: 1 1 auto;
+        min-width: 0;
+        height: 100%;
+        padding-inline: 0.5cqi 2.2cqi;
+        border: 0;
+        background: transparent;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.22cqi, 1.65rem));
+        line-height: calc(var(--font-body-line-height) * 0.72);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+        appearance: none;
+        cursor: pointer;
+    }
+
+    .listing-sort__select:focus-visible {
+        outline: 2px solid rgb(var(--color-accent-background));
+        outline-offset: 2px;
+    }
+
+    .listing-sort--auto {
+        width: auto;
+        max-width: 100%;
+    }
+
+    .listing-sort__field {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        flex: 1 1 auto;
+        min-width: 0;
+        height: 100%;
+    }
+
+    .listing-sort__sizer {
+        display: block;
+        visibility: hidden;
+        padding-inline: 0.5cqi 2.2cqi;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.22cqi, 1.65rem));
+        line-height: calc(var(--font-body-line-height) * 0.72);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        pointer-events: none;
+    }
+
+    .listing-sort--auto .listing-sort__select {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .listing-sort .listing-sort__chevron {
+        position: absolute;
+        inset-inline-end: 0.9cqi;
+        width: 1.5cqi;
+        height: 1.5cqi;
+        min-width: 1.4rem;
+        min-height: 1.4rem;
+        pointer-events: none;
+    }
+
+    .listing-sort__chevron svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .listing-sort__submit {
+        min-height: 4.4rem;
+        padding-inline: 1.4rem;
+        border: 1px solid rgb(var(--color-foreground));
+        background: rgb(var(--color-background));
+        font-family: var(--font-mono-family);
+        font-size: calc(var(--font-body-scale) * 1.2rem);
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+        cursor: pointer;
+    }
+
+    @container (max-width: 48rem) {
+        .listing-sort-form {
+            width: 100%;
+        }
+
+        .listing-sort {
+            width: 100%;
+            min-width: 0;
+            height: 4.4rem;
+            padding-inline: 1.2rem 1rem;
+        }
+
+        .listing-sort__prefix,
+        .listing-sort__sizer,
+        .listing-sort__select {
+            font-size: calc(var(--font-body-scale) * 1.15rem);
+        }
+
+        .listing-sort__sizer,
+        .listing-sort__select {
+            padding-inline: 0.6rem 2.2rem;
+        }
+
+        .listing-sort__select {
+            height: 4.4rem;
+            min-height: 4.4rem;
+            margin-block: -0.1rem;
+        }
+
+        .listing-sort__field {
+            height: 4.4rem;
+            min-height: 4.4rem;
+            margin-block: -0.1rem;
+        }
+
+        .listing-sort--auto .listing-sort__select {
+            height: 100%;
+            min-height: 4.4rem;
+            margin-block: 0;
+        }
+
+        .listing-sort .listing-sort__chevron {
+            inset-inline-end: 1rem;
+            width: 1.6rem;
+            height: 1.6rem;
+        }
+    }
+{% endstylesheet %}

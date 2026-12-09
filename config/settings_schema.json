@@ -1364,43 +1364,6 @@
         ]
     },
     {
-        "name": "t:config.product_cards.name",
-        "settings": [
-            {
-                "type": "header",
-                "content": "t:config.product_cards.image"
-            },
-            {
-                "type": "select",
-                "id": "product_card_image_ratio",
-                "label": "t:config.product_cards.image_ratio",
-                "options": [
-                    {
-                        "value": "adapt",
-                        "label": "t:options.image_ratio.adapt"
-                    },
-                    {
-                        "value": "square",
-                        "label": "t:options.image_ratio.square"
-                    },
-                    {
-                        "value": "portrait",
-                        "label": "t:options.image_ratio.portrait"
-                    },
-                    {
-                        "value": "landscape",
-                        "label": "t:options.image_ratio.landscape"
-                    },
-                    {
-                        "value": "wide",
-                        "label": "t:options.image_ratio.wide"
-                    }
-                ],
-                "default": "adapt"
-            }
-        ]
-    },
-    {
         "name": "t:config.social_icon.name",
         "settings": [
             {

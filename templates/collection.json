@@ -9,15 +9,81 @@
  */
 
 {
-  "sections": {
-    "main": {
-      "type": "collection",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "padding_top": 32,
-        "padding_bottom": 32
-      }
-    }
-  },
-  "order": ["main"]
+    "sections": {
+        "main": {
+            "type": "collection",
+            "settings": {
+                "color_scheme": "scheme-1",
+                "hero_label_line_1": "EXPERIMENTAL EYEWEAR",
+                "hero_label_line_2": "ARCHITECTURAL ACETATE",
+                "hero_title": "",
+                "hero_subtitle": "",
+                "hero_cta_label": "",
+                "hero_cta_url": "",
+                "annotation_1_label": "MODEL",
+                "annotation_1_value": "AL-01",
+                "annotation_2_label": "FRAME",
+                "annotation_2_value": "CRYSTAL",
+                "annotation_3_label": "LENS",
+                "annotation_3_value": "CLEAR",
+                "secondary_annotation_1": "[ FOCUS ]",
+                "secondary_annotation_2": "f 50.0 mm",
+                "secondary_annotation_3": "Δ f/2.8",
+                "secondary_annotation_4": "ISO 100",
+                "products_per_page": 9,
+                "padding_top": 0,
+                "padding_bottom": 0
+            }
+        },
+        "service_strip": {
+            "type": "service-strip",
+            "blocks": {
+                "service_1": {
+                    "type": "service_item",
+                    "settings": {
+                        "icon": "eyewear",
+                        "title": "VIRTUAL TRY-ON",
+                        "description": "Preview the fit on your face.",
+                        "link": ""
+                    }
+                },
+                "service_2": {
+                    "type": "service_item",
+                    "settings": {
+                        "icon": "prescription",
+                        "title": "PRESCRIPTION READY",
+                        "description": "Rx lenses available.",
+                        "link": ""
+                    }
+                },
+                "service_3": {
+                    "type": "service_item",
+                    "settings": {
+                        "icon": "model",
+                        "title": "GLOBAL SHIPPING",
+                        "description": "Fast, secure, and tracked.",
+                        "link": ""
+                    }
+                },
+                "service_4": {
+                    "type": "service_item",
+                    "settings": {
+                        "icon": "returns",
+                        "title": "EASY RETURNS",
+                        "description": "30-day returns, no hassle.",
+                        "link": ""
+                    }
+                }
+            },
+            "block_order": ["service_1", "service_2", "service_3", "service_4"],
+            "settings": {
+                "color_scheme": "scheme-1",
+                "layout": "inline",
+                "lead_label": "",
+                "padding_top": 0,
+                "padding_bottom": 0
+            }
+        }
+    },
+    "order": ["main", "service_strip"]
 }

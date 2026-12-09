@@ -26,6 +26,7 @@
     @param {string} [secondary_annotation_1] - Optional lower-left media annotation line 1.
     @param {string} [secondary_annotation_2] - Optional lower-left media annotation line 2.
     @param {string} [secondary_annotation_3] - Optional lower-left media annotation line 3.
+    @param {string} [secondary_annotation_4] - Optional lower-left media annotation line 4.
     @param {string} [heading_level] - Heading level `'1'`–`'6'` (default `'1'`).
     @param {string} [class] - Optional extra class on the root `.listing-hero` element.
 
@@ -85,8 +86,9 @@
     assign sec_ann_1 = secondary_annotation_1 | strip
     assign sec_ann_2 = secondary_annotation_2 | strip
     assign sec_ann_3 = secondary_annotation_3 | strip
+    assign sec_ann_4 = secondary_annotation_4 | strip
     assign has_secondary_annotation = false
-    if sec_ann_1 != blank or sec_ann_2 != blank or sec_ann_3 != blank
+    if sec_ann_1 != blank or sec_ann_2 != blank or sec_ann_3 != blank or sec_ann_4 != blank
         assign has_secondary_annotation = true
     endif
 
@@ -284,6 +286,11 @@
                     {%- if sec_ann_3 != blank -%}
                         <span class="listing-hero__annotation-secondary-line">
                             {{- sec_ann_3 | escape -}}
+                        </span>
+                    {%- endif -%}
+                    {%- if sec_ann_4 != blank -%}
+                        <span class="listing-hero__annotation-secondary-line">
+                            {{- sec_ann_4 | escape -}}
                         </span>
                     {%- endif -%}
                 </p>

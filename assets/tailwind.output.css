@@ -492,31 +492,6 @@
         var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-6)
     );
   }
-  .title-4xl {
-    font-family: var(--font-heading-family);
-    font-style: var(--font-heading-style);
-    font-weight: var(--font-heading-weight);
-    line-height: var(--font-heading-line-height);
-    letter-spacing: var(--font-heading-letter-spacing);
-    text-transform: var(--font-heading-text-transform);
-    word-break: break-word;
-    text-wrap: balance;
-    color: rgb(var(--color-foreground));
-    --font-heading-tier-size: clamp(
-        calc(var(--font-heading-scale) * var(--font-heading-floor-4)),
-        min(
-            calc(var(--font-heading-scale) * var(--type-step-8)),
-            calc(var(--font-heading-scale) * var(--font-heading-cap-8) * 1cqi)
-        ),
-        calc(var(--font-heading-scale) * var(--type-step-8))
-    );
-    font-size: var(--font-heading-tier-size);
-    letter-spacing: var(--font-heading-tier-tracking);
-    line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-8)));
-    --font-heading-tier-tracking: calc(
-        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-8)
-    );
-  }
   .title-l {
     font-family: var(--font-heading-family);
     font-style: var(--font-heading-style);
@@ -565,31 +540,6 @@
     line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-2)));
     --font-heading-tier-tracking: calc(
         var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-2)
-    );
-  }
-  .title-xs {
-    font-family: var(--font-heading-family);
-    font-style: var(--font-heading-style);
-    font-weight: var(--font-heading-weight);
-    line-height: var(--font-heading-line-height);
-    letter-spacing: var(--font-heading-letter-spacing);
-    text-transform: var(--font-heading-text-transform);
-    word-break: break-word;
-    text-wrap: balance;
-    color: rgb(var(--color-foreground));
-    --font-heading-tier-size: clamp(
-        calc(var(--font-heading-scale) * var(--font-heading-floor-0)),
-        min(
-            calc(var(--font-heading-scale) * var(--type-step-0)),
-            calc(var(--font-heading-scale) * var(--font-heading-cap-0) * 1cqi)
-        ),
-        calc(var(--font-heading-scale) * var(--type-step-0))
-    );
-    font-size: var(--font-heading-tier-size);
-    letter-spacing: var(--font-heading-tier-tracking);
-    line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-0)));
-    --font-heading-tier-tracking: calc(
-        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-0)
     );
   }
   .copy-l {

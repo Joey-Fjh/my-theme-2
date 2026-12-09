@@ -21,15 +21,15 @@ Every section, block and snippet chooses a media ratio from this vocabulary. Nob
 
 | Keyword | Ratio | State |
 | --- | --- | --- |
-| `square` | 1:1 | Built in the shared image primitive and product-card setting |
-| `portrait` | 4:5 | Built in the shared image primitive and product-card setting |
-| `landscape` | 4:3 | Built in the shared image primitive and product-card setting |
-| `wide` | 16:9 | Built in the shared image primitive and product-card setting |
-| `adapt` | The media's own ratio | Built in the shared image primitive and product-card setting |
+| `square` | 1:1 | Built in the shared image primitive |
+| `portrait` | 4:5 | Built in the shared image primitive |
+| `landscape` | 4:3 | Built in the shared image primitive |
+| `wide` | 16:9 | Built in the shared image primitive |
+| `adapt` | The media's own ratio | Built in the shared image primitive |
 
 `snippets/image.liquid` owns the fixed numeric mapping. Its `aspect_ratio` parameter accepts the keywords above; blank or unsupported inputs adapt to positive intrinsic image dimensions. Without valid dimensions, it resolves `placeholder_aspect_ratio` through the same fixed vocabulary. That fallback defaults to landscape, including when its value is adapt or unsupported. A selected fixed ratio also applies to a nil-image placeholder.
 
-`sections/collection.liquid` passes the global `product_card_image_ratio` setting (`config/settings_schema.json`) directly. Product cards keep that one global setting and its adapt default. `sections/product.liquid` and `snippets/product-gallery.liquid` use portrait, including non-image media preview images. Other callers retain automatic adapt; the header logo retains natural mode. Callers pass keywords, not free ratio strings.
+`sections/product.liquid` and `snippets/product-gallery.liquid` use portrait, including non-image media preview images. Other callers retain automatic adapt; the header logo retains natural mode. Callers pass keywords, not free ratio strings.
 
 Fit within a frame: `cover` with the focal point by default (Object-position precedence, below); `contain` on a fill colour for packshots on a transparent or white ground.
 
