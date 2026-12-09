@@ -8,6 +8,7 @@ define('sectionPagination', () => ({
     isLoading: false,
     sectionId: null,
     selectors: [],
+    focusSelector: null,
     abortController: null,
     _debouncedFetch: null,
 
@@ -22,6 +23,9 @@ define('sectionPagination', () => ({
                 const parsed = JSON.parse(ds.paginationSelectors);
                 if (Array.isArray(parsed)) this.selectors = parsed;
             } catch (_) {}
+        }
+        if (!this.focusSelector && ds.paginationFocusSelector) {
+            this.focusSelector = ds.paginationFocusSelector;
         }
     },
 
@@ -85,6 +89,13 @@ define('sectionPagination', () => ({
                 if (updateHistory) {
                     window.history.pushState({ path: url }, '', url);
                 }
+
+                if (this.focusSelector && this.$el) {
+                    const focusTarget = this.$el.querySelector(this.focusSelector);
+                    if (focusTarget && typeof focusTarget.focus === 'function') {
+                        focusTarget.focus();
+                    }
+                }
             })
             .catch((err) => {
                 if (err?.isAbort || err?.name === 'AbortError') return;
@@ -113,6 +124,23 @@ define('sectionPagination', () => ({
         if (!link) return;
         event.preventDefault();
         this.loadUrl(link.href);
+    },
+
+    onFormChange(event) {
+        const form = event.target.closest('form');
+        if (!form) return;
+        const targetUrl = new URL(
+            form.getAttribute('action') || window.location.pathname,
+            window.location.origin,
+        );
+        targetUrl.search = '';
+        const formData = new FormData(form);
+        for (const [key, value] of formData.entries()) {
+            if (typeof value === 'string') {
+                targetUrl.searchParams.append(key, value);
+            }
+        }
+        this.loadUrl(targetUrl.toString());
     },
 
     handlePopState(event) {

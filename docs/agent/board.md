@@ -2,7 +2,7 @@
 
 The board is where work is discussed, researched and planned before it becomes a plan. Each topic carries its evidence, options and current leaning, and a status line (`discussing` or `awaiting user`, with the dates it was opened and last updated). When the user decides, the topic leaves the board in that change: into a plan in `docs/agent/context.md`, one line in `docs/agent/backlog.md`, a line under Pending migration, or deletion. Recording a plan does not authorize implementation. Project identity, scope, and overall status belong in `docs/project.md`; completed execution history belongs in Git.
 
-Last updated: 2026-12-08.
+Last updated: 2026-12-09.
 
 ## Topics
 
@@ -10,7 +10,7 @@ Last updated: 2026-12-08.
 
 Status: awaiting user · Opened: 2026-12-03 · Updated: 2026-12-08
 
-Design input: `docs/design/inputs/product-desktop.png` (1440 × 2558) and `product-mobile/product-mobile.png` (direction). Today `templates/product.json` holds only `sections/product.liquid` (title, price, variant picker, quantity, buy buttons, description blocks; the section also has `collapsible_tab`, vendor, inventory and custom Liquid blocks). The user uploaded 24 more inputs on the same day (collection, collection list, search, about, contact, FAQ, blog, article, password, menu, and four overlays). Order changed (user, 2026-12-07): the simpler pages go first (CL1, FQ1, then PW1 the password page); this topic waits until they are done. Order after PW1 (user, 2026-12-08): about, contact, blog, article, search, collection, then this topic; the gift card fits in anywhere (lines on `docs/agent/backlog.md`).
+Design input: `docs/design/inputs/product-desktop.png` (1440 × 2558) and `product-mobile/product-mobile.png` (direction). Today `templates/product.json` holds only `sections/product.liquid` (title, price, variant picker, quantity, buy buttons, description blocks; the section also has `collapsible_tab`, vendor, inventory and custom Liquid blocks). The user uploaded 24 more inputs on the same day (collection, collection list, search, about, contact, FAQ, blog, article, password, menu, and four overlays). Order changed (user, 2026-12-07): the simpler pages go first (CL1, FQ1, then PW1 the password page); this topic waits until they are done. Order after PW1 (user, 2026-12-08): about, contact, blog, article, search (all done), collection, then this topic; the gift card fits in anywhere (lines on `docs/agent/backlog.md`).
 
 Split, top to bottom:
 
@@ -70,5 +70,6 @@ None. The seven lines approved on 2026-12-03 moved to their targets in HM1.
 
 ## Deferred ideas
 
+- Shopify's `{% partial %}` tag (Liquid July '26 developer preview, 2026-07-21) for the search and collection grid, count and filter regions, once it leaves preview: today it needs a preview development store and adds `@shopify/partial-rendering`; the project's section refresh does the same job. A low-risk trial per `javascript-runtime.md`. Source: board topic "Search page", 2026-12-08.
 - Figma or Stitch as the design-input relay: the spec names a source (a Figma file, frame and pinned version, or a Stitch export), and `fidelity` fetches and caches it. Build it only when a theme is actually designed on that platform. Figma API details must be verified from the official docs first. Estimate about 1 day. Source: board topic "Design input storage", 2026-12-01.
 - Per-width design images: the spec's `design` accepts a map of width to image, so every width with a design is compared. Build it when the first multi-breakpoint design arrives. Estimate 2–3 h with tests. Source: same topic.

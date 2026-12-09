@@ -13,6 +13,9 @@
     @param {boolean} [show_swatches] - Show display-only colour swatches when colour options exist (default: true).
     @param {string} [link_label] - Details link text (falls back to locale default).
     @param {string} [mobile_label] - Mobile card eyebrow suffix (default: 'FRAME').
+    @param {boolean} [show_eyebrow] - Show the desktop `0N / NAME` mono eyebrow (default: false).
+    @param {string} [eyebrow_label] - Optional desktop eyebrow label (defaults to product title).
+    @param {string} [layout] - Optional layout modifier, e.g. `'row'` (adds `product-card--row`).
     @param {string} [block_attributes] - Optional `block.shopify_attributes` string applied to the card root.
 
     @example
@@ -37,12 +40,26 @@
         assign is_preview = false
     endif
 
+    assign raw_index = card_index | default: preview_index | default: 1 | plus: 0
+    if raw_index < 1
+        assign raw_index = 1
+    endif
+    assign eyebrow_prefix = raw_index | append: ''
+    if raw_index < 10
+        assign eyebrow_prefix = '0' | append: eyebrow_prefix
+    endif
+
     assign slot_num = card_index | default: preview_index | default: 1 | plus: 0
     if slot_num < 1 or slot_num > 4
         assign slot_num = 1
     endif
     assign slot_prefix = slot_num | prepend: '0'
     assign ph_key = 'product-' | append: slot_num
+
+    assign card_class = 'product-card'
+    if layout == 'row'
+        assign card_class = card_class | append: ' product-card--row'
+    endif
 
     assign badge_text = badge_label | strip
     if badge_text == blank
@@ -168,9 +185,20 @@
             endfor
         endif
     endif
+    assign resolved_eyebrow = eyebrow_label | strip
+    if resolved_eyebrow == blank
+        assign resolved_eyebrow = card_title
+    endif
 -%}
 
-<article class="product-card" {{ block_attributes }}>
+<article class="{{ card_class }}" {{ block_attributes }}>
+    {%- if show_eyebrow -%}
+        <p class="product-card__eyebrow" aria-hidden="true">
+            <span>{{- eyebrow_prefix -}}</span>
+            <span class="product-card__eyebrow-slash">/</span>
+            <span class="product-card__eyebrow-label">{{- resolved_eyebrow | escape -}}</span>
+        </p>
+    {%- endif -%}
     {%- render 'crosshair',
         x: '-0.5px',
         y: '-0.5px',

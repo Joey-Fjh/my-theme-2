@@ -1,0 +1,647 @@
+{
+    "tool": "fidelity/1",
+    "batch": "SR1",
+    "generatedAt": "2026-12-09T09:16:15.521Z",
+    "spec": "docs/design/fidelity/SR1/spec.json",
+    "design": "docs/design/inputs/search-desktop.png",
+    "designHash": "04fdce454919425ead0ccc72025035fa75a9a593fc2c673100c685f22968c359",
+    "baseUrl": "http://127.0.0.1:9292",
+    "url": "/search?q=shirt&type=product",
+    "diffThreshold": 48,
+    "specHash": "1a9abbf6502e9098072036b4187185879ce0cdb71cc3ae5f991d1e737491b8de",
+    "sources": {
+        "templates/search.json": "9fbb0443c0f6e05287cf20bd727d0552909f7983c18d40cac70fc41dc74b6e11",
+        "sections/search.liquid": "d9314fa226967b13ce6ea09c4dc7381879475f79e944316467994361e408eaae",
+        "snippets/listing-hero.liquid": "2aac7c73ebf4e73643291c1f66782e0dcdea4ff860fde9d569ab66170f74dbfa",
+        "snippets/product-card.liquid": "9ec1e8a4401125eee08dad4f7c43153c7ae688a989278d8f23887168a5ac7796",
+        "snippets/pagination.liquid": "9d8e3e6042e7806ca2f8ef9dcdf0fb0b7ad95bcddd99beff4a3f61178455591e",
+        "sections/service-strip.liquid": "73afbfb9a26cda95013c697b66f6f8fdfb9961587f850d3380122c3c49382882",
+        "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
+        "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
+        "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
+        "assets/icon-search.svg": "ccf134697208abd757634f754e669154ff300e6eb8233797fb71b56e5fd01b18",
+        "assets/icon-close.svg": "423fb0c0e25754a375dab9561d3fa636b10f1abdfbbfe72dbb31d17cf5644e64",
+        "assets/icon-arrow-right.svg": "361e5c0ec58db30e3dcf397ee5953f24c52a7fdea03cef526098d0314be31a00",
+        "assets/icon-chevron-down.svg": "75153f51dce9400b692e55623e9444fd568fa31720c99555a8f141ecbefe99d7",
+        "assets/icon-chevron-left.svg": "9472c5233564411093fa6dbbc6dcd4456f10cf303016931775032ff2d38f150d",
+        "assets/icon-chevron-right.svg": "92affbdd673b074d9a805ee44fa14370e14448a421203cdfbf23fb5db20cdb38",
+        "assets/icon-star.svg": "1f2658b3dc1e7f30cf7be7681a037a410b4469743073117fe3ac975cd8a8f0a5",
+        "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
+        "config/settings_schema.json": "9473f54cafa157d2bc11219cb8dae811698b013d0e9ae2fb9e8c1170cff2017c",
+        "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
+        "assets/tailwind.output.css": "4bcea5c205c23fb7eefbfa7959c64bcdc372edce00f62b56b0f11d133a88bf83",
+        "locales/en.default.json": "c6c42482a62b95a68a26c5dc9ef8e81dacaca7602b2d77f6b6b79eeebe2f00ae",
+        "locales/en.default.schema.json": "d6b9fb85d1d17049ef1fdf9ed37ff4e6749ea6d634fab4e4819e5469fa236c58"
+    },
+    "artifacts": {
+        "w1440-live.jpg": "60870612667f8c272ecb1e2bb370cc96f450b24fc3bf99db6160b8cc33aa6185",
+        "w1440-design.jpg": "b0a346a76b40b19b6a626e3bf8980269bb2d07f1737b6988f6176ec3cf21f31f",
+        "w1440-side.jpg": "c3d3bdd9de1adc8e4bde5e76f32afcbd1a1a364394bcfae35150c286d395319d",
+        "w1440-overlay.jpg": "471870a64be9817a487c1b9fbc9c6f0d15242e9c3fbeb660d0e81f6fc07245ef",
+        "w1440-diff.jpg": "ed6a8b997e30ab09aa16b6d325746077896b797e5bf32e90596677f446c1a401",
+        "w1024-live.jpg": "d2bb707cd7221398d9af5985a004e83d2ea110528b4afb4f8819e36267d399c8",
+        "w768-live.jpg": "b50efad57d798b9f35ecb086785ec5dd7b2a383a56c20c801f28663401151dc0",
+        "w375-live.jpg": "5f73a1931595c5984f14e914495c56a320a803dfd1443b87e178837640253bd8"
+    },
+    "widths": [
+        {
+            "width": 1440,
+            "mode": "compare",
+            "scale": 1.0509,
+            "frame": {
+                "width": 1425,
+                "height": 3368.484375
+            },
+            "clip": {
+                "x": 0,
+                "y": 84,
+                "width": 1425,
+                "height": 2267
+            },
+            "masks": 53,
+            "diffRatio": 0.046,
+            "comparedPixels": 782292,
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "hero",
+                    "live": {
+                        "x": 16,
+                        "y": 0,
+                        "width": 1393,
+                        "height": 537.4
+                    },
+                    "design": {
+                        "x": 15.8,
+                        "y": 0,
+                        "width": 1394.5,
+                        "height": 537
+                    },
+                    "delta": {
+                        "x": 0.2,
+                        "y": 0,
+                        "width": -1.5,
+                        "height": 0.4
+                    }
+                },
+                {
+                    "name": "hero label",
+                    "live": {
+                        "x": 60,
+                        "y": 55.6,
+                        "width": 248.1,
+                        "height": 41.5
+                    },
+                    "design": {
+                        "x": 58.8,
+                        "y": 55.7,
+                        "width": 250.1,
+                        "height": 41
+                    },
+                    "delta": {
+                        "x": 1.2,
+                        "y": -0.1,
+                        "width": -2,
+                        "height": 0.5
+                    }
+                },
+                {
+                    "name": "hero dash",
+                    "live": {
+                        "x": 60,
+                        "y": 129.1,
+                        "width": 33.6,
+                        "height": 1.5
+                    },
+                    "design": {
+                        "x": 58.8,
+                        "y": 129.3,
+                        "width": 33.6,
+                        "height": 1.1
+                    },
+                    "delta": {
+                        "x": 1.2,
+                        "y": -0.2,
+                        "width": 0,
+                        "height": 0.4
+                    }
+                },
+                {
+                    "name": "hero title",
+                    "live": {
+                        "x": 55.8,
+                        "y": 187.9,
+                        "width": 573,
+                        "height": 55.9
+                    },
+                    "design": {
+                        "x": 54.6,
+                        "y": 188.1,
+                        "width": 571.7,
+                        "height": 56.7
+                    },
+                    "delta": {
+                        "x": 1.2,
+                        "y": -0.2,
+                        "width": 1.3,
+                        "height": -0.8
+                    }
+                },
+                {
+                    "name": "hero cta",
+                    "missing": true
+                },
+                {
+                    "name": "hero annotation",
+                    "live": {
+                        "x": 1250.2,
+                        "y": 39.9,
+                        "width": 120.9,
+                        "height": 59.5
+                    },
+                    "design": {
+                        "x": 1249.5,
+                        "y": 39.9,
+                        "width": 120.9,
+                        "height": 58.8
+                    },
+                    "delta": {
+                        "x": 0.7,
+                        "y": 0,
+                        "width": 0,
+                        "height": 0.7
+                    }
+                },
+                {
+                    "name": "search field",
+                    "live": {
+                        "x": 24.4,
+                        "y": 581.5,
+                        "width": 1367.8,
+                        "height": 60.9
+                    },
+                    "design": {
+                        "x": 24.2,
+                        "y": 581.1,
+                        "width": 1369.3,
+                        "height": 61
+                    },
+                    "delta": {
+                        "x": 0.2,
+                        "y": 0.4,
+                        "width": -1.5,
+                        "height": -0.1
+                    }
+                },
+                {
+                    "name": "sort",
+                    "live": {
+                        "x": 1150.8,
+                        "y": 688.5,
+                        "width": 243.5,
+                        "height": 50.4
+                    },
+                    "design": {
+                        "x": 1151.8,
+                        "y": 688.3,
+                        "width": 243.8,
+                        "height": 50.4
+                    },
+                    "delta": {
+                        "x": -1,
+                        "y": 0.2,
+                        "width": -0.3,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "bar rule",
+                    "live": {
+                        "x": 16,
+                        "y": 780.9,
+                        "width": 1393,
+                        "height": 1
+                    },
+                    "design": {
+                        "x": 15.8,
+                        "y": 780.8,
+                        "width": 1394.5,
+                        "height": 1.1
+                    },
+                    "delta": {
+                        "x": 0.2,
+                        "y": 0.1,
+                        "width": -1.5,
+                        "height": -0.1
+                    }
+                },
+                {
+                    "name": "grid",
+                    "live": {
+                        "x": 16,
+                        "y": 877.1,
+                        "width": 1393,
+                        "height": 2236.9
+                    },
+                    "design": {
+                        "x": 296.3,
+                        "y": 874.3,
+                        "width": 1117.1,
+                        "height": 1119.2
+                    },
+                    "delta": {
+                        "x": -280.3,
+                        "y": 2.8,
+                        "width": 275.9,
+                        "height": 1117.7
+                    }
+                },
+                {
+                    "name": "pagination current",
+                    "live": {
+                        "x": 614,
+                        "y": 3156,
+                        "width": 61,
+                        "height": 51
+                    },
+                    "design": {
+                        "x": 697.8,
+                        "y": 2035.6,
+                        "width": 58.8,
+                        "height": 48.3
+                    },
+                    "delta": {
+                        "x": -83.8,
+                        "y": 1120.4,
+                        "width": 2.2,
+                        "height": 2.7
+                    }
+                },
+                {
+                    "name": "service strip",
+                    "live": {
+                        "x": 0,
+                        "y": 3253.2,
+                        "width": 1425,
+                        "height": 115.3
+                    },
+                    "design": {
+                        "x": 15.8,
+                        "y": 2130.1,
+                        "width": 1394.5,
+                        "height": 135.6
+                    },
+                    "delta": {
+                        "x": -15.8,
+                        "y": 1123.1,
+                        "width": 30.5,
+                        "height": -20.3
+                    }
+                }
+            ]
+        },
+        {
+            "width": 1024,
+            "mode": "capture",
+            "frame": {
+                "width": 1009,
+                "height": 2392.625
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "hero",
+                    "live": {
+                        "x": 16,
+                        "y": 0,
+                        "width": 977,
+                        "height": 377.2
+                    }
+                },
+                {
+                    "name": "hero label",
+                    "live": {
+                        "x": 47.2,
+                        "y": 39,
+                        "width": 175.5,
+                        "height": 29.4
+                    }
+                },
+                {
+                    "name": "hero dash",
+                    "live": {
+                        "x": 47.2,
+                        "y": 90.5,
+                        "width": 23.5,
+                        "height": 1.5
+                    }
+                },
+                {
+                    "name": "hero title",
+                    "live": {
+                        "x": 44.2,
+                        "y": 131.8,
+                        "width": 401.9,
+                        "height": 39.2
+                    }
+                },
+                {
+                    "name": "hero cta",
+                    "missing": true
+                },
+                {
+                    "name": "hero annotation",
+                    "live": {
+                        "x": 881.3,
+                        "y": 28,
+                        "width": 84.8,
+                        "height": 41.7
+                    }
+                },
+                {
+                    "name": "search field",
+                    "live": {
+                        "x": 21.9,
+                        "y": 408.1,
+                        "width": 959.3,
+                        "height": 48
+                    }
+                },
+                {
+                    "name": "sort",
+                    "live": {
+                        "x": 782.7,
+                        "y": 488.5,
+                        "width": 200,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "bar rule",
+                    "live": {
+                        "x": 16,
+                        "y": 562,
+                        "width": 977,
+                        "height": 1
+                    }
+                },
+                {
+                    "name": "grid",
+                    "live": {
+                        "x": 16,
+                        "y": 629.7,
+                        "width": 977,
+                        "height": 1569.2
+                    }
+                },
+                {
+                    "name": "pagination current",
+                    "live": {
+                        "x": 406,
+                        "y": 2228.3,
+                        "width": 61,
+                        "height": 51
+                    }
+                },
+                {
+                    "name": "service strip",
+                    "live": {
+                        "x": 0,
+                        "y": 2311.7,
+                        "width": 1009,
+                        "height": 80.9
+                    }
+                }
+            ]
+        },
+        {
+            "width": 768,
+            "mode": "capture",
+            "frame": {
+                "width": 753,
+                "height": 3165.96875
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "hero",
+                    "live": {
+                        "x": 16,
+                        "y": 0,
+                        "width": 721,
+                        "height": 278.6
+                    }
+                },
+                {
+                    "name": "hero label",
+                    "live": {
+                        "x": 39.3,
+                        "y": 28.8,
+                        "width": 141.8,
+                        "height": 23.4
+                    }
+                },
+                {
+                    "name": "hero dash",
+                    "live": {
+                        "x": 39.3,
+                        "y": 66.8,
+                        "width": 17.4,
+                        "height": 1.5
+                    }
+                },
+                {
+                    "name": "hero title",
+                    "live": {
+                        "x": 37.1,
+                        "y": 97.3,
+                        "width": 296.6,
+                        "height": 29
+                    }
+                },
+                {
+                    "name": "hero cta",
+                    "missing": true
+                },
+                {
+                    "name": "hero annotation",
+                    "live": {
+                        "x": 642.8,
+                        "y": 20.6,
+                        "width": 74.1,
+                        "height": 36.8
+                    }
+                },
+                {
+                    "name": "search field",
+                    "live": {
+                        "x": 20.3,
+                        "y": 301.5,
+                        "width": 708,
+                        "height": 48
+                    }
+                },
+                {
+                    "name": "sort",
+                    "live": {
+                        "x": 529.4,
+                        "y": 373.4,
+                        "width": 200,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "bar rule",
+                    "live": {
+                        "x": 16,
+                        "y": 439.1,
+                        "width": 721,
+                        "height": 1
+                    }
+                },
+                {
+                    "name": "grid",
+                    "live": {
+                        "x": 16,
+                        "y": 491.8,
+                        "width": 721,
+                        "height": 2499.9
+                    }
+                },
+                {
+                    "name": "pagination current",
+                    "live": {
+                        "x": 278,
+                        "y": 3013.5,
+                        "width": 61,
+                        "height": 51
+                    }
+                },
+                {
+                    "name": "service strip",
+                    "live": {
+                        "x": 0,
+                        "y": 3088.4,
+                        "width": 753,
+                        "height": 77.6
+                    }
+                }
+            ]
+        },
+        {
+            "width": 375,
+            "mode": "capture",
+            "frame": {
+                "width": 360,
+                "height": 2207.390625
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "hero",
+                    "live": {
+                        "x": 16,
+                        "y": 0,
+                        "width": 328,
+                        "height": 168.8
+                    }
+                },
+                {
+                    "name": "hero label",
+                    "live": {
+                        "x": 20,
+                        "y": 16,
+                        "width": 134.4,
+                        "height": 25.9
+                    }
+                },
+                {
+                    "name": "hero dash",
+                    "live": {
+                        "x": 20,
+                        "y": 51.9,
+                        "width": 24,
+                        "height": 1.5
+                    }
+                },
+                {
+                    "name": "hero title",
+                    "live": {
+                        "x": 20,
+                        "y": 67.4,
+                        "width": 213.2,
+                        "height": 24.3
+                    }
+                },
+                {
+                    "name": "hero cta",
+                    "missing": true
+                },
+                {
+                    "name": "hero annotation",
+                    "live": {
+                        "x": 0,
+                        "y": -64,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "search field",
+                    "live": {
+                        "x": 16,
+                        "y": 184.8,
+                        "width": 328,
+                        "height": 48
+                    }
+                },
+                {
+                    "name": "sort",
+                    "live": {
+                        "x": 16,
+                        "y": 246.8,
+                        "width": 328,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "bar rule",
+                    "live": {
+                        "x": 16,
+                        "y": 304.8,
+                        "width": 328,
+                        "height": 1
+                    }
+                },
+                {
+                    "name": "grid",
+                    "live": {
+                        "x": 16,
+                        "y": 346.5,
+                        "width": 328,
+                        "height": 1683.7
+                    }
+                },
+                {
+                    "name": "pagination current",
+                    "live": {
+                        "x": 112,
+                        "y": 2050.2,
+                        "width": 44,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "service strip",
+                    "live": {
+                        "x": 0,
+                        "y": 2118.2,
+                        "width": 360,
+                        "height": 89.2
+                    }
+                }
+            ]
+        }
+    ],
+    "integrity": "050d908f870c5540e1e04ae47fc85aad3b630890d301c37862d291830b162b14"
+}

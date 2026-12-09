@@ -1053,13 +1053,30 @@
             }
         },
         "search": {
+            "content": {
+                "banner": "Banner",
+                "annotation": "Technical annotation",
+                "grid": "Results grid",
+                "padding": "Padding"
+            },
             "settings": {
                 "color_scheme": "Color scheme",
+                "hero_label_line_1": "Label line 1",
+                "hero_label_line_2": "Label line 2",
+                "hero_title": "Title override",
+                "hero_title_info": "Leave blank to use the default Search Results title.",
+                "hero_cta_label": "Button label",
+                "hero_cta_url": "Button link",
+                "hero_image": "Banner image",
+                "annotation_1_label": "Row 1 label",
+                "annotation_1_value": "Row 1 value",
+                "annotation_2_label": "Row 2 label",
+                "annotation_2_value": "Row 2 value",
+                "annotation_3_label": "Row 3 label",
+                "annotation_3_value": "Row 3 value",
+                "products_per_page": "Products per page",
                 "padding_top": "Padding top",
                 "padding_bottom": "Padding bottom"
-            },
-            "content": {
-                "padding": "Padding"
             }
         },
         "support-cards": {

@@ -1,6 +1,6 @@
 # Fidelity report — CT2
 
-Generated 2026-12-03T14:01:53.992Z from `docs/design/fidelity/CT2/spec.json` against `docs/design/inputs/cart-desktop.png` at http://127.0.0.1:9292/cart/add?id[]=42213835538506&id[]=42213835440202&return_to=/cart.
+Generated 2026-12-09T08:58:41.161Z from `docs/design/fidelity/CT2/spec.json` against `docs/design/inputs/cart-desktop.png` at http://127.0.0.1:9292/cart/add?id[]=42213835538506&id[]=42213835440202&return_to=/cart.
 
 Spec hash `8302e09dfcdcc966b86de4d97e752664840f6bf1dc0ce30410471e9e9eb4bd24`. Design image hash `0f79988bcc4e805a425c5400659eba0c7ecf23111d8bf2fb4cfe7aaf1f29f98e`.
 

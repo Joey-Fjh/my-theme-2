@@ -9,7 +9,10 @@
     @param {string} [breadcrumb_parent] - Optional breadcrumb parent label (enables breadcrumb form).
     @param {string} [breadcrumb_current] - Optional breadcrumb current label (enables breadcrumb form).
     @param {string} [title] - Main display heading text.
+    @param {boolean} [title_slash] - Optional leading cobalt slash inside the heading (aria-hidden).
     @param {string} [subtitle] - Secondary italic subtitle text.
+    @param {string} [subtitle_emphasis] - Optional heavy italic suffix rendered inside the subtitle.
+    @param {string} [meta] - Optional body-face metadata line rendered below the subtitle.
     @param {string} [cta_label] - Optional CTA button label.
     @param {string} [cta_url] - Optional CTA destination URL. CTA hides when blank.
     @param {image} [image] - Optional banner image for the right panel.
@@ -62,6 +65,8 @@
 
     assign resolved_title = title | strip
     assign resolved_subtitle = subtitle | strip
+    assign resolved_subtitle_emphasis = subtitle_emphasis | strip
+    assign resolved_meta = meta | strip
     assign resolved_cta_label = cta_label | strip
     assign resolved_cta_url = cta_url | strip
 
@@ -152,12 +157,31 @@
 
             {%- if resolved_title != blank -%}
                 <h{{ resolved_heading_level }} class="listing-hero__title">
+                    {%- if title_slash -%}
+                        <span class="listing-hero__title-slash" aria-hidden="true">/</span>
+                    {%- endif -%}
                     {{- resolved_title | escape -}}
                 </h{{ resolved_heading_level }}>
             {%- endif -%}
 
-            {%- if resolved_subtitle != blank -%}
-                <p class="listing-hero__subtitle">{{- resolved_subtitle | escape -}}</p>
+            {%- if resolved_subtitle != blank or resolved_subtitle_emphasis != blank -%}
+                <p class="listing-hero__subtitle">
+                    {%- if resolved_subtitle != blank -%}
+                        {{- resolved_subtitle | escape -}}
+                    {%- endif -%}
+                    {%- if resolved_subtitle != blank and resolved_subtitle_emphasis != blank -%}
+                        {{- ' ' -}}
+                    {%- endif -%}
+                    {%- if resolved_subtitle_emphasis != blank -%}
+                        <strong class="listing-hero__subtitle-emphasis">
+                            {{- resolved_subtitle_emphasis | escape -}}
+                        </strong>
+                    {%- endif -%}
+                </p>
+            {%- endif -%}
+
+            {%- if resolved_meta != blank -%}
+                <p class="listing-hero__meta">{{- resolved_meta | escape -}}</p>
             {%- endif -%}
 
             {%- if has_breadcrumb and resolved_cta_url == blank -%}

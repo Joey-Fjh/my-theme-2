@@ -1,6 +1,6 @@
 # Fidelity report — FF1
 
-Generated 2026-12-08T08:20:20.729Z from `docs/design/fidelity/FF1/spec.json` against `docs/design/inputs/home-desktop.png` at http://127.0.0.1:9292/.
+Generated 2026-12-09T08:58:23.020Z from `docs/design/fidelity/FF1/spec.json` against `docs/design/inputs/home-desktop.png` at http://127.0.0.1:9292/.
 
 Spec hash `073872803747d29ef4a744bbd6f900677ff9ffaca7bd762754b9a453eabdc64f`. Design image hash `186f8d3c712a715f7dd624f174ea165b57298a85145562c9de692ab93958145d`.
 

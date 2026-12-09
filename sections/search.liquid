@@ -1,54 +1,1657 @@
-{%- liquid
-    assign terms = search.terms | strip
--%}
+{%- assign products_per_page = section.settings.products_per_page | default: 12 -%}
+{%- paginate search.results by products_per_page -%}
+    {%- liquid
+        assign terms = search.terms | strip
 
-<div
-    data-section-id="{{ section.id }}"
-    class="section color-{{ section.settings.color_scheme }}"
-    style="
-        --section-padding-top: {{ section.settings.padding_top | default: 0 }}px;
-        --section-padding-bottom: {{ section.settings.padding_bottom | default: 0 }}px;
-    "
->
-    <h1 class="sr-only">{{ 'search.title' | t }}</h1>
+        assign is_products_only = false
+        if search.types.size == 1 and search.types.first == 'product'
+            assign is_products_only = true
+        endif
 
-    <form action="{{ routes.search_url }}" method="get" role="search">
-        <input type="hidden" name="options[prefix]" value="last">
-        <label class="sr-only" for="SearchInput-{{ section.id }}">
-            {{ 'search.search' | t }}
-        </label>
-        {%- render 'icons', icon: 'icon-search' -%}
-        <input
-            id="SearchInput-{{ section.id }}"
-            type="search"
-            name="q"
-            value="{{ terms | escape }}"
-            class="search-section__input field"
-            placeholder="{{ 'search.search' | t }}"
-        >
-        <button type="submit" class="btn">{{ 'search.search' | t }}</button>
-    </form>
+        assign has_any_results = false
+        if search.performed and terms != blank and search.results_count > 0
+            assign has_any_results = true
+        endif
 
-    {%- if search.performed -%}
-        {%- paginate search.results by 12 -%}
-            {%- if search.results_count == 0 -%}
-                <p class="copy-l">{{ 'search.no_results_html' | t: terms: terms }}</p>
-            {%- else -%}
-                <ul>
-                    {%- for item in search.results -%}
-                        <li>
-                            <a class="copy-l underline underline-offset-4" href="{{ item.url }}">
-                                {{- item.title | escape -}}
+        assign has_page_products = false
+        assign has_page_other = false
+        if has_any_results
+            for item in search.results
+                if item.object_type == 'product'
+                    assign has_page_products = true
+                elsif is_products_only == false
+                    assign has_page_other = true
+                endif
+            endfor
+        endif
+
+        assign has_page_items = false
+        if has_page_products or has_page_other
+            assign has_page_items = true
+        endif
+
+        assign is_page_out_of_range = false
+        if has_any_results and has_page_items == false
+            assign is_page_out_of_range = true
+        endif
+
+        assign hero_title = section.settings.hero_title | strip
+        if hero_title == blank
+            assign hero_title = 'search.title' | t
+        endif
+
+        assign hero_subtitle = ''
+        assign hero_subtitle_emphasis = ''
+        assign hero_meta = ''
+        if search.performed and terms != blank
+            assign hero_subtitle = 'search.results_for_prefix' | t
+            assign hero_subtitle_emphasis = 'search.quoted_terms' | t: terms: terms
+            unless is_page_out_of_range
+                if is_products_only
+                    if search.results_count == 1
+                        assign hero_meta = 'search.results_count.one' | t: count: search.results_count, terms: terms
+                    else
+                        assign hero_meta = 'search.results_count.other' | t: count: search.results_count, terms: terms
+                    endif
+                else
+                    if search.results_count == 1
+                        assign hero_meta = 'search.mixed_results_count.one' | t: count: search.results_count, terms: terms
+                    else
+                        assign hero_meta = 'search.mixed_results_count.other' | t: count: search.results_count, terms: terms
+                    endif
+                endif
+            endunless
+        endif
+
+        assign current_sort = search.sort_by | default: search.default_sort_by
+
+        assign product_type_filter = null
+        for filter in search.filters
+            if filter.param_name == 'filter.p.product_type' and filter.values.size > 0
+                assign product_type_filter = filter
+                break
+            endif
+        endfor
+
+        assign active_product_type = ''
+        if product_type_filter != blank and product_type_filter.active_values.size == 1
+            assign active_product_type = product_type_filter.active_values.first.value | strip
+        endif
+
+        assign encoded_terms = terms | url_encode
+        assign base_search_query = routes.search_url | append: '?q=' | append: encoded_terms
+        if is_products_only
+            assign base_search_query = base_search_query | append: '&type=product'
+        elsif search.types.size > 0
+            assign encoded_types = search.types | join: ',' | url_encode
+            assign base_search_query = base_search_query | append: '&type=' | append: encoded_types
+        endif
+        if search.sort_by != blank
+            assign encoded_sort = search.sort_by | url_encode
+            assign base_search_query = base_search_query | append: '&sort_by=' | append: encoded_sort
+        endif
+
+        assign page_1_url = base_search_query
+        if product_type_filter != blank
+            for active_val in product_type_filter.active_values
+                assign encoded_active_val = active_val.value | url_encode
+                assign page_1_url = page_1_url | append: '&' | append: product_type_filter.param_name | append: '=' | append: encoded_active_val
+            endfor
+        endif
+    -%}
+
+    <div
+        data-section-id="{{ section.id }}"
+        class="section search-section color-{{ section.settings.color_scheme }}"
+        style="
+            --section-padding-top: {{ section.settings.padding_top | default: 0 }}px;
+            --section-padding-bottom: {{ section.settings.padding_bottom | default: 0 }}px;
+        "
+        data-pagination-section-id="{{ section.id }}"
+        data-pagination-selectors='[".search-page__hero-region",".search-page__controls",".search-page__results-region"]'
+        data-pagination-focus-selector=".search-page__summary"
+        x-data="sectionPagination()"
+        data-module-id="section-pagination"
+        data-module-lazy
+    >
+        <div class="search-page">
+            <div class="search-page__hero-region">
+                {%- render 'listing-hero',
+                    label_line_1: section.settings.hero_label_line_1,
+                    label_line_2: section.settings.hero_label_line_2,
+                    title: hero_title,
+                    title_slash: true,
+                    subtitle: hero_subtitle,
+                    subtitle_emphasis: hero_subtitle_emphasis,
+                    meta: hero_meta,
+                    cta_label: section.settings.hero_cta_label,
+                    cta_url: section.settings.hero_cta_url,
+                    image: section.settings.hero_image,
+                    annotation_1_label: section.settings.annotation_1_label,
+                    annotation_1_value: section.settings.annotation_1_value,
+                    annotation_2_label: section.settings.annotation_2_label,
+                    annotation_2_value: section.settings.annotation_2_value,
+                    annotation_3_label: section.settings.annotation_3_label,
+                    annotation_3_value: section.settings.annotation_3_value,
+                    heading_level: '1',
+                    class: 'listing-hero--search'
+                -%}
+            </div>
+
+            <form
+                action="{{ routes.search_url }}"
+                method="get"
+                role="search"
+                class="search-page__form"
+            >
+                <input type="hidden" name="type" value="product">
+                <input type="hidden" name="options[prefix]" value="last">
+                <div class="search-page__field">
+                    <label class="sr-only" for="SearchInput-{{ section.id }}">
+                        {{- 'search.search' | t -}}
+                    </label>
+                    <button
+                        type="submit"
+                        class="search-page__submit"
+                        aria-label="{{ 'search.submit' | t }}"
+                    >
+                        {%- render 'icons',
+                            icon: 'icon-search',
+                            size: 'sm',
+                            class: 'search-page__submit-icon'
+                        -%}
+                    </button>
+                    <input
+                        id="SearchInput-{{ section.id }}"
+                        type="search"
+                        name="q"
+                        value="{{ terms | escape }}"
+                        class="search-page__input"
+                        placeholder="{{ 'search.placeholder' | t }}"
+                        autocomplete="off"
+                    >
+                    {%- if terms != blank -%}
+                        <a
+                            href="{{ routes.search_url }}?type=product"
+                            class="search-page__clear"
+                            aria-label="{{ 'search.clear' | t }}"
+                        >
+                            {%- render 'icons',
+                                icon: 'icon-close',
+                                size: 'xs',
+                                class: 'search-page__clear-icon'
+                            -%}
+                        </a>
+                    {%- endif -%}
+                </div>
+            </form>
+
+            {%- if search.performed and terms != blank -%}
+                {%- if has_any_results or product_type_filter != blank -%}
+                    <div class="search-page__controls">
+                        {%- if product_type_filter != blank -%}
+                            <nav
+                                class="search-page__tabs"
+                                aria-label="{{ 'search.tabs_label' | t }}"
+                            >
+                                <ul
+                                    class="search-page__tabs-list"
+                                    role="list"
+                                    x-data="blogTabs"
+                                    data-module-id="blog-tabs"
+                                    data-module-lazy
+                                >
+                                    {%- assign is_all_active = false -%}
+                                    {%- if product_type_filter.active_values.size == 0 -%}
+                                        {%- assign is_all_active = true -%}
+                                    {%- endif -%}
+                                    <li class="search-page__tab-item">
+                                        <a
+                                            href="{{ base_search_query }}"
+                                            class="search-page__tab{% if is_all_active %} search-page__tab--current{% endif %}"
+                                            {% if is_all_active %}
+                                                aria-current="page"
+                                            {% endif %}
+                                        >
+                                            {%- if is_all_active -%}
+                                                {{-
+                                                    'search.all_types'
+                                                    | t: count: search.results_count
+                                                -}}
+                                            {%- else -%}
+                                                {{- 'search.all_types_plain' | t -}}
+                                            {%- endif -%}
+                                        </a>
+                                    </li>
+                                    {%- for filter_value in product_type_filter.values -%}
+                                        {%- liquid
+                                            assign is_tab_current = false
+                                            if active_product_type != blank and filter_value.value == active_product_type
+                                                assign is_tab_current = true
+                                            endif
+                                            assign encoded_val = filter_value.value | url_encode
+                                            assign tab_url = base_search_query | append: '&filter.p.product_type=' | append: encoded_val
+                                        -%}
+                                        <li class="search-page__tab-item">
+                                            <a
+                                                href="{{ tab_url }}"
+                                                class="search-page__tab{% if is_tab_current %} search-page__tab--current{% endif %}"
+                                                {% if is_tab_current %}
+                                                    aria-current="page"
+                                                {% endif %}
+                                            >
+                                                {{-
+                                                    'search.type_tab'
+                                                    | t:
+                                                        label: filter_value.label,
+                                                        count: filter_value.count
+                                                -}}
+                                            </a>
+                                        </li>
+                                    {%- endfor -%}
+                                </ul>
+                            </nav>
+                        {%- endif -%}
+
+                        <form
+                            action="{{ routes.search_url }}"
+                            method="get"
+                            class="search-page__sort-form"
+                        >
+                            <input type="hidden" name="q" value="{{ terms | escape }}">
+                            {%- if is_products_only -%}
+                                <input type="hidden" name="type" value="product">
+                            {%- elsif search.types.size > 0 -%}
+                                <input
+                                    type="hidden"
+                                    name="type"
+                                    value="{{ search.types | join: ',' | escape }}"
+                                >
+                            {%- endif -%}
+                            {%- if product_type_filter != blank -%}
+                                {%- for active_val in product_type_filter.active_values -%}
+                                    <input
+                                        type="hidden"
+                                        name="{{ product_type_filter.param_name | escape }}"
+                                        value="{{ active_val.value | escape }}"
+                                    >
+                                {%- endfor -%}
+                            {%- endif -%}
+                            <label class="sr-only" for="SearchSort-{{ section.id }}">
+                                {{- 'search.sort_label' | t -}}
+                            </label>
+                            <div class="search-page__sort">
+                                <span class="search-page__sort-prefix" aria-hidden="true">
+                                    {{- 'search.sort_prefix' | t -}}
+                                </span>
+                                <select
+                                    id="SearchSort-{{ section.id }}"
+                                    name="sort_by"
+                                    class="search-page__sort-select"
+                                    @change="onFormChange($event)"
+                                >
+                                    {%- for option in search.sort_options -%}
+                                        <option
+                                            value="{{ option.value | escape }}"
+                                            {% if option.value == current_sort %}
+                                                selected
+                                            {% endif %}
+                                        >
+                                            {{- option.name | escape -}}
+                                        </option>
+                                    {%- endfor -%}
+                                </select>
+                                {%- render 'icons',
+                                    icon: 'icon-chevron-down',
+                                    size: 'xs',
+                                    class: 'search-page__sort-chevron'
+                                -%}
+                            </div>
+                            <noscript>
+                                <button type="submit" class="search-page__sort-submit">
+                                    {{- 'search.sort_apply' | t -}}
+                                </button>
+                            </noscript>
+                        </form>
+                    </div>
+
+                    <div class="search-page__rule" aria-hidden="true">
+                        {%- render 'crosshair',
+                            x: 'calc(100% - 0.5px)',
+                            y: '0.5px',
+                            size: 'sm',
+                            class: 'search-page__rule-mark'
+                        -%}
+                    </div>
+                {%- endif -%}
+
+                <div class="search-page__results-region">
+                    {%- if has_page_items -%}
+                        <p class="search-page__summary" tabindex="-1">
+                            {%- if is_products_only -%}
+                                {%- if search.results_count == 1 -%}
+                                    {{-
+                                        'search.results_label.one'
+                                        | t: count: search.results_count, terms: terms
+                                    -}}
+                                {%- else -%}
+                                    {{-
+                                        'search.results_label.other'
+                                        | t: count: search.results_count, terms: terms
+                                    -}}
+                                {%- endif -%}
+                            {%- else -%}
+                                {%- if search.results_count == 1 -%}
+                                    {{-
+                                        'search.mixed_results_label.one'
+                                        | t: count: search.results_count, terms: terms
+                                    -}}
+                                {%- else -%}
+                                    {{-
+                                        'search.mixed_results_label.other'
+                                        | t: count: search.results_count, terms: terms
+                                    -}}
+                                {%- endif -%}
+                            {%- endif -%}
+                        </p>
+
+                        {%- if has_page_products -%}
+                            <ul class="search-page__grid" role="list">
+                                {%- assign card_seq = paginate.current_offset -%}
+                                {%- for item in search.results -%}
+                                    {%- if item.object_type == 'product' -%}
+                                        {%- assign card_seq = card_seq | plus: 1 -%}
+                                        <li class="search-page__item">
+                                            {%- render 'crosshair',
+                                                x: '0px',
+                                                y: '0px',
+                                                size: 'sm',
+                                                class: 'search-page__grid-mark'
+                                            -%}
+                                            {%- render 'crosshair',
+                                                x: '100%',
+                                                y: '0px',
+                                                size: 'sm',
+                                                class: 'search-page__grid-mark'
+                                            -%}
+                                            {%- render 'crosshair',
+                                                x: '0px',
+                                                y: '100%',
+                                                size: 'sm',
+                                                class: 'search-page__grid-mark'
+                                            -%}
+                                            {%- render 'crosshair',
+                                                x: '100%',
+                                                y: '100%',
+                                                size: 'sm',
+                                                class: 'search-page__grid-mark'
+                                            -%}
+                                            {%- render 'product-card',
+                                                product: item,
+                                                card_index: card_seq,
+                                                show_badge: false,
+                                                show_rating: true,
+                                                show_swatches: true,
+                                                show_eyebrow: true
+                                            -%}
+                                        </li>
+                                    {%- endif -%}
+                                {%- endfor -%}
+                            </ul>
+                        {%- endif -%}
+
+                        {%- if has_page_other -%}
+                            <div class="search-page__other">
+                                <h2 class="search-page__other-heading">
+                                    {{- 'search.other_results_heading' | t -}}
+                                </h2>
+                                <ul class="search-page__other-list" role="list">
+                                    {%- for item in search.results -%}
+                                        {%- if item.object_type != 'product' -%}
+                                            <li class="search-page__other-item">
+                                                <a
+                                                    href="{{ item.url }}"
+                                                    class="search-page__other-link"
+                                                >
+                                                    {{- item.title | escape -}}
+                                                </a>
+                                            </li>
+                                        {%- endif -%}
+                                    {%- endfor -%}
+                                </ul>
+                            </div>
+                        {%- endif -%}
+
+                        {%- if paginate.pages > 1 -%}
+                            <div class="search-page__pagination" @click="onNavClick($event)">
+                                {%- render 'pagination', paginate_obj: paginate -%}
+                            </div>
+                        {%- endif -%}
+                    {%- elsif is_page_out_of_range -%}
+                        <div class="search-page__empty-wrap">
+                            <p class="search-page__empty">
+                                {{- 'search.page_out_of_range' | t -}}
+                            </p>
+                            <a href="{{ page_1_url }}" class="search-page__empty-link">
+                                {{- 'search.back_to_first_page' | t -}}
                             </a>
-                        </li>
-                    {%- endfor -%}
-                </ul>
+                        </div>
+                    {%- else -%}
+                        <div class="search-page__empty-wrap">
+                            <p class="search-page__empty">
+                                {%- if is_products_only -%}
+                                    {{- 'search.no_results' | t: terms: terms -}}
+                                {%- else -%}
+                                    {{- 'search.no_mixed_results' | t: terms: terms -}}
+                                {%- endif -%}
+                            </p>
+                        </div>
+                    {%- endif -%}
+                </div>
+            {%- else -%}
+                <div class="search-page__empty-wrap">
+                    <p class="search-page__empty">{{- 'search.empty_prompt' | t -}}</p>
+                </div>
             {%- endif -%}
+        </div>
+    </div>
+{%- endpaginate -%}
 
-            {%- render 'pagination', paginate_obj: paginate -%}
-        {%- endpaginate -%}
-    {%- endif -%}
-</div>
+{% stylesheet %}
+    .section.search-section {
+        --sp-line: var(--color-line);
+        --sp-line-strong: var(--color-line-strong);
+        --sp-accent: rgb(var(--color-accent-background));
+        overflow-x: clip;
+    }
+
+    .search-page {
+        container-type: inline-size;
+        container-name: search-page;
+        position: relative;
+    }
+
+    /* Search hero overrides (scoped to .listing-hero--search; CL1 untouched) */
+    .search-page .listing-hero--search .listing-hero__inner {
+        min-height: 38.508cqi;
+        height: auto;
+    }
+
+    .search-page .listing-hero--search .listing-hero__inner::after {
+        content: '';
+        position: absolute;
+        z-index: 2;
+        inset-inline-start: 44.763cqi;
+        inset-block-start: -0.83cqi;
+        bottom: -3.24cqi;
+        width: 1px;
+        background-color: var(--sp-line);
+        pointer-events: none;
+    }
+
+    .search-page .listing-hero--search .listing-hero__copy {
+        width: 44.763cqi;
+        min-height: 38.508cqi;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-block: 19.668cqi 2.8cqi;
+    }
+
+    .search-page .listing-hero--search .listing-hero__media {
+        inset-inline-start: 44.763cqi;
+    }
+
+    .search-page .listing-hero--search .listing-hero__divider-mark {
+        --crosshair-x: 44.763cqi;
+    }
+
+    .search-page .listing-hero--search .listing-hero__label {
+        inset-inline-start: 3.09cqi;
+        inset-block-start: 3.994cqi;
+        gap: 0.45cqi;
+        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.268cqi, 1.75rem));
+    }
+
+    .search-page .listing-hero--search .listing-hero__dash {
+        inset-inline-start: 3.09cqi;
+        inset-block-start: 9.269cqi;
+        width: 2.411cqi;
+        height: 1.5px;
+    }
+
+    .search-page .listing-hero--search .listing-hero__title {
+        inset-inline-start: 2.788cqi;
+        inset-block-start: 13.489cqi;
+        max-width: 41.5cqi;
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.16em;
+        font-size: calc(var(--font-heading-scale) * clamp(2.4rem, 4.68cqi, 6.6rem));
+        line-height: calc(var(--font-heading-line-height) * 0.78);
+        letter-spacing: calc(var(--font-heading-letter-spacing) - 0.015em);
+        white-space: nowrap;
+    }
+
+    .search-page .listing-hero--search .listing-hero__title-slash {
+        color: var(--sp-accent);
+        font-weight: var(--font-heading-weight-bold);
+        font-style: italic;
+    }
+
+    .search-page .listing-hero--search .listing-hero__subtitle {
+        position: static;
+        inset: auto;
+        margin-inline-start: 2.939cqi;
+        max-width: 41cqi;
+        overflow-wrap: break-word;
+        font-size: calc(var(--font-heading-scale) * clamp(1.6rem, 3.35cqi, 4.7rem));
+        line-height: calc(var(--font-heading-line-height) * 0.92);
+        letter-spacing: calc(var(--font-heading-letter-spacing) + 0.01em);
+    }
+
+    .search-page .listing-hero--search .listing-hero__subtitle-emphasis {
+        font-weight: var(--font-heading-weight-bold);
+        font-style: italic;
+    }
+
+    .search-page .listing-hero--search .listing-hero__meta {
+        position: static;
+        inset: auto;
+        margin: 2.6cqi 0 0 3.165cqi;
+        max-width: 39cqi;
+        overflow-wrap: break-word;
+        font-family: var(--font-body-family);
+        font-weight: var(--font-body-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.3rem, 1.65cqi, 2.3rem));
+        line-height: calc(var(--font-body-line-height) * 0.95);
+        color: rgb(var(--color-foreground));
+    }
+
+    .search-page .listing-hero--search .listing-hero__cta {
+        position: static;
+        inset: auto;
+        margin-inline-start: 3.24cqi;
+        margin-block-start: 2.8cqi;
+        min-width: 27.807cqi;
+        height: 3.843cqi;
+    }
+
+    .search-page .listing-hero--search .listing-hero__annotation-wrap {
+        inset-inline-end: 2.65cqi;
+        inset-block-start: 2.864cqi;
+    }
+
+    .search-page .listing-hero--search .listing-hero__annotation {
+        column-gap: 2.11cqi;
+    }
+
+    /* Search input bar */
+    .search-page__form {
+        margin-block-start: 3.165cqi;
+        margin-inline: 0.603cqi 1.206cqi;
+    }
+
+    .search-page__field {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        height: 4.371cqi;
+        min-height: 4.8rem;
+        border: 1px solid var(--sp-line-strong);
+        border-radius: 0;
+        background-color: rgb(var(--color-background));
+    }
+
+    .search-page__field:focus-within {
+        border-color: rgb(var(--color-foreground));
+    }
+
+    .search-page__submit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        min-width: 4.4rem;
+        min-height: 4.4rem;
+        padding-inline: 1.28cqi 0.8cqi;
+        border: 0;
+        background: transparent;
+        color: rgb(var(--color-foreground));
+        cursor: pointer;
+    }
+
+    .search-page__submit:focus-visible {
+        outline: 2px solid var(--sp-accent);
+        outline-offset: -2px;
+    }
+
+    .search-page .search-page__submit-icon {
+        width: 3.11cqi;
+        height: 3.11cqi;
+        min-width: 2.4rem;
+        min-height: 2.4rem;
+    }
+
+    .search-page__submit-icon svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .search-page__input {
+        flex: 1 1 auto;
+        min-width: 0;
+        height: 100%;
+        padding-inline: 0.84cqi 1.2cqi;
+        border: 0;
+        background: transparent;
+        font-family: var(--font-body-family);
+        font-weight: var(--font-body-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.5rem, 1.65cqi, 2.3rem));
+        line-height: var(--font-body-line-height);
+        color: rgb(var(--color-foreground));
+        appearance: none;
+    }
+
+    .search-page__input::-webkit-search-cancel-button {
+        -webkit-appearance: none;
+        appearance: none;
+    }
+
+    .search-page__input::placeholder {
+        color: var(--color-subtle);
+    }
+
+    .search-page__input:focus-visible {
+        outline: 2px solid var(--sp-accent);
+        outline-offset: -2px;
+    }
+
+    .search-page__clear {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        min-width: 4.4rem;
+        min-height: 4.4rem;
+        padding-inline: 1.2cqi 1.5cqi;
+        color: rgb(var(--color-foreground));
+        text-decoration: none;
+    }
+
+    .search-page__clear:focus-visible {
+        outline: 2px solid var(--sp-accent);
+        outline-offset: -2px;
+    }
+
+    .search-page .search-page__clear-icon {
+        width: 2.04cqi;
+        height: 2.04cqi;
+        min-width: 1.8rem;
+        min-height: 1.8rem;
+    }
+
+    .search-page__clear-icon svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    /* Controls bar: tabs + sort */
+    .search-page__controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5cqi;
+        margin-block-start: 3.316cqi;
+        margin-inline: 0.603cqi 1.055cqi;
+    }
+
+    .search-page__tabs {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .search-page__tabs-list {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 1.5cqi;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .search-page__tabs-list::-webkit-scrollbar {
+        display: none;
+    }
+
+    .search-page__tab-item {
+        flex: 0 0 auto;
+    }
+
+    .search-page__tab {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: max(4.4rem, 3.617cqi);
+        padding-inline: 2.2cqi;
+        border: 1px solid var(--sp-line-strong);
+        border-radius: 0.3rem;
+        background-color: rgb(var(--color-background));
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.15rem, 1.15cqi, 1.65rem));
+        line-height: calc(var(--font-body-line-height) * 0.72);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        text-decoration: none;
+        white-space: nowrap;
+        color: rgb(var(--color-foreground));
+    }
+
+    .search-page__tab--current {
+        border-color: var(--sp-accent);
+        background-color: var(--sp-accent);
+        color: rgb(var(--color-accent-foreground));
+    }
+
+    .search-page__tab:focus-visible {
+        outline: 2px solid var(--sp-accent);
+        outline-offset: 2px;
+    }
+
+    .search-page__sort-form {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        margin-inline-start: auto;
+        flex-shrink: 0;
+    }
+
+    .search-page__sort {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        width: 17.483cqi;
+        min-width: 20rem;
+        height: 3.617cqi;
+        min-height: 4.4rem;
+        padding-inline: 1.35cqi 1.1cqi;
+        border: 1px solid var(--sp-line-strong);
+        border-radius: 0.3rem;
+        background-color: rgb(var(--color-background));
+        color: rgb(var(--color-foreground));
+    }
+
+    .search-page__sort-prefix {
+        flex-shrink: 0;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.22cqi, 1.65rem));
+        line-height: calc(var(--font-body-line-height) * 0.72);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        pointer-events: none;
+    }
+
+    .search-page__sort-select {
+        flex: 1 1 auto;
+        min-width: 0;
+        height: 100%;
+        padding-inline: 0.5cqi 2.2cqi;
+        border: 0;
+        background: transparent;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.22cqi, 1.65rem));
+        line-height: calc(var(--font-body-line-height) * 0.72);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+        appearance: none;
+        cursor: pointer;
+    }
+
+    .search-page__sort-select:focus-visible {
+        outline: 2px solid var(--sp-accent);
+        outline-offset: 2px;
+    }
+
+    .search-page .search-page__sort-chevron {
+        position: absolute;
+        inset-inline-end: 0.9cqi;
+        width: 1.5cqi;
+        height: 1.5cqi;
+        min-width: 1.4rem;
+        min-height: 1.4rem;
+        pointer-events: none;
+    }
+
+    .search-page__sort-chevron svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .search-page__sort-submit {
+        min-height: 4.4rem;
+        padding-inline: 1.4rem;
+        border: 1px solid rgb(var(--color-foreground));
+        background: rgb(var(--color-background));
+        font-family: var(--font-mono-family);
+        font-size: calc(var(--font-body-scale) * 1.2rem);
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+        cursor: pointer;
+    }
+
+    /* Bar rule */
+    .search-page__rule {
+        position: relative;
+        width: 100%;
+        height: 1px;
+        margin-block-start: 3.014cqi;
+        background-color: var(--sp-line);
+    }
+
+    .search-page__rule-mark {
+        --crosshair-span: 1.6rem;
+        z-index: 2;
+        color: var(--sp-line-strong);
+    }
+
+    /* Results label */
+    .search-page__results-region {
+        position: relative;
+    }
+
+    .search-page__summary {
+        margin: 0;
+        padding-block: 3.391cqi 1.959cqi;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.2rem, 1.35cqi, 1.9rem));
+        line-height: var(--font-heading-line-height);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .search-page__summary:focus {
+        outline: none;
+    }
+
+    .search-page__summary:focus-visible {
+        outline: 2px solid var(--sp-accent);
+        outline-offset: 2px;
+    }
+
+    /* Framed 3-column grid with crosshairs and overshooting rules */
+    .search-page__grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-auto-rows: 40.128cqi;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-block-start: 1px solid var(--sp-line);
+        border-inline-start: 1px solid var(--sp-line);
+    }
+
+    .search-page__grid::before,
+    .search-page__grid::after {
+        content: '';
+        position: absolute;
+        inset-inline: -0.6cqi;
+        height: 1px;
+        background-color: var(--sp-line);
+        pointer-events: none;
+    }
+
+    .search-page__grid::before {
+        inset-block-start: -1px;
+    }
+
+    .search-page__grid::after {
+        inset-block-end: 0;
+    }
+
+    .search-page__item {
+        position: relative;
+        display: flex;
+        min-width: 0;
+        height: 100%;
+        border-inline-end: 1px solid var(--sp-line);
+        border-block-end: 1px solid var(--sp-line);
+        background-color: rgb(var(--color-background));
+    }
+
+    .search-page__grid-mark {
+        --crosshair-span: 1.6rem;
+        z-index: 4;
+        color: var(--sp-line-strong);
+    }
+
+    /* Search product card layout (scoped to .search-page; FF1 and CT2 untouched) */
+    .search-page .product-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        padding: 2.2cqi 2.2cqi 2.1cqi;
+        background-color: rgb(var(--color-background));
+    }
+
+    .search-page .product-card__crosshair,
+    .search-page .product-card__mobile-label,
+    .search-page .product-card__badge {
+        display: none;
+    }
+
+    .search-page .product-card__eyebrow {
+        display: flex;
+        align-items: baseline;
+        gap: 0.45em;
+        margin: 0;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.15cqi, 1.5rem));
+        line-height: var(--font-heading-line-height);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .search-page .product-card__eyebrow-slash {
+        color: var(--color-subtle);
+    }
+
+    .search-page .product-card__eyebrow-label {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .search-page .product-card .product-card__media[data-image-mode] {
+        width: 100%;
+        height: 14.5cqi;
+        margin-block: 1.8cqi 1.6cqi;
+        aspect-ratio: auto;
+        flex-shrink: 0;
+    }
+
+    .search-page .product-card__media .image_img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .search-page .product-card__details {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        gap: 0.75cqi;
+        min-width: 0;
+    }
+
+    .search-page .product-card__head {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.45cqi;
+        min-width: 0;
+    }
+
+    .search-page .product-card__title {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        margin: 0;
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-bold);
+        font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 1.48cqi, 2.1rem));
+        line-height: calc(var(--font-heading-line-height) * 0.9);
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .search-page .product-card__title-link {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .search-page .product-card__title-link::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+    }
+
+    .search-page .product-card__title-link:focus-visible {
+        outline: none;
+    }
+
+    .search-page .product-card__title-link:focus-visible::after {
+        outline: 2px solid var(--sp-accent);
+        outline-offset: -2px;
+    }
+
+    .search-page .product-card__subtitle {
+        margin: 0;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-family: var(--font-body-family);
+        font-weight: var(--font-body-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.2rem, 1.18cqi, 1.65rem));
+        line-height: calc(var(--font-body-line-height) * 0.85);
+        color: var(--color-subtle);
+    }
+
+    .search-page .product-card__metrics {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75cqi;
+        margin-block-start: 0.35cqi;
+    }
+
+    .search-page .product-card__rating {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.85cqi;
+    }
+
+    .search-page .product-card__stars {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.18cqi;
+        color: rgb(var(--color-foreground));
+    }
+
+    .search-page .product-card__star {
+        width: 1.05cqi;
+        height: 1.05cqi;
+    }
+
+    .search-page .product-card__star svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .search-page .product-card__rating-text {
+        font-family: var(--font-mono-family);
+        font-size: calc(var(--font-body-scale) * clamp(1.05rem, 1cqi, 1.45rem));
+        line-height: calc(var(--font-heading-line-height) * 0.91);
+        color: var(--color-subtle);
+        white-space: nowrap;
+    }
+
+    .search-page .product-card__price {
+        margin: 0;
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-bold);
+        font-size: calc(var(--font-heading-scale) * clamp(1.5rem, 1.65cqi, 2.3rem));
+        line-height: calc(var(--font-heading-line-height) * 0.91);
+        color: rgb(var(--color-foreground));
+        white-space: nowrap;
+    }
+
+    .search-page .product-card__footer {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.4cqi;
+        margin-block-start: auto;
+        padding-block-start: 0.8cqi;
+    }
+
+    .search-page .product-card__swatches {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65cqi;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .search-page .product-card__swatch {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.85cqi;
+        height: 1.85cqi;
+        border-radius: 9999px;
+        border: 1px solid transparent;
+    }
+
+    .search-page .product-card__swatch--selected {
+        width: 2.1cqi;
+        height: 2.1cqi;
+        padding: 0.15cqi;
+        border: 1.5px solid var(--sp-accent);
+    }
+
+    .search-page .product-card__swatch-dot {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 9999px;
+        border: 1px solid var(--sp-line);
+        background-color: var(--swatch-color, var(--color-surface-muted));
+        background-image: var(--swatch-image, none);
+        background-size: cover;
+        background-position: center;
+    }
+
+    .search-page .product-card__link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75cqi;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight-bold);
+        font-size: calc(var(--font-body-scale) * clamp(1.05rem, 1.22cqi, 1.65rem));
+        line-height: calc(var(--font-heading-line-height) * 0.82);
+        letter-spacing: 0.055em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: var(--sp-accent);
+    }
+
+    .search-page .product-card__link-arrow {
+        width: 2.05cqi;
+        height: 1cqi;
+    }
+
+    .search-page .product-card__link-arrow svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    /* Non-product results list (mixed search without type=product) */
+    .search-page__other {
+        margin-block-start: 3.2rem;
+        padding-block-start: 2.4rem;
+        border-block-start: 1px solid var(--sp-line);
+    }
+
+    .search-page__other-heading {
+        margin: 0 0 1.4rem;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.15rem, 1.2cqi, 1.65rem));
+        line-height: var(--font-heading-line-height);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--color-subtle);
+    }
+
+    .search-page__other-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-block-start: 1px solid var(--sp-line);
+    }
+
+    .search-page__other-item {
+        border-block-end: 1px solid var(--sp-line);
+    }
+
+    .search-page__other-link {
+        display: flex;
+        align-items: center;
+        min-height: 4.4rem;
+        padding-block: 1rem;
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-bold);
+        font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 1.45cqi, 1.9rem));
+        line-height: var(--font-heading-line-height);
+        text-decoration: none;
+        color: rgb(var(--color-foreground));
+    }
+
+    .search-page__other-link:focus-visible {
+        outline: 2px solid var(--sp-accent);
+        outline-offset: 2px;
+    }
+
+    /* Pagination */
+    .search-page__pagination {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-block: 3.014cqi 3.316cqi;
+    }
+
+    /* Empty states */
+    .search-page__empty-wrap {
+        margin-block: 3.2rem 4.8rem;
+        padding: 4.8rem 3.2rem;
+        border: 1px solid var(--sp-line);
+        text-align: center;
+    }
+
+    .search-page__empty {
+        margin: 0;
+        font-family: var(--font-body-family);
+        font-size: calc(var(--font-body-scale) * var(--type-step-0));
+        color: var(--color-subtle);
+    }
+
+    .search-page__empty-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 4.4rem;
+        margin-block-start: 2rem;
+        padding-inline: 2.2rem;
+        border: 1px solid rgb(var(--color-foreground));
+        border-radius: 0;
+        background-color: rgb(var(--color-background));
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * 1.2rem);
+        line-height: calc(var(--font-body-line-height) * 0.72);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: rgb(var(--color-foreground));
+    }
+
+    .search-page__empty-link:focus-visible {
+        outline: 2px solid var(--sp-accent);
+        outline-offset: 2px;
+    }
+
+    /* Tablet: 2-column grid (768px viewport -> 721px container; 1024px -> 977px stays 3-col) */
+    @container search-page (max-width: 80rem) {
+        .search-page__controls {
+            flex-wrap: wrap;
+            gap: 1.2rem;
+        }
+
+        .search-page__grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-auto-rows: auto;
+        }
+
+        .search-page .product-card {
+            padding: 2.2rem 2rem 2rem;
+        }
+
+        .search-page .product-card__eyebrow {
+            font-size: calc(var(--font-body-scale) * 1.2rem);
+        }
+
+        .search-page .product-card .product-card__media[data-image-mode] {
+            height: auto;
+            aspect-ratio: 4 / 3;
+            margin-block: 1.6rem 1.4rem;
+        }
+
+        .search-page .product-card__details {
+            gap: 0.8rem;
+        }
+
+        .search-page .product-card__head {
+            gap: 0.4rem;
+        }
+
+        .search-page .product-card__title {
+            font-size: calc(var(--font-heading-scale) * 1.6rem);
+            line-height: var(--font-heading-line-height);
+        }
+
+        .search-page .product-card__subtitle {
+            font-size: calc(var(--font-body-scale) * 1.3rem);
+            line-height: var(--font-body-line-height);
+        }
+
+        .search-page .product-card__metrics {
+            gap: 0.6rem;
+            margin-block-start: 0.4rem;
+        }
+
+        .search-page .product-card__star {
+            width: 1.2rem;
+            height: 1.2rem;
+        }
+
+        .search-page .product-card__rating-text {
+            font-size: calc(var(--font-body-scale) * 1.2rem);
+        }
+
+        .search-page .product-card__price {
+            font-size: calc(var(--font-heading-scale) * 1.8rem);
+            line-height: var(--font-heading-line-height);
+        }
+
+        .search-page .product-card__footer {
+            gap: 1.2rem;
+            padding-block-start: 1rem;
+        }
+
+        .search-page .product-card__swatches {
+            gap: 0.6rem;
+        }
+
+        .search-page .product-card__swatch {
+            width: 2rem;
+            height: 2rem;
+        }
+
+        .search-page .product-card__swatch--selected {
+            width: 2.2rem;
+            height: 2.2rem;
+            padding: 0.2rem;
+        }
+
+        .search-page .product-card__link {
+            gap: 0.8rem;
+            font-size: calc(var(--font-body-scale) * 1.3rem);
+            line-height: var(--font-heading-line-height);
+        }
+
+        .search-page .product-card__link-arrow {
+            width: 2rem;
+            height: 1rem;
+        }
+    }
+
+    /* Mobile: stacked hero, full-width field, scrollable tabs, 1-column row cards (375px -> 328px container) */
+    @container search-page (max-width: 48rem) {
+        .search-page .listing-hero--search .listing-hero__inner {
+            display: flex;
+            flex-direction: column;
+            height: auto;
+            min-height: 0;
+            border-inline: 0;
+            border-block-end: 1px solid var(--sp-line);
+        }
+
+        .search-page .listing-hero--search .listing-hero__inner::after {
+            display: none;
+        }
+
+        .search-page .listing-hero--search .listing-hero__copy {
+            width: 100%;
+            min-height: 0;
+            height: auto;
+            padding: 1.6rem 0.4rem 1.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .search-page .listing-hero--search .listing-hero__label,
+        .search-page .listing-hero--search .listing-hero__dash,
+        .search-page .listing-hero--search .listing-hero__title,
+        .search-page .listing-hero--search .listing-hero__subtitle,
+        .search-page .listing-hero--search .listing-hero__meta,
+        .search-page .listing-hero--search .listing-hero__cta {
+            position: static;
+            inset: auto;
+            margin-inline-start: 0;
+            max-width: 100%;
+            white-space: normal;
+        }
+
+        .search-page .listing-hero--search .listing-hero__label {
+            gap: 0.3rem;
+            font-size: calc(var(--font-body-scale) * 1rem);
+            line-height: calc(var(--font-body-line-height) * 0.82);
+            letter-spacing: 0.04em;
+        }
+
+        .search-page .listing-hero--search .listing-hero__dash {
+            width: 2.4rem;
+            height: 1.5px;
+            margin-block-start: 1rem;
+        }
+
+        .search-page .listing-hero--search .listing-hero__title {
+            margin-block-start: 1.4rem;
+            font-size: calc(var(--font-heading-scale) * 2.4rem);
+            line-height: calc(var(--font-heading-line-height) * 0.92);
+        }
+
+        .search-page .listing-hero--search .listing-hero__subtitle {
+            margin-block-start: 0.8rem;
+            font-size: calc(var(--font-heading-scale) * 1.9rem);
+            line-height: calc(var(--font-heading-line-height) * 1.05);
+        }
+
+        .search-page .listing-hero--search .listing-hero__meta {
+            margin-block-start: 1rem;
+            font-size: calc(var(--font-body-scale) * 1.3rem);
+            line-height: var(--font-body-line-height);
+        }
+
+        .search-page .listing-hero--search .listing-hero__cta {
+            display: inline-flex;
+            margin-block-start: 1.4rem;
+            min-width: 0;
+            height: auto;
+            min-height: 4.4rem;
+            padding: 0.8rem 1.6rem;
+        }
+
+        .search-page .listing-hero--search .listing-hero__media {
+            position: relative;
+            inset: auto;
+            width: 100%;
+            min-height: 0;
+            border-inline-start: 0;
+        }
+
+        .search-page .listing-hero--search .listing-hero__image {
+            position: relative;
+            inset: auto;
+            aspect-ratio: 16 / 9;
+        }
+
+        .search-page__form {
+            margin-block-start: 1.6rem;
+            margin-inline: 0;
+        }
+
+        .search-page__field {
+            height: 4.8rem;
+        }
+
+        .search-page__submit {
+            padding-inline: 1rem 0.6rem;
+        }
+
+        .search-page .search-page__submit-icon {
+            width: 2.6rem;
+            height: 2.6rem;
+        }
+
+        .search-page__input {
+            padding-inline: 0.4rem 0.8rem;
+            font-size: calc(var(--font-body-scale) * 1.4rem);
+        }
+
+        .search-page__clear {
+            padding-inline: 0.6rem 1rem;
+        }
+
+        .search-page .search-page__clear-icon {
+            width: 2rem;
+            height: 2rem;
+        }
+
+        .search-page__controls {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 1.2rem;
+            margin-block-start: 1.4rem;
+            margin-inline: 0;
+        }
+
+        .search-page__tabs {
+            width: 100%;
+        }
+
+        .search-page__tabs-list {
+            gap: 0.8rem;
+        }
+
+        .search-page__tab {
+            min-height: 4.4rem;
+            padding-inline: 1.4rem;
+            font-size: calc(var(--font-body-scale) * 1.15rem);
+        }
+
+        .search-page__sort-form {
+            width: 100%;
+            margin-inline-start: 0;
+        }
+
+        .search-page__sort {
+            width: 100%;
+            min-width: 0;
+            height: 4.4rem;
+            padding-inline: 1.2rem 1rem;
+        }
+
+        .search-page__sort-prefix,
+        .search-page__sort-select {
+            font-size: calc(var(--font-body-scale) * 1.15rem);
+        }
+
+        .search-page__sort-select {
+            padding-inline: 0.6rem 2.2rem;
+        }
+
+        .search-page .search-page__sort-chevron {
+            inset-inline-end: 1rem;
+            width: 1.6rem;
+            height: 1.6rem;
+        }
+
+        .search-page__rule {
+            margin-block-start: 1.4rem;
+        }
+
+        .search-page__summary {
+            padding-block: 1.6rem 1.2rem;
+            font-size: calc(var(--font-body-scale) * 1.15rem);
+        }
+
+        .search-page__grid {
+            grid-template-columns: minmax(0, 1fr);
+            grid-auto-rows: auto;
+            gap: 1.4rem;
+            border: 0;
+        }
+
+        .search-page__grid::before,
+        .search-page__grid::after {
+            display: none;
+        }
+
+        .search-page__item {
+            border: 1px solid var(--sp-line);
+        }
+
+        .search-page .product-card {
+            display: grid;
+            grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+            column-gap: 1.4rem;
+            align-items: center;
+            height: auto;
+            padding: 1.4rem;
+        }
+
+        .search-page .product-card__eyebrow {
+            display: none;
+        }
+
+        .search-page .product-card .product-card__media[data-image-mode] {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 3;
+            margin: 0;
+            background-color: var(--color-surface-muted);
+        }
+
+        .search-page .product-card__details {
+            gap: 0.5rem;
+        }
+
+        .search-page .product-card__head {
+            gap: 0.3rem;
+        }
+
+        .search-page .product-card__title {
+            font-size: calc(var(--font-heading-scale) * 1.45rem);
+            line-height: var(--font-heading-line-height);
+        }
+
+        .search-page .product-card__subtitle {
+            font-size: calc(var(--font-body-scale) * 1.2rem);
+            line-height: var(--font-body-line-height);
+            white-space: normal;
+        }
+
+        .search-page .product-card__metrics {
+            gap: 0.4rem;
+            margin-block-start: 0.2rem;
+        }
+
+        .search-page .product-card__rating-text {
+            font-size: calc(var(--font-body-scale) * 1.1rem);
+        }
+
+        .search-page .product-card__price {
+            font-size: calc(var(--font-heading-scale) * 1.6rem);
+            line-height: var(--font-heading-line-height);
+        }
+
+        .search-page .product-card__footer {
+            gap: 0.8rem;
+            padding-block-start: 0.4rem;
+        }
+
+        .search-page .product-card__swatch {
+            width: 1.8rem;
+            height: 1.8rem;
+        }
+
+        .search-page .product-card__swatch--selected {
+            width: 2rem;
+            height: 2rem;
+        }
+
+        .search-page .product-card__link {
+            gap: 0.6rem;
+            min-height: 2.4rem;
+            font-size: calc(var(--font-body-scale) * 1.15rem);
+        }
+
+        .search-page .product-card__link-arrow {
+            width: 1.8rem;
+            height: 0.9rem;
+        }
+
+        .search-page__pagination {
+            padding-block: 2rem 2.4rem;
+        }
+    }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -66,6 +1669,88 @@
         },
         {
             "type": "header",
+            "content": "t:sections.search.content.banner"
+        },
+        {
+            "type": "text",
+            "id": "hero_label_line_1",
+            "label": "t:sections.search.settings.hero_label_line_1"
+        },
+        {
+            "type": "text",
+            "id": "hero_label_line_2",
+            "label": "t:sections.search.settings.hero_label_line_2"
+        },
+        {
+            "type": "text",
+            "id": "hero_title",
+            "label": "t:sections.search.settings.hero_title",
+            "info": "t:sections.search.settings.hero_title_info"
+        },
+        {
+            "type": "text",
+            "id": "hero_cta_label",
+            "label": "t:sections.search.settings.hero_cta_label"
+        },
+        {
+            "type": "url",
+            "id": "hero_cta_url",
+            "label": "t:sections.search.settings.hero_cta_url"
+        },
+        {
+            "type": "image_picker",
+            "id": "hero_image",
+            "label": "t:sections.search.settings.hero_image"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.search.content.annotation"
+        },
+        {
+            "type": "text",
+            "id": "annotation_1_label",
+            "label": "t:sections.search.settings.annotation_1_label"
+        },
+        {
+            "type": "text",
+            "id": "annotation_1_value",
+            "label": "t:sections.search.settings.annotation_1_value"
+        },
+        {
+            "type": "text",
+            "id": "annotation_2_label",
+            "label": "t:sections.search.settings.annotation_2_label"
+        },
+        {
+            "type": "text",
+            "id": "annotation_2_value",
+            "label": "t:sections.search.settings.annotation_2_value"
+        },
+        {
+            "type": "text",
+            "id": "annotation_3_label",
+            "label": "t:sections.search.settings.annotation_3_label"
+        },
+        {
+            "type": "text",
+            "id": "annotation_3_value",
+            "label": "t:sections.search.settings.annotation_3_value"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.search.content.grid"
+        },
+        {
+            "type": "range",
+            "id": "products_per_page",
+            "min": 3,
+            "max": 24,
+            "step": 3,
+            "label": "t:sections.search.settings.products_per_page",
+            "default": 12
+        },
+        {
+            "type": "header",
             "content": "t:sections.search.content.padding"
         },
         {
@@ -76,7 +1761,7 @@
             "step": 4,
             "unit": "px",
             "label": "t:sections.search.settings.padding_top",
-            "default": 32
+            "default": 0
         },
         {
             "type": "range",
@@ -86,7 +1771,7 @@
             "step": 4,
             "unit": "px",
             "label": "t:sections.search.settings.padding_bottom",
-            "default": 32
+            "default": 0
         }
     ]
 }

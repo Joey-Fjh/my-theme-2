@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "CT2",
-    "generatedAt": "2026-12-03T14:01:53.992Z",
+    "generatedAt": "2026-12-09T08:58:41.161Z",
     "spec": "docs/design/fidelity/CT2/spec.json",
     "design": "docs/design/inputs/cart-desktop.png",
     "designHash": "0f79988bcc4e805a425c5400659eba0c7ecf23111d8bf2fb4cfe7aaf1f29f98e",
@@ -12,11 +12,11 @@
     "sources": {
         "sections/cart-recommendations.liquid": "53e6e7c7d4da18feb064ea1b7d82eb19f9dd1c194ddc248fef5b9bb4f6a8cb28",
         "assets/cart-recommendations.js": "606a9f90bbe374e76a386111292d32499928a0ba5fc5af0dfae09de428aa8a0b",
-        "snippets/product-card.liquid": "b082ef3e7888ce8a49d971c358b0df4c700ede3b49576127cdae36d05ac4f66d",
+        "snippets/product-card.liquid": "9ec1e8a4401125eee08dad4f7c43153c7ae688a989278d8f23887168a5ac7796",
         "sections/featured-frames.liquid": "a8126a8175f50b8a7ec3e2f4ef1e6d3c204e286a6822658e4cea72b97cc050b0",
         "templates/cart.json": "2c797a34acaecd2359b5456904903b68be1a282db68f76e375e9f6c71a3b72ed",
         "layout/theme.liquid": "67325f666d02e2ad8c7f6f177f0dba3ea7cc503def68a77c46c2a257f8edccbe",
-        "snippets/scripts.liquid": "f84e93256120268a289be6eba593e9d5831cd7fb2420b3245c2bc8db7ea9adc2",
+        "snippets/scripts.liquid": "f8b2ecede650c98b757328947e8fb293866e9aefd90696e695dec8e945bca9d1",
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
@@ -24,18 +24,18 @@
         "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
         "config/settings_schema.json": "9473f54cafa157d2bc11219cb8dae811698b013d0e9ae2fb9e8c1170cff2017c",
         "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
-        "assets/tailwind.output.css": "e51c020307cec223505b2541519c82850a57ad1ae9733908a1e7e9b7622a5d41",
-        "locales/en.default.json": "4ab04249e36a5329b60ac2a4bbf3bd2e0fb11bb468becf4b18cb00edad787de4"
+        "assets/tailwind.output.css": "4bcea5c205c23fb7eefbfa7959c64bcdc372edce00f62b56b0f11d133a88bf83",
+        "locales/en.default.json": "e00dc55d4433087fa01d1c02af6c543c1e8d805fff816024616a75384c5cac38"
     },
     "artifacts": {
-        "w1440-live.jpg": "86757a806736222aa3052df332f31d9efb82cd632f41e52d273181875ad3b132",
-        "w1440-design.jpg": "24d3da08715aa0eb3e8c538592a0ddf53e09b321ce7f37772173bdcc6f02a285",
-        "w1440-side.jpg": "424dd6d6d20d7e58a3bb25bd9d491e159bb4e6d807e8c8d025e1fd93a89711fb",
-        "w1440-overlay.jpg": "ef254f95f747582e8bfae75fe04be7e8f8f16d13b507115eb7c5401fe9dd97d1",
-        "w1440-diff.jpg": "ae8b0675b5bdf374655acb9d2bca42b137c3e8adb3eb49903726de14249298f6",
-        "w1024-live.jpg": "55ae939c51bc32e0e7ef075e32bd0324f382e3f31cf40e6fdb3e9071d1b25283",
-        "w768-live.jpg": "3f9f1d7cdeb4cb5f3d780c9441daaf490b40b3b054ce2d1d87d2829aed4ebde3",
-        "w375-live.jpg": "730481c0ffd9261e76ddadf653ce3bf55c258245537ac228f500c61ad706bda2"
+        "w1440-live.jpg": "8d49fe76b0ba581934e44b8eeb3edb6df7ccf054c43ccb1d1f4f25aeb4533faf",
+        "w1440-design.jpg": "a53bd1505530e0797eca4d50f79530f1a6c4a58f90e950475d51d702e6848990",
+        "w1440-side.jpg": "5ea86b981edcbe05d4bb6ed8b4f27bdd663133cc25a3f24e72d869e38a572b4c",
+        "w1440-overlay.jpg": "43d81f1311bced051ba8949669478b23e27c9f1bca1a1424c87fdbbec83ffd43",
+        "w1440-diff.jpg": "74738abf5dca0cfec0146c19f8ea8aa8e0003bbd98e874897ea0c8cedc41161d",
+        "w1024-live.jpg": "d8de06fbf98764d835e59f6cff83fe771b54e427ef9e48c32612030874921e39",
+        "w768-live.jpg": "42eb72f42521ab940ef0f7f0874b0d50af44b15cb2fda4c04495533c9358172f",
+        "w375-live.jpg": "46970112a7c039c06988789d5e9be4d65b7abf3d59795d7dea8c4345a99964d8"
     },
     "widths": [
         {
@@ -381,5 +381,5 @@
             ]
         }
     ],
-    "integrity": "51022cc603184b3461ae39177035f0a03526323be5a1f76557daee8f7964bef5"
+    "integrity": "2fdc1baed1df4153d47d220ffb5cfd985577c9409fa54a65bc233862e253afc6"
 }

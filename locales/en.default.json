@@ -198,9 +198,42 @@
         }
     },
     "search": {
-        "title": "Search",
+        "title": "Search Results",
         "search": "Search",
-        "no_results_html": "No results found for {{ terms }}"
+        "placeholder": "Search products",
+        "clear": "Clear search",
+        "submit": "Submit search",
+        "results_for_prefix": "Results for",
+        "quoted_terms": "“{{ terms }}”",
+        "results_count": {
+            "one": "{{ count }} product found for “{{ terms }}”.",
+            "other": "{{ count }} products found for “{{ terms }}”."
+        },
+        "mixed_results_count": {
+            "one": "{{ count }} result found for “{{ terms }}”.",
+            "other": "{{ count }} results found for “{{ terms }}”."
+        },
+        "results_label": {
+            "one": "{{ count }} PRODUCT FOR “{{ terms }}”",
+            "other": "{{ count }} PRODUCTS FOR “{{ terms }}”"
+        },
+        "mixed_results_label": {
+            "one": "{{ count }} RESULT FOR “{{ terms }}”",
+            "other": "{{ count }} RESULTS FOR “{{ terms }}”"
+        },
+        "other_results_heading": "Pages & articles",
+        "all_types": "ALL ({{ count }})",
+        "all_types_plain": "ALL",
+        "type_tab": "{{ label }} ({{ count }})",
+        "tabs_label": "Product type filter",
+        "sort_label": "Sort search results",
+        "sort_prefix": "SORT:",
+        "sort_apply": "Apply",
+        "empty_prompt": "Enter a keyword above to search products.",
+        "no_results": "No products found for “{{ terms }}”.",
+        "no_mixed_results": "No results found for “{{ terms }}”.",
+        "page_out_of_range": "No results on this page.",
+        "back_to_first_page": "Back to page 1"
     },
     "sections": {
         "article-read-next": {
