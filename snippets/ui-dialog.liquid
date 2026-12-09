@@ -1,0 +1,283 @@
+{% doc %}
+    Renders a shared native `<dialog>` shell (centred modal or left/right drawer) controlled
+    by the global `$store.dialog` store (`assets/dialog.js`) via `showModal()`.
+
+    The `<dialog>` element carries `aria-labelledby="dialog-title-<id>"` and relies on native
+    modal semantics (implicit `role="dialog"`, top-layer stacking, and inert background page).
+    The consumer's `content` must include a heading with `id="dialog-title-<id>"` so the dialog
+    has an accessible name.
+
+    @param {string} id - Required. Unique dialog identifier matching `$store.dialog.open(id)`. Renders nothing when blank.
+    @param {string} [content] - Captured HTML markup rendered inside the dialog panel.
+    @param {string} [type] - Shell presentation: `'modal'` (default, centred) or `'drawer'`.
+    @param {string} [position] - Drawer edge when `type` is `'drawer'`: `'left'` or `'right'` (default).
+    @param {boolean} [show_close_button] - Render the built-in 44 × 44 px close button (default: `false`).
+    @param {string} [close_label] - Accessible name for the built-in close button (falls back to `'accessibility.close_dialog' | t`).
+    @param {string} [color_scheme] - Optional Shopify colour scheme id (e.g. `'scheme-1'`) applied on the panel as `color-<id>`.
+
+    @example
+    {% capture drawer_body %}
+        <h2 id="dialog-title-filter-drawer">Filter</h2>
+        ...
+    {% endcapture %}
+    {% render 'ui-dialog',
+        id: 'filter-drawer',
+        type: 'drawer',
+        position: 'left',
+        show_close_button: true,
+        color_scheme: section.settings.color_scheme,
+        content: drawer_body
+    %}
+{% enddoc %}
+
+{%- liquid
+    assign dialog_id = id | strip
+    assign dialog_type = type | default: 'modal' | strip | downcase
+    if dialog_type != 'drawer'
+        assign dialog_type = 'modal'
+    endif
+
+    assign dialog_position = position | default: 'right' | strip | downcase
+    if dialog_position != 'left'
+        assign dialog_position = 'right'
+    endif
+
+    assign show_close = false
+    if show_close_button == true
+        assign show_close = true
+    endif
+
+    assign dialog_close_label = close_label | strip
+    if dialog_close_label == blank
+        assign dialog_close_label = 'accessibility.close_dialog' | t
+    endif
+
+    assign resolved_color_scheme = color_scheme | strip
+-%}
+
+{%- if dialog_id != blank -%}
+    <dialog
+        x-data="dialog"
+        data-module-id="dialog"
+        x-cloak
+        :data-dialog-state="dialogState()"
+        @cancel.prevent="onCancel($event)"
+        class="ui-dialog"
+        data-dialog-root
+        data-dialog-id="{{ dialog_id | escape }}"
+        data-dialog-type="{{ dialog_type }}"
+        {% if dialog_type == 'drawer' %}
+            data-dialog-position="{{ dialog_position }}"
+        {% endif %}
+        aria-labelledby="dialog-title-{{ dialog_id | escape }}"
+    >
+        <div
+            class="ui-dialog__backdrop"
+            aria-hidden="true"
+            @click="closeThis()"
+        ></div>
+
+        <div
+            class="ui-dialog__positioner {% if dialog_type == 'drawer' %}ui-dialog__positioner--drawer-{{ dialog_position }}{% else %}ui-dialog__positioner--modal{% endif %}"
+        >
+            <div
+                class="ui-dialog__panel ui-dialog__panel--{{ dialog_type }}{% if resolved_color_scheme != blank %} color-{{ resolved_color_scheme | escape }}{% endif %}"
+                data-dialog-panel
+                tabindex="-1"
+                @click.stop
+            >
+                {%- if show_close -%}
+                    <button
+                        type="button"
+                        class="ui-dialog__close"
+                        @click="closeThis()"
+                        aria-label="{{ dialog_close_label | escape }}"
+                    >
+                        {%- render 'icons', icon: 'icon-close', size: 'sm' -%}
+                    </button>
+                {%- endif -%}
+                {{- content -}}
+            </div>
+        </div>
+    </dialog>
+{%- endif -%}
+
+{% stylesheet %}
+    .ui-dialog {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        max-height: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        overflow: hidden;
+    }
+
+    .ui-dialog::backdrop {
+        background: transparent;
+    }
+
+    .ui-dialog[x-cloak] {
+        display: none;
+    }
+
+    .ui-dialog__backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background-color: var(--color-scrim);
+        opacity: 0;
+        transition: opacity var(--motion-duration-fast) var(--motion-ease-enter);
+    }
+
+    .ui-dialog[data-dialog-state='open'] .ui-dialog__backdrop {
+        opacity: 1;
+    }
+
+    .ui-dialog[data-dialog-state='closing'] .ui-dialog__backdrop {
+        opacity: 0;
+    }
+
+    .ui-dialog__positioner {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+
+    .ui-dialog__positioner--modal {
+        align-items: center;
+        justify-content: center;
+        padding: var(--spacing-step-s);
+    }
+
+    .ui-dialog__positioner--drawer-left {
+        align-items: stretch;
+        justify-content: flex-start;
+    }
+
+    .ui-dialog__positioner--drawer-right {
+        align-items: stretch;
+        justify-content: flex-end;
+    }
+
+    .ui-dialog__panel {
+        position: relative;
+        z-index: 1;
+        pointer-events: auto;
+        display: flex;
+        flex-direction: column;
+        background-color: rgb(var(--color-background));
+        color: rgb(var(--color-foreground));
+        overflow-y: auto;
+    }
+
+    .ui-dialog__panel:focus {
+        outline: none;
+    }
+
+    .ui-dialog__panel:focus-visible {
+        outline: 2px solid rgb(var(--color-foreground));
+        outline-offset: -2px;
+    }
+
+    .ui-dialog__panel--modal {
+        width: min(100%, 56rem);
+        max-height: calc(var(--screen-height) - 2 * var(--spacing-step-s));
+        border: 1px solid var(--color-line);
+        box-shadow: var(--shadow-lg);
+        opacity: 0;
+        transition: opacity var(--motion-duration-fast) var(--motion-ease-enter);
+    }
+
+    .ui-dialog[data-dialog-state='open'] .ui-dialog__panel--modal {
+        opacity: 1;
+    }
+
+    .ui-dialog[data-dialog-state='closing'] .ui-dialog__panel--modal {
+        opacity: 0;
+    }
+
+    .ui-dialog__panel--drawer {
+        width: min(100%, 42rem);
+        height: 100%;
+        max-height: var(--screen-height);
+        box-shadow: var(--shadow-lg);
+        transition: transform var(--motion-duration-fast) var(--motion-ease-enter);
+    }
+
+    .ui-dialog[data-dialog-position='left'] .ui-dialog__panel--drawer {
+        transform: translateX(-100%);
+    }
+
+    .ui-dialog[data-dialog-position='right'] .ui-dialog__panel--drawer {
+        transform: translateX(100%);
+    }
+
+    .ui-dialog[data-dialog-state='open'] .ui-dialog__panel--drawer {
+        transform: translateX(0);
+    }
+
+    .ui-dialog[data-dialog-state='closing'][data-dialog-position='left'] .ui-dialog__panel--drawer {
+        transform: translateX(-100%);
+    }
+
+    .ui-dialog[data-dialog-state='closing'][data-dialog-position='right']
+        .ui-dialog__panel--drawer {
+        transform: translateX(100%);
+    }
+
+    .ui-dialog__close {
+        position: absolute;
+        inset-block-start: var(--spacing-step-xs);
+        inset-inline-end: var(--spacing-step-xs);
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 4.4rem;
+        min-height: 4.4rem;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: rgb(var(--color-foreground));
+        cursor: pointer;
+    }
+
+    .ui-dialog__close:focus-visible {
+        outline: 2px solid rgb(var(--color-foreground));
+        outline-offset: -2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ui-dialog[data-dialog-position='left'] .ui-dialog__panel--drawer,
+        .ui-dialog[data-dialog-position='right'] .ui-dialog__panel--drawer,
+        .ui-dialog[data-dialog-state='open'] .ui-dialog__panel--drawer,
+        .ui-dialog[data-dialog-state='closing'][data-dialog-position='left']
+            .ui-dialog__panel--drawer,
+        .ui-dialog[data-dialog-state='closing'][data-dialog-position='right']
+            .ui-dialog__panel--drawer {
+            transform: none;
+        }
+
+        .ui-dialog__panel--drawer {
+            opacity: 0;
+            transition: opacity var(--motion-duration-fast) var(--motion-ease-enter);
+        }
+
+        .ui-dialog[data-dialog-state='open'] .ui-dialog__panel--drawer {
+            opacity: 1;
+        }
+
+        .ui-dialog[data-dialog-state='closing'] .ui-dialog__panel--drawer {
+            opacity: 0;
+        }
+    }
+{% endstylesheet %}
