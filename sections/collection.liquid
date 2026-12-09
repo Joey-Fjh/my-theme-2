@@ -33,6 +33,20 @@
             assign has_tabs = true
         endif
 
+        assign has_filters = false
+        if collection.filters.size > 0
+            assign has_filters = true
+        endif
+
+        assign body_class = 'collection-page__body'
+        if has_filters
+            assign body_class = body_class | append: ' collection-page__body--with-filters'
+        endif
+        assign desktop_filters_form_id = 'CollectionFiltersForm-' | append: section.id | append: '-desktop'
+        assign drawer_filters_form_id = 'CollectionFiltersForm-' | append: section.id | append: '-drawer'
+        assign inline_filters_form_id = 'CollectionFiltersForm-' | append: section.id | append: '-inline'
+        assign filters_drawer_id = 'collection-filters-drawer-' | append: section.id
+
         assign page_1_url = collection.url
         if collection.sort_by != blank
             assign encoded_sort = collection.sort_by | url_encode
@@ -48,7 +62,7 @@
             --section-padding-bottom: {{ section.settings.padding_bottom | default: 0 }}px;
         "
         data-pagination-section-id="{{ section.id }}"
-        data-pagination-selectors='[".collection-page__body"]'
+        data-pagination-selectors='[".collection-page__body",".collection-page__drawer-body"]'
         data-pagination-focus-selector=".collection-page__summary"
         x-data="sectionPagination()"
         data-module-id="section-pagination"
@@ -94,70 +108,181 @@
 
             <div class="collection-page__rule" aria-hidden="true"></div>
 
-            <div class="collection-page__body">
-                {%- if has_page_products -%}
-                    <div class="collection-page__toolbar">
-                        <p class="collection-page__summary" tabindex="-1">
-                            {%- if collection.products_count == 1 -%}
-                                {{-
-                                    'collections.products_count.one'
-                                    | t: count: collection.products_count
-                                -}}
-                            {%- else -%}
-                                {{-
-                                    'collections.products_count.other'
-                                    | t: count: collection.products_count
-                                -}}
-                            {%- endif -%}
-                        </p>
+            <div class="{{ body_class }}">
+                {%- if has_filters -%}
+                    <aside class="collection-page__filters">
+                        <div class="collection-page__filter-head">
+                            <h2 class="collection-page__filter-heading">
+                                {%- render 'icons',
+                                    icon: 'icon-sliders',
+                                    size: 'xs',
+                                    class: 'collection-page__filter-icon'
+                                -%}
+                                <span>{{- 'collections.filters.heading' | t -}}</span>
+                            </h2>
+                        </div>
 
-                        {%- liquid
-                            assign sort_select_id = 'CollectionSort-' | append: section.id
-                            assign sort_label = 'collections.sort_label' | t
-                            assign sort_prefix = 'collections.sort_prefix' | t
-                            assign sort_apply = 'collections.sort_apply' | t
-                        -%}
-                        {%- render 'listing-sort',
-                            prefix: 'collection-page',
+                        {%- render 'listing-filters',
+                            filters: collection.filters,
                             action: collection.url,
-                            sort_options: collection.sort_options,
-                            current_sort: current_sort,
-                            select_id: sort_select_id,
-                            label: sort_label,
-                            prefix_label: sort_prefix,
-                            apply_label: sort_apply,
-                            auto_width: true
+                            form_id: desktop_filters_form_id,
+                            prefix: 'collection-page',
+                            sort_by: collection.sort_by
                         -%}
-                    </div>
+                    </aside>
+                {%- endif -%}
 
-                    {%- render 'listing-grid',
-                        products: collection.products,
-                        prefix: 'collection-page',
-                        offset: paginate.current_offset
-                    -%}
+                <div class="collection-page__main">
+                    {%- if has_page_products -%}
+                        <div class="collection-page__toolbar">
+                            <p class="collection-page__summary" tabindex="-1">
+                                {%- if collection.products_count == 1 -%}
+                                    {{-
+                                        'collections.products_count.one'
+                                        | t: count: collection.products_count
+                                    -}}
+                                {%- else -%}
+                                    {{-
+                                        'collections.products_count.other'
+                                        | t: count: collection.products_count
+                                    -}}
+                                {%- endif -%}
+                            </p>
 
-                    {%- if paginate.pages > 1 -%}
-                        <div class="collection-page__pagination" @click="onNavClick($event)">
-                            {%- render 'pagination', paginate_obj: paginate -%}
+                            {%- liquid
+                                assign sort_select_id = 'CollectionSort-' | append: section.id
+                                assign sort_label = 'collections.sort_label' | t
+                                assign sort_prefix = 'collections.sort_prefix' | t
+                                assign sort_apply = 'collections.sort_apply' | t
+                            -%}
+                            <div class="collection-page__toolbar-actions">
+                                {%- render 'listing-sort',
+                                    prefix: 'collection-page',
+                                    action: collection.url,
+                                    sort_options: collection.sort_options,
+                                    current_sort: current_sort,
+                                    select_id: sort_select_id,
+                                    label: sort_label,
+                                    prefix_label: sort_prefix,
+                                    apply_label: sort_apply,
+                                    filters: collection.filters,
+                                    auto_width: true
+                                -%}
+
+                                {%- if has_filters -%}
+                                    <button
+                                        type="button"
+                                        class="collection-page__filter-trigger"
+                                        x-cloak
+                                        data-dialog-target="{{ filters_drawer_id | escape }}"
+                                        aria-label="{{ 'collections.filters.open_drawer' | t | escape }}"
+                                        @click="openDialog($el.dataset.dialogTarget)"
+                                    >
+                                        {%- render 'icons',
+                                            icon: 'icon-sliders',
+                                            size: 'xs',
+                                            class: 'collection-page__filter-trigger-icon'
+                                        -%}
+                                        <span>{{- 'collections.filters.heading' | t -}}</span>
+                                    </button>
+                                {%- endif -%}
+                            </div>
+                        </div>
+
+                        {%- if has_filters -%}
+                            <noscript>
+                                <details class="collection-page__nojs-filters" x-show="false">
+                                    <summary class="collection-page__nojs-summary">
+                                        {%- render 'icons',
+                                            icon: 'icon-sliders',
+                                            size: 'xs',
+                                            class: 'collection-page__filter-trigger-icon'
+                                        -%}
+                                        <span>{{- 'collections.filters.heading' | t -}}</span>
+                                    </summary>
+                                    {%- render 'listing-filters',
+                                        filters: collection.filters,
+                                        action: collection.url,
+                                        form_id: inline_filters_form_id,
+                                        prefix: 'collection-page',
+                                        sort_by: collection.sort_by
+                                    -%}
+                                </details>
+                            </noscript>
+                        {%- endif -%}
+
+                        <div class="collection-page__grid-wrap">
+                            {%- render 'listing-grid',
+                                products: collection.products,
+                                prefix: 'collection-page',
+                                offset: paginate.current_offset
+                            -%}
+                        </div>
+
+                        {%- if paginate.pages > 1 -%}
+                            <div class="collection-page__pagination" @click="onNavClick($event)">
+                                {%- render 'pagination', paginate_obj: paginate -%}
+                            </div>
+                        {%- endif -%}
+                    {%- elsif is_page_out_of_range -%}
+                        <div class="collection-page__empty-wrap">
+                            <p
+                                class="collection-page__summary collection-page__empty"
+                                tabindex="-1"
+                            >
+                                {{- 'collections.page_out_of_range' | t -}}
+                            </p>
+                            <a href="{{ page_1_url }}" class="collection-page__empty-link">
+                                {{- 'collections.back_to_first_page' | t -}}
+                            </a>
+                        </div>
+                    {%- else -%}
+                        <div class="collection-page__empty-wrap">
+                            <p
+                                class="collection-page__summary collection-page__empty"
+                                tabindex="-1"
+                            >
+                                {{- 'collections.no_products' | t -}}
+                            </p>
                         </div>
                     {%- endif -%}
-                {%- elsif is_page_out_of_range -%}
-                    <div class="collection-page__empty-wrap">
-                        <p class="collection-page__summary collection-page__empty" tabindex="-1">
-                            {{- 'collections.page_out_of_range' | t -}}
-                        </p>
-                        <a href="{{ page_1_url }}" class="collection-page__empty-link">
-                            {{- 'collections.back_to_first_page' | t -}}
-                        </a>
-                    </div>
-                {%- else -%}
-                    <div class="collection-page__empty-wrap">
-                        <p class="collection-page__summary collection-page__empty" tabindex="-1">
-                            {{- 'collections.no_products' | t -}}
-                        </p>
-                    </div>
-                {%- endif -%}
+                </div>
             </div>
+
+            {%- if has_filters -%}
+                {%- capture filters_drawer_content -%}
+                    <div class="collection-page__drawer-head">
+                        <h2
+                            id="dialog-title-{{ filters_drawer_id | escape }}"
+                            class="collection-page__drawer-title"
+                        >
+                            {%- render 'icons',
+                                icon: 'icon-sliders',
+                                size: 'xs',
+                                class: 'collection-page__filter-icon'
+                            -%}
+                            <span>{{- 'collections.filters.heading' | t -}}</span>
+                        </h2>
+                    </div>
+                    <div class="collection-page__drawer-body">
+                        {%- render 'listing-filters',
+                            filters: collection.filters,
+                            action: collection.url,
+                            form_id: drawer_filters_form_id,
+                            prefix: 'collection-page',
+                            sort_by: collection.sort_by
+                        -%}
+                    </div>
+                {%- endcapture -%}
+                {%- render 'ui-dialog',
+                    id: filters_drawer_id,
+                    type: 'drawer',
+                    position: 'left',
+                    show_close_button: true,
+                    color_scheme: section.settings.color_scheme,
+                    content: filters_drawer_content
+                -%}
+            {%- endif -%}
         </div>
     </div>
 {%- endpaginate -%}
@@ -272,9 +397,183 @@
         background-color: var(--cp-line);
     }
 
-    /* Results body: count + sort toolbar, grid, pagination */
+    /* Results body: desktop filter column beside main (toolbar, grid, pagination) */
     .collection-page__body {
         position: relative;
+    }
+
+    .collection-page__body--with-filters {
+        display: grid;
+        grid-template-columns: max(21rem, 18.39cqi) minmax(0, 1fr);
+        column-gap: 1.66cqi;
+        align-items: start;
+    }
+
+    .collection-page__filters {
+        position: relative;
+        align-self: stretch;
+        border-inline-end: 1px solid var(--cp-line);
+    }
+
+    .collection-page__filter-head {
+        display: flex;
+        align-items: center;
+        height: 4.9cqi;
+        min-height: 5.6rem;
+        padding-inline: 0.3cqi 1.2rem;
+        border-block-end: 1px solid var(--cp-line);
+    }
+
+    .collection-page__filter-heading {
+        display: inline-flex;
+        align-items: center;
+        gap: 1.05rem;
+        margin: 0;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.25rem, 1.25cqi, 1.7rem));
+        line-height: var(--font-heading-line-height);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .collection-page__filter-icon {
+        width: 2.3rem;
+        height: 1.75rem;
+    }
+
+    .collection-page__toolbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        max-width: 100%;
+    }
+
+    .collection-page__filter-trigger {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+        min-width: 4.4rem;
+        min-height: 4.4rem;
+        padding-inline: 1.4rem;
+        border: 1px solid var(--cp-line-strong);
+        border-radius: 0;
+        background-color: rgb(var(--color-background));
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * 1.15rem);
+        line-height: var(--font-heading-line-height);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+        cursor: pointer;
+    }
+
+    .collection-page__filter-trigger:focus-visible {
+        outline: 2px solid var(--cp-accent);
+        outline-offset: 2px;
+    }
+
+    .collection-page__filter-trigger-icon {
+        width: 1.8rem;
+        height: 1.4rem;
+    }
+
+    /* Without JavaScript the FILTER trigger is cloaked; a native disclosure reveals the same form inline below the desktop column's width. */
+    .collection-page__nojs-filters {
+        display: none;
+        margin-block-end: 1.6rem;
+        border: 1px solid var(--cp-line);
+    }
+
+    .collection-page__nojs-summary {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        min-height: 4.4rem;
+        padding-inline: 1.4rem;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * 1.15rem);
+        line-height: var(--font-heading-line-height);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .collection-page__nojs-summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .collection-page__nojs-summary:focus-visible {
+        outline: 2px solid var(--cp-accent);
+        outline-offset: 2px;
+    }
+
+    .collection-page__nojs-filters[open] .collection-page__nojs-summary {
+        border-block-end: 1px solid var(--cp-line);
+    }
+
+    .collection-page__drawer-head {
+        display: flex;
+        align-items: center;
+        min-height: 5.6rem;
+        padding-inline: 2rem 5.6rem;
+        border-block-end: 1px solid var(--cp-line);
+    }
+
+    .collection-page__drawer-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 1rem;
+        margin: 0;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * 1.35rem);
+        line-height: var(--font-heading-line-height);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .collection-page__drawer-body {
+        padding-inline: 1.6rem 0.6rem;
+        padding-block-end: 2.4rem;
+    }
+
+    .collection-page__main {
+        min-width: 0;
+    }
+
+    .collection-page__grid-wrap {
+        container-type: inline-size;
+        container-name: collection-grid;
+    }
+
+    @container collection-grid (min-width: 80.01rem) {
+        .collection-page__body--with-filters .collection-page__grid {
+            grid-auto-rows: 29.5cqi;
+        }
+
+        .collection-page__body--with-filters .collection-page__grid .product-card {
+            padding: 1.7cqi 1.9cqi 1.6cqi;
+        }
+
+        .collection-page__body--with-filters .collection-page__grid .product-card__eyebrow {
+            flex-shrink: 0;
+        }
+
+        .collection-page__body--with-filters
+            .collection-page__grid
+            .product-card
+            .product-card__media[data-image-mode] {
+            height: 11.8cqi;
+            margin-block: 1.2cqi 1.1cqi;
+        }
     }
 
     .collection-page__toolbar {
@@ -282,6 +581,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 1.5cqi;
+        min-height: 4.9cqi;
         padding-block: 1.06cqi 0.98cqi;
         padding-inline-end: 0.83cqi;
     }
@@ -370,11 +670,38 @@
         outline-offset: 2px;
     }
 
-    /* Tablet */
+    /* Tablet: hide desktop filter column (mobile button + drawer arrive in prompt 2) */
     @container collection-page (max-width: 80rem) {
+        .collection-page__body--with-filters {
+            display: block;
+        }
+
+        .collection-page__filters {
+            display: none;
+        }
+
+        .collection-page__body--with-filters .collection-page__grid {
+            grid-auto-rows: auto;
+        }
+
         .collection-page__toolbar {
+            min-height: 0;
             padding-block: 1.4rem 1.2rem;
             padding-inline-end: 0;
+        }
+
+        .collection-page__filter-trigger {
+            display: inline-flex;
+        }
+
+        /* Before Alpine starts (and without JavaScript) the button keeps its space but stays invisible, so nothing moves when it appears. */
+        .collection-page__filter-trigger[x-cloak] {
+            display: inline-flex;
+            visibility: hidden;
+        }
+
+        .collection-page__nojs-filters {
+            display: block;
         }
     }
 
@@ -430,17 +757,23 @@
             padding-inline-end: 0;
         }
 
+        .collection-page__toolbar-actions {
+            flex-wrap: wrap;
+        }
+
         .collection-page__summary {
             font-size: calc(var(--font-body-scale) * 1.15rem);
         }
 
         .collection-page .collection-page__sort-form {
+            flex: 1 1 auto;
             width: auto;
+            min-width: 0;
             max-width: 100%;
         }
 
         .collection-page .collection-page__sort {
-            width: auto;
+            width: 100%;
             min-width: min(100%, 18rem);
             max-width: 100%;
             height: 4.4rem;

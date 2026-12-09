@@ -1,0 +1,634 @@
+{
+    "tool": "fidelity/1",
+    "batch": "CO2b",
+    "generatedAt": "2026-12-09T18:52:49.359Z",
+    "spec": "docs/design/fidelity/CO2b/spec.json",
+    "design": "docs/design/inputs/collection-desktop.png",
+    "designHash": "e150ae745a8175b674b382999bec58754d25201f8daaff73400d40be31637664",
+    "baseUrl": "http://127.0.0.1:9292",
+    "url": "/collections/all",
+    "diffThreshold": 48,
+    "specHash": "4835f4475e36da78900db9bbb0defc22ab617865279a0fbf9ed3e68a87167407",
+    "sources": {
+        "templates/collection.json": "ba5559b8a72fedc4985bcfd6b2b268a6f11de104da73788ae9991e7b0dc6d8b2",
+        "sections/collection.liquid": "d417b48a78dd8c4e6c73bbc50650456bc8328cfd5df897dd85095563808c7c7d",
+        "sections/search.liquid": "62f736e58b6aa6ee46413471f71c719a81ebe99d33436aac9afdc5498ecbe2a4",
+        "snippets/listing-hero.liquid": "12c526607944e75fe3a750e49a3dbece219a55299f7d40d3f6cd8637a67503a0",
+        "snippets/listing-tabs.liquid": "36ebb292903563708e7a25cd74b5baa1f0cf65e677b5a7f089e3f33dad006c41",
+        "snippets/listing-sort.liquid": "5fc31baf0c242c0731c1a787047a3bde36ec3680e012527b81f3a362e6f2edb7",
+        "snippets/listing-grid.liquid": "b4966cb4f3f036443c978507bd3b09f8aa3fcd1be042195e5b69bcd7737c57a4",
+        "snippets/listing-filters.liquid": "520fe3e2bd1c695f93ba12f1f99ad1cff2fe56f646c8ecf4648505cba61a5f6f",
+        "assets/icon-sliders.svg": "aa5ebe36a573da95e685eb285b64af0a708d79d253149f4e384a0c298b3d286b",
+        "assets/listing-filters.js": "41e7e3cf33c52de8a41eee0380416d52887e5d8c8dd4668bb724399e6b812b93",
+        "assets/section-pagination.js": "8e08ce03859bc42f6d01018c26d075b64cab50ad820034b8eed4f99faea8fd82",
+        "snippets/ui-dialog.liquid": "166e447d1124785b92c0efb1f17ef9f50c7c3c0276991f91edc5dfe67138bbf9",
+        "snippets/scripts.liquid": "67f1dae3480fb7b1b1a8b433fe166c864f5fcbd45ccb44e2d5ef2cb0b5eecead",
+        "snippets/product-card.liquid": "9ec1e8a4401125eee08dad4f7c43153c7ae688a989278d8f23887168a5ac7796",
+        "snippets/pagination.liquid": "9d8e3e6042e7806ca2f8ef9dcdf0fb0b7ad95bcddd99beff4a3f61178455591e",
+        "sections/service-strip.liquid": "73afbfb9a26cda95013c697b66f6f8fdfb9961587f850d3380122c3c49382882",
+        "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
+        "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
+        "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
+        "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
+        "config/settings_schema.json": "c3c0459f09c1135730353c8645bad917132e6a6a5ffa37edd974fdafe4214eac",
+        "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
+        "assets/tailwind.output.css": "b6320b728574466a11a591a555ca713c7c56e19038e940f03cac13cb197f8147",
+        "locales/en.default.json": "841608a088b2772bb5100ed1194580c698d5157fe1ac040f0c81a16bc1fccdc4",
+        "locales/en.default.schema.json": "abec7c2deffee5a82f50b69e2872b9a2f82d7d7770a81697aafac38ffedfd0b0"
+    },
+    "artifacts": {
+        "w1440-live.jpg": "6eafcb9762fcf096827904150d5686d2a96004b4d0ad0613dae29bbfe277b7cc",
+        "w1440-design.jpg": "1cc8f84babd63646cd65a03b6b6078caaa52769267f1fe56338fc86905aad94a",
+        "w1440-side.jpg": "a0e9a0b9d1a70a7c6e6b253d04914e6ca20ae578bbc03e9fc699b3aae12baa96",
+        "w1440-overlay.jpg": "3ac3ce72d23f661325304472102872ed271819b1a4382d788904b9c348590197",
+        "w1440-diff.jpg": "bb8040e9fa4c6ffeeb8a440bee648c6a6cda815b8b003d6c62439200603e4876",
+        "w1024-live.jpg": "fc7adea833eb83fbdcf1499a784ed36687417c456aa64c87ddcde92a3864ebbb",
+        "w768-live.jpg": "f92b2d48d45b35689c3ab7ac3f91191a6c2bf45f2ff875ab1373a7f7c006016a",
+        "w375-live.jpg": "c1b3f392a89636305289e5f8c31ac3683f33cdc85758864e6d8e5caa03e92462"
+    },
+    "widths": [
+        {
+            "width": 1440,
+            "mode": "compare",
+            "scale": 1.0478,
+            "frame": {
+                "width": 1425,
+                "height": 1823.09375
+            },
+            "clip": {
+                "x": 0,
+                "y": 84,
+                "width": 1425,
+                "height": 1883
+            },
+            "masks": 47,
+            "diffRatio": 0.0689,
+            "comparedPixels": 741714,
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "hero",
+                    "live": {
+                        "x": 16,
+                        "y": 0,
+                        "width": 1393,
+                        "height": 501.3
+                    },
+                    "design": {
+                        "x": 15.7,
+                        "y": 0,
+                        "width": 1392.5,
+                        "height": 500.8
+                    },
+                    "delta": {
+                        "x": 0.3,
+                        "y": 0,
+                        "width": 0.5,
+                        "height": 0.5
+                    }
+                },
+                {
+                    "name": "hero title",
+                    "live": {
+                        "x": 56.5,
+                        "y": 175,
+                        "width": 353.4,
+                        "height": 54.4
+                    },
+                    "design": {
+                        "x": 55.5,
+                        "y": 175,
+                        "width": 514.5,
+                        "height": 54.5
+                    },
+                    "delta": {
+                        "x": 1,
+                        "y": 0,
+                        "width": -161.1,
+                        "height": -0.1
+                    }
+                },
+                {
+                    "name": "sort",
+                    "live": {
+                        "x": 1072.6,
+                        "y": 548.5,
+                        "width": 324.9,
+                        "height": 41
+                    },
+                    "design": {
+                        "x": 1187.2,
+                        "y": 633.9,
+                        "width": 209.6,
+                        "height": 40.9
+                    },
+                    "delta": {
+                        "x": -114.6,
+                        "y": -85.4,
+                        "width": 115.3,
+                        "height": 0.1
+                    }
+                },
+                {
+                    "name": "bar rule",
+                    "live": {
+                        "x": 16,
+                        "y": 532.8,
+                        "width": 1393,
+                        "height": 1
+                    },
+                    "design": {
+                        "x": 17.8,
+                        "y": 619.2,
+                        "width": 1390.4,
+                        "height": 1
+                    },
+                    "delta": {
+                        "x": -1.8,
+                        "y": -86.4,
+                        "width": 2.6,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "filter column",
+                    "live": {
+                        "x": 16,
+                        "y": 533.8,
+                        "width": 256.2,
+                        "height": 1174
+                    },
+                    "design": {
+                        "x": 17.8,
+                        "y": 620.3,
+                        "width": 255.7,
+                        "height": 1091.8
+                    },
+                    "delta": {
+                        "x": -1.8,
+                        "y": -86.5,
+                        "width": 0.5,
+                        "height": 82.2
+                    }
+                },
+                {
+                    "name": "filter heading",
+                    "live": {
+                        "x": 20.2,
+                        "y": 558.1,
+                        "width": 100.8,
+                        "height": 18.7
+                    },
+                    "design": {
+                        "x": 22,
+                        "y": 644.4,
+                        "width": 100.6,
+                        "height": 17.8
+                    },
+                    "delta": {
+                        "x": -1.8,
+                        "y": -86.3,
+                        "width": 0.2,
+                        "height": 0.9
+                    }
+                },
+                {
+                    "name": "apply",
+                    "live": {
+                        "x": 18,
+                        "y": 1291.8,
+                        "width": 241.2,
+                        "height": 45
+                    },
+                    "design": {
+                        "x": 18.9,
+                        "y": 1622,
+                        "width": 243.1,
+                        "height": 47.2
+                    },
+                    "delta": {
+                        "x": -0.9,
+                        "y": -330.2,
+                        "width": -1.9,
+                        "height": -2.2
+                    }
+                },
+                {
+                    "name": "clear all",
+                    "live": {
+                        "x": 55,
+                        "y": 1350.8,
+                        "width": 68.3,
+                        "height": 24
+                    },
+                    "design": {
+                        "x": 55.5,
+                        "y": 1689,
+                        "width": 80.7,
+                        "height": 9.4
+                    },
+                    "delta": {
+                        "x": -0.5,
+                        "y": -338.2,
+                        "width": -12.4,
+                        "height": 14.6
+                    }
+                },
+                {
+                    "name": "grid",
+                    "live": {
+                        "x": 295.3,
+                        "y": 603.1,
+                        "width": 1113.7,
+                        "height": 986.6
+                    },
+                    "design": {
+                        "x": 296.5,
+                        "y": 688.4,
+                        "width": 1113.8,
+                        "height": 986
+                    },
+                    "delta": {
+                        "x": -1.2,
+                        "y": -85.3,
+                        "width": -0.1,
+                        "height": 0.6
+                    }
+                },
+                {
+                    "name": "pagination current",
+                    "live": {
+                        "x": 719.6,
+                        "y": 1621.3,
+                        "width": 61,
+                        "height": 51
+                    },
+                    "design": {
+                        "x": 748.1,
+                        "y": 1702.7,
+                        "width": 53.4,
+                        "height": 43
+                    },
+                    "delta": {
+                        "x": -28.5,
+                        "y": -81.4,
+                        "width": 7.6,
+                        "height": 8
+                    }
+                },
+                {
+                    "name": "service strip",
+                    "live": {
+                        "x": 0,
+                        "y": 1707.8,
+                        "width": 1425,
+                        "height": 115.3
+                    },
+                    "design": {
+                        "x": 17.8,
+                        "y": 1771.8,
+                        "width": 1390.4,
+                        "height": 111.1
+                    },
+                    "delta": {
+                        "x": -17.8,
+                        "y": -64,
+                        "width": 34.6,
+                        "height": 4.2
+                    }
+                }
+            ]
+        },
+        {
+            "width": 1024,
+            "mode": "capture",
+            "frame": {
+                "width": 1009,
+                "height": 2762.109375
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "hero",
+                    "live": {
+                        "x": 16,
+                        "y": 0,
+                        "width": 977,
+                        "height": 351.6
+                    }
+                },
+                {
+                    "name": "hero title",
+                    "live": {
+                        "x": 44.7,
+                        "y": 122.7,
+                        "width": 247.8,
+                        "height": 38.2
+                    }
+                },
+                {
+                    "name": "sort",
+                    "live": {
+                        "x": 751.2,
+                        "y": 385,
+                        "width": 233.7,
+                        "height": 40
+                    }
+                },
+                {
+                    "name": "bar rule",
+                    "live": {
+                        "x": 16,
+                        "y": 373.7,
+                        "width": 977,
+                        "height": 1
+                    }
+                },
+                {
+                    "name": "filter column",
+                    "live": {
+                        "x": 16,
+                        "y": 374.7,
+                        "width": 210,
+                        "height": 2306.5
+                    }
+                },
+                {
+                    "name": "filter heading",
+                    "live": {
+                        "x": 18.9,
+                        "y": 393.4,
+                        "width": 83,
+                        "height": 17.5
+                    }
+                },
+                {
+                    "name": "apply",
+                    "live": {
+                        "x": 18,
+                        "y": 1120.5,
+                        "width": 195,
+                        "height": 45
+                    }
+                },
+                {
+                    "name": "clear all",
+                    "live": {
+                        "x": 55,
+                        "y": 1179.5,
+                        "width": 68.3,
+                        "height": 24
+                    }
+                },
+                {
+                    "name": "grid",
+                    "live": {
+                        "x": 242.2,
+                        "y": 434.6,
+                        "width": 750.8,
+                        "height": 2148.7
+                    }
+                },
+                {
+                    "name": "pagination current",
+                    "live": {
+                        "x": 485.1,
+                        "y": 2605.3,
+                        "width": 61,
+                        "height": 51
+                    }
+                },
+                {
+                    "name": "service strip",
+                    "live": {
+                        "x": 0,
+                        "y": 2681.2,
+                        "width": 1009,
+                        "height": 80.9
+                    }
+                }
+            ]
+        },
+        {
+            "width": 768,
+            "mode": "capture",
+            "frame": {
+                "width": 753,
+                "height": 2602.8125
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "hero",
+                    "live": {
+                        "x": 16,
+                        "y": 0,
+                        "width": 721,
+                        "height": 259.5
+                    }
+                },
+                {
+                    "name": "hero title",
+                    "live": {
+                        "x": 37.5,
+                        "y": 90.5,
+                        "width": 182.9,
+                        "height": 28.2
+                    }
+                },
+                {
+                    "name": "sort",
+                    "live": {
+                        "x": 418,
+                        "y": 292.8,
+                        "width": 207.5,
+                        "height": 40
+                    }
+                },
+                {
+                    "name": "bar rule",
+                    "live": {
+                        "x": 16,
+                        "y": 275.8,
+                        "width": 721,
+                        "height": 1
+                    }
+                },
+                {
+                    "name": "filter column",
+                    "live": {
+                        "x": 0,
+                        "y": -64,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "filter heading",
+                    "live": {
+                        "x": 0,
+                        "y": -64,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "apply",
+                    "live": {
+                        "x": 0,
+                        "y": -64,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "clear all",
+                    "live": {
+                        "x": 0,
+                        "y": -64,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "grid",
+                    "live": {
+                        "x": 16,
+                        "y": 346.8,
+                        "width": 721,
+                        "height": 2092.8
+                    }
+                },
+                {
+                    "name": "pagination current",
+                    "live": {
+                        "x": 244,
+                        "y": 2455.8,
+                        "width": 61,
+                        "height": 51
+                    }
+                },
+                {
+                    "name": "service strip",
+                    "live": {
+                        "x": 0,
+                        "y": 2525.2,
+                        "width": 753,
+                        "height": 77.6
+                    }
+                }
+            ]
+        },
+        {
+            "width": 375,
+            "mode": "capture",
+            "frame": {
+                "width": 360,
+                "height": 1810.96875
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "hero",
+                    "live": {
+                        "x": 16,
+                        "y": 0,
+                        "width": 328,
+                        "height": 200
+                    }
+                },
+                {
+                    "name": "hero title",
+                    "live": {
+                        "x": 20,
+                        "y": 71.8,
+                        "width": 114.7,
+                        "height": 17.3
+                    }
+                },
+                {
+                    "name": "sort",
+                    "live": {
+                        "x": 16,
+                        "y": 253.6,
+                        "width": 328,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "bar rule",
+                    "live": {
+                        "x": 16,
+                        "y": 214,
+                        "width": 328,
+                        "height": 1
+                    }
+                },
+                {
+                    "name": "filter column",
+                    "live": {
+                        "x": 0,
+                        "y": -64,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "filter heading",
+                    "live": {
+                        "x": 0,
+                        "y": -64,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "apply",
+                    "live": {
+                        "x": 0,
+                        "y": -64,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "clear all",
+                    "live": {
+                        "x": 0,
+                        "y": -64,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "grid",
+                    "live": {
+                        "x": 16,
+                        "y": 363.6,
+                        "width": 328,
+                        "height": 1270.1
+                    }
+                },
+                {
+                    "name": "pagination current",
+                    "live": {
+                        "x": 89,
+                        "y": 1653.8,
+                        "width": 44,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "service strip",
+                    "live": {
+                        "x": 0,
+                        "y": 1721.8,
+                        "width": 360,
+                        "height": 89.2
+                    }
+                }
+            ]
+        }
+    ],
+    "integrity": "2d2ba180af5bbc81da2a954db053a7d02ac92c5abc58df3525dfea3ac30194ee"
+}

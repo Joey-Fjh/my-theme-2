@@ -17,6 +17,7 @@
     @param {string} [apply_label] - `<noscript>` submit button label (falls back to `'snippets.listing-sort.apply' | t`).
     @param {boolean} [auto_width] - Size the box to the selected option label without truncating (default: `false`).
     @param {string} [hidden_inputs] - Optional pre-rendered `<input type="hidden" ...>` markup for query parameters preserved across sort changes.
+    @param {object} [filters] - Optional Shopify `filters` array (`collection.filters` or `search.filters`); every active filter value (and price range bound) is carried as a hidden input so changing the sort keeps the active filters, with and without JavaScript.
 
     @example
     {% render 'listing-sort',
@@ -96,6 +97,32 @@
         {%- if hidden_inputs != blank -%}
             {{- hidden_inputs -}}
         {%- endif -%}
+        {%- for filter in filters -%}
+            {%- if filter.type == 'price_range' -%}
+                {%- if filter.min_value.value != null -%}
+                    <input
+                        type="hidden"
+                        name="{{ filter.min_value.param_name | escape }}"
+                        value="{{ filter.min_value.value | money_without_currency | replace: ',', '' | escape }}"
+                    >
+                {%- endif -%}
+                {%- if filter.max_value.value != null -%}
+                    <input
+                        type="hidden"
+                        name="{{ filter.max_value.param_name | escape }}"
+                        value="{{ filter.max_value.value | money_without_currency | replace: ',', '' | escape }}"
+                    >
+                {%- endif -%}
+            {%- else -%}
+                {%- for active_value in filter.active_values -%}
+                    <input
+                        type="hidden"
+                        name="{{ active_value.param_name | escape }}"
+                        value="{{ active_value.value | escape }}"
+                    >
+                {%- endfor -%}
+            {%- endif -%}
+        {%- endfor -%}
         <label class="sr-only" for="{{ resolved_select_id }}">
             {{- resolved_label | escape -}}
         </label>
@@ -111,8 +138,18 @@
                     <span
                         class="listing-sort__sizer{% if has_custom_prefix %} {{ resolved_prefix }}__sort-sizer{% endif %}"
                         aria-hidden="true"
+                        x-cloak
                     >
                         {{- current_sort_name | escape -}}
+                    </span>
+                    <span
+                        class="listing-sort__sizer listing-sort__sizer--all{% if has_custom_prefix %} {{ resolved_prefix }}__sort-sizer{% endif %}"
+                        aria-hidden="true"
+                        x-show="false"
+                    >
+                        {%- for option in sort_options -%}
+                            <span>{{- option.name | escape -}}</span>
+                        {%- endfor -%}
                     </span>
                     <select
                         id="{{ resolved_select_id }}"
@@ -249,6 +286,23 @@
         pointer-events: none;
     }
 
+    /*
+     * Without JavaScript (or before Alpine starts) the chosen option cannot resize the box before Apply, so the box
+     * is sized to the longest option: the all-options sizer shows and the chosen-name sizer stays cloaked. Alpine
+     * then flips both, on first load and on every section refresh (new nodes are initialised the same way).
+     */
+    .listing-sort__sizer[x-cloak] {
+        display: none;
+    }
+
+    .listing-sort__sizer--all {
+        display: grid;
+    }
+
+    .listing-sort__sizer--all > span {
+        grid-area: 1 / 1;
+    }
+
     .listing-sort--auto .listing-sort__select {
         position: absolute;
         inset: 0;
@@ -281,6 +335,20 @@
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
         cursor: pointer;
+    }
+
+    /*
+     * Where the FILTER button sits beside the sort (below the desktop layout) the box is always sized to the longest
+     * option, whatever JavaScript does, so its width is the same before and after Alpine starts and nothing moves.
+     */
+    @container (max-width: 80rem) {
+        .listing-sort .listing-sort__sizer--all {
+            display: grid !important;
+        }
+
+        .listing-sort .listing-sort__sizer:not(.listing-sort__sizer--all) {
+            display: none !important;
+        }
     }
 
     @container (max-width: 48rem) {

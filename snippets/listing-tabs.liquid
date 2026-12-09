@@ -6,7 +6,10 @@
     Accepts structured inputs only (no string serialization): pass `links` (a Shopify
     `linklist.links` array) with `current_url` for collection menu tabs, or `filter`
     (a Shopify `filter` object) with `base_url` and `all_label` for search product-type
-    tabs. Every `href` and label is HTML-escaped.
+    tabs. Every `href` and label is HTML-escaped. Filter-value tab links come from Shopify's own
+    `filter_value.url_to_add` (inactive value), `filter_value.url_to_remove` (active value) and
+    `filter.url_to_remove` (`ALL`), so every other active filter and the sort survive a tab click.
+    Tabs are single choice: an inactive tab replaces an active value (`filter.url_to_remove` plus its own parameter).
 
     Each element carries its shared `listing-tabs*` class alongside `<prefix>__*`, so
     callers keep their own section namespace (`search-page__tabs`, `collection-page__tabs`)
@@ -15,7 +18,7 @@
     @param {object} [links] - Shopify `linklist.links` array for menu-driven tabs (collection).
     @param {string} [current_url] - Current page URL path used to match `links` (query string ignored).
     @param {object} [filter] - Shopify `filter` object for filter-value tabs (search product-type filter).
-    @param {string} [base_url] - Base URL for `ALL` and filter-value tabs when using `filter`.
+    @param {string} [base_url] - Fallback URL for the `ALL` tab when the filter has no `url_to_remove` (using `filter`).
     @param {string} [all_label] - Label for the `ALL` tab when no filter value is active.
     @param {string} [all_label_plain] - Label for the `ALL` tab when a filter value is active (defaults to `all_label`).
     @param {string} [active_value] - Single active filter value when using `filter` (blank when 0 or >1 values are active).
@@ -126,11 +129,15 @@
                         assign resolved_all_plain = resolved_all_label
                     endif
                     assign normalized_active = active_value | strip
+                    assign all_tab_url = filter.url_to_remove | strip
+                    if all_tab_url == blank
+                        assign all_tab_url = base_url
+                    endif
                 -%}
                 {%- if resolved_all_label != blank -%}
                     <li class="listing-tabs__item{% if has_custom_prefix %} {{ resolved_prefix }}__tab-item{% endif %}">
                         <a
-                            href="{{ base_url | escape }}"
+                            href="{{ all_tab_url | escape }}"
                             class="listing-tabs__tab{% if has_custom_prefix %} {{ resolved_prefix }}__tab{% endif %}{% if is_all_active %} listing-tabs__tab--current{% if has_custom_prefix %} {{ resolved_prefix }}__tab--current{% endif %}{% endif %}"
                             {% if is_all_active %}
                                 aria-current="page"
@@ -150,8 +157,17 @@
                         if normalized_active != blank and filter_value.value == normalized_active
                             assign is_tab_current = true
                         endif
-                        assign encoded_val = filter_value.value | url_encode
-                        assign tab_url = base_url | append: '&' | append: filter.param_name | append: '=' | append: encoded_val
+                        assign tab_url = filter_value.url_to_add
+                        if filter_value.active
+                            assign tab_url = filter_value.url_to_remove
+                        elsif filter.active_values.size > 0 and all_tab_url != blank
+                            assign tab_separator = '?'
+                            if all_tab_url contains '?'
+                                assign tab_separator = '&'
+                            endif
+                            assign encoded_tab_value = filter_value.value | url_encode
+                            assign tab_url = all_tab_url | append: tab_separator | append: filter.param_name | append: '=' | append: encoded_tab_value
+                        endif
                     -%}
                     <li class="listing-tabs__item{% if has_custom_prefix %} {{ resolved_prefix }}__tab-item{% endif %}">
                         <a

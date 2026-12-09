@@ -1,0 +1,877 @@
+{% doc %}
+    Renders the shared storefront filter form (collapsible `<details open>` groups for `list`,
+    `boolean`, swatch, and `price_range` filters, `APPLY FILTERS` submit button, and `CLEAR ALL`
+    link) for collection and search pages. Works as a plain GET form without JavaScript.
+
+    Each structural element carries its shared `listing-filters*` class alongside `<prefix>__*`
+    when a custom `prefix` is passed, so callers keep their own section namespace.
+
+    @param {object} filters - Required. Array of Shopify `filter` objects (`collection.filters` or `search.filters`). Renders nothing when empty.
+    @param {string} action - Required. Form action URL (`collection.url` or `routes.search_url`).
+    @param {string} form_id - Required. Unique form `id` per placement (column vs drawer).
+    @param {string} [prefix] - BEM class prefix for caller-scoped classes (default: `'listing-filters'`).
+    @param {string} [sort_by] - Current `sort_by` parameter to preserve on submit and Clear all.
+    @param {string} [search_terms] - Current search `q` parameter (search page only) to preserve on submit and Clear all.
+    @param {string} [search_type] - Current search `type` parameter (search page only) to preserve on submit and Clear all.
+    @param {string} [exclude_param] - Optional filter `param_name` that is not rendered as a group (search passes the product-type filter its tabs own); its active values are carried as hidden inputs so Apply keeps them.
+    @param {string} [id_prefix] - Unique prefix for input IDs (defaults to `form_id`).
+
+    @example
+    {% render 'listing-filters',
+        filters: collection.filters,
+        action: collection.url,
+        form_id: 'CollectionFiltersForm-desktop',
+        prefix: 'collection-page',
+        sort_by: collection.sort_by
+    %}
+{% enddoc %}
+
+{%- liquid
+    assign resolved_prefix = prefix | default: 'listing-filters' | strip
+    if resolved_prefix == blank
+        assign resolved_prefix = 'listing-filters'
+    endif
+
+    assign has_custom_prefix = false
+    if resolved_prefix != 'listing-filters'
+        assign has_custom_prefix = true
+    endif
+
+    assign resolved_id_prefix = id_prefix | default: form_id | strip
+    assign resolved_action = action | strip
+    assign resolved_sort = sort_by | strip
+    assign resolved_terms = search_terms | strip
+    assign resolved_type = search_type | strip
+    assign resolved_exclude = exclude_param | strip
+
+    assign clear_query = ''
+    if resolved_terms != blank
+        assign encoded_terms = resolved_terms | url_encode
+        assign clear_query = clear_query | append: 'q=' | append: encoded_terms
+    endif
+    if resolved_type != blank
+        if clear_query != blank
+            assign clear_query = clear_query | append: '&'
+        endif
+        assign encoded_type = resolved_type | url_encode
+        assign clear_query = clear_query | append: 'type=' | append: encoded_type
+    endif
+    if resolved_sort != blank
+        if clear_query != blank
+            assign clear_query = clear_query | append: '&'
+        endif
+        assign encoded_sort = resolved_sort | url_encode
+        assign clear_query = clear_query | append: 'sort_by=' | append: encoded_sort
+    endif
+
+    if resolved_exclude != blank
+        for filter in filters
+            if filter.param_name == resolved_exclude
+                for active_value in filter.active_values
+                    if clear_query != blank
+                        assign clear_query = clear_query | append: '&'
+                    endif
+                    assign encoded_exclude_name = active_value.param_name | url_encode
+                    assign encoded_exclude_value = active_value.value | url_encode
+                    assign clear_query = clear_query | append: encoded_exclude_name | append: '=' | append: encoded_exclude_value
+                endfor
+            endif
+        endfor
+    endif
+
+    assign clear_url = resolved_action
+    if clear_query != blank
+        assign clear_url = clear_url | append: '?' | append: clear_query
+    endif
+-%}
+
+{%- if filters != blank and filters.size > 0 and resolved_action != blank -%}
+    <form
+        id="{{ form_id | escape }}"
+        class="listing-filters{% if has_custom_prefix %} {{ resolved_prefix }}__filter-form{% endif %}"
+        action="{{ resolved_action | escape }}"
+        method="get"
+        aria-label="{{ 'collections.filters.form_label' | t | escape }}"
+        @submit="onFilterSubmit($event)"
+    >
+        {%- if resolved_terms != blank -%}
+            <input type="hidden" name="q" value="{{ resolved_terms | escape }}">
+        {%- endif -%}
+        {%- if resolved_type != blank -%}
+            <input type="hidden" name="type" value="{{ resolved_type | escape }}">
+        {%- endif -%}
+        {%- if resolved_sort != blank -%}
+            <input type="hidden" name="sort_by" value="{{ resolved_sort | escape }}">
+        {%- endif -%}
+        {%- if resolved_exclude != blank -%}
+            {%- for filter in filters -%}
+                {%- if filter.param_name == resolved_exclude -%}
+                    {%- for active_value in filter.active_values -%}
+                        <input
+                            type="hidden"
+                            name="{{ active_value.param_name | escape }}"
+                            value="{{ active_value.value | escape }}"
+                        >
+                    {%- endfor -%}
+                {%- endif -%}
+            {%- endfor -%}
+        {%- endif -%}
+
+        <div class="listing-filters__groups{% if has_custom_prefix %} {{ resolved_prefix }}__filter-groups{% endif %}">
+            {%- for filter in filters -%}
+                {%- if resolved_exclude != blank and filter.param_name == resolved_exclude -%}
+                    {%- continue -%}
+                {%- endif -%}
+                <details
+                    class="listing-filters__group"
+                    open
+                >
+                    <summary class="listing-filters__summary">
+                        <span class="listing-filters__group-label">
+                            {{- filter.label | escape -}}
+                        </span>
+                        <span class="listing-filters__chevron" aria-hidden="true">
+                            {%- render 'icons', icon: 'icon-chevron-down', size: 'xs' -%}
+                        </span>
+                    </summary>
+
+                    <div class="listing-filters__panel">
+                        {%- case filter.type -%}
+                            {%- when 'boolean', 'list' -%}
+                                {%- liquid
+                                    assign is_swatch_group = false
+                                    if filter.presentation == 'swatch'
+                                        assign is_swatch_group = true
+                                    else
+                                        for val in filter.values
+                                            if val.swatch.color != blank or val.swatch.image != blank
+                                                assign is_swatch_group = true
+                                                break
+                                            endif
+                                        endfor
+                                    endif
+                                -%}
+
+                                {%- if is_swatch_group -%}
+                                    {%- liquid
+                                        assign swatch_limit = 7
+                                        assign swatch_has_more = false
+                                        if filter.values.size > swatch_limit
+                                            assign swatch_has_more = true
+                                        endif
+                                        assign more_aria = 'collections.filters.show_more_group' | t: label: filter.label
+                                        assign less_aria = 'collections.filters.show_less_group' | t: label: filter.label
+                                    -%}
+                                    <div
+                                        {% if swatch_has_more %}
+                                            x-data="listingFilters"
+                                            data-module-id="listing-filters"
+                                            data-filter-limit="{{ swatch_limit }}"
+                                            data-filter-total="{{ filter.values.size }}"
+                                            data-filter-key="{{ filter.param_name | escape }}"
+                                            data-more-aria="{{ more_aria | escape }}"
+                                            data-less-aria="{{ less_aria | escape }}"
+                                        {% endif %}
+                                    >
+                                        <ul class="listing-filters__swatches" role="list">
+                                            {%- for value in filter.values -%}
+                                                {%- liquid
+                                                    assign is_disabled = false
+                                                    if value.count == 0 and value.active == false
+                                                        assign is_disabled = true
+                                                    endif
+                                                    assign option_id = resolved_id_prefix | append: '-' | append: forloop.parentloop.index0 | append: '-' | append: forloop.index0
+                                                    assign swatch_accessible_name = 'collections.filters.value_label_count' | t: label: value.label, count: value.count
+                                                -%}
+                                                <li
+                                                    class="listing-filters__swatch-item"
+                                                    {% if swatch_has_more %}
+                                                        data-item-index="{{ forloop.index0 }}"
+                                                        x-show="isItemVisible($el)"
+                                                    {% endif %}
+                                                >
+                                                    <label
+                                                        for="{{ option_id | escape }}"
+                                                        class="listing-filters__swatch{% if is_disabled %} listing-filters__swatch--disabled{% endif %}"
+                                                    >
+                                                        <input
+                                                            id="{{ option_id | escape }}"
+                                                            class="listing-filters__swatch-input sr-only"
+                                                            type="checkbox"
+                                                            name="{{ value.param_name | escape }}"
+                                                            value="{{ value.value | escape }}"
+                                                            {% if value.active %}
+                                                                checked
+                                                            {% endif %}
+                                                            {% if is_disabled %}
+                                                                disabled
+                                                            {% endif %}
+                                                        >
+                                                        <span
+                                                            class="listing-filters__swatch-dot"
+                                                            aria-hidden="true"
+                                                            {% if value.swatch.image == blank
+                                                                and value.swatch.color != blank
+                                                            %}
+                                                                style="background-color: {{ value.swatch.color }};"
+                                                            {% endif %}
+                                                        >
+                                                            {%- if value.swatch.image != blank -%}
+                                                                {{-
+                                                                    value.swatch.image
+                                                                    | image_url: width: 64
+                                                                    | image_tag:
+                                                                        alt: '',
+                                                                        class: 'listing-filters__swatch-img',
+                                                                        loading: 'lazy'
+                                                                -}}
+                                                            {%- endif -%}
+                                                        </span>
+                                                        <span class="sr-only">
+                                                            {{- swatch_accessible_name | escape -}}
+                                                        </span>
+                                                    </label>
+                                                </li>
+                                            {%- endfor -%}
+
+                                            {%- if swatch_has_more -%}
+                                                <li class="listing-filters__swatch-item">
+                                                    <button
+                                                        type="button"
+                                                        class="listing-filters__more listing-filters__more--swatch"
+                                                        x-cloak
+                                                        x-show="hasOverflow()"
+                                                        :aria-expanded="isExpandedAttr()"
+                                                        :aria-label="toggleAriaLabel()"
+                                                        @click="toggle()"
+                                                    >
+                                                        <span x-show="!expanded" aria-hidden="true">
+                                                            {%- render 'icons',
+                                                                icon: 'icon-plus',
+                                                                size: 'xs'
+                                                            -%}
+                                                        </span>
+                                                        <span x-show="expanded" aria-hidden="true">
+                                                            {%- render 'icons',
+                                                                icon: 'icon-minus',
+                                                                size: 'xs'
+                                                            -%}
+                                                        </span>
+                                                    </button>
+                                                </li>
+                                            {%- endif -%}
+                                        </ul>
+                                    </div>
+                                {%- else -%}
+                                    {%- liquid
+                                        assign list_limit = 6
+                                        assign list_has_more = false
+                                        if filter.values.size > list_limit
+                                            assign list_has_more = true
+                                        endif
+                                        assign more_text = 'collections.filters.show_more' | t
+                                        assign less_text = 'collections.filters.show_less' | t
+                                        assign more_aria = 'collections.filters.show_more_group' | t: label: filter.label
+                                        assign less_aria = 'collections.filters.show_less_group' | t: label: filter.label
+                                    -%}
+                                    <div
+                                        {% if list_has_more %}
+                                            x-data="listingFilters"
+                                            data-module-id="listing-filters"
+                                            data-filter-limit="{{ list_limit }}"
+                                            data-filter-total="{{ filter.values.size }}"
+                                            data-filter-key="{{ filter.param_name | escape }}"
+                                            data-more-text="{{ more_text | escape }}"
+                                            data-less-text="{{ less_text | escape }}"
+                                            data-more-aria="{{ more_aria | escape }}"
+                                            data-less-aria="{{ less_aria | escape }}"
+                                        {% endif %}
+                                    >
+                                        <ul class="listing-filters__list" role="list">
+                                            {%- for value in filter.values -%}
+                                                {%- liquid
+                                                    assign is_disabled = false
+                                                    if value.count == 0 and value.active == false
+                                                        assign is_disabled = true
+                                                    endif
+                                                    assign option_id = resolved_id_prefix | append: '-' | append: forloop.parentloop.index0 | append: '-' | append: forloop.index0
+                                                -%}
+                                                <li
+                                                    class="listing-filters__option-item"
+                                                    {% if list_has_more %}
+                                                        data-item-index="{{ forloop.index0 }}"
+                                                        x-show="isItemVisible($el)"
+                                                    {% endif %}
+                                                >
+                                                    <label
+                                                        for="{{ option_id | escape }}"
+                                                        class="listing-filters__option{% if is_disabled %} listing-filters__option--disabled{% endif %}"
+                                                    >
+                                                        <input
+                                                            id="{{ option_id | escape }}"
+                                                            class="listing-filters__checkbox"
+                                                            type="checkbox"
+                                                            name="{{ value.param_name | escape }}"
+                                                            value="{{ value.value | escape }}"
+                                                            {% if value.active %}
+                                                                checked
+                                                            {% endif %}
+                                                            {% if is_disabled %}
+                                                                disabled
+                                                            {% endif %}
+                                                        >
+                                                        <span class="listing-filters__option-text">
+                                                            {{- value.label | escape }}
+                                                            <span class="listing-filters__option-count">
+                                                                ({{ value.count }})
+                                                            </span>
+                                                        </span>
+                                                    </label>
+                                                </li>
+                                            {%- endfor -%}
+                                        </ul>
+
+                                        {%- if list_has_more -%}
+                                            <button
+                                                type="button"
+                                                class="listing-filters__more listing-filters__more--list"
+                                                x-cloak
+                                                x-show="hasOverflow()"
+                                                :aria-expanded="isExpandedAttr()"
+                                                :aria-label="toggleAriaLabel()"
+                                                @click="toggle()"
+                                            >
+                                                <span x-text="toggleLabel()">
+                                                    {{- more_text -}}
+                                                </span>
+                                            </button>
+                                        {%- endif -%}
+                                    </div>
+                                {%- endif -%}
+
+                            {%- when 'price_range' -%}
+                                {%- liquid
+                                    assign range_max_num = filter.range_max | money_without_currency | replace: ',', ''
+                                    assign min_input_id = resolved_id_prefix | append: '-' | append: forloop.index0 | append: '-gte'
+                                    assign max_input_id = resolved_id_prefix | append: '-' | append: forloop.index0 | append: '-lte'
+                                    assign min_val = ''
+                                    if filter.min_value.value != null
+                                        assign min_val = filter.min_value.value | money_without_currency | replace: ',', ''
+                                    endif
+                                    assign max_val = ''
+                                    if filter.max_value.value != null
+                                        assign max_val = filter.max_value.value | money_without_currency | replace: ',', ''
+                                    endif
+                                -%}
+                                <div class="listing-filters__price">
+                                    <div class="listing-filters__price-field">
+                                        <label
+                                            for="{{ min_input_id | escape }}"
+                                            class="listing-filters__price-label"
+                                        >
+                                            {{- 'collections.filters.price_from' | t -}}
+                                        </label>
+                                        <div class="listing-filters__price-box">
+                                            <span
+                                                class="listing-filters__price-currency"
+                                                aria-hidden="true"
+                                            >
+                                                {{- cart.currency.symbol -}}
+                                            </span>
+                                            <input
+                                                id="{{ min_input_id | escape }}"
+                                                class="listing-filters__price-input"
+                                                type="number"
+                                                inputmode="decimal"
+                                                name="{{ filter.min_value.param_name | escape }}"
+                                                value="{{ min_val | escape }}"
+                                                min="0"
+                                                max="{{ range_max_num | escape }}"
+                                                step="any"
+                                                placeholder="0"
+                                                aria-label="{{ 'collections.filters.price_min' | t | escape }}"
+                                            >
+                                        </div>
+                                    </div>
+
+                                    <div class="listing-filters__price-field">
+                                        <label
+                                            for="{{ max_input_id | escape }}"
+                                            class="listing-filters__price-label"
+                                        >
+                                            {{- 'collections.filters.price_to' | t -}}
+                                        </label>
+                                        <div class="listing-filters__price-box">
+                                            <span
+                                                class="listing-filters__price-currency"
+                                                aria-hidden="true"
+                                            >
+                                                {{- cart.currency.symbol -}}
+                                            </span>
+                                            <input
+                                                id="{{ max_input_id | escape }}"
+                                                class="listing-filters__price-input"
+                                                type="number"
+                                                inputmode="decimal"
+                                                name="{{ filter.max_value.param_name | escape }}"
+                                                value="{{ max_val | escape }}"
+                                                min="0"
+                                                max="{{ range_max_num | escape }}"
+                                                step="any"
+                                                placeholder="{{ range_max_num | escape }}"
+                                                aria-label="{{ 'collections.filters.price_max' | t | escape }}"
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+                        {%- endcase -%}
+                    </div>
+                </details>
+            {%- endfor -%}
+        </div>
+
+        <div class="listing-filters__actions">
+            <button
+                type="submit"
+                class="listing-filters__apply{% if has_custom_prefix %} {{ resolved_prefix }}__filter-apply{% endif %}"
+            >
+                <span class="listing-filters__apply-label">
+                    {{- 'collections.filters.apply' | t -}}
+                </span>
+                <span class="listing-filters__apply-arrow" aria-hidden="true">
+                    {%- render 'icons', icon: 'icon-arrow-right', size: 'xs' -%}
+                </span>
+            </button>
+
+            <a
+                href="{{ clear_url | escape }}"
+                class="listing-filters__clear{% if has_custom_prefix %} {{ resolved_prefix }}__filter-clear{% endif %}"
+                @click="onFilterClear($event)"
+            >
+                {{- 'collections.filters.clear_all' | t -}}
+            </a>
+        </div>
+    </form>
+{%- endif -%}
+
+{% stylesheet %}
+    .listing-filters {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .listing-filters__groups {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .listing-filters__group {
+        border-block-end: 1px solid var(--color-line);
+    }
+
+    .listing-filters__group:last-child {
+        border-block-end: 0;
+    }
+
+    .listing-filters__summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.2rem;
+        padding-block: 1.8rem 1.2rem;
+        padding-inline: 0.4rem 1.4rem;
+        list-style: none;
+        cursor: pointer;
+    }
+
+    .listing-filters__summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .listing-filters__summary:focus-visible {
+        outline: 2px solid rgb(var(--color-accent-background));
+        outline-offset: -2px;
+    }
+
+    .listing-filters__group-label {
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * 1.25rem);
+        line-height: var(--font-heading-line-height);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .listing-filters__chevron {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: rgb(var(--color-foreground));
+        transition: transform var(--motion-duration-fast) var(--motion-ease-enter);
+    }
+
+    .listing-filters__chevron .icons {
+        width: 1.4rem;
+        height: 1.4rem;
+    }
+
+    .listing-filters__group:not([open]) .listing-filters__chevron {
+        transform: rotate(-90deg);
+    }
+
+    .listing-filters__panel {
+        padding-block: 0.2rem 1.8rem;
+        padding-inline: 0.4rem 1.4rem;
+    }
+
+    /* Checkbox option list */
+    .listing-filters__list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .listing-filters__option {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        min-height: 2.2rem;
+        cursor: pointer;
+        color: rgb(var(--color-foreground));
+    }
+
+    .listing-filters__option--disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+
+    .listing-filters__checkbox {
+        position: relative;
+        flex-shrink: 0;
+        width: 1.6rem;
+        height: 1.6rem;
+        margin: 0;
+        border: 1px solid var(--color-line-strong);
+        border-radius: 0;
+        background-color: rgb(var(--color-background));
+        appearance: none;
+        cursor: inherit;
+    }
+
+    .listing-filters__checkbox:checked {
+        border-color: rgb(var(--color-foreground));
+        background-color: rgb(var(--color-foreground));
+    }
+
+    .listing-filters__checkbox:checked::after {
+        content: '';
+        position: absolute;
+        inset-inline-start: 0.45rem;
+        inset-block-start: 0.15rem;
+        width: 0.5rem;
+        height: 0.9rem;
+        border-inline-end: 2px solid rgb(var(--color-background));
+        border-block-end: 2px solid rgb(var(--color-background));
+        transform: rotate(45deg);
+    }
+
+    .listing-filters__checkbox:focus-visible {
+        outline: 2px solid rgb(var(--color-accent-background));
+        outline-offset: 2px;
+    }
+
+    .listing-filters__option-text {
+        font-family: var(--font-body-family);
+        font-size: calc(var(--font-body-scale) * 1.4rem);
+        line-height: var(--font-body-line-height);
+        color: rgb(var(--color-foreground));
+    }
+
+    .listing-filters__option-count {
+        color: var(--color-subtle);
+    }
+
+    /* Swatch grid (rows of four) */
+    .listing-filters__swatches {
+        display: grid;
+        grid-template-columns: repeat(4, max-content);
+        gap: 1rem 1.4rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .listing-filters__swatch {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.6rem;
+        height: 2.6rem;
+        cursor: pointer;
+    }
+
+    .listing-filters__swatch--disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+    }
+
+    .listing-filters__swatch-dot {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.2rem;
+        height: 2.2rem;
+        border: 1px solid var(--color-line-strong);
+        border-radius: 50%;
+        background-color: var(--color-surface-strong);
+        overflow: hidden;
+    }
+
+    .listing-filters__swatch-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .listing-filters__swatch-input:checked + .listing-filters__swatch-dot {
+        border-color: rgb(var(--color-foreground));
+        box-shadow:
+            0 0 0 2px rgb(var(--color-background)),
+            0 0 0 3.5px rgb(var(--color-foreground));
+    }
+
+    .listing-filters__swatch-input:focus-visible + .listing-filters__swatch-dot {
+        outline: 2px solid rgb(var(--color-accent-background));
+        outline-offset: 3px;
+    }
+
+    /* Show-more controls (hidden without JS via x-cloak) */
+    .listing-filters__more[x-cloak] {
+        display: none;
+    }
+
+    .listing-filters__more {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: rgb(var(--color-foreground));
+        cursor: pointer;
+    }
+
+    .listing-filters__more:focus-visible {
+        outline: 2px solid rgb(var(--color-accent-background));
+        outline-offset: 2px;
+    }
+
+    .listing-filters__more--swatch {
+        width: 2.6rem;
+        height: 2.6rem;
+    }
+
+    .listing-filters__more--swatch .icons {
+        width: 1.4rem;
+        height: 1.4rem;
+    }
+
+    .listing-filters__more--list {
+        margin-block-start: 0.8rem;
+        min-height: 2.4rem;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * 1.1rem);
+        line-height: var(--font-heading-line-height);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--color-subtle);
+    }
+
+    /* Price range inputs */
+    .listing-filters__price {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .listing-filters__price-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+    }
+
+    .listing-filters__price-label {
+        font-family: var(--font-mono-family);
+        font-size: calc(var(--font-body-scale) * 1.1rem);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--color-subtle);
+    }
+
+    .listing-filters__price-box {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        min-height: 3.8rem;
+        padding-inline: 0.8rem;
+        border: 1px solid var(--color-line-strong);
+        background-color: rgb(var(--color-background));
+    }
+
+    .listing-filters__price-box:focus-within {
+        border-color: rgb(var(--color-foreground));
+    }
+
+    .listing-filters__price-currency {
+        font-family: var(--font-mono-family);
+        font-size: calc(var(--font-body-scale) * 1.25rem);
+        color: var(--color-subtle);
+    }
+
+    .listing-filters__price-input {
+        width: 100%;
+        min-width: 0;
+        border: 0;
+        padding: 0;
+        background: transparent;
+        font-family: var(--font-mono-family);
+        font-size: calc(var(--font-body-scale) * 1.25rem);
+        color: rgb(var(--color-foreground));
+    }
+
+    .listing-filters__price-input:focus {
+        outline: none;
+    }
+
+    /* Actions: APPLY FILTERS + CLEAR ALL */
+    .listing-filters__actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.4rem;
+        padding-block: 1.6rem 1.2rem;
+        padding-inline: 0.2rem 1.2rem;
+    }
+
+    .listing-filters__apply {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.2rem;
+        width: 100%;
+        height: 4.5rem;
+        min-height: 4.5rem;
+        padding-inline: 3.4rem 1.6rem;
+        border: 1px solid rgb(var(--color-foreground));
+        border-radius: 0;
+        background-color: rgb(var(--color-background));
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * 1.25rem);
+        line-height: var(--font-heading-line-height);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+        cursor: pointer;
+    }
+
+    .listing-filters__apply-arrow {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .listing-filters__apply-arrow .icons {
+        width: 1.8rem;
+        height: 1.8rem;
+    }
+
+    .listing-filters__apply:focus-visible {
+        outline: 2px solid rgb(var(--color-accent-background));
+        outline-offset: 2px;
+    }
+
+    .listing-filters__clear {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.4rem;
+        margin-inline-start: 3.7rem;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * 1.15rem);
+        line-height: var(--font-heading-line-height);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: rgb(var(--color-foreground));
+    }
+
+    .listing-filters__clear:focus-visible {
+        outline: 2px solid rgb(var(--color-accent-background));
+        outline-offset: 2px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .listing-filters__apply:hover {
+            background-color: rgb(var(--color-foreground));
+            color: rgb(var(--color-background));
+        }
+
+        .listing-filters__clear:hover {
+            text-decoration: underline;
+            text-underline-offset: 0.3em;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .listing-filters__chevron {
+            transition: none;
+        }
+    }
+
+    /* Mobile touch targets (>= 44 x 44 CSS px at 375) */
+    @media (width < 48rem) {
+        .listing-filters__summary {
+            min-height: 4.4rem;
+        }
+
+        .listing-filters__option {
+            min-height: 4.4rem;
+        }
+
+        .listing-filters__swatch {
+            width: 4.4rem;
+            height: 4.4rem;
+        }
+
+        .listing-filters__more--swatch {
+            width: 4.4rem;
+            height: 4.4rem;
+        }
+
+        .listing-filters__more--list {
+            min-height: 4.4rem;
+            min-width: 4.4rem;
+        }
+
+        .listing-filters__price-box {
+            min-height: 4.4rem;
+        }
+
+        .listing-filters__apply {
+            min-height: 4.4rem;
+        }
+
+        .listing-filters__clear {
+            min-height: 4.4rem;
+            min-width: 4.4rem;
+            margin-inline-start: 0;
+        }
+    }
+{% endstylesheet %}

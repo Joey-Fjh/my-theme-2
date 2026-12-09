@@ -30,6 +30,7 @@ define('sectionPagination', () => ({
     },
 
     init() {
+        this._rootEl = this.$el;
         this._hydrateFromDataset();
         if (!this.sectionId) return;
 
@@ -43,6 +44,38 @@ define('sectionPagination', () => ({
         if (this.on) {
             this.on(window, 'popstate', this.handlePopState.bind(this));
         }
+
+        // A Back or Forward pressed before this component started changed the URL with no listener: bring the page to it.
+        if (!this._stateMatchesLocation()) {
+            this.isLoading = true;
+            this._executeFetch(window.location.href, false);
+        }
+    },
+
+    _stateMatchesLocation() {
+        const root = this._rootEl;
+        if (!root) return true;
+        const relevant = (key) =>
+            key === 'sort_by' || key === 'q' || key === 'type' || key.startsWith('filter.');
+        const params = new URL(window.location.href).searchParams;
+        const urlPairs = [...params]
+            .filter(([key]) => relevant(key))
+            .map(([key, value]) => key + '=' + value)
+            .sort();
+        const form = root.querySelector('form[id$="-desktop"]');
+        if (form) {
+            const formPairs = [...new FormData(form)]
+                .filter(
+                    ([key, value]) =>
+                        typeof value === 'string' && value.trim() !== '' && relevant(key),
+                )
+                .map(([key, value]) => key + '=' + value)
+                .sort();
+            return JSON.stringify(formPairs) === JSON.stringify(urlPairs);
+        }
+        const select = root.querySelector('select[name="sort_by"]');
+        const urlSort = params.get('sort_by');
+        return !(urlSort && select && select.value !== urlSort);
     },
 
     buildDomMap() {
@@ -70,6 +103,9 @@ define('sectionPagination', () => ({
         if (this.abortController) this.abortController.abort();
         this.abortController = new AbortController();
         const activeController = this.abortController;
+        // A drawer closing for this request must finish (and return focus to its opener) before the DOM is swapped.
+        const dialogClosed = this._pendingClose || Promise.resolve(false);
+        this._pendingClose = null;
 
         const ids = Array.isArray(this.sectionId) ? this.sectionId : [this.sectionId];
         const sep = url.includes('?') ? '&' : '?';
@@ -82,24 +118,30 @@ define('sectionPagination', () => ({
         })
             .then((data) => {
                 const sections = data?.sections ?? data;
-                if (!sections || typeof sections !== 'object') return;
+                // The Section Rendering API answers HTTP 200 with null for a section it cannot render.
+                const rendered =
+                    sections &&
+                    typeof sections === 'object' &&
+                    ids.every((id) => typeof sections[id] === 'string' && sections[id] !== '');
+                if (!rendered) throw new Error('Section render missing');
 
-                SectionRefresher.render(sections, this.buildDomMap());
+                return dialogClosed.then((forced) => {
+                    if (activeController.signal.aborted) return;
 
-                if (updateHistory) {
-                    window.history.pushState({ path: url }, '', url);
-                }
+                    SectionRefresher.render(sections, this.buildDomMap());
 
-                if (this.focusSelector && this.$el) {
-                    const focusTarget = this.$el.querySelector(this.focusSelector);
-                    if (focusTarget && typeof focusTarget.focus === 'function') {
-                        focusTarget.focus();
+                    if (updateHistory) {
+                        window.history.pushState({ path: url }, '', url);
                     }
-                }
+
+                    this._focusSummary(forced === true);
+                });
             })
             .catch((err) => {
                 if (err?.isAbort || err?.name === 'AbortError') return;
+                // Keep page and URL in agreement: navigate to the target, or reload the restored URL on Back and Forward.
                 if (updateHistory) window.location.href = url;
+                else window.location.reload();
             })
             .finally(() => {
                 if (this.abortController === activeController) {
@@ -109,13 +151,61 @@ define('sectionPagination', () => ({
             });
     },
 
-    loadUrl(url) {
+    _focusSummary(force = false) {
+        const root = this._rootEl || this.$el;
+        if (!this.focusSelector || !root) return;
+        const focusNow = () => {
+            const focusTarget = root.querySelector(this.focusSelector);
+            if (focusTarget && typeof focusTarget.focus === 'function') {
+                focusTarget.focus();
+            }
+        };
+        const openDialog = document.querySelector('dialog[data-dialog-root][open]');
+        if (force) {
+            // The drawer never closed within the safety timeout: refresh happened, so never leave focus on BODY.
+            focusNow();
+            if (document.activeElement === document.body) {
+                openDialog?.querySelector('[tabindex="-1"]')?.focus();
+            }
+            // The opener was replaced by the refresh: once the slow drawer finally closes, land on the summary.
+            openDialog?.addEventListener('close', () => queueMicrotask(focusNow), { once: true });
+            return;
+        }
+        if (openDialog) {
+            openDialog.addEventListener('close', () => queueMicrotask(focusNow), { once: true });
+            return;
+        }
+        focusNow();
+    },
+
+    _closeContainingDialog(el) {
+        const dialogRoot = el?.closest?.('dialog[data-dialog-root]');
+        const dialogId = dialogRoot?.dataset?.dialogId;
+        if (!dialogId || !dialogRoot.open) return Promise.resolve(false);
+        return new Promise((resolve) => {
+            // Wait for the dialog's own close event (its exit may be slow); the safety timeout only stops a hang.
+            const safety = setTimeout(() => finish(true), 8000);
+            function finish(forced) {
+                clearTimeout(safety);
+                dialogRoot.removeEventListener('close', onClose);
+                resolve(forced);
+            }
+            function onClose() {
+                finish(false);
+            }
+            dialogRoot.addEventListener('close', onClose, { once: true });
+            this.$store?.dialog?.close(dialogId);
+        });
+    },
+
+    loadUrl(url, { immediate = false } = {}) {
         if (!url || !this.sectionId) return;
         this.isLoading = true;
-        if (this._debouncedFetch) {
-            this._debouncedFetch(url);
-        } else {
+        if (immediate || !this._debouncedFetch) {
+            if (this._debouncedFetch?.dispose) this._debouncedFetch.dispose();
             this._executeFetch(url, true);
+        } else {
+            this._debouncedFetch(url);
         }
     },
 
@@ -141,6 +231,39 @@ define('sectionPagination', () => ({
             }
         }
         this.loadUrl(targetUrl.toString());
+    },
+
+    onFilterSubmit(event) {
+        const form = event.target.closest('form');
+        if (!form) return;
+        event.preventDefault();
+        const targetUrl = new URL(
+            form.getAttribute('action') || window.location.pathname,
+            window.location.origin,
+        );
+        targetUrl.search = '';
+        const formData = new FormData(form);
+        for (const [key, value] of formData.entries()) {
+            if (typeof value === 'string' && value.trim() !== '') {
+                targetUrl.searchParams.append(key, value);
+            }
+        }
+        this._pendingClose = this._closeContainingDialog(form);
+        this.loadUrl(targetUrl.toString(), { immediate: true });
+    },
+
+    onFilterClear(event) {
+        const link = event.target.closest('a[href]');
+        if (!link) return;
+        event.preventDefault();
+        this._pendingClose = this._closeContainingDialog(link);
+        this.loadUrl(link.href, { immediate: true });
+    },
+
+    openDialog(id) {
+        if (id) {
+            this.$store?.dialog?.open(id);
+        }
     },
 
     handlePopState(event) {

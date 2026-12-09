@@ -136,7 +136,23 @@
         "hero_cta_label": "Explore the collections",
         "explore": "Explore",
         "explore_collection": "Explore {{ title }}",
-        "empty": "No collections found."
+        "empty": "No collections found.",
+        "filters": {
+            "heading": "Filter",
+            "form_label": "Filter products",
+            "apply": "Apply filters",
+            "clear_all": "Clear all",
+            "price_min": "Minimum price",
+            "price_max": "Maximum price",
+            "price_from": "From",
+            "price_to": "To",
+            "value_label_count": "{{ label }} ({{ count }})",
+            "show_more": "Show more",
+            "show_less": "Show less",
+            "show_more_group": "Show all {{ label }} options",
+            "show_less_group": "Show fewer {{ label }} options",
+            "open_drawer": "Open filters"
+        }
     },
     "footer": {
         "follow_on_shop": "Follow on Shop",
