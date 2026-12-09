@@ -3,24 +3,398 @@
     background-color: rgb(var(--color-background));
 }
 
-.gift-card-page main {
-    max-width: 48rem;
+.gift-card {
+    width: 100%;
+    max-width: 112rem;
     margin-inline: auto;
-    padding: 2rem 1.25rem;
+    padding: var(--spacing-step-l) var(--page-margin) var(--spacing-step-xl);
 }
 
-.gift-card-page img {
-    max-width: 100%;
+.gift-card__brand {
+    display: flex;
+    align-items: center;
+    min-height: 4.4rem;
+    margin-block-end: var(--spacing-step-l);
+}
+
+.gift-card__home {
+    display: inline-flex;
+    align-items: center;
+    min-height: 4.4rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.gift-card__logo {
+    display: block;
+    width: auto;
+    max-width: 16rem;
     height: auto;
+    max-height: 4.4rem;
 }
 
-.gift-card-page [data-gift-card-qr] svg {
-    width: 8rem;
-    height: 8rem;
+.gift-card__wordmark {
+    font-family: var(--font-heading-family);
+    font-weight: var(--font-heading-weight);
+    font-size: calc(var(--font-heading-scale) * clamp(1.8rem, 1.6rem + 0.6vw, 2.4rem));
+    line-height: var(--font-heading-line-height);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.gift-card__panel {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        'intro'
+        'visual'
+        'redeem'
+        'actions';
+    border: 1px solid var(--color-line);
+}
+
+.gift-card__mark {
+    position: absolute;
+    width: 1.6rem;
+    height: 1.6rem;
+    color: var(--color-line-strong);
+    pointer-events: none;
+    background:
+        linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+        linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+}
+
+.gift-card__mark--start-top {
+    inset-block-start: -0.8rem;
+    inset-inline-start: -0.8rem;
+}
+
+.gift-card__mark--end-top {
+    inset-block-start: -0.8rem;
+    inset-inline-end: -0.8rem;
+}
+
+.gift-card__mark--start-bottom {
+    inset-block-end: -0.8rem;
+    inset-inline-start: -0.8rem;
+}
+
+.gift-card__mark--end-bottom {
+    inset-block-end: -0.8rem;
+    inset-inline-end: -0.8rem;
+}
+
+.gift-card__intro,
+.gift-card__visual,
+.gift-card__redeem,
+.gift-card__actions {
+    min-width: 0;
+    padding: var(--spacing-step-l) var(--spacing-step-m);
+}
+
+.gift-card__intro {
+    grid-area: intro;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.gift-card__kicker,
+.gift-card__label,
+.gift-card__note,
+.gift-card__status {
+    margin: 0;
+    font-family: var(--font-mono-family);
+    font-weight: var(--font-mono-weight);
+    font-size: calc(var(--font-body-scale) * 1.2rem);
+    line-height: calc(var(--font-body-line-height) * 0.96);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.gift-card__dash {
+    display: block;
+    width: 2.4rem;
+    height: 1px;
+    margin-block: var(--spacing-step-s);
+    background-color: rgb(var(--color-foreground));
+}
+
+.gift-card__title {
+    margin: 0;
+    font-family: var(--font-heading-family);
+    font-weight: var(--font-heading-weight-bold, var(--font-heading-weight));
+    font-style: italic;
+    font-size: calc(var(--font-heading-scale) * clamp(3.2rem, 2.4rem + 2.4vw, 5.6rem));
+    line-height: calc(var(--font-heading-line-height) * 0.9);
+    letter-spacing: calc(var(--font-heading-letter-spacing) - 0.02em);
+    text-transform: none;
+}
+
+.gift-card__value {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-step-xs) var(--spacing-step-m);
+    margin-block-start: var(--spacing-step-s);
+}
+
+.gift-card__balance {
+    margin: 0;
+    font-family: var(--font-heading-family);
+    font-weight: var(--font-heading-weight-light);
+    font-style: italic;
+    font-size: calc(var(--font-heading-scale) * clamp(4.4rem, 3rem + 4.4vw, 8.8rem));
+    line-height: calc(var(--font-heading-line-height) * 0.9);
+    letter-spacing: calc(var(--font-heading-letter-spacing) - 0.03em);
+    overflow-wrap: anywhere;
+}
+
+.gift-card__status {
+    padding: 0.6rem 1rem;
+    border: 1px solid currentColor;
+    color: rgb(var(--color-error-foreground));
+}
+
+.gift-card__note {
+    margin-block-start: var(--spacing-step-m);
+    color: var(--color-muted);
+}
+
+.gift-card__visual {
+    grid-area: visual;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gift-card__card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        'shop type'
+        '. .'
+        'code value';
+    gap: var(--spacing-step-xs);
+    width: 100%;
+    max-width: 36rem;
+    aspect-ratio: 85.6 / 54;
+    padding: var(--spacing-step-m);
+    border: 1px solid var(--color-line-strong);
+    background-color: var(--color-surface-muted);
+    font-family: var(--font-mono-family);
+    font-weight: var(--font-mono-weight);
+    font-size: calc(var(--font-body-scale) * 1.2rem);
+    line-height: calc(var(--font-body-line-height) * 0.96);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    overflow: hidden;
+}
+
+.gift-card__card-slash {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    width: 0.4rem;
+    height: 38%;
+    background-color: rgb(var(--color-accent-background));
+    transform: translate(-50%, -50%) skewX(-27deg);
+}
+
+.gift-card__card-shop {
+    grid-area: shop;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.gift-card__card-type {
+    grid-area: type;
+    color: var(--color-muted);
+}
+
+.gift-card__card-code {
+    grid-area: code;
+    align-self: end;
+    letter-spacing: 0.08em;
+}
+
+.gift-card__card-value {
+    grid-area: value;
+    align-self: end;
+    font-weight: var(--font-mono-weight-bold);
+}
+
+.gift-card__redeem {
+    grid-area: redeem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-step-l);
+    border-block-start: 1px solid var(--color-line);
+}
+
+.gift-card__instructions {
+    margin: 0;
+}
+
+.gift-card__code-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-step-xs);
+    min-width: 0;
+}
+
+.gift-card__label {
+    color: var(--color-muted);
+}
+
+.gift-card__code {
+    max-width: 100%;
+    font-family: var(--font-mono-family);
+    font-weight: var(--font-mono-weight-bold);
+    font-size: calc(var(--font-body-scale) * clamp(1.8rem, 1.6rem + 0.5vw, 2.4rem));
+    line-height: var(--font-body-line-height);
+    letter-spacing: 0.08em;
+    overflow-wrap: anywhere;
+}
+
+.gift-card__qr {
+    justify-self: start;
+    padding: 1.2rem;
+    border: 1px solid var(--color-line);
+    background-color: rgb(var(--color-background));
+}
+
+.gift-card__qr img,
+.gift-card__qr canvas {
+    width: 14.4rem;
+    height: 14.4rem;
+}
+
+.gift-card__actions {
+    grid-area: actions;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-step-s);
+    border-block-start: 1px solid var(--color-line);
+}
+
+.gift-card__button.btn {
+    min-height: 4.4rem;
+    padding-inline: 2.4rem;
+    border-radius: 0;
+    font-family: var(--font-body-family);
+    font-weight: var(--font-body-weight-bold);
+}
+
+.gift-card__button--primary.btn {
+    border-color: rgb(var(--color-accent-background));
+    background-color: rgb(var(--color-accent-background));
+    color: rgb(var(--color-accent-foreground));
+}
+
+.gift-card__button--outline.btn {
+    align-self: stretch;
+    margin-block-start: var(--spacing-step-2xs);
+    border-color: rgb(var(--color-accent-background));
+    background-color: rgb(var(--color-background));
+    color: rgb(var(--color-accent-background));
+}
+
+.gift-card__wallet {
+    display: inline-flex;
+    align-self: center;
+    min-height: 4.4rem;
+}
+
+.gift-card__wallet img {
+    display: block;
+    width: auto;
+    height: 4.4rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .gift-card__button--primary.btn:hover {
+        border-color: rgb(var(--color-foreground));
+        background-color: rgb(var(--color-foreground));
+        color: rgb(var(--color-background));
+    }
+
+    .gift-card__button--outline.btn:hover {
+        background-color: rgb(var(--color-accent-background));
+        color: rgb(var(--color-accent-foreground));
+    }
+}
+
+@media (min-width: 48rem) {
+    .gift-card__panel {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        grid-template-areas:
+            'intro visual'
+            'redeem redeem'
+            'actions actions';
+    }
+
+    .gift-card__intro,
+    .gift-card__visual,
+    .gift-card__redeem,
+    .gift-card__actions {
+        padding: var(--spacing-step-xl);
+    }
+
+    .gift-card__visual {
+        border-inline-start: 1px solid var(--color-line);
+    }
+
+    .gift-card__redeem {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            'instructions qr'
+            'code qr';
+        align-content: start;
+        column-gap: var(--spacing-step-xl);
+    }
+
+    .gift-card__instructions {
+        grid-area: instructions;
+    }
+
+    .gift-card__code-group {
+        grid-area: code;
+    }
+
+    .gift-card__button--outline.btn {
+        align-self: flex-start;
+    }
+
+    .gift-card__qr {
+        grid-area: qr;
+        align-self: start;
+        justify-self: end;
+    }
+
+    .gift-card__actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .gift-card__wallet {
+        align-self: auto;
+    }
 }
 
 @media print {
-    .gift-card-page main a.btn {
+    .gift-card__button,
+    .gift-card__wallet {
+        display: none;
+    }
+
+    .gift-card__actions {
         display: none;
     }
 }
