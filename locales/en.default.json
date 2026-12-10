@@ -218,6 +218,9 @@
             "maximum_in_cart": "Maximum in cart",
             "only_in_stock_html": "Only {{ quantity }} in stock",
             "unavailable": "Unavailable",
+            "breadcrumb_label": "Breadcrumb",
+            "breadcrumb_home": "Home",
+            "size_guide": "Size Guide",
             "selling_plan": {
                 "purchase_options": "Purchase options"
             }
@@ -433,7 +436,9 @@
         "remove_item": "Remove {{ item }}",
         "loading": "Loading",
         "quantity": "Quantity",
-        "close_dialog": "Close dialog"
+        "close_dialog": "Close dialog",
+        "product_thumbnails": "Product media",
+        "show_media": "Show media {{ index }}"
     },
     "snippets": {
         "listing-tabs": {

@@ -87,7 +87,7 @@
     data-module-id="quantity-selector"
     class="quantity-selector"
 >
-    <div class="quantity-selector__controls">
+    <div class="quantity-selector__controls{% if qty_surface == 'product' %} product-main__quantity{% endif %}">
         <button
             type="button"
             class="quantity-selector__button"

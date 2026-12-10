@@ -301,12 +301,6 @@
       cursor: wait;
     }
   }
-  .grid-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 28rem), 1fr));
-    align-items: start;
-    gap: var(--spacing-step-l);
-  }
   .icons {
     display: inline-flex;
     align-items: center;
@@ -493,31 +487,6 @@
         var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-6)
     );
   }
-  .title-l {
-    font-family: var(--font-heading-family);
-    font-style: var(--font-heading-style);
-    font-weight: var(--font-heading-weight);
-    line-height: var(--font-heading-line-height);
-    letter-spacing: var(--font-heading-letter-spacing);
-    text-transform: var(--font-heading-text-transform);
-    word-break: break-word;
-    text-wrap: balance;
-    color: rgb(var(--color-foreground));
-    --font-heading-tier-size: clamp(
-        calc(var(--font-heading-scale) * var(--font-heading-floor-0)),
-        min(
-            calc(var(--font-heading-scale) * var(--type-step-4)),
-            calc(var(--font-heading-scale) * var(--font-heading-cap-4) * 1cqi)
-        ),
-        calc(var(--font-heading-scale) * var(--type-step-4))
-    );
-    font-size: var(--font-heading-tier-size);
-    letter-spacing: var(--font-heading-tier-tracking);
-    line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-4)));
-    --font-heading-tier-tracking: calc(
-        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-4)
-    );
-  }
   .title-m {
     font-family: var(--font-heading-family);
     font-style: var(--font-heading-style);
@@ -569,15 +538,6 @@
     text-transform: var(--font-body-text-transform);
     word-break: break-word;
     font-size: calc(var(--font-body-scale) * var(--type-step--1));
-  }
-  .copy-xl {
-    font-family: var(--font-body-family);
-    font-style: var(--font-body-style);
-    line-height: var(--font-body-line-height);
-    letter-spacing: var(--font-body-letter-spacing);
-    text-transform: var(--font-body-text-transform);
-    word-break: break-word;
-    font-size: calc(var(--font-body-scale) * var(--type-step-2));
   }
   .text-wrap {
     text-wrap: wrap;

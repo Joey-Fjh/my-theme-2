@@ -1,0 +1,775 @@
+{
+    "tool": "fidelity/1",
+    "batch": "PD1a",
+    "generatedAt": "2026-12-10T09:44:13.977Z",
+    "spec": "docs/design/fidelity/PD1a/spec.json",
+    "design": "docs/design/inputs/product-desktop.png",
+    "designHash": "1bd1f6584cad044cd8a5cee9c6fd1fb446dce98cd214227d5da5a9a1b21ced15",
+    "baseUrl": "http://127.0.0.1:9292",
+    "url": "/products/casual-knitted-shirt3",
+    "diffThreshold": 48,
+    "specHash": "4d1ca95b1f48b2ec3ab2947926003677ff542681799ea84ef9e28758cb273c39",
+    "sources": {
+        "templates/product.json": "496364b6bdfc22613f62ce89845dc41e2e88341362eff8f7eed1925560c4fb7f",
+        "sections/product.liquid": "d2e140f611d741133d5e9ffe60e95ea522adb9e7d7b05d94c626bfd0f699facc",
+        "snippets/product-gallery.liquid": "553a5122e4f3ef0593e42f8813a53f56d8638f363482316683448330ff8b0d2d",
+        "snippets/product-media.liquid": "570532fb6cb80ed7a11ed4e98ae293d5f7a956fca5bc40b13dfff4f14a1c3c69",
+        "snippets/ring-stage.liquid": "dd901bbb9b09b3c93ec682cb91f282f2a8022a0c442f91595006a1ae7d797034",
+        "snippets/product-variant-picker.liquid": "507d040e1739f73742d7bb22b6e513715b415200ce6372cb6cdb4332aa0043a2",
+        "snippets/buy-buttons.liquid": "516781562c72c72c89aa6b6503b8ad97708a0d6dfc8354926cecc15bd6190643",
+        "snippets/quantity-selector.liquid": "ba20561b0361b5148c53375bb5d72e38cda779d1985b110446a12855f1da53fc",
+        "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
+        "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
+        "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
+        "assets/product-gallery.js": "be5ced4c28527273b82303143587e082ff25148b434101d2cc53c802324c7992",
+        "assets/variant-picker.js": "4f76b0dddc73bed9b990856b53df244bbf4aff9f1d400f32a9dff35b1b0ab5e3",
+        "assets/icon-arrow-right.svg": "361e5c0ec58db30e3dcf397ee5953f24c52a7fdea03cef526098d0314be31a00",
+        "assets/icon-star.svg": "1f2658b3dc1e7f30cf7be7681a037a410b4469743073117fe3ac975cd8a8f0a5",
+        "assets/icon-minus.svg": "4093e4d3a8642ea6f9d33e20ec0628b9c202263a353fcd036f96b35f160b1ddd",
+        "assets/icon-plus.svg": "250659ff866354d0d46fee336778cfac1514ca6ac8e34f3e207c94d93faae4b6",
+        "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
+        "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
+        "assets/tailwind.output.css": "5923ad719ec01c629ca0dfdf24e7c291fb89cff7f399764258210916fd32a796",
+        "locales/en.default.json": "3f865d78678cf02c7f2ee85db5af10a1947fac4da1ac0e3949dc73a59439f5b7",
+        "locales/en.default.schema.json": "2f4a94ad51e16c41b68a47fe638e82aca5d385bc086fe151762da7811356ae9b"
+    },
+    "artifacts": {
+        "w1440-live.jpg": "2534738352cb1cff37fd6697bb97898f0d87aae91429bc423ac2f49a4a6e865e",
+        "w1440-design.jpg": "ce494820818b2158a50a70c6521ff7221c01549624b129b987797691cb47cf01",
+        "w1440-side.jpg": "a07b1c8d9ccca406b31fb1f51508469ce2febaefbbd9703565a6eac46249c43d",
+        "w1440-overlay.jpg": "b701bf70f20ea488869507967d19c82dc8fac1ae1c78128fe37cab74fd41abbb",
+        "w1440-diff.jpg": "001e4d1fb2d2ad463caa6886a317a921a7313a773b29750e6a48bc2f65325f7b",
+        "w1024-live.jpg": "7d0928aa8d65c8105a64b950e43abe0a500d26943d44c01c8784285f723a2c68",
+        "w768-live.jpg": "d4cadefcd9ef549842c087f6ca84850c42f00fbd2bf33f0aa56431cdfc2e6837",
+        "w375-live.jpg": "17cd73539dd80e1b6e1e2d9d54c1491ea0a29e3ca092593b0cfa629e71b959e4"
+    },
+    "widths": [
+        {
+            "width": 1440,
+            "mode": "compare",
+            "scale": 1.0617,
+            "frame": {
+                "width": 1393,
+                "height": 801.65625
+            },
+            "clip": {
+                "x": 1,
+                "y": 71,
+                "width": 1423,
+                "height": 827
+            },
+            "masks": 18,
+            "diffRatio": 0.0285,
+            "comparedPixels": 489320,
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "ring",
+                    "live": {
+                        "x": 101.8,
+                        "y": 8.5,
+                        "width": 632.4,
+                        "height": 632.4
+                    },
+                    "design": {
+                        "x": 100.9,
+                        "y": 8.5,
+                        "width": 634.9,
+                        "height": 629.6
+                    },
+                    "delta": {
+                        "x": 0.9,
+                        "y": 0,
+                        "width": -2.5,
+                        "height": 2.8
+                    }
+                },
+                {
+                    "name": "label",
+                    "live": {
+                        "x": 41.4,
+                        "y": 37.2,
+                        "width": 125.2,
+                        "height": 57.1
+                    },
+                    "design": {
+                        "x": 40.3,
+                        "y": 37.2,
+                        "width": 125.3,
+                        "height": 55.2
+                    },
+                    "delta": {
+                        "x": 1.1,
+                        "y": 0,
+                        "width": -0.1,
+                        "height": 1.9
+                    }
+                },
+                {
+                    "name": "label dash",
+                    "live": {
+                        "x": 42.4,
+                        "y": 118.7,
+                        "width": 29.7,
+                        "height": 2
+                    },
+                    "design": {
+                        "x": 41.4,
+                        "y": 116.8,
+                        "width": 29.7,
+                        "height": 2.1
+                    },
+                    "delta": {
+                        "x": 1,
+                        "y": 1.9,
+                        "width": 0,
+                        "height": -0.1
+                    }
+                },
+                {
+                    "name": "specs",
+                    "live": {
+                        "x": 697.5,
+                        "y": 35.1,
+                        "width": 118.4,
+                        "height": 54.7
+                    },
+                    "design": {
+                        "x": 696.5,
+                        "y": 35,
+                        "width": 114.7,
+                        "height": 54.1
+                    },
+                    "delta": {
+                        "x": 1,
+                        "y": 0.1,
+                        "width": 3.7,
+                        "height": 0.6
+                    }
+                },
+                {
+                    "name": "focus",
+                    "live": {
+                        "x": 41.4,
+                        "y": 457.6,
+                        "width": 137.1,
+                        "height": 102.8
+                    },
+                    "design": {
+                        "x": 40.3,
+                        "y": 457.6,
+                        "width": 137,
+                        "height": 104.1
+                    },
+                    "delta": {
+                        "x": 1.1,
+                        "y": 0,
+                        "width": 0.1,
+                        "height": -1.3
+                    }
+                },
+                {
+                    "name": "readout",
+                    "live": {
+                        "x": 713.4,
+                        "y": 487.3,
+                        "width": 97,
+                        "height": 15.9
+                    },
+                    "design": {
+                        "x": 712.4,
+                        "y": 487.3,
+                        "width": 95.6,
+                        "height": 12.7
+                    },
+                    "delta": {
+                        "x": 1,
+                        "y": 0,
+                        "width": 1.4,
+                        "height": 3.2
+                    }
+                },
+                {
+                    "name": "thumbs",
+                    "live": {
+                        "x": 46.7,
+                        "y": 659.3,
+                        "width": 768.7,
+                        "height": 113.7
+                    },
+                    "design": {
+                        "x": 45.7,
+                        "y": 659.3,
+                        "width": 768.7,
+                        "height": 113.6
+                    },
+                    "delta": {
+                        "x": 1,
+                        "y": 0,
+                        "width": 0,
+                        "height": 0.1
+                    }
+                },
+                {
+                    "name": "breadcrumb",
+                    "live": {
+                        "x": 899.3,
+                        "y": 32.9,
+                        "width": 246.7,
+                        "height": 15
+                    },
+                    "design": {
+                        "x": 900.4,
+                        "y": 32.9,
+                        "width": 334.4,
+                        "height": 13.8
+                    },
+                    "delta": {
+                        "x": -1.1,
+                        "y": 0,
+                        "width": -87.7,
+                        "height": 1.2
+                    }
+                },
+                {
+                    "name": "breadcrumb rule",
+                    "live": {
+                        "x": 899.3,
+                        "y": 66,
+                        "width": 56.3,
+                        "height": 4.2
+                    },
+                    "design": {
+                        "x": 899.3,
+                        "y": 64.8,
+                        "width": 56.3,
+                        "height": 4.2
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": 1.2,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "title",
+                    "live": {
+                        "x": 899.3,
+                        "y": 95.7,
+                        "width": 473.9,
+                        "height": 86
+                    },
+                    "design": {
+                        "x": 899.3,
+                        "y": 94.5,
+                        "width": 383.3,
+                        "height": 39.3
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": 1.2,
+                        "width": 90.6,
+                        "height": 46.7
+                    }
+                },
+                {
+                    "name": "price",
+                    "live": {
+                        "x": 899.3,
+                        "y": 235.9,
+                        "width": 473.9,
+                        "height": 36.8
+                    },
+                    "design": {
+                        "x": 900.4,
+                        "y": 230.4,
+                        "width": 97.7,
+                        "height": 37.2
+                    },
+                    "delta": {
+                        "x": -1.1,
+                        "y": 5.5,
+                        "width": 376.2,
+                        "height": -0.4
+                    }
+                },
+                {
+                    "name": "quantity stepper",
+                    "live": {
+                        "x": 1214,
+                        "y": 581.1,
+                        "width": 159.2,
+                        "height": 38.2
+                    },
+                    "design": {
+                        "x": 1213.6,
+                        "y": 580.8,
+                        "width": 159.3,
+                        "height": 38.2
+                    },
+                    "delta": {
+                        "x": 0.4,
+                        "y": 0.3,
+                        "width": -0.1,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "add to cart",
+                    "live": {
+                        "x": 899.3,
+                        "y": 641.5,
+                        "width": 473.9,
+                        "height": 49.9
+                    },
+                    "design": {
+                        "x": 899.3,
+                        "y": 641.3,
+                        "width": 473.5,
+                        "height": 49.9
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": 0.2,
+                        "width": 0.4,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "buy it now",
+                    "live": {
+                        "x": 899.3,
+                        "y": 704,
+                        "width": 473.9,
+                        "height": 49.9
+                    },
+                    "design": {
+                        "x": 899.3,
+                        "y": 703.9,
+                        "width": 473.5,
+                        "height": 49.9
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": 0.1,
+                        "width": 0.4,
+                        "height": 0
+                    }
+                }
+            ]
+        },
+        {
+            "width": 1024,
+            "mode": "capture",
+            "frame": {
+                "width": 977,
+                "height": 613.375
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "ring",
+                    "live": {
+                        "x": 71.7,
+                        "y": 6,
+                        "width": 443.5,
+                        "height": 443.5
+                    }
+                },
+                {
+                    "name": "label",
+                    "live": {
+                        "x": 29.3,
+                        "y": 26.1,
+                        "width": 87.8,
+                        "height": 40
+                    }
+                },
+                {
+                    "name": "label dash",
+                    "live": {
+                        "x": 30,
+                        "y": 83.2,
+                        "width": 20.8,
+                        "height": 2
+                    }
+                },
+                {
+                    "name": "specs",
+                    "live": {
+                        "x": 489.5,
+                        "y": 24.6,
+                        "width": 83,
+                        "height": 40
+                    }
+                },
+                {
+                    "name": "focus",
+                    "live": {
+                        "x": 29.3,
+                        "y": 320.9,
+                        "width": 96.1,
+                        "height": 72.2
+                    }
+                },
+                {
+                    "name": "readout",
+                    "live": {
+                        "x": 500.6,
+                        "y": 341.8,
+                        "width": 68,
+                        "height": 11.2
+                    }
+                },
+                {
+                    "name": "thumbs",
+                    "live": {
+                        "x": 33,
+                        "y": 462.4,
+                        "width": 539.1,
+                        "height": 79.7
+                    }
+                },
+                {
+                    "name": "breadcrumb",
+                    "live": {
+                        "x": 631,
+                        "y": 23,
+                        "width": 180.1,
+                        "height": 11
+                    }
+                },
+                {
+                    "name": "breadcrumb rule",
+                    "live": {
+                        "x": 631,
+                        "y": 46.7,
+                        "width": 39.5,
+                        "height": 3
+                    }
+                },
+                {
+                    "name": "title",
+                    "live": {
+                        "x": 631,
+                        "y": 67.6,
+                        "width": 331.8,
+                        "height": 60.3
+                    }
+                },
+                {
+                    "name": "price",
+                    "live": {
+                        "x": 631,
+                        "y": 165.9,
+                        "width": 331.8,
+                        "height": 25.8
+                    }
+                },
+                {
+                    "name": "quantity stepper",
+                    "live": {
+                        "x": 842.8,
+                        "y": 433.4,
+                        "width": 120,
+                        "height": 34
+                    }
+                },
+                {
+                    "name": "add to cart",
+                    "live": {
+                        "x": 631,
+                        "y": 483,
+                        "width": 331.8,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "buy it now",
+                    "live": {
+                        "x": 631,
+                        "y": 535.9,
+                        "width": 331.8,
+                        "height": 44
+                    }
+                }
+            ]
+        },
+        {
+            "width": 768,
+            "mode": "capture",
+            "frame": {
+                "width": 721,
+                "height": 582.625
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "ring",
+                    "live": {
+                        "x": 53.2,
+                        "y": 4.4,
+                        "width": 327.3,
+                        "height": 327.3
+                    }
+                },
+                {
+                    "name": "label",
+                    "live": {
+                        "x": 21.9,
+                        "y": 19.3,
+                        "width": 83.2,
+                        "height": 37.9
+                    }
+                },
+                {
+                    "name": "label dash",
+                    "live": {
+                        "x": 22.4,
+                        "y": 69.8,
+                        "width": 15.3,
+                        "height": 2
+                    }
+                },
+                {
+                    "name": "specs",
+                    "live": {
+                        "x": 361.5,
+                        "y": 18.2,
+                        "width": 61.3,
+                        "height": 39.8
+                    }
+                },
+                {
+                    "name": "focus",
+                    "live": {
+                        "x": 21.9,
+                        "y": 236.8,
+                        "width": 93.8,
+                        "height": 69.2
+                    }
+                },
+                {
+                    "name": "readout",
+                    "live": {
+                        "x": 369.7,
+                        "y": 252.2,
+                        "width": 67,
+                        "height": 11
+                    }
+                },
+                {
+                    "name": "thumbs",
+                    "live": {
+                        "x": 24.6,
+                        "y": 341.2,
+                        "width": 397.8,
+                        "height": 58.8
+                    }
+                },
+                {
+                    "name": "breadcrumb",
+                    "live": {
+                        "x": 466,
+                        "y": 17,
+                        "width": 176.5,
+                        "height": 11
+                    }
+                },
+                {
+                    "name": "breadcrumb rule",
+                    "live": {
+                        "x": 466,
+                        "y": 37.4,
+                        "width": 29.1,
+                        "height": 3
+                    }
+                },
+                {
+                    "name": "title",
+                    "live": {
+                        "x": 466,
+                        "y": 53.5,
+                        "width": 244.3,
+                        "height": 44.5
+                    }
+                },
+                {
+                    "name": "price",
+                    "live": {
+                        "x": 466,
+                        "y": 127.5,
+                        "width": 244.3,
+                        "height": 22
+                    }
+                },
+                {
+                    "name": "quantity stepper",
+                    "live": {
+                        "x": 590.3,
+                        "y": 417.8,
+                        "width": 120,
+                        "height": 34
+                    }
+                },
+                {
+                    "name": "add to cart",
+                    "live": {
+                        "x": 466,
+                        "y": 463.4,
+                        "width": 244.3,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "buy it now",
+                    "live": {
+                        "x": 466,
+                        "y": 513.9,
+                        "width": 244.3,
+                        "height": 44
+                    }
+                }
+            ]
+        },
+        {
+            "width": 375,
+            "mode": "capture",
+            "frame": {
+                "width": 328,
+                "height": 1039.625
+            },
+            "horizontalOverflow": false,
+            "measures": [
+                {
+                    "name": "ring",
+                    "live": {
+                        "x": 0,
+                        "y": 193.9,
+                        "width": 328,
+                        "height": 246
+                    }
+                },
+                {
+                    "name": "label",
+                    "live": {
+                        "x": -16,
+                        "y": -64,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "label dash",
+                    "live": {
+                        "x": -16,
+                        "y": -64,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "specs",
+                    "live": {
+                        "x": -16,
+                        "y": -64,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "focus",
+                    "live": {
+                        "x": -16,
+                        "y": -64,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "readout",
+                    "live": {
+                        "x": -16,
+                        "y": -64,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "thumbs",
+                    "live": {
+                        "x": 0,
+                        "y": 451.9,
+                        "width": 328,
+                        "height": 57
+                    }
+                },
+                {
+                    "name": "breadcrumb",
+                    "live": {
+                        "x": 0,
+                        "y": 16,
+                        "width": 210.9,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "breadcrumb rule",
+                    "live": {
+                        "x": 0,
+                        "y": 64,
+                        "width": 32,
+                        "height": 2
+                    }
+                },
+                {
+                    "name": "title",
+                    "live": {
+                        "x": 0,
+                        "y": 80,
+                        "width": 328,
+                        "height": 24.3
+                    }
+                },
+                {
+                    "name": "price",
+                    "live": {
+                        "x": 0,
+                        "y": 136.9,
+                        "width": 328,
+                        "height": 26.4
+                    }
+                },
+                {
+                    "name": "quantity stepper",
+                    "live": {
+                        "x": 186,
+                        "y": 847.6,
+                        "width": 142,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "add to cart",
+                    "live": {
+                        "x": 0,
+                        "y": 907.6,
+                        "width": 328,
+                        "height": 48
+                    }
+                },
+                {
+                    "name": "buy it now",
+                    "live": {
+                        "x": 0,
+                        "y": 967.6,
+                        "width": 328,
+                        "height": 48
+                    }
+                }
+            ]
+        }
+    ],
+    "integrity": "53c6c57a8b9e1c0551da7deb650e17f5b9d8f9afe149d975e6da65c3d9ddf5e9"
+}

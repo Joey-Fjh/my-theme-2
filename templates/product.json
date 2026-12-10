@@ -41,14 +41,29 @@
       "block_order": [
         "title",
         "price",
+        "description",
         "variant_picker",
         "quantity_selector",
-        "buy_buttons",
-        "description"
+        "buy_buttons"
       ],
       "settings": {
-        "padding_top": 32,
-        "padding_bottom": 32
+        "label_line_1": "ARCHITECTURAL",
+        "label_line_2": "ACETATE",
+        "label_line_3": "EYEWEAR",
+        "spec_1_label": "MODEL",
+        "spec_1_value": "",
+        "spec_2_label": "FRAME",
+        "spec_2_value": "CLEAR",
+        "spec_3_label": "LENS",
+        "spec_3_value": "CLEAR",
+        "focus_line_1": "[ AL-01 ]",
+        "focus_line_2": "49 □ 21 – 145",
+        "focus_line_3": "ACETATE",
+        "focus_line_4": "UV400",
+        "focus_line_5": "ANTI-REFLECTIVE",
+        "readout": "⊘ 142.0 mm",
+        "padding_top": 0,
+        "padding_bottom": 0
       }
     }
   },

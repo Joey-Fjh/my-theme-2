@@ -9,6 +9,7 @@
 
     @param {string} [prefix] - BEM class prefix for every element (default: `'ring-stage'`).
     @param {image} [image] - Optional portrait image clipped inside the ring.
+    @param {string} [media_content] - Optional pre-rendered media HTML placed inside `<prefix>__media` in place of `image` (interactive gallery slot; omits `aria-hidden="true"`).
     @param {string} [image_alt] - Unescaped alt text fallback for the portrait image.
     @param {string} [image_sizes] - Responsive `sizes` attribute for the portrait image.
     @param {string} [placeholder_key] - Shopify placeholder key shown in design mode (default: `'lifestyle-1'`).
@@ -23,6 +24,7 @@
     @param {string} [focus_line_2] - Optional lower-left focus annotation line 2.
     @param {string} [focus_line_3] - Optional lower-left focus annotation line 3.
     @param {string} [focus_line_4] - Optional lower-left focus annotation line 4.
+    @param {string} [focus_line_5] - Optional lower-left focus annotation line 5.
     @param {string} [readout] - Optional diameter readout text.
 
     @example
@@ -48,6 +50,10 @@
     assign show_tick = show_bottom_tick | default: false
 
     assign media_image_class = resolved_prefix | append: '__media-image'
+    assign media_aria_attr = 'aria-hidden="true"'
+    if media_content != blank
+        assign media_aria_attr = ''
+    endif
     assign crosshair_start_class = resolved_prefix | append: '__crosshair ' | append: resolved_prefix | append: '__crosshair--start'
     assign crosshair_end_class = resolved_prefix | append: '__crosshair ' | append: resolved_prefix | append: '__crosshair--end'
 
@@ -66,8 +72,9 @@
     assign f2 = focus_line_2 | strip
     assign f3 = focus_line_3 | strip
     assign f4 = focus_line_4 | strip
+    assign f5 = focus_line_5 | strip
     assign has_focus = false
-    if f1 != blank or f2 != blank or f3 != blank or f4 != blank
+    if f1 != blank or f2 != blank or f3 != blank or f4 != blank or f5 != blank
         assign has_focus = true
     endif
 
@@ -76,8 +83,10 @@
 
 <div class="{{ resolved_prefix }}__stage">
     <div class="{{ resolved_prefix }}__ring">
-        <div class="{{ resolved_prefix }}__media" aria-hidden="true">
-            {%- if image != blank or request.design_mode -%}
+        <div class="{{ resolved_prefix }}__media" {{ media_aria_attr }}>
+            {%- if media_content != blank -%}
+                {{- media_content -}}
+            {%- elsif image != blank or request.design_mode -%}
                 {% render 'image',
                     image: image,
                     aspect_ratio: 'square',
@@ -169,6 +178,9 @@
             {%- endif -%}
             {%- if f4 != blank -%}
                 <span>{{- f4 | escape -}}</span>
+            {%- endif -%}
+            {%- if f5 != blank -%}
+                <span>{{- f5 | escape -}}</span>
             {%- endif -%}
         </div>
     {%- endif -%}

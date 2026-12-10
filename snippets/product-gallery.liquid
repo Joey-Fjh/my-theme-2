@@ -1,29 +1,180 @@
-{%- assign gallery_items = media -%}
-{%- assign aspect_ratio = aspect_ratio | default: 'portrait' -%}
+{% doc %}
+    Renders the product gallery: circular ring stage with technical annotations on desktop,
+    clean framed media on mobile, and a horizontal row of thumbnail buttons below.
+
+    @param {object} media - `product.media` list.
+    @param {string} [id] - Gallery root id used by `PRODUCT_GALLERY_SLIDE_TO_REQUEST`.
+    @param {number} [initial_index] - Zero-based index of the initial active media (default: 0).
+    @param {string} [label_line_1] - Optional top-left label line 1.
+    @param {string} [label_line_2] - Optional top-left label line 2.
+    @param {string} [label_line_3] - Optional top-left label line 3.
+    @param {string} [spec_1_label] - Top-right spec row 1 label.
+    @param {string} [spec_1_value] - Top-right spec row 1 value.
+    @param {string} [spec_2_label] - Top-right spec row 2 label.
+    @param {string} [spec_2_value] - Top-right spec row 2 value.
+    @param {string} [spec_3_label] - Top-right spec row 3 label.
+    @param {string} [spec_3_value] - Top-right spec row 3 value.
+    @param {string} [focus_line_1] - Lower-left annotation line 1.
+    @param {string} [focus_line_2] - Lower-left annotation line 2.
+    @param {string} [focus_line_3] - Lower-left annotation line 3.
+    @param {string} [focus_line_4] - Lower-left annotation line 4.
+    @param {string} [focus_line_5] - Lower-left annotation line 5.
+    @param {string} [readout] - Width readout text.
+{% enddoc %}
+
+{%- liquid
+    assign gallery_items = media
+    assign media_count = gallery_items | size
+    assign gallery_initial_index = initial_index | default: 0
+    if gallery_initial_index < 0 or gallery_initial_index >= media_count
+        assign gallery_initial_index = 0
+    endif
+
+    assign l1 = label_line_1 | strip
+    assign l2 = label_line_2 | strip
+    assign l3 = label_line_3 | strip
+    assign has_label = false
+    if l1 != blank or l2 != blank or l3 != blank
+        assign has_label = true
+    endif
+-%}
+
+{%- capture stage_media_html -%}
+    {%- if media_count > 0 -%}
+        {%- for media_item in gallery_items -%}
+            {%- liquid
+                assign is_initial = false
+                assign media_loading = 'lazy'
+                assign media_fetchpriority = 'auto'
+                if forloop.index0 == gallery_initial_index
+                    assign is_initial = true
+                    assign media_loading = 'eager'
+                    assign media_fetchpriority = 'high'
+                endif
+            -%}
+            <div
+                class="product-main__slide{% if is_initial %} is-active{% endif %}"
+                data-gallery-slide="{{ forloop.index0 }}"
+                data-gallery-index="{{ forloop.index0 }}"
+                data-media-id="{{ media_item.id }}"
+                :class="{ 'is-active': isActive($el) }"
+                :hidden="!isActive($el)"
+                {% unless is_initial %}
+                    hidden
+                {% endunless %}
+            >
+                {%- render 'product-media',
+                    media: media_item,
+                    aspect_ratio: 'square',
+                    sizes: '(min-width: 1440px) 640px, (min-width: 1024px) 46vw, 100vw',
+                    loading: media_loading,
+                    fetchpriority: media_fetchpriority
+                -%}
+            </div>
+        {%- endfor -%}
+    {%- else -%}
+        <div class="product-main__slide is-active">
+            {%- render 'image',
+                aspect_ratio: 'square',
+                mode: 'frame',
+                fit: 'cover',
+                placeholder_key: 'product-1',
+                placeholder_style: 'plain',
+                wrapper_class: 'product-main__media-image'
+            -%}
+        </div>
+    {%- endif -%}
+{%- endcapture -%}
 
 <div
-    class="grid-list"
+    class="product-main__gallery"
     x-data="productGallery"
     data-module-id="product-gallery"
+    data-media-count="{{ media_count }}"
+    data-initial-index="{{ gallery_initial_index }}"
     {% if id %}
         id="{{ id }}"
     {% endif %}
 >
-    {%- for media_item in gallery_items -%}
-        {%- liquid
-            assign media_loading = 'lazy'
-            assign media_fetchpriority = 'auto'
-            if forloop.first
-                assign media_loading = 'eager'
-                assign media_fetchpriority = 'high'
-            endif
-        -%}
-        {%- render 'product-media',
-            media: media_item,
-            aspect_ratio: aspect_ratio,
-            sizes: '(min-width: 1200px) 33vw, (min-width: 800px) 50vw, 100vw',
-            loading: media_loading,
-            fetchpriority: media_fetchpriority
-        -%}
-    {%- endfor -%}
+    {%- if has_label -%}
+        <div class="product-main__label-group" aria-hidden="true">
+            <p class="product-main__label">
+                {%- if l1 != blank -%}
+                    <span>{{- l1 | escape -}}</span>
+                {%- endif -%}
+                {%- if l2 != blank -%}
+                    <span>{{- l2 | escape -}}</span>
+                {%- endif -%}
+                {%- if l3 != blank -%}
+                    <span>{{- l3 | escape -}}</span>
+                {%- endif -%}
+            </p>
+            <span class="product-main__label-dash"></span>
+        </div>
+    {%- endif -%}
+
+    {%- render 'ring-stage',
+        prefix: 'product-main',
+        media_content: stage_media_html,
+        spec_1_label: spec_1_label,
+        spec_1_value: spec_1_value,
+        spec_2_label: spec_2_label,
+        spec_2_value: spec_2_value,
+        spec_3_label: spec_3_label,
+        spec_3_value: spec_3_value,
+        focus_line_1: focus_line_1,
+        focus_line_2: focus_line_2,
+        focus_line_3: focus_line_3,
+        focus_line_4: focus_line_4,
+        focus_line_5: focus_line_5,
+        readout: readout
+    -%}
+
+    {%- if media_count > 1 -%}
+        <div
+            class="product-main__thumbs"
+            role="group"
+            aria-label="{{ 'accessibility.product_thumbnails' | t | escape }}"
+        >
+            {%- for media_item in gallery_items -%}
+                {%- liquid
+                    assign media_image = media_item.preview_image | default: media_item
+                    assign is_initial = false
+                    if forloop.index0 == gallery_initial_index
+                        assign is_initial = true
+                    endif
+                    assign thumb_loading = 'lazy'
+                    if forloop.index0 < 4 or is_initial
+                        assign thumb_loading = 'eager'
+                    endif
+                -%}
+                <button
+                    type="button"
+                    class="product-main__thumb{% if is_initial %} is-active{% endif %}"
+                    data-gallery-thumbnail="{{ forloop.index0 }}"
+                    data-gallery-index="{{ forloop.index0 }}"
+                    aria-label="{{ 'accessibility.show_media' | t: index: forloop.index | escape }}"
+                    {% if is_initial %}
+                        aria-current="true"
+                    {% endif %}
+                    :aria-current="isActive($el) ? 'true' : null"
+                    :class="{ 'is-active': isActive($el) }"
+                    @click="selectFrom($el)"
+                >
+                    {%- render 'image',
+                        image: media_image,
+                        aspect_ratio: 'landscape',
+                        mode: 'frame',
+                        fit: 'cover',
+                        width: 360,
+                        widths: '160,240,360,480',
+                        sizes: '(min-width: 1024px) 180px, 24vw',
+                        loading: thumb_loading,
+                        alt: '',
+                        wrapper_class: 'product-main__thumb-image'
+                    -%}
+                </button>
+            {%- endfor -%}
+        </div>
+    {%- endif -%}
 </div>

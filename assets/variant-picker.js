@@ -15,6 +15,8 @@ define('VariantPicker', () => ({
     currentVariantId: null,
     _eventScope: null,
     _optionNames: [],
+    _colorOptionIndex: -1,
+    _formattedPrices: {},
 
     init() {
         const dataset = this.$el?.dataset || {};
@@ -23,6 +25,9 @@ define('VariantPicker', () => ({
         this.productFormId = dataset.productFormId || this.productFormId || '';
         this.galleryId = dataset.galleryId || this.galleryId || '';
         this.updateUrl = dataset.updateUrl === 'true';
+        const rawColorIdx = Number(dataset.colorOptionIndex);
+        this._colorOptionIndex =
+            Number.isInteger(rawColorIdx) && rawColorIdx >= 0 ? rawColorIdx : -1;
 
         let variants = [];
         if (dataset.variants) {
@@ -45,10 +50,20 @@ define('VariantPicker', () => ({
             }
         }
 
+        if (dataset.variantsFormattedPrices) {
+            try {
+                const parsed = JSON.parse(dataset.variantsFormattedPrices);
+                this._formattedPrices =
+                    parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+            } catch (_) {
+                this._formattedPrices = {};
+            }
+        }
+
         this.variants = this._mergeQuantityMeta(variants, quantityMeta);
 
         this._buildOptionNames();
-        this._setInitialSelection();
+        this._setInitialSelection(Number(dataset.selectedVariantId) || null);
         this._resolveVariant();
 
         this.$nextTick(() => this._dispatchChange());
@@ -74,6 +89,10 @@ define('VariantPicker', () => ({
         const children = this.$el.children;
         for (let i = 0; i < children.length; i++) {
             const child = children[i];
+            if (child.dataset?.optionName) {
+                this._optionNames.push(child.dataset.optionName.trim());
+                continue;
+            }
             const legend = child.querySelector('legend');
             const label = child.querySelector('label');
             const textEl = legend || label;
@@ -82,15 +101,18 @@ define('VariantPicker', () => ({
         }
     },
 
-    _setInitialSelection() {
-        const first = this.variants.find((v) => v.available) || this.variants[0];
-        if (!first) return;
-        first.options.forEach((val, i) => {
+    _setInitialSelection(selectedVariantId) {
+        const initial =
+            (selectedVariantId && this.variants.find((v) => v.id === selectedVariantId)) ||
+            this.variants.find((v) => v.available) ||
+            this.variants[0];
+        if (!initial) return;
+        initial.options.forEach((val, i) => {
             const name = this._optionNameByPosition(i + 1);
             if (name) this.selectedOptions[name] = val;
         });
-        this.currentVariant = first;
-        this.currentVariantId = first.id;
+        this.currentVariant = initial;
+        this.currentVariantId = initial.id;
     },
 
     _optionNameByPosition(pos) {
@@ -114,6 +136,28 @@ define('VariantPicker', () => ({
         this.currentVariantId = match?.id || null;
     },
 
+    _syncProductInfo(variant) {
+        if (!variant || !this.sectionId) return;
+        const sectionEl = document.querySelector(
+            `[data-section-id="${CSS.escape(this.sectionId)}"]`,
+        );
+        if (!sectionEl) return;
+
+        if (this._colorOptionIndex >= 0) {
+            const colorValue = variant.options?.[this._colorOptionIndex];
+            const subtitleEl = sectionEl.querySelector('[data-product-subtitle]');
+            if (subtitleEl && typeof colorValue === 'string') {
+                subtitleEl.textContent = colorValue;
+            }
+        }
+
+        const formattedPrice = this._formattedPrices?.[String(variant.id)];
+        const priceEl = sectionEl.querySelector('[data-product-price]');
+        if (priceEl && typeof formattedPrice === 'string') {
+            priceEl.textContent = formattedPrice;
+        }
+    },
+
     _dispatchChange() {
         const variant = this.currentVariant;
         const Events = ThemeEvents;
@@ -124,6 +168,7 @@ define('VariantPicker', () => ({
             variant,
         };
 
+        this._syncProductInfo(variant);
         Events.emit(events.PRODUCT_VARIANT_CHANGED, detail);
 
         if (variant?.featured_image?.position) {

@@ -49,8 +49,8 @@
             {%- assign native_qty_blocked = true -%}
         {%- endif -%}
     {%- endif -%}
-    {%- assign available_classes = 'btn' -%}
-    {%- assign unavailable_classes = 'btn' -%}
+    {%- assign available_classes = 'btn product-main__add' -%}
+    {%- assign unavailable_classes = 'btn product-main__add' -%}
 
     <div
         data-section-id="{{ section_id }}"
@@ -84,10 +84,14 @@
                 <div class="buy-buttons__primary-row">
                     {%- if show_quantity_control -%}
                         <div
+                            class="product-main__quantity-row"
                             {% if quantity_block != blank %}
                                 {{ quantity_block.shopify_attributes }}
                             {% endif %}
                         >
+                            <span class="product-main__quantity-label" aria-hidden="true">
+                                {{- 'accessibility.quantity' | t -}}
+                            </span>
                             {%- render 'quantity-selector',
                                 variant: current_variant,
                                 surface: 'product',
@@ -100,12 +104,12 @@
                     <button
                         type="submit"
                         name="add"
-                        class="buy-buttons__submit btn"
+                        class="buy-buttons__submit product-main__add btn"
                         data-available-class="{{ available_classes | escape }}"
                         data-unavailable-class="{{ unavailable_classes | escape }}"
                         :class="
                             isSuccess
-                            ? 'btn buy-buttons__submit--success'
+                            ? 'btn product-main__add buy-buttons__submit--success'
                             : available && canPurchaseQuantity
                             ? $el.dataset.availableClass
                             : $el.dataset.unavailableClass
@@ -130,6 +134,13 @@
                             {%- endif -%}
                         </span>
                         <span
+                            class="product-main__add-arrow"
+                            :class="{ 'is-loading': isLoading }"
+                            aria-hidden="true"
+                        >
+                            {%- render 'icons', icon: 'icon-arrow-right', size: 'sm' -%}
+                        </span>
+                        <span
                             x-show="isLoading"
                             x-cloak
                             class="absolute inset-0 flex items-center justify-center"
@@ -142,6 +153,7 @@
 
                 {%- if show_dynamic_checkout -%}
                     <div
+                        class="product-main__buy-now"
                         hidden
                         :hidden="!available || !canPurchaseQuantity"
                         :class="{ 'hidden': !available || !canPurchaseQuantity }"
