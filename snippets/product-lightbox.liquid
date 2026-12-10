@@ -1,0 +1,207 @@
+{% doc %}
+    Renders a product image lightbox hosted in `ui-dialog` (native `<dialog>` + `$store.dialog`).
+    Includes image media only, lazy-loads all but the shown image, supports wrapping previous/next
+    buttons, Left/Right arrow keys, and an `n / total` counter when there is more than one image.
+
+    @param {object} media - `product.media` list.
+    @param {string} id - Unique `ui-dialog` identifier.
+    @param {string} [color_scheme] - Optional Shopify colour scheme id applied on the dialog panel.
+{% enddoc %}
+
+{%- liquid
+    assign lightbox_id = id | default: '' | strip
+    assign image_count = 0
+    for media_item in media
+        if media_item.media_type == 'image'
+            assign image_count = image_count | plus: 1
+        endif
+    endfor
+    assign close_zoom_label = 'accessibility.close_zoom' | t
+    assign counter_template = 'accessibility.image_counter' | t: current: '__current__', total: '__total__'
+    assign initial_counter_text = 'accessibility.image_counter' | t: current: 1, total: image_count
+-%}
+
+{%- if lightbox_id != blank and image_count > 0 -%}
+    {%- capture lightbox_content -%}
+        <div
+            class="product-lightbox"
+            data-product-lightbox
+            data-product-lightbox-id="{{ lightbox_id | escape }}"
+            data-lightbox-count="{{ image_count }}"
+            data-lightbox-counter-template="{{ counter_template | escape }}"
+            x-data="productLightbox"
+            data-module-id="product-lightbox"
+            @keydown.left.window="onKeyLeft($event)"
+            @keydown.right.window="onKeyRight($event)"
+        >
+            <h2 id="dialog-title-{{ lightbox_id | escape }}" class="sr-only">
+                {{- 'accessibility.image_zoom' | t -}}
+            </h2>
+
+            <div class="product-lightbox__stage">
+                {%- assign image_index = 0 -%}
+                {%- for media_item in media -%}
+                    {%- if media_item.media_type == 'image' -%}
+                        {%- liquid
+                            assign media_image = media_item.preview_image | default: media_item
+                            assign media_alt = media_item.alt | default: media_image.alt
+                        -%}
+                        <div
+                            class="product-lightbox__slide"
+                            data-lightbox-index="{{ image_index }}"
+                            :hidden="!isActive($el)"
+                            {% unless image_index == 0 %}
+                                hidden
+                            {% endunless %}
+                        >
+                            {%- render 'image',
+                                image: media_image,
+                                mode: 'natural',
+                                fit: 'contain',
+                                width: 2400,
+                                widths: '800,1200,1800,2400',
+                                sizes: '90vw',
+                                loading: 'lazy',
+                                alt: media_alt,
+                                wrapper_class: 'product-lightbox__media',
+                                img_class: 'product-lightbox__image'
+                            -%}
+                        </div>
+                        {%- assign image_index = image_index | plus: 1 -%}
+                    {%- endif -%}
+                {%- endfor -%}
+            </div>
+
+            {%- if image_count > 1 -%}
+                <div class="product-lightbox__bar">
+                    <button
+                        type="button"
+                        class="product-lightbox__nav product-lightbox__nav--prev"
+                        @click="prev()"
+                        aria-label="{{ 'accessibility.previous_image' | t | escape }}"
+                    >
+                        {%- render 'icons', icon: 'icon-chevron-left', size: 'sm' -%}
+                    </button>
+
+                    <p
+                        class="product-lightbox__counter"
+                        aria-live="polite"
+                        aria-atomic="true"
+                        x-text="counterText"
+                    >
+                        {{- initial_counter_text -}}
+                    </p>
+
+                    <button
+                        type="button"
+                        class="product-lightbox__nav product-lightbox__nav--next"
+                        @click="next()"
+                        aria-label="{{ 'accessibility.next_image' | t | escape }}"
+                    >
+                        {%- render 'icons', icon: 'icon-chevron-right', size: 'sm' -%}
+                    </button>
+                </div>
+            {%- endif -%}
+        </div>
+    {%- endcapture -%}
+
+    {%- render 'ui-dialog',
+        id: lightbox_id,
+        type: 'modal',
+        show_close_button: true,
+        close_label: close_zoom_label,
+        color_scheme: color_scheme,
+        panel_class: 'product-lightbox__panel',
+        content: lightbox_content
+    -%}
+{%- endif -%}
+
+{% stylesheet %}
+    .product-lightbox__panel {
+        width: min(100%, 96rem);
+        max-height: calc(var(--screen-height) - 2 * var(--spacing-step-s));
+        overflow: hidden;
+    }
+
+    .product-lightbox {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+    }
+
+    .product-lightbox__stage {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 5.2rem var(--spacing-step-s) var(--spacing-step-s);
+        overflow: hidden;
+    }
+
+    .product-lightbox__slide {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+    }
+
+    .product-lightbox__slide[hidden] {
+        display: none;
+    }
+
+    .product-lightbox__media {
+        width: auto;
+        max-width: 100%;
+        max-height: calc(var(--screen-height) - 16rem);
+    }
+
+    .product-lightbox__image {
+        width: auto;
+        max-width: 100%;
+        max-height: calc(var(--screen-height) - 16rem);
+        object-fit: contain;
+    }
+
+    .product-lightbox__bar {
+        flex: 0 0 auto;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        border-block-start: 1px solid var(--color-line);
+        padding-inline: var(--spacing-step-xs);
+    }
+
+    .product-lightbox__nav {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 4.4rem;
+        min-height: 4.4rem;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: rgb(var(--color-foreground));
+        cursor: pointer;
+    }
+
+    .product-lightbox__nav:focus-visible {
+        outline: 2px solid rgb(var(--color-foreground));
+        outline-offset: -2px;
+    }
+
+    .product-lightbox__counter {
+        margin: 0;
+        text-align: center;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * 1.2rem);
+        line-height: var(--font-heading-line-height);
+        letter-spacing: 0.06em;
+        color: rgb(var(--color-foreground));
+    }
+{% endstylesheet %}

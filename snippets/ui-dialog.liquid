@@ -14,6 +14,7 @@
     @param {boolean} [show_close_button] - Render the built-in 44 × 44 px close button (default: `false`).
     @param {string} [close_label] - Accessible name for the built-in close button (falls back to `'accessibility.close_dialog' | t`).
     @param {string} [color_scheme] - Optional Shopify colour scheme id (e.g. `'scheme-1'`) applied on the panel as `color-<id>`.
+    @param {string} [panel_class] - Optional extra class(es) added to the `.ui-dialog__panel` element.
 
     @example
     {% capture drawer_body %}
@@ -53,6 +54,7 @@
     endif
 
     assign resolved_color_scheme = color_scheme | strip
+    assign resolved_panel_class = panel_class | strip
 -%}
 
 {%- if dialog_id != blank -%}
@@ -81,7 +83,7 @@
             class="ui-dialog__positioner {% if dialog_type == 'drawer' %}ui-dialog__positioner--drawer-{{ dialog_position }}{% else %}ui-dialog__positioner--modal{% endif %}"
         >
             <div
-                class="ui-dialog__panel ui-dialog__panel--{{ dialog_type }}{% if resolved_color_scheme != blank %} color-{{ resolved_color_scheme | escape }}{% endif %}"
+                class="ui-dialog__panel ui-dialog__panel--{{ dialog_type }}{% if resolved_color_scheme != blank %} color-{{ resolved_color_scheme | escape }}{% endif %}{% if resolved_panel_class != blank %} {{ resolved_panel_class | escape }}{% endif %}"
                 data-dialog-panel
                 tabindex="-1"
                 @click.stop

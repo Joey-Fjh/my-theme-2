@@ -1,4 +1,4 @@
-import { define } from 'alpine-adapter';
+import { data, define } from 'alpine-adapter';
 import { useDisposable } from 'utils';
 import ThemeEvents from 'events';
 
@@ -64,6 +64,31 @@ define('productGallery', () => ({
         this._pauseActiveVideo();
         this.activeIndex = clamped;
         this.$nextTick(() => this._revealActiveThumbnail());
+    },
+
+    openLightbox(opener = null) {
+        const lightboxId = this._galleryRoot?.dataset?.lightboxId;
+        if (!lightboxId) return;
+        const lightboxEl = this._galleryRoot.querySelector(
+            `[data-product-lightbox-id="${CSS.escape(lightboxId)}"]`,
+        );
+        if (!lightboxEl) return;
+
+        const activeSlide = this._galleryRoot.querySelector(
+            `[data-gallery-slide="${this.activeIndex}"]`,
+        );
+        const rawIndex = activeSlide?.dataset?.lightboxIndex;
+        const parsedIndex =
+            rawIndex !== undefined && rawIndex !== '' ? Number.parseInt(rawIndex, 10) : 0;
+        const targetIndex = Number.isInteger(parsedIndex) && parsedIndex >= 0 ? parsedIndex : 0;
+        const trigger = opener || document.activeElement;
+
+        const lightbox = data(lightboxEl);
+        if (lightbox && typeof lightbox.openAt === 'function') {
+            lightbox.openAt(targetIndex, trigger);
+        } else {
+            this.$store?.dialog?.open(lightboxId, { opener: trigger });
+        }
     },
 
     _pauseActiveVideo() {

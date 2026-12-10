@@ -490,3 +490,30 @@ define('dialog', () => ({
         this.$store.dialog?.close(this.dialogId);
     },
 }));
+
+define('dialogTrigger', () => ({
+    dialogTarget: '',
+
+    init() {
+        this.dialogTarget = normalizeDialogId(this.$el?.dataset?.dialogTarget);
+    },
+
+    onTriggerClick(event) {
+        if (
+            !event ||
+            event.defaultPrevented ||
+            event.button !== 0 ||
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey
+        ) {
+            return;
+        }
+        if (!this.dialogTarget || !getDialogRoot(this.dialogTarget)) return;
+        const dialogStore = this.$store?.dialog;
+        if (!dialogStore || typeof dialogStore.open !== 'function') return;
+        event.preventDefault();
+        dialogStore.open(this.dialogTarget, { opener: this.$el });
+    },
+}));

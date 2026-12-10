@@ -20,6 +20,7 @@
     @param {string} [focus_line_4] - Lower-left annotation line 4.
     @param {string} [focus_line_5] - Lower-left annotation line 5.
     @param {string} [readout] - Width readout text.
+    @param {string} [color_scheme] - Optional Shopify colour scheme id passed to the lightbox dialog.
 {% enddoc %}
 
 {%- liquid
@@ -37,10 +38,23 @@
     if l1 != blank or l2 != blank or l3 != blank
         assign has_label = true
     endif
+
+    assign image_media_count = 0
+    for media_item in gallery_items
+        if media_item.media_type == 'image'
+            assign image_media_count = image_media_count | plus: 1
+        endif
+    endfor
+
+    assign lightbox_dialog_id = 'product-lightbox'
+    if id != blank
+        assign lightbox_dialog_id = 'product-lightbox-' | append: id
+    endif
 -%}
 
 {%- capture stage_media_html -%}
     {%- if media_count > 0 -%}
+        {%- assign slide_image_index = 0 -%}
         {%- for media_item in gallery_items -%}
             {%- liquid
                 assign is_initial = false
@@ -51,12 +65,19 @@
                     assign media_loading = 'eager'
                     assign media_fetchpriority = 'high'
                 endif
+                assign is_image_media = false
+                if media_item.media_type == 'image'
+                    assign is_image_media = true
+                endif
             -%}
             <div
                 class="product-main__slide{% if is_initial %} is-active{% endif %}"
                 data-gallery-slide="{{ forloop.index0 }}"
                 data-gallery-index="{{ forloop.index0 }}"
                 data-media-id="{{ media_item.id }}"
+                {% if is_image_media %}
+                    data-lightbox-index="{{ slide_image_index }}"
+                {% endif %}
                 :class="{ 'is-active': isActive($el) }"
                 :hidden="!isActive($el)"
                 {% unless is_initial %}
@@ -71,7 +92,21 @@
                     fetchpriority: media_fetchpriority
                 -%}
             </div>
+            {%- if is_image_media -%}
+                {%- assign slide_image_index = slide_image_index | plus: 1 -%}
+            {%- endif -%}
         {%- endfor -%}
+        {%- if image_media_count > 0 -%}
+            <button
+                type="button"
+                class="product-main__zoom-trigger"
+                data-lightbox-open
+                aria-label="{{ 'accessibility.open_image_zoom' | t | escape }}"
+                @click="openLightbox($el)"
+            >
+                {%- render 'icons', icon: 'icon-zoom-in', size: 'sm' -%}
+            </button>
+        {%- endif -%}
     {%- else -%}
         <div class="product-main__slide is-active">
             {%- render 'image',
@@ -92,6 +127,9 @@
     data-module-id="product-gallery"
     data-media-count="{{ media_count }}"
     data-initial-index="{{ gallery_initial_index }}"
+    {% if image_media_count > 0 %}
+        data-lightbox-id="{{ lightbox_dialog_id | escape }}"
+    {% endif %}
     {% if id %}
         id="{{ id }}"
     {% endif %}
@@ -176,5 +214,13 @@
                 </button>
             {%- endfor -%}
         </div>
+    {%- endif -%}
+
+    {%- if image_media_count > 0 -%}
+        {%- render 'product-lightbox',
+            media: gallery_items,
+            id: lightbox_dialog_id,
+            color_scheme: color_scheme
+        -%}
     {%- endif -%}
 </div>

@@ -54,6 +54,14 @@
     endfor
 
     assign gallery_id = 'product-gallery-' | append: section.id
+    assign size_guide_dialog_id = 'size-guide-' | append: section.id
+    assign size_guide_page = null
+    for candidate_block in section.blocks
+        if candidate_block.type == 'variant_picker' and candidate_block.settings.size_guide_page != blank
+            assign size_guide_page = candidate_block.settings.size_guide_page
+            break
+        endif
+    endfor
     assign header_blocks_html = ''
     assign controls_blocks_html = ''
 -%}
@@ -174,7 +182,8 @@
                     block: block,
                     product_form_id: product_form_id,
                     section_id: section.id,
-                    gallery_id: gallery_id
+                    gallery_id: gallery_id,
+                    size_guide_dialog_id: size_guide_dialog_id
                 -%}
             {%- when 'quantity_selector' -%}
                 {%- if purchase_anchor_type == 'quantity_selector' -%}
@@ -295,7 +304,8 @@
                 focus_line_3: section.settings.focus_line_3,
                 focus_line_4: section.settings.focus_line_4,
                 focus_line_5: section.settings.focus_line_5,
-                readout: section.settings.readout
+                readout: section.settings.readout,
+                color_scheme: section.settings.color_scheme
             -%}
 
             <div class="product-main__controls">
@@ -303,6 +313,31 @@
             </div>
         </div>
     </div>
+
+    {%- if size_guide_page != blank -%}
+        {%- capture size_guide_dialog_content -%}
+            <div class="product-main__size-guide-dialog">
+                <div class="product-main__size-guide-head">
+                    <h2
+                        id="dialog-title-{{ size_guide_dialog_id | escape }}"
+                        class="product-main__size-guide-title"
+                    >
+                        {{- size_guide_page.title | escape -}}
+                    </h2>
+                </div>
+                <div class="product-main__size-guide-body rte">
+                    {{- size_guide_page.content -}}
+                </div>
+            </div>
+        {%- endcapture -%}
+        {%- render 'ui-dialog',
+            id: size_guide_dialog_id,
+            type: 'modal',
+            show_close_button: true,
+            color_scheme: section.settings.color_scheme,
+            content: size_guide_dialog_content
+        -%}
+    {%- endif -%}
 </div>
 
 {% stylesheet %}
@@ -478,6 +513,10 @@
         width: 100%;
         height: 100%;
         border-radius: 9999px;
+    }
+
+    .product-main__zoom-trigger {
+        display: none;
     }
 
     .product-main__arcs {
@@ -880,6 +919,46 @@
         outline-offset: 2px;
     }
 
+    .product-main__size-guide-dialog {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .product-main__size-guide-head {
+        display: flex;
+        align-items: center;
+        min-height: 5.6rem;
+        padding-block: var(--spacing-step-s);
+        padding-inline: var(--spacing-step-m) 5.6rem;
+        border-block-end: 1px solid var(--color-line);
+    }
+
+    .product-main__size-guide-title {
+        margin: 0;
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-bold);
+        font-style: italic;
+        font-size: calc(var(--font-heading-scale) * clamp(1.8rem, 2vw, 2.4rem));
+        line-height: var(--font-heading-line-height);
+        letter-spacing: var(--font-heading-letter-spacing);
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .product-main__size-guide-body {
+        padding: var(--spacing-step-m);
+        color: rgb(var(--color-foreground));
+    }
+
+    .product-main__size-guide-body > :first-child {
+        margin-block-start: 0;
+    }
+
+    .product-main__size-guide-body > :last-child {
+        margin-block-end: 0;
+    }
+
     .product-main__swatches {
         grid-column: 1 / -1;
         grid-row: 2;
@@ -1208,6 +1287,28 @@
         .product-main__media,
         .product-main__media-image {
             border-radius: 0;
+        }
+
+        .product-main__zoom-trigger {
+            position: absolute;
+            z-index: 4;
+            inset-block-end: 0.4rem;
+            inset-inline-end: 0.4rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 4.4rem;
+            min-height: 4.4rem;
+            padding: 0;
+            border: 1px solid var(--color-line);
+            background-color: rgb(var(--color-background));
+            color: rgb(var(--color-foreground));
+            cursor: pointer;
+        }
+
+        .product-main__zoom-trigger:focus-visible {
+            outline: 2px solid rgb(var(--color-foreground));
+            outline-offset: -2px;
         }
 
         .product-main__thumbs {
