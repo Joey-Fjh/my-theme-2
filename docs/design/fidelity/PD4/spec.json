@@ -1,0 +1,38 @@
+{
+    "batch": "PD4",
+    "url": "/products/casual-knitted-shirt3",
+    "design": "docs/design/inputs/product-desktop.png",
+    "frame": {
+        "selector": ".faq__frame",
+        "designBox": [101, 1626, 1412, 1774]
+    },
+    "pad": [14, 12],
+    "compareWidths": [1440],
+    "captureWidths": [1024, 768, 375],
+    "measure": [
+        { "name": "faq title", "selector": ".faq__title", "designBox": [130, 1652, 196, 1678] },
+        { "name": "faq divider", "selector": ".faq__divider", "designBox": [416, 1652, 417, 1752] },
+        { "name": "faq first question", "selector": ".faq__item:first-child .faq__question", "designBox": [467, 1653, 786, 1670] },
+        { "name": "faq first icon", "selector": ".faq__item:first-child .faq__icon", "designBox": [1349, 1651, 1366, 1668] },
+        { "name": "recs title", "selector": ".product-recommendations__title", "designBox": [132, 1794, 433, 1816] },
+        { "name": "recs grid", "selector": ".product-recommendations__grid", "designBox": [119, 1842, 1396, 2087] },
+        { "name": "recs first card", "selector": ".product-recommendations__item:first-child", "designBox": [119, 1842, 424, 2087] },
+        { "name": "endorsement panel", "selector": ".endorsement__panel", "designBox": [105, 2114, 1405, 2355] }
+    ],
+    "sources": [
+        "templates/product.json",
+        "sections/faq.liquid",
+        "sections/product-recommendations.liquid",
+        "assets/product-recommendations.js",
+        "snippets/scripts.liquid",
+        "sections/optician-endorsement.liquid",
+        "snippets/product-card.liquid",
+        "snippets/image.liquid",
+        "snippets/icons.liquid",
+        "snippets/css-variables.liquid",
+        "tailwind/tailwind.typography.css",
+        "assets/tailwind.output.css",
+        "locales/en.default.json",
+        "locales/en.default.schema.json"
+    ]
+}

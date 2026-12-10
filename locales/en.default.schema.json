@@ -918,6 +918,22 @@
                 "help_banner": "Help banner"
             }
         },
+        "product-recommendations": {
+            "name": "Product recommendations",
+            "settings": {
+                "color_scheme": "Color scheme",
+                "heading": "Heading",
+                "intent": "Recommendation type",
+                "product_count": "Products to show"
+            },
+            "options": {
+                "related": "Related products",
+                "complementary": "Complementary products"
+            },
+            "defaults": {
+                "heading": "You may also like"
+            }
+        },
         "faq": {
             "name": "FAQ",
             "content": {
@@ -925,6 +941,7 @@
             },
             "settings": {
                 "color_scheme": "Color scheme",
+                "heading": "Heading",
                 "padding_top": "Padding top",
                 "padding_bottom": "Padding bottom"
             },

@@ -1,0 +1,205 @@
+{%- liquid
+    assign has_results = false
+    if recommendations.performed? and recommendations.products_count > 0
+        assign has_results = true
+    endif
+    assign heading_text = section.settings.heading | strip
+-%}
+
+<section
+    data-section-id="{{ section.id }}"
+    class="section product-recommendations color-{{ section.settings.color_scheme }}"
+    x-data="productRecommendations"
+    data-module-id="product-recommendations"
+    data-url="{{ routes.product_recommendations_url }}"
+    data-product-id="{{ product.id }}"
+    data-limit="{{ section.settings.product_count }}"
+    data-intent="{{ section.settings.intent }}"
+    {% if request.design_mode %}
+        data-design-mode
+    {% endif %}
+    :hidden="!hasContent"
+    {% unless has_results or request.design_mode %}
+        hidden
+    {% endunless %}
+>
+    <div class="product-recommendations__content" data-count="{{ recommendations.products_count }}">
+        {%- if has_results or request.design_mode -%}
+            {%- if heading_text != blank -%}
+                <h2 class="product-recommendations__title">{{ heading_text | escape }}</h2>
+            {%- endif -%}
+            <ul class="product-recommendations__grid" role="list">
+                {%- if has_results -%}
+                    {%- for recommended_product in recommendations.products
+                        limit: section.settings.product_count
+                    -%}
+                        <li class="product-recommendations__item">
+                            {%- render 'product-card',
+                                product: recommended_product,
+                                card_index: forloop.index,
+                                show_badge: false,
+                                show_rating: false,
+                                show_swatches: true,
+                                show_details: false
+                            -%}
+                        </li>
+                    {%- endfor -%}
+                {%- else -%}
+                    {%- for index in (1..section.settings.product_count) -%}
+                        <li class="product-recommendations__item">
+                            {%- render 'product-card',
+                                preview_index: index,
+                                card_index: index,
+                                show_badge: false,
+                                show_rating: false,
+                                show_swatches: true,
+                                show_details: false
+                            -%}
+                        </li>
+                    {%- endfor -%}
+                {%- endif -%}
+            </ul>
+        {%- endif -%}
+    </div>
+</section>
+
+{% stylesheet %}
+    .product-recommendations[hidden] {
+        display: none;
+    }
+
+    .product-recommendations__content {
+        container-type: inline-size;
+        container-name: product-recommendations;
+        padding-block: 1.53cqi 0.46cqi;
+    }
+
+    .product-recommendations__title {
+        margin: 0 0 0.86cqi 2.3cqi;
+        width: fit-content;
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-bold);
+        font-style: italic;
+        font-size: calc(var(--font-heading-scale) * clamp(2rem, 2.41cqi, 3.5rem));
+        line-height: var(--font-heading-line-height);
+        color: rgb(var(--color-foreground));
+    }
+
+    .product-recommendations__grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.6cqi;
+        margin: 0 1.3cqi;
+        padding: 0;
+        list-style: none;
+    }
+
+    .product-recommendations__item {
+        min-width: 0;
+        min-height: 18.69cqi;
+        border: 1px solid var(--color-line);
+    }
+
+    .product-recommendations .product-card {
+        position: relative;
+        height: 100%;
+    }
+
+    .product-recommendations .product-card__mobile-label,
+    .product-recommendations .product-card__crosshair {
+        display: none;
+    }
+
+    .product-recommendations .product-card .product-card__media[data-image-mode] {
+        height: 10cqi;
+        aspect-ratio: auto;
+    }
+
+    .product-recommendations .product-card__details {
+        padding: 0 1.5cqi 1cqi;
+    }
+
+    .product-recommendations .product-card__title-link {
+        color: inherit;
+    }
+
+    .product-recommendations .product-card__title-link::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+    }
+
+    .product-recommendations .product-card__title-link:focus-visible {
+        outline: 2px solid rgb(var(--color-accent-background));
+        outline-offset: 2px;
+    }
+
+    @container product-recommendations (max-width: 82rem) {
+        .product-recommendations .product-card .product-card__media[data-image-mode] {
+            height: auto;
+            aspect-ratio: 4 / 3;
+        }
+
+        .product-recommendations__grid {
+            grid-auto-flow: column;
+            grid-auto-columns: 48%;
+            grid-template-columns: none;
+            overflow-x: auto;
+            overscroll-behavior-inline: contain;
+            scroll-snap-type: x mandatory;
+        }
+
+        .product-recommendations__item {
+            scroll-snap-align: start;
+        }
+    }
+{% endstylesheet %}
+
+{% schema %}
+{
+    "name": "t:sections.product-recommendations.name",
+    "tag": "section",
+    "class": "section-product-recommendations",
+    "enabled_on": { "templates": ["product"] },
+    "settings": [
+        {
+            "type": "color_scheme",
+            "id": "color_scheme",
+            "label": "t:sections.product-recommendations.settings.color_scheme",
+            "default": "scheme-1"
+        },
+        {
+            "type": "text",
+            "id": "heading",
+            "label": "t:sections.product-recommendations.settings.heading",
+            "default": "t:sections.product-recommendations.defaults.heading"
+        },
+        {
+            "type": "select",
+            "id": "intent",
+            "label": "t:sections.product-recommendations.settings.intent",
+            "options": [
+                {
+                    "value": "related",
+                    "label": "t:sections.product-recommendations.options.related"
+                },
+                {
+                    "value": "complementary",
+                    "label": "t:sections.product-recommendations.options.complementary"
+                }
+            ],
+            "default": "related"
+        },
+        {
+            "type": "range",
+            "id": "product_count",
+            "label": "t:sections.product-recommendations.settings.product_count",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "default": 4
+        }
+    ],
+    "presets": [{ "name": "t:sections.product-recommendations.name" }]
+}
+{% endschema %}

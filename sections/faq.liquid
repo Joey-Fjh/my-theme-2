@@ -1,4 +1,5 @@
 {%- liquid
+    assign heading_text = section.settings.heading | strip
     assign visible_count = 0
     for block in section.blocks
         assign q_text = block.settings.question | strip
@@ -12,13 +13,17 @@
 {%- if visible_count > 0 or request.design_mode -%}
     <div
         data-section-id="{{ section.id }}"
-        class="section faq-section color-{{ section.settings.color_scheme }}"
+        class="section faq-section color-{{ section.settings.color_scheme }}{% if heading_text != blank %} faq-section--split{% endif %}"
         style="
             --section-padding-top: {{ section.settings.padding_top }}px;
             --section-padding-bottom: {{ section.settings.padding_bottom }}px;
         "
     >
         <div class="faq__frame">
+            {%- if heading_text != blank -%}
+                <h2 class="faq__title">{{ heading_text | escape }}</h2>
+                <span class="faq__divider" aria-hidden="true"></span>
+            {%- endif -%}
             {%- if visible_count > 0 -%}
                 <div class="faq__list">
                     {%- for block in section.blocks -%}
@@ -41,41 +46,45 @@
                             data-initial-active="{% if is_open %}0{% else %}null{% endif %}"
                             {{ block.shopify_attributes }}
                         >
-                            <h2 class="faq__heading">
-                                <button
-                                    type="button"
-                                    class="faq__trigger"
-                                    data-index="0"
-                                    aria-expanded="{% if is_open %}true{% else %}false{% endif %}"
-                                    :aria-expanded="isActive($el.dataset.index)"
-                                    aria-controls="{{ panel_id }}"
-                                    @click="toggle($el.dataset.index)"
-                                >
-                                    <span class="faq__question">{{- q_text | escape -}}</span>
-                                    <span class="faq__icon" aria-hidden="true">
-                                        <span
-                                            class="faq__icon-minus"
-                                            {% unless is_open %}
-                                                hidden
-                                            {% endunless %}
-                                            :hidden="!isActive($el.dataset.index)"
-                                            data-index="0"
-                                        >
-                                            {%- render 'icons', icon: 'icon-minus', size: 'sm' -%}
-                                        </span>
-                                        <span
-                                            class="faq__icon-plus"
-                                            {% if is_open %}
-                                                hidden
-                                            {% endif %}
-                                            :hidden="isActive($el.dataset.index)"
-                                            data-index="0"
-                                        >
-                                            {%- render 'icons', icon: 'icon-plus', size: 'sm' -%}
-                                        </span>
+                            {% if heading_text != blank %}
+                                <h3 class="faq__heading">
+                            {% else %}
+                                <h2 class="faq__heading">
+                            {% endif %}
+                            <button
+                                type="button"
+                                class="faq__trigger"
+                                data-index="0"
+                                aria-expanded="{% if is_open %}true{% else %}false{% endif %}"
+                                :aria-expanded="isActive($el.dataset.index)"
+                                aria-controls="{{ panel_id }}"
+                                @click="toggle($el.dataset.index)"
+                            >
+                                <span class="faq__question">{{- q_text | escape -}}</span>
+                                <span class="faq__icon" aria-hidden="true">
+                                    <span
+                                        class="faq__icon-minus"
+                                        {% unless is_open %}
+                                            hidden
+                                        {% endunless %}
+                                        :hidden="!isActive($el.dataset.index)"
+                                        data-index="0"
+                                    >
+                                        {%- render 'icons', icon: 'icon-minus', size: 'sm' -%}
                                     </span>
-                                </button>
-                            </h2>
+                                    <span
+                                        class="faq__icon-plus"
+                                        {% if is_open %}
+                                            hidden
+                                        {% endif %}
+                                        :hidden="isActive($el.dataset.index)"
+                                        data-index="0"
+                                    >
+                                        {%- render 'icons', icon: 'icon-plus', size: 'sm' -%}
+                                    </span>
+                                </span>
+                            </button>
+                            {% if heading_text != blank %}</h3>{% else %}</h2>{% endif %}
 
                             <div
                                 id="{{ panel_id }}"
@@ -119,6 +128,117 @@
 {%- endif -%}
 
 {% stylesheet %}
+    .faq-section--split {
+        container-type: inline-size;
+        container-name: faq-shell;
+    }
+
+    .faq-section--split .faq__frame {
+        display: grid;
+        grid-template-columns: 27.3% minmax(0, 1fr);
+        min-height: 11.289cqi;
+        padding: 1.98cqi 3.55cqi 0.9cqi 2.14cqi;
+        border-inline: 1px solid var(--color-line);
+    }
+
+    .faq-section--split .faq__frame::after {
+        content: '';
+        position: absolute;
+        inset-inline: -0.763cqi;
+        inset-block-end: 0;
+        height: 1px;
+        background: var(--color-line);
+    }
+
+    .faq__title {
+        margin: 0;
+        width: fit-content;
+        align-self: start;
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-bold);
+        font-style: italic;
+        font-size: calc(var(--font-heading-scale) * clamp(2.2rem, 2.75cqi, 4rem));
+        line-height: var(--font-heading-line-height);
+        color: rgb(var(--color-foreground));
+    }
+
+    .faq__divider {
+        position: absolute;
+        inset-inline-start: 25.35cqi;
+        inset-block-start: 2.1cqi;
+        height: 8.13cqi;
+        width: 1px;
+        background: var(--color-line);
+    }
+
+    .faq-section--split .faq__list {
+        gap: 0;
+        margin-block-start: -0.811cqi;
+    }
+
+    .faq-section--split .faq__item {
+        border: 0;
+        border-block-end: 1px solid var(--color-line);
+    }
+
+    .faq-section--split .faq__trigger {
+        min-height: 3cqi;
+        padding: 0.811cqi 0 0;
+        align-items: flex-start;
+    }
+
+    .faq-section--split .faq__question {
+        font-weight: var(--font-heading-weight-regular);
+        font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 1.45cqi, 2rem));
+        line-height: var(--font-heading-line-height);
+        letter-spacing: var(--font-heading-letter-spacing);
+        text-transform: none;
+    }
+
+    .faq-section--split .faq__icon {
+        width: 1.3cqi;
+        height: 1.3cqi;
+    }
+
+    @container faq-shell (max-width: 90rem) {
+        .faq-section--split .faq__list {
+            margin-block-start: 0;
+        }
+
+        .faq-section--split .faq__trigger {
+            min-height: 4.4rem;
+            padding-block-start: 0;
+        }
+    }
+
+    @container faq-shell (max-width: 82rem) {
+        .faq-section--split .faq__frame {
+            grid-template-columns: minmax(0, 1fr);
+            padding: 2.8rem 2.4rem;
+            gap: 1.6rem;
+        }
+
+        .faq__divider {
+            display: none;
+        }
+
+        .faq-section--split .faq__trigger {
+            min-height: 4.4rem;
+        }
+
+        .faq-section--split .faq__icon {
+            width: 1.8rem;
+            height: 1.8rem;
+        }
+    }
+
+    @container faq-shell (max-width: 64rem) {
+        .faq-section--split .faq__frame {
+            border-inline: 0;
+            padding-inline: 0;
+        }
+    }
+
     .faq__frame {
         container-type: inline-size;
         container-name: faq-frame;
@@ -358,6 +478,11 @@
             "id": "color_scheme",
             "label": "t:sections.faq.settings.color_scheme",
             "default": "scheme-1"
+        },
+        {
+            "type": "text",
+            "id": "heading",
+            "label": "t:sections.faq.settings.heading"
         },
         {
             "type": "header",

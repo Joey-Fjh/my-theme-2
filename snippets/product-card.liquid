@@ -11,6 +11,7 @@
     @param {string} [badge_label] - Badge text (falls back to locale default).
     @param {boolean} [show_rating] - Show the rating row when rating data exists (default: true).
     @param {boolean} [show_swatches] - Show display-only colour swatches when colour options exist (default: true).
+    @param {boolean} [show_details] - Show the decorative details label (default: true).
     @param {string} [link_label] - Details link text (falls back to locale default).
     @param {string} [mobile_label] - Mobile card eyebrow suffix (default: 'FRAME').
     @param {boolean} [show_eyebrow] - Show the desktop `0N / NAME` mono eyebrow (default: false).
@@ -396,7 +397,11 @@
                 </ul>
             {%- endif -%}
 
-            {%- if card_url != blank or is_preview -%}
+            {%- if show_details != false
+                and card_url != blank
+                or show_details != false
+                and is_preview
+            -%}
                 <span class="product-card__link" aria-hidden="true">
                     <span class="product-card__link-text">{{ link_text | escape }}</span>
                     {%- render 'icons',

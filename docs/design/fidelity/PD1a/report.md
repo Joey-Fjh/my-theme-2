@@ -1,6 +1,6 @@
 # Fidelity report — PD1a
 
-Generated 2026-12-10T16:05:18.437Z from `docs/design/fidelity/PD1a/spec.json` against `docs/design/inputs/product-desktop.png` at http://127.0.0.1:9292/products/casual-knitted-shirt3.
+Generated 2026-12-10T16:39:17.052Z from `docs/design/fidelity/PD1a/spec.json` against `docs/design/inputs/product-desktop.png` at http://127.0.0.1:9292/products/casual-knitted-shirt3.
 
 Spec hash `4d1ca95b1f48b2ec3ab2947926003677ff542681799ea84ef9e28758cb273c39`. Design image hash `1bd1f6584cad044cd8a5cee9c6fd1fb446dce98cd214227d5da5a9a1b21ced15`.
 

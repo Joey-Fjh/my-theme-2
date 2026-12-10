@@ -170,7 +170,80 @@
         "padding_top": 0,
         "padding_bottom": 0
       }
+    },
+    "product_faq": {
+      "type": "faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Is it available with prescription lenses?",
+            "answer": "<p>Yes. Every frame can be fitted with prescription lenses, single vision or progressive, with UV400 and anti-reflective coating included.</p>",
+            "link_label": "",
+            "link_url": "",
+            "open_by_default": false
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "What is the frame made of?",
+            "answer": "<p>The frame is cut from premium architectural acetate, layered for clarity and finished by hand, with reinforced hinges.</p>",
+            "link_label": "",
+            "link_url": "",
+            "open_by_default": false
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "How do I choose the right size?",
+            "answer": "<p>Compare the lens width, bridge width and temple length with a pair you already wear, or open the size guide next to the size options.</p>",
+            "link_label": "",
+            "link_url": "",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": ["question_1", "question_2", "question_3"],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "FAQ",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "product_recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "YOU MAY ALSO LIKE",
+        "intent": "related",
+        "product_count": 4
+      }
+    },
+    "optician_endorsement": {
+      "type": "optician-endorsement",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "section_number": "",
+        "kicker": "OPTICIAN ENDORSEMENT",
+        "quote": "A RARE BALANCE OF\nFORM, FIT, AND OPTICAL PRECISION.",
+        "body": "AXIS / LAYR approaches eyewear like architecture — thoughtful structure,\nexceptional materials, and a focus on considered fit. The frames are not only striking,\nbut also incredibly comfortable for everyday wear.",
+        "author_name": "DR. ELEANOR PARK, O.D.",
+        "author_role": "OPTOMETRIST & EYEWEAR SPECIALIST",
+        "padding_top": 24,
+        "padding_bottom": 32
+      }
     }
   },
-  "order": ["main", "service_strip", "product_story", "product_specs"]
+  "order": [
+    "main",
+    "service_strip",
+    "product_story",
+    "product_specs",
+    "product_faq",
+    "product_recommendations",
+    "optician_endorsement"
+  ]
 }

@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "PD1a",
-    "generatedAt": "2026-12-10T16:05:18.437Z",
+    "generatedAt": "2026-12-10T16:39:17.052Z",
     "spec": "docs/design/fidelity/PD1a/spec.json",
     "design": "docs/design/inputs/product-desktop.png",
     "designHash": "1bd1f6584cad044cd8a5cee9c6fd1fb446dce98cd214227d5da5a9a1b21ced15",
@@ -10,7 +10,7 @@
     "diffThreshold": 48,
     "specHash": "4d1ca95b1f48b2ec3ab2947926003677ff542681799ea84ef9e28758cb273c39",
     "sources": {
-        "templates/product.json": "d86f2ce26056afab7f81710d0aa6f2bb8f2e24a6aa5f52b04e7dde9cee8fc937",
+        "templates/product.json": "ee7f6020546e36b1e9efd38dc4dd92e1a31151bba0295f93051b7f36cc6d2a1a",
         "sections/product.liquid": "5e9ee8344352f8226e9293aa6fed0595f9e2904a1aef40cbdc94b026ec208109",
         "snippets/product-gallery.liquid": "32537a162054f969883a5423d1cc400d52242a4bce422b93231d7b846729c27e",
         "snippets/product-media.liquid": "570532fb6cb80ed7a11ed4e98ae293d5f7a956fca5bc40b13dfff4f14a1c3c69",
@@ -31,7 +31,7 @@
         "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
         "assets/tailwind.output.css": "5923ad719ec01c629ca0dfdf24e7c291fb89cff7f399764258210916fd32a796",
         "locales/en.default.json": "b36d8ac3cb04e9a48415c7aeea88b61f4b15ed1180e2680e25bc433ab7ae8c47",
-        "locales/en.default.schema.json": "6fb41b91efdd994bb1a9a8d0d1fe5191ac5f933c827df5bebfca680248e09a29"
+        "locales/en.default.schema.json": "ec247ceb3115794852ef1d6ac88cd39b070d1630522aade1fc2703258b8e463a"
     },
     "artifacts": {
         "w1440-live.jpg": "1a75219d24ede9577754b0d9ec7ee5cdad6ce8b2fbd867bcfde9a6ce9a0ac749",
@@ -771,5 +771,5 @@
             ]
         }
     ],
-    "integrity": "aa5c77bf534688aac2544c19be7de16f05fc24d8f7439d2c2d877a70ac3bcc2d"
+    "integrity": "ae15586ebdfa7c8d2d163885167ff8370522e2cd1a3832e5be1198557f0daade"
 }
