@@ -1,0 +1,592 @@
+{%- liquid
+    assign heading_text = section.settings.heading | strip
+    assign heading_id = 'ProductSpecsHeading-' | append: section.id
+
+    assign visible_row_count = 0
+    for block in section.blocks
+        assign row_val = block.settings.value | strip
+        if row_val != blank
+            assign visible_row_count = visible_row_count | plus: 1
+        endif
+    endfor
+
+    assign dim_fw = section.settings.frame_width | strip
+    assign dim_lh = section.settings.lens_height | strip
+    assign dim_lw = section.settings.lens_width | strip
+    assign dim_bw = section.settings.bridge_width | strip
+    assign dim_tl = section.settings.temple_length | strip
+
+    assign has_drawing = false
+    if section.settings.front_image != blank or section.settings.side_image != blank or dim_fw != blank or dim_lh != blank or dim_lw != blank or dim_bw != blank or dim_tl != blank
+        assign has_drawing = true
+    endif
+
+    assign has_content = false
+    if visible_row_count > 0 or has_drawing
+        assign has_content = true
+    endif
+-%}
+
+{%- if has_content or request.design_mode -%}
+    <section
+        data-section-id="{{ section.id }}"
+        class="section product-specs color-{{ section.settings.color_scheme }}"
+        style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+        {% if heading_text != blank %}
+            aria-labelledby="{{ heading_id }}"
+        {% else %}
+            aria-label="{{ 'sections.product-specs.accessibility.region' | t }}"
+        {% endif %}
+    >
+        <div class="product-specs__container">
+            <div class="product-specs__frame{% unless has_content %} product-specs__frame--empty{% endunless %}">
+                {%- if has_content -%}
+                    {%- if heading_text != blank -%}
+                        <h2 id="{{ heading_id }}" class="product-specs__title">
+                            {{- heading_text | escape -}}
+                        </h2>
+                    {%- endif -%}
+
+                    <span class="product-specs__bracket" aria-hidden="true"></span>
+
+                    {%- if visible_row_count > 0 -%}
+                        <dl class="product-specs__rows">
+                            {%- for block in section.blocks -%}
+                                {%- liquid
+                                    assign row_label = block.settings.label | strip
+                                    assign row_value = block.settings.value | strip
+                                -%}
+                                {%- if row_value != blank -%}
+                                    <div class="product-specs__row" {{ block.shopify_attributes }}>
+                                        <dt class="product-specs__row-label">
+                                            {{- row_label | escape -}}
+                                        </dt>
+                                        <dd class="product-specs__row-value">
+                                            {{- row_value | escape -}}
+                                        </dd>
+                                    </div>
+                                {%- endif -%}
+                            {%- endfor -%}
+                        </dl>
+                    {%- endif -%}
+
+                    {%- if visible_row_count > 0 and has_drawing -%}
+                        <span class="product-specs__divider" aria-hidden="true"></span>
+                    {%- endif -%}
+
+                    {%- if has_drawing -%}
+                        <div class="product-specs__drawing">
+                            {%- render 'frame-drawing',
+                                prefix: 'product-specs',
+                                front_image: section.settings.front_image,
+                                side_image: section.settings.side_image,
+                                frame_width: dim_fw,
+                                lens_width: dim_lw,
+                                bridge_width: dim_bw,
+                                lens_height: dim_lh,
+                                temple_length: dim_tl,
+                                hide_blank_dims: true,
+                                lens_height_side: 'start',
+                                show_centerline: false,
+                                interactive_fit: false
+                            -%}
+                        </div>
+                    {%- endif -%}
+                {%- elsif request.design_mode -%}
+                    <div class="product-specs__empty">
+                        {%- if heading_text != blank -%}
+                            <h2
+                                id="{{ heading_id }}"
+                                class="product-specs__title product-specs__title--empty"
+                            >
+                                {{- heading_text | escape -}}
+                            </h2>
+                        {%- endif -%}
+                        <p class="copy-m">{{ 'sections.product-specs.placeholders.empty' | t }}</p>
+                    </div>
+                {%- endif -%}
+
+                <span class="product-specs__rule" aria-hidden="true"></span>
+            </div>
+        </div>
+    </section>
+{%- endif -%}
+
+{% stylesheet %}
+    .section.product-specs {
+        overflow-x: clip;
+    }
+
+    .product-specs__container {
+        container-type: inline-size;
+        container-name: product-specs-frame;
+        position: relative;
+    }
+
+    .product-specs__frame {
+        position: relative;
+        height: 20.5187cqi;
+        border-inline: 1px solid var(--color-line);
+    }
+
+    .product-specs__frame--empty {
+        height: auto;
+    }
+
+    .product-specs__empty {
+        padding: var(--spacing-section);
+        text-align: center;
+    }
+
+    .product-specs__title {
+        position: absolute;
+        inset-inline-start: 2.5172cqi;
+        inset-block-start: 1.9832cqi;
+        margin: 0;
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-bold);
+        font-size: calc(var(--font-heading-scale) * clamp(1.5rem, 1.93cqi, 2.75rem));
+        line-height: calc(var(--font-heading-line-height) * 0.85);
+        letter-spacing: 0.025em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+        white-space: nowrap;
+    }
+
+    .product-specs__title--empty {
+        position: static;
+        margin-block-end: var(--spacing-related);
+    }
+
+    .product-specs__bracket {
+        position: absolute;
+        inset-inline-start: 33.9436cqi;
+        inset-block-start: 2.0595cqi;
+        width: 3.9664cqi;
+        height: 2.746cqi;
+        border-block-start: 2px solid rgb(var(--color-accent-background));
+        border-inline-end: 2px solid rgb(var(--color-accent-background));
+        pointer-events: none;
+    }
+
+    .product-specs__rows {
+        position: absolute;
+        inset-inline-start: 2.8223cqi;
+        inset-block-start: 6.2548cqi;
+        width: 31.5789cqi;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .product-specs__row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1.2cqi;
+        padding-block: 0.38cqi;
+        border-block-end: 1px solid var(--color-line);
+        font-family: var(--font-body-family);
+        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.15cqi, 1.65rem));
+        line-height: calc(var(--font-body-line-height) * 0.86);
+        color: rgb(var(--color-foreground));
+    }
+
+    .product-specs__row:first-child {
+        padding-block-start: 0;
+    }
+
+    .product-specs__row-label {
+        font-weight: var(--font-heading-weight-bold);
+        flex: 0 0 auto;
+    }
+
+    .product-specs__row-value {
+        margin: 0;
+        text-align: end;
+        min-width: 0;
+        overflow-wrap: break-word;
+    }
+
+    .product-specs__divider {
+        position: absolute;
+        inset-inline-start: 37.5286cqi;
+        inset-block-start: 6.2548cqi;
+        width: 1px;
+        height: 11.5179cqi;
+        background-color: var(--color-line);
+        pointer-events: none;
+    }
+
+    .product-specs__drawing {
+        position: static;
+    }
+
+    .product-specs__view--front {
+        inset-inline-start: 43.8596%;
+        inset-block-start: 39.777%;
+        width: 25.3242%;
+        height: 34.9442%;
+    }
+
+    .product-specs__view--side {
+        inset-inline-start: 73.074%;
+        inset-block-start: 37.1747%;
+        width: 25.7056%;
+        height: 35.316%;
+    }
+
+    .product-specs__dim--frame-width {
+        inset-inline-start: 43.402%;
+        inset-block-start: 28.2528%;
+        width: 25.0191%;
+        height: 5.2045%;
+    }
+
+    .product-specs__dim--lens-height {
+        inset-inline-start: 42.2578%;
+        inset-block-start: 42.3792%;
+        width: 0.9153%;
+        height: 31.9703%;
+    }
+
+    .product-specs__dim--lens-width {
+        inset-inline-start: 45.7666%;
+        inset-block-start: 76.5799%;
+        width: 8.3905%;
+        height: 5.5762%;
+    }
+
+    .product-specs__dim--bridge-width {
+        inset-inline-start: 55.6064%;
+        inset-block-start: 76.5799%;
+        width: 3.0511%;
+        height: 5.5762%;
+    }
+
+    .product-specs__dim--temple-length {
+        inset-inline-start: 74.447%;
+        inset-block-start: 76.9517%;
+        width: 23.7986%;
+        height: 5.2045%;
+    }
+
+    .product-specs__dim-label {
+        font-size: calc(var(--font-body-scale) * clamp(0.9rem, 0.94cqi, 1.35rem));
+        letter-spacing: 0.045em;
+    }
+
+    .product-specs__dim-label--frame-width {
+        inset-inline-start: 55.7971%;
+        inset-block-start: 23.1%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 0.45em;
+    }
+
+    .product-specs__dim-label.product-specs__dim-label--lens-height {
+        inset-inline-start: 37.65%;
+        inset-block-start: 47.9%;
+        width: 4.5%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        line-height: calc(var(--font-body-line-height) * 1.08);
+        text-align: end;
+    }
+
+    .product-specs__dim-label--lens-width {
+        inset-inline-start: 49.6186%;
+        inset-block-start: 83.2714%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .product-specs__dim-label--bridge-width {
+        inset-inline-start: 58.0092%;
+        inset-block-start: 83.2714%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .product-specs__dim-label--temple-length {
+        inset-inline-start: 86.537%;
+        inset-block-start: 84.3866%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 0.45em;
+    }
+
+    .product-specs__rule {
+        position: absolute;
+        z-index: 2;
+        inset-block-end: 0;
+        inset-inline-start: -0.7628cqi;
+        inset-inline-end: -0.9916cqi;
+        height: 1px;
+        background-color: var(--color-line);
+        pointer-events: none;
+    }
+
+    @container product-specs-frame (max-width: 82rem) {
+        .product-specs__frame {
+            height: auto;
+            padding-block: 2.8rem;
+            padding-inline: 2.4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.6rem;
+        }
+
+        .product-specs__bracket,
+        .product-specs__divider {
+            display: none;
+        }
+
+        .product-specs__title {
+            position: static;
+            inset: auto;
+            font-size: calc(var(--font-heading-scale) * clamp(1.8rem, 5cqi, 2.4rem));
+            white-space: normal;
+        }
+
+        .product-specs__rows {
+            position: static;
+            inset: auto;
+            width: 100%;
+        }
+
+        .product-specs__row {
+            padding-block: 1rem;
+            font-size: calc(var(--font-body-scale) * 1.3rem);
+            line-height: var(--font-body-line-height);
+        }
+
+        .product-specs__drawing {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            padding-block-start: 0.8rem;
+        }
+
+        .product-specs__drawing .product-specs__stage {
+            position: relative;
+            display: block;
+            width: 100%;
+        }
+
+        .product-specs__stage--front {
+            aspect-ratio: 100 / 56;
+        }
+
+        .product-specs__stage--side {
+            aspect-ratio: 100 / 38;
+        }
+
+        .product-specs__view--front {
+            inset-inline-start: 22%;
+            inset-block-start: 26%;
+            width: 74%;
+            height: 38%;
+        }
+
+        .product-specs__dim--frame-width {
+            inset-inline-start: 22%;
+            inset-block-start: 12%;
+            width: 74%;
+            height: 8%;
+        }
+
+        .product-specs__dim-label--frame-width {
+            inset-inline-start: 59%;
+            inset-block-start: 0;
+        }
+
+        .product-specs__dim--lens-height {
+            inset-inline-start: 17%;
+            inset-block-start: 26%;
+            width: 3%;
+            height: 38%;
+        }
+
+        .product-specs__dim-label.product-specs__dim-label--lens-height {
+            inset-inline-start: 0;
+            inset-block-start: 33%;
+            width: 15%;
+            line-height: calc(var(--font-body-line-height) * 0.88);
+        }
+
+        .product-specs__dim--lens-width {
+            inset-inline-start: 28%;
+            inset-block-start: 68%;
+            width: 25%;
+            height: 8%;
+        }
+
+        .product-specs__dim-label--lens-width {
+            inset-inline-start: 40.5%;
+            inset-block-start: 79%;
+        }
+
+        .product-specs__dim--bridge-width {
+            inset-inline-start: 56%;
+            inset-block-start: 68%;
+            width: 10%;
+            height: 8%;
+        }
+
+        .product-specs__dim-label--bridge-width {
+            inset-inline-start: 66%;
+            inset-block-start: 79%;
+        }
+
+        .product-specs__view--side {
+            inset-inline-start: 4%;
+            inset-block-start: 4%;
+            width: 92%;
+            height: 60%;
+        }
+
+        .product-specs__dim--temple-length {
+            inset-inline-start: 10%;
+            inset-block-start: 70%;
+            width: 82%;
+            height: 11%;
+        }
+
+        .product-specs__dim-label--temple-length {
+            inset-inline-start: 51%;
+            inset-block-start: 84%;
+        }
+
+        .product-specs__dim-label {
+            font-size: calc(var(--font-body-scale) * clamp(0.95rem, 2.4cqi, 1.2rem));
+            letter-spacing: 0.02em;
+        }
+
+        .product-specs__rule {
+            inset-inline: 0;
+        }
+    }
+    @container product-specs-frame (max-width: 64rem) {
+        .product-specs__frame {
+            border-inline: 0;
+            padding-inline: 0;
+        }
+    }
+{% endstylesheet %}
+
+{% schema %}
+{
+    "name": "t:sections.product-specs.name",
+    "tag": "section",
+    "class": "section-product-specs",
+    "enabled_on": {
+        "templates": ["product"]
+    },
+    "settings": [
+        {
+            "type": "color_scheme",
+            "id": "color_scheme",
+            "label": "t:sections.product-specs.settings.color_scheme",
+            "default": "scheme-1"
+        },
+        {
+            "type": "text",
+            "id": "heading",
+            "label": "t:sections.product-specs.settings.heading",
+            "default": "t:sections.product-specs.defaults.heading"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.product-specs.content.drawing"
+        },
+        {
+            "type": "image_picker",
+            "id": "front_image",
+            "label": "t:sections.product-specs.settings.front_image"
+        },
+        {
+            "type": "image_picker",
+            "id": "side_image",
+            "label": "t:sections.product-specs.settings.side_image"
+        },
+        {
+            "type": "text",
+            "id": "frame_width",
+            "label": "t:sections.product-specs.settings.frame_width"
+        },
+        {
+            "type": "text",
+            "id": "lens_height",
+            "label": "t:sections.product-specs.settings.lens_height"
+        },
+        {
+            "type": "text",
+            "id": "lens_width",
+            "label": "t:sections.product-specs.settings.lens_width"
+        },
+        {
+            "type": "text",
+            "id": "bridge_width",
+            "label": "t:sections.product-specs.settings.bridge_width"
+        },
+        {
+            "type": "text",
+            "id": "temple_length",
+            "label": "t:sections.product-specs.settings.temple_length"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.product-specs.content.padding"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 100,
+            "step": 4,
+            "unit": "px",
+            "label": "t:sections.product-specs.settings.padding_top",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 100,
+            "step": 4,
+            "unit": "px",
+            "label": "t:sections.product-specs.settings.padding_bottom",
+            "default": 0
+        }
+    ],
+    "blocks": [
+        {
+            "type": "spec_row",
+            "name": "t:sections.product-specs.blocks.spec_row.name",
+            "settings": [
+                {
+                    "type": "text",
+                    "id": "label",
+                    "label": "t:sections.product-specs.blocks.spec_row.settings.label"
+                },
+                {
+                    "type": "text",
+                    "id": "value",
+                    "label": "t:sections.product-specs.blocks.spec_row.settings.value"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "t:sections.product-specs.presets.product_specs"
+        }
+    ]
+}
+{% endschema %}

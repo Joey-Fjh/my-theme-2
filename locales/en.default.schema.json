@@ -694,6 +694,7 @@
                 "color_scheme": "Color scheme",
                 "layout": "Layout style",
                 "lead_label": "Lead label",
+                "show_frame_lines": "Show side frame lines",
                 "padding_top": "Padding top",
                 "padding_bottom": "Padding bottom"
             },
@@ -1140,6 +1141,69 @@
             },
             "presets": {
                 "support_cards": "Support cards"
+            }
+        },
+        "product-story": {
+            "name": "Product story",
+            "content": {
+                "copy": "Content",
+                "media": "Mosaic images",
+                "padding": "Padding"
+            },
+            "settings": {
+                "color_scheme": "Color scheme",
+                "heading": "Heading",
+                "tagline": "Tagline",
+                "copy": "Copy",
+                "image_1": "Image 1 (top left)",
+                "image_2": "Image 2 (top right)",
+                "image_3": "Image 3 (bottom left)",
+                "image_4": "Image 4 (bottom right)",
+                "padding_top": "Padding top",
+                "padding_bottom": "Padding bottom"
+            },
+            "defaults": {
+                "heading": "PRODUCT STORY",
+                "tagline": "A REFINED ESSENTIAL.",
+                "copy": "<p>AL-01 VECTOR distills architectural form into everyday eyewear. Crafted from premium acetate, it offers a rare balance of structure, clarity, and comfort.</p>"
+            },
+            "presets": {
+                "product_story": "Product story"
+            }
+        },
+        "product-specs": {
+            "name": "Technical specifications",
+            "content": {
+                "drawing": "Frame drawing",
+                "padding": "Padding"
+            },
+            "settings": {
+                "color_scheme": "Color scheme",
+                "heading": "Heading",
+                "front_image": "Front view image",
+                "side_image": "Side view image",
+                "frame_width": "Frame width",
+                "lens_height": "Lens height",
+                "lens_width": "Lens width",
+                "bridge_width": "Bridge width",
+                "temple_length": "Temple length",
+                "padding_top": "Padding top",
+                "padding_bottom": "Padding bottom"
+            },
+            "defaults": {
+                "heading": "TECHNICAL SPECIFICATIONS"
+            },
+            "blocks": {
+                "spec_row": {
+                    "name": "Specification row",
+                    "settings": {
+                        "label": "Label",
+                        "value": "Value"
+                    }
+                }
+            },
+            "presets": {
+                "product_specs": "Technical specifications"
             }
         }
     }

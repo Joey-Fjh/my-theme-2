@@ -31,7 +31,7 @@
 {%- if has_any_content -%}
     <section
         data-section-id="{{ section.id }}"
-        class="section service-strip color-{{ section.settings.color_scheme }}{% if is_compact %} service-strip--compact{% elsif is_inline %} service-strip--inline{% endif %}"
+        class="section service-strip color-{{ section.settings.color_scheme }}{% if is_compact %} service-strip--compact{% elsif is_inline %} service-strip--inline{% endif %}{% if section.settings.show_frame_lines %} service-strip--framed{% endif %}"
         style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
         aria-label="{{ 'sections.service-strip.accessibility.region' | t }}"
     >
@@ -570,6 +570,29 @@
         display: none;
     }
 
+    .service-strip--framed .service-strip__frame {
+        border-inline: 1px solid var(--service-strip-line-color);
+    }
+
+    .service-strip--framed .service-strip__rule--top {
+        display: none;
+    }
+
+    .service-strip--framed .service-strip__grid {
+        min-height: 8.0092cqi;
+    }
+
+    .service-strip--framed {
+        container-type: inline-size;
+        container-name: service-strip-shell;
+    }
+
+    @container service-strip-shell (max-width: 64rem) {
+        .service-strip--framed .service-strip__frame {
+            border-inline: 0;
+        }
+    }
+
     @container service-strip-frame (max-width: 76rem) {
         .service-strip--inline .service-strip__grid {
             grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -675,6 +698,12 @@
             "type": "text",
             "id": "lead_label",
             "label": "t:sections.service-strip.settings.lead_label"
+        },
+        {
+            "type": "checkbox",
+            "id": "show_frame_lines",
+            "label": "t:sections.service-strip.settings.show_frame_lines",
+            "default": false
         },
         {
             "type": "header",

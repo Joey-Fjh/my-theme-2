@@ -1,0 +1,414 @@
+{%- liquid
+    assign heading_text = section.settings.heading | strip
+    assign tagline_text = section.settings.tagline | strip
+    assign copy_html = section.settings.copy | strip
+
+    assign img_1 = section.settings.image_1
+    assign img_2 = section.settings.image_2
+    assign img_3 = section.settings.image_3
+    assign img_4 = section.settings.image_4
+
+    assign has_images = false
+    if img_1 != blank or img_2 != blank or img_3 != blank or img_4 != blank
+        assign has_images = true
+    endif
+
+    assign show_mosaic = false
+    if has_images or request.design_mode
+        assign show_mosaic = true
+    endif
+
+    assign has_text = false
+    if heading_text != blank or tagline_text != blank or copy_html != blank
+        assign has_text = true
+    endif
+
+    assign heading_id = 'ProductStoryHeading-' | append: section.id
+-%}
+
+{%- if has_text or show_mosaic -%}
+    <section
+        data-section-id="{{ section.id }}"
+        class="section product-story color-{{ section.settings.color_scheme }}"
+        style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+        {% if heading_text != blank %}
+            aria-labelledby="{{ heading_id }}"
+        {% else %}
+            aria-label="{{ 'sections.product-story.accessibility.region' | t }}"
+        {% endif %}
+    >
+        <div class="product-story__container">
+            <div class="product-story__frame">
+                <div class="product-story__inner{% unless show_mosaic %} product-story__inner--text-only{% endunless %}">
+                    {%- if has_text -%}
+                        <div class="product-story__content">
+                            <span class="product-story__bracket" aria-hidden="true"></span>
+
+                            {%- if heading_text != blank -%}
+                                <h2 id="{{ heading_id }}" class="product-story__title">
+                                    {{- heading_text | escape -}}
+                                </h2>
+                            {%- endif -%}
+
+                            {%- if tagline_text != blank -%}
+                                <p class="product-story__tagline">{{- tagline_text | escape -}}</p>
+                            {%- endif -%}
+
+                            {%- if tagline_text != blank or heading_text != blank -%}
+                                <span class="product-story__dash" aria-hidden="true"></span>
+                            {%- endif -%}
+
+                            {%- if copy_html != blank -%}
+                                <div class="product-story__copy rte">
+                                    {{- section.settings.copy -}}
+                                </div>
+                            {%- endif -%}
+                        </div>
+                    {%- endif -%}
+
+                    {%- if show_mosaic -%}
+                        <div class="product-story__mosaic">
+                            {%- for tile_i in (1..4) -%}
+                                {%- liquid
+                                    assign tile_img = null
+                                    case tile_i
+                                        when 1
+                                            assign tile_img = img_1
+                                        when 2
+                                            assign tile_img = img_2
+                                        when 3
+                                            assign tile_img = img_3
+                                        when 4
+                                            assign tile_img = img_4
+                                    endcase
+                                -%}
+                                {%- if tile_img != blank or request.design_mode -%}
+                                    {%- assign tile_alt = tile_img.alt | default: '' -%}
+                                    <div class="product-story__tile">
+                                        <div class="product-story__media">
+                                            {%- render 'image',
+                                                image: tile_img,
+                                                mode: 'frame',
+                                                fit: 'cover',
+                                                loading: 'lazy',
+                                                alt: tile_alt,
+                                                widths: '360,540,720,960,1200',
+                                                sizes: '(min-width: 1024px) 36vw, 90vw',
+                                                placeholder_key: 'image',
+                                                placeholder_style: 'framed',
+                                                wrapper_class: 'product-story__image'
+                                            -%}
+                                        </div>
+                                    </div>
+                                {%- endif -%}
+                            {%- endfor -%}
+                        </div>
+                    {%- endif -%}
+                </div>
+
+                <span class="product-story__rule" aria-hidden="true"></span>
+            </div>
+        </div>
+    </section>
+{%- endif -%}
+
+{% stylesheet %}
+    .section.product-story {
+        overflow-x: clip;
+    }
+
+    .product-story__container {
+        container-type: inline-size;
+        container-name: product-story-frame;
+        position: relative;
+    }
+
+    .product-story__frame {
+        position: relative;
+        border-inline: 1px solid var(--color-line);
+    }
+
+    .product-story__inner {
+        position: relative;
+        display: grid;
+        grid-template-columns: 32.418% minmax(0, 1fr);
+        padding-inline-end: 0.8391%;
+        min-height: 32.7231cqi;
+    }
+
+    .product-story__content {
+        position: relative;
+        min-width: 0;
+        padding-block: 4.3478cqi 3.6cqi;
+        padding-inline: 2.0595cqi 1.5cqi;
+    }
+
+    .product-story__bracket {
+        position: absolute;
+        inset-inline-start: 25.4005cqi;
+        inset-block-start: 2.4409cqi;
+        width: 4.0427cqi;
+        height: 3.5088cqi;
+        border-block-start: 2px solid rgb(var(--color-accent-background));
+        border-inline-end: 2px solid rgb(var(--color-accent-background));
+        pointer-events: none;
+    }
+
+    .product-story__title {
+        margin: 0;
+        max-width: 18.1cqi;
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-bold);
+        font-style: italic;
+        font-size: calc(var(--font-heading-scale) * clamp(2.4rem, 3.35cqi, 4.8rem));
+        line-height: calc(var(--font-heading-line-height) * 0.86);
+        letter-spacing: calc(var(--font-heading-letter-spacing) - 0.01em);
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+        overflow-wrap: break-word;
+    }
+
+    .product-story__tagline {
+        margin: 2.08cqi 0 0;
+        width: fit-content;
+        font-family: var(--font-heading-family);
+        font-weight: var(--font-heading-weight-light);
+        font-style: italic;
+        font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 1.94cqi, 2.75rem));
+        line-height: calc(var(--font-heading-line-height) * 0.85);
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .product-story__dash {
+        display: block;
+        width: 2.3646cqi;
+        height: 2px;
+        margin-block-start: 2.32cqi;
+        margin-inline-start: 0.15cqi;
+        background-color: rgb(var(--color-foreground));
+    }
+
+    .product-story__copy {
+        margin-block-start: 3.12cqi;
+        margin-inline-start: 0.2288cqi;
+        max-width: 28.45cqi;
+        font-family: var(--font-body-family);
+        font-weight: var(--font-body-weight);
+        font-size: calc(var(--font-body-scale) * clamp(1.3rem, 1.24cqi, 1.75rem));
+        line-height: calc(var(--font-body-line-height) * 1.02);
+        color: rgb(var(--color-foreground));
+    }
+
+    .product-story__copy > :first-child {
+        margin-block-start: 0;
+    }
+
+    .product-story__copy > :last-child {
+        margin-block-end: 0;
+    }
+
+    .product-story__mosaic {
+        display: grid;
+        grid-template-columns: 401fr 467fr;
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        gap: 0.534cqi;
+        padding-block: 2.1358cqi 1.8307cqi;
+        min-width: 0;
+    }
+
+    .product-story__tile {
+        position: relative;
+        min-width: 0;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .product-story__media,
+    .product-story__image {
+        width: 100%;
+        height: 100%;
+    }
+
+    .product-story__rule {
+        position: absolute;
+        z-index: 2;
+        inset-block-end: 0;
+        inset-inline-start: 0;
+        inset-inline-end: -0.9916cqi;
+        height: 1px;
+        background-color: var(--color-line);
+        pointer-events: none;
+    }
+
+    @container product-story-frame (max-width: 82rem) {
+        .product-story__frame {
+            padding-inline: 2.4rem;
+        }
+
+        .product-story__inner,
+        .product-story__inner--text-only {
+            grid-template-columns: minmax(0, 1fr);
+            min-height: 0;
+            padding-inline-end: 0;
+        }
+
+        .product-story__content {
+            padding: 2.8rem 0 2rem;
+        }
+
+        .product-story__bracket {
+            inset-inline-start: auto;
+            inset-inline-end: 0;
+            inset-block-start: 2.8rem;
+            width: 3.6rem;
+            height: 2.8rem;
+        }
+
+        .product-story__title {
+            max-width: calc(100% - 5rem);
+            font-size: calc(var(--font-heading-scale) * clamp(2.2rem, 6.2cqi, 3rem));
+        }
+
+        .product-story__tagline {
+            margin-block-start: 0.8rem;
+            font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 4cqi, 1.8rem));
+        }
+
+        .product-story__dash {
+            width: 2.4rem;
+            margin-block-start: 1.4rem;
+            margin-inline-start: 0;
+        }
+
+        .product-story__copy,
+        .product-story__inner--text-only .product-story__copy {
+            margin-block-start: 1.4rem;
+            margin-inline-start: 0;
+            max-width: 100%;
+            font-size: calc(var(--font-body-scale) * 1.4rem);
+            line-height: var(--font-body-line-height);
+        }
+
+        .product-story__mosaic {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-rows: auto;
+            gap: 0.8rem;
+            padding-block: 0 2.8rem;
+        }
+
+        .product-story__tile {
+            aspect-ratio: 4 / 3;
+        }
+
+        .product-story__tile:nth-child(n + 3) {
+            grid-column: 1 / -1;
+            aspect-ratio: 16 / 9;
+        }
+
+        .product-story__rule {
+            inset-inline-end: 0;
+        }
+    }
+    @container product-story-frame (max-width: 64rem) {
+        .product-story__frame {
+            border-inline: 0;
+            padding-inline: 0;
+        }
+    }
+{% endstylesheet %}
+
+{% schema %}
+{
+    "name": "t:sections.product-story.name",
+    "tag": "section",
+    "class": "section-product-story",
+    "enabled_on": {
+        "templates": ["product"]
+    },
+    "settings": [
+        {
+            "type": "color_scheme",
+            "id": "color_scheme",
+            "label": "t:sections.product-story.settings.color_scheme",
+            "default": "scheme-1"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.product-story.content.copy"
+        },
+        {
+            "type": "text",
+            "id": "heading",
+            "label": "t:sections.product-story.settings.heading",
+            "default": "t:sections.product-story.defaults.heading"
+        },
+        {
+            "type": "text",
+            "id": "tagline",
+            "label": "t:sections.product-story.settings.tagline",
+            "default": "t:sections.product-story.defaults.tagline"
+        },
+        {
+            "type": "richtext",
+            "id": "copy",
+            "label": "t:sections.product-story.settings.copy",
+            "default": "t:sections.product-story.defaults.copy"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.product-story.content.media"
+        },
+        {
+            "type": "image_picker",
+            "id": "image_1",
+            "label": "t:sections.product-story.settings.image_1"
+        },
+        {
+            "type": "image_picker",
+            "id": "image_2",
+            "label": "t:sections.product-story.settings.image_2"
+        },
+        {
+            "type": "image_picker",
+            "id": "image_3",
+            "label": "t:sections.product-story.settings.image_3"
+        },
+        {
+            "type": "image_picker",
+            "id": "image_4",
+            "label": "t:sections.product-story.settings.image_4"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.product-story.content.padding"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 100,
+            "step": 4,
+            "unit": "px",
+            "label": "t:sections.product-story.settings.padding_top",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 100,
+            "step": 4,
+            "unit": "px",
+            "label": "t:sections.product-story.settings.padding_bottom",
+            "default": 0
+        }
+    ],
+    "presets": [
+        {
+            "name": "t:sections.product-story.presets.product_story"
+        }
+    ]
+}
+{% endschema %}

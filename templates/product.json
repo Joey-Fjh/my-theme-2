@@ -65,7 +65,112 @@
         "padding_top": 0,
         "padding_bottom": 0
       }
+    },
+    "service_strip": {
+      "type": "service-strip",
+      "blocks": {
+        "item_1": {
+          "type": "service_item",
+          "settings": {
+            "icon": "eyewear",
+            "title": "VIRTUAL TRY-ON",
+            "description": "Preview the fit on your face."
+          }
+        },
+        "item_2": {
+          "type": "service_item",
+          "settings": {
+            "icon": "prescription",
+            "title": "PRESCRIPTION READY",
+            "description": "Rx lenses available."
+          }
+        },
+        "item_3": {
+          "type": "service_item",
+          "settings": {
+            "icon": "model",
+            "title": "GLOBAL SHIPPING",
+            "description": "Fast, secure, and tracked."
+          }
+        },
+        "item_4": {
+          "type": "service_item",
+          "settings": {
+            "icon": "returns",
+            "title": "EASY RETURNS",
+            "description": "30-day returns, no hassle."
+          }
+        }
+      },
+      "block_order": ["item_1", "item_2", "item_3", "item_4"],
+      "settings": {
+        "layout": "inline",
+        "show_frame_lines": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "product_story": {
+      "type": "product-story",
+      "settings": {
+        "heading": "PRODUCT STORY",
+        "tagline": "A REFINED ESSENTIAL.",
+        "copy": "<p>AL-01 VECTOR distills architectural form into everyday eyewear. Crafted from premium acetate, it offers a rare balance of structure, clarity, and comfort.</p>",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "product_specs": {
+      "type": "product-specs",
+      "blocks": {
+        "row_1": {
+          "type": "spec_row",
+          "settings": {
+            "label": "Frame Material",
+            "value": "Acetate (Architectural Acetate)"
+          }
+        },
+        "row_2": {
+          "type": "spec_row",
+          "settings": {
+            "label": "Lens",
+            "value": "UV400 / Anti-Reflective"
+          }
+        },
+        "row_3": {
+          "type": "spec_row",
+          "settings": {
+            "label": "Frame Fit",
+            "value": "Unisex / Medium"
+          }
+        },
+        "row_4": {
+          "type": "spec_row",
+          "settings": {
+            "label": "Measurements",
+            "value": "49 □ 21 – 145 mm"
+          }
+        },
+        "row_5": {
+          "type": "spec_row",
+          "settings": {
+            "label": "Weight",
+            "value": "≈ 24 g"
+          }
+        }
+      },
+      "block_order": ["row_1", "row_2", "row_3", "row_4", "row_5"],
+      "settings": {
+        "heading": "TECHNICAL SPECIFICATIONS",
+        "frame_width": "144.0 mm",
+        "lens_height": "38.0 mm",
+        "lens_width": "49.0 mm",
+        "bridge_width": "21.0 mm",
+        "temple_length": "145.0 mm",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
     }
   },
-  "order": ["main"]
+  "order": ["main", "service_strip", "product_story", "product_specs"]
 }

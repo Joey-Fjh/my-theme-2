@@ -1,0 +1,53 @@
+{
+    "batch": "PD2",
+    "url": "/products/casual-knitted-shirt3",
+    "design": "docs/design/inputs/product-desktop.png",
+    "frame": {
+        "selector": ".product-specs__frame",
+        "designBox": [101, 1357, 1412, 1626]
+    },
+    "pad": [14, 12],
+    "compareWidths": [1440],
+    "captureWidths": [1024, 768, 375],
+    "fills": [
+        {
+            "selector": ".product-specs__view--front .product-specs__media",
+            "designBox": [676, 1464, 1008, 1558]
+        },
+        {
+            "selector": ".product-specs__view--side .product-specs__media",
+            "designBox": [1059, 1457, 1396, 1552]
+        }
+    ],
+    "measure": [
+        { "name": "strip items", "selector": ".service-strip__grid", "designBox": [101, 823, 1412, 928] },
+        { "name": "story title", "selector": ".product-story__title", "designBox": [128, 985, 365, 1069] },
+        { "name": "story tagline", "selector": ".product-story__tagline", "designBox": [128, 1095, 401, 1114] },
+        { "name": "story dash", "selector": ".product-story__dash", "designBox": [130, 1148, 161, 1150] },
+        { "name": "story copy", "selector": ".product-story__copy", "designBox": [131, 1191, 504, 1288] },
+        { "name": "story bracket", "selector": ".product-story__bracket", "designBox": [434, 960, 487, 1006] },
+        { "name": "specs title", "selector": ".product-specs__title", "designBox": [134, 1383, 508, 1403] },
+        { "name": "specs bracket", "selector": ".product-specs__bracket", "designBox": [546, 1384, 598, 1420] },
+        { "name": "specs rows", "selector": ".product-specs__rows", "designBox": [138, 1439, 552, 1578] },
+        { "name": "frame width line", "selector": ".product-specs__dim--frame-width", "designBox": [670, 1433, 998, 1447] },
+        { "name": "lens height line", "selector": ".product-specs__dim--lens-height", "designBox": [655, 1471, 667, 1557] },
+        { "name": "temple length line", "selector": ".product-specs__dim--temple-length", "designBox": [1077, 1564, 1389, 1578] },
+        { "name": "frame width label", "selector": ".product-specs__dim-label--frame-width", "designBox": [754, 1419, 911, 1428] },
+        { "name": "temple length label", "selector": ".product-specs__dim-label--temple-length", "designBox": [1148, 1584, 1323, 1593] }
+    ],
+    "sources": [
+        "templates/product.json",
+        "sections/service-strip.liquid",
+        "sections/product-story.liquid",
+        "sections/product-specs.liquid",
+        "sections/frame-geometry.liquid",
+        "snippets/frame-drawing.liquid",
+        "snippets/image.liquid",
+        "snippets/icons.liquid",
+        "snippets/css-variables.liquid",
+        "tailwind/tailwind.typography.css",
+        "assets/tailwind.output.css",
+        "locales/en.default.json",
+        "locales/en.default.schema.json"
+    ]
+}

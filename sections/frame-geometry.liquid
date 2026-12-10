@@ -29,8 +29,8 @@
     assign init_bw = ''
     assign init_lh = ''
     assign init_tl = ''
-    assign init_front_img = section.settings.front_image
-    assign init_side_img = section.settings.side_image
+    assign init_front_img = null
+    assign init_side_img = null
 
     if initial_block != null
         assign init_fw = initial_block.settings.frame_width | strip
@@ -45,9 +45,6 @@
             assign init_side_img = initial_block.settings.side_image
         endif
     endif
-
-    assign front_alt = init_front_img.alt | default: front_alt_fallback | escape
-    assign side_alt = init_side_img.alt | default: side_alt_fallback | escape
 
     assign shared_front_url = ''
     assign shared_front_srcset = ''
@@ -130,188 +127,23 @@
             </div>
 
             <div class="frame-geometry__diagram">
-                <div class="frame-geometry__stage frame-geometry__stage--front">
-                    <div class="frame-geometry__view frame-geometry__view--front">
-                        {%- if section.settings.front_image != blank -%}
-                            {%- assign shared_alt = section.settings.front_image.alt
-                                | default: front_alt_fallback
-                            -%}
-                            {%- capture shared_image -%}
-                                {% render 'image',
-                                    image: section.settings.front_image,
-                                    mode: 'frame',
-                                    fit: 'contain',
-                                    alt: shared_alt,
-                                    widths: '360,540,720,960,1200',
-                                    sizes: '(min-width: 1024px) 42vw, 90vw'
-                                %}
-                            {%- endcapture -%}
-                            <template data-fit-shared="front">{{ shared_image }}</template>
-                        {%- else -%}
-                            {%- assign shared_image = '' -%}
-                        {%- endif -%}
-                        <div
-                            class="frame-geometry__media"
-                            data-fit-media="front"
-                            data-fit-fallback-alt="{{ front_alt_fallback | escape }}"
-                            {%- if initial_block.settings.front_image != blank %}
-                                data-fit-override="{{ init_front_img | image_url: width: 1200 | escape }}"
-                            {%- endif %}
-                        >
-                            {%- if initial_block.settings.front_image != blank -%}
-                                {% render 'image',
-                                    image: init_front_img,
-                                    mode: 'frame',
-                                    fit: 'contain',
-                                    alt: front_alt,
-                                    widths: '360,540,720,960,1200',
-                                    sizes: '(min-width: 1024px) 42vw, 90vw'
-                                %}
-                            {%- else -%}
-                                {{ shared_image }}
-                            {%- endif -%}
-                        </div>
-                    </div>
-
-                    <span class="frame-geometry__centerline" aria-hidden="true"></span>
-
-                    <span
-                        class="frame-geometry__dim frame-geometry__dim--h frame-geometry__dim--frame-width"
-                        aria-hidden="true"
-                    ></span>
-                    <p class="frame-geometry__dim-label frame-geometry__dim-label--frame-width">
-                        <span class="frame-geometry__dim-name">
-                            {{- 'sections.frame-geometry.labels.frame_width' | t -}}
-                        </span>
-                        <strong data-dim-value="frame_width">
-                            {%- if init_fw != blank -%}
-                                {{- init_fw | escape }}
-                                {{ unit_mm -}}
-                            {%- else -%}
-                                {{- empty_val -}}
-                            {%- endif -%}
-                        </strong>
-                    </p>
-
-                    <span
-                        class="frame-geometry__dim frame-geometry__dim--v frame-geometry__dim--lens-height"
-                        aria-hidden="true"
-                    ></span>
-                    <p class="frame-geometry__dim-label frame-geometry__dim-label--lens-height">
-                        <span class="frame-geometry__dim-name">
-                            {{- 'sections.frame-geometry.labels.lens_height_line_1' | t -}}
-                        </span>
-                        <span class="frame-geometry__dim-name">
-                            {{- 'sections.frame-geometry.labels.lens_height_line_2' | t -}}
-                        </span>
-                        <strong data-dim-value="lens_height">
-                            {%- if init_lh != blank -%}
-                                {{- init_lh | escape }}
-                                {{ unit_mm -}}
-                            {%- else -%}
-                                {{- empty_val -}}
-                            {%- endif -%}
-                        </strong>
-                    </p>
-
-                    <span
-                        class="frame-geometry__dim frame-geometry__dim--h frame-geometry__dim--lens-width"
-                        aria-hidden="true"
-                    ></span>
-                    <p class="frame-geometry__dim-label frame-geometry__dim-label--lens-width">
-                        <span class="frame-geometry__dim-name">
-                            {{- 'sections.frame-geometry.labels.lens_width' | t -}}
-                        </span>
-                        <strong data-dim-value="lens_width">
-                            {%- if init_lw != blank -%}
-                                {{- init_lw | escape }}
-                                {{ unit_mm -}}
-                            {%- else -%}
-                                {{- empty_val -}}
-                            {%- endif -%}
-                        </strong>
-                    </p>
-
-                    <span
-                        class="frame-geometry__dim frame-geometry__dim--h frame-geometry__dim--bridge-width"
-                        aria-hidden="true"
-                    ></span>
-                    <p class="frame-geometry__dim-label frame-geometry__dim-label--bridge-width">
-                        <span class="frame-geometry__dim-name">
-                            {{- 'sections.frame-geometry.labels.bridge_width' | t -}}
-                        </span>
-                        <strong data-dim-value="bridge_width">
-                            {%- if init_bw != blank -%}
-                                {{- init_bw | escape }}
-                                {{ unit_mm -}}
-                            {%- else -%}
-                                {{- empty_val -}}
-                            {%- endif -%}
-                        </strong>
-                    </p>
-                </div>
-
-                <div class="frame-geometry__stage frame-geometry__stage--side">
-                    <div class="frame-geometry__view frame-geometry__view--side">
-                        {%- if section.settings.side_image != blank -%}
-                            {%- assign shared_alt = section.settings.side_image.alt
-                                | default: side_alt_fallback
-                            -%}
-                            {%- capture shared_image -%}
-                                {% render 'image',
-                                    image: section.settings.side_image,
-                                    mode: 'frame',
-                                    fit: 'contain',
-                                    alt: shared_alt,
-                                    widths: '360,540,720,960,1200',
-                                    sizes: '(min-width: 1024px) 42vw, 90vw'
-                                %}
-                            {%- endcapture -%}
-                            <template data-fit-shared="side">{{ shared_image }}</template>
-                        {%- else -%}
-                            {%- assign shared_image = '' -%}
-                        {%- endif -%}
-                        <div
-                            class="frame-geometry__media"
-                            data-fit-media="side"
-                            data-fit-fallback-alt="{{ side_alt_fallback | escape }}"
-                            {%- if initial_block.settings.side_image != blank %}
-                                data-fit-override="{{ init_side_img | image_url: width: 1200 | escape }}"
-                            {%- endif %}
-                        >
-                            {%- if initial_block.settings.side_image != blank -%}
-                                {% render 'image',
-                                    image: init_side_img,
-                                    mode: 'frame',
-                                    fit: 'contain',
-                                    alt: side_alt,
-                                    widths: '360,540,720,960,1200',
-                                    sizes: '(min-width: 1024px) 42vw, 90vw'
-                                %}
-                            {%- else -%}
-                                {{ shared_image }}
-                            {%- endif -%}
-                        </div>
-                    </div>
-
-                    <span
-                        class="frame-geometry__dim frame-geometry__dim--h frame-geometry__dim--temple-length"
-                        aria-hidden="true"
-                    ></span>
-                    <p class="frame-geometry__dim-label frame-geometry__dim-label--temple-length">
-                        <span class="frame-geometry__dim-name">
-                            {{- 'sections.frame-geometry.labels.temple_length' | t -}}
-                        </span>
-                        <strong data-dim-value="temple_length">
-                            {%- if init_tl != blank -%}
-                                {{- init_tl | escape }}
-                                {{ unit_mm -}}
-                            {%- else -%}
-                                {{- empty_val -}}
-                            {%- endif -%}
-                        </strong>
-                    </p>
-                </div>
+                {%- render 'frame-drawing',
+                    prefix: 'frame-geometry',
+                    front_image: init_front_img,
+                    side_image: init_side_img,
+                    shared_front_image: section.settings.front_image,
+                    shared_side_image: section.settings.side_image,
+                    frame_width: init_fw,
+                    lens_width: init_lw,
+                    bridge_width: init_bw,
+                    lens_height: init_lh,
+                    temple_length: init_tl,
+                    unit: unit_mm,
+                    empty_value: empty_val,
+                    lens_height_side: 'end',
+                    show_centerline: true,
+                    interactive_fit: true
+                -%}
 
                 {%- render 'crosshair',
                     x: '-0.5px',
@@ -542,14 +374,8 @@
         border-block-end: 1px solid var(--fg-line);
     }
 
-    .frame-geometry__stage,
     .frame-geometry__readout-panel {
         position: static;
-    }
-
-    .frame-geometry__view {
-        position: absolute;
-        margin: 0;
     }
 
     .frame-geometry__view--front {
@@ -566,47 +392,10 @@
         height: 44.8718%;
     }
 
-    .frame-geometry__media {
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .frame-geometry__media img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-    }
-
     .frame-geometry__centerline {
-        position: absolute;
         inset-inline-start: 23.8866%;
         inset-block-start: 12.3077%;
-        width: 1px;
         height: 57.6923%;
-        border-inline-start: 1px dashed var(--fg-accent);
-        pointer-events: none;
-    }
-
-    .frame-geometry__dim {
-        position: absolute;
-        pointer-events: none;
-    }
-
-    .frame-geometry__dim--h {
-        background:
-            linear-gradient(var(--fg-accent), var(--fg-accent)) center / 100% 1px no-repeat,
-            linear-gradient(var(--fg-accent), var(--fg-accent)) left center / 1px 100% no-repeat,
-            linear-gradient(var(--fg-accent), var(--fg-accent)) right center / 1px 100% no-repeat;
-    }
-
-    .frame-geometry__dim--v {
-        background:
-            linear-gradient(var(--fg-accent), var(--fg-accent)) center / 1px 100% no-repeat,
-            linear-gradient(var(--fg-accent), var(--fg-accent)) center top / 100% 1px no-repeat,
-            linear-gradient(var(--fg-accent), var(--fg-accent)) center bottom / 100% 1px no-repeat;
     }
 
     .frame-geometry__dim--frame-width {
@@ -645,24 +434,8 @@
     }
 
     .frame-geometry__dim-label {
-        position: absolute;
-        margin: 0;
-        font-family: var(--font-mono-family);
         font-size: calc(var(--font-body-scale) * clamp(1rem, 1.12cqi, 1.7rem));
-        font-weight: var(--font-mono-weight-bold);
-        line-height: calc(var(--font-body-line-height) * 0.88);
         letter-spacing: 0.055em;
-        color: rgb(var(--color-foreground));
-        white-space: nowrap;
-    }
-
-    .frame-geometry__dim-name {
-        font-weight: var(--font-mono-weight-bold);
-        text-transform: uppercase;
-    }
-
-    .frame-geometry__dim-label strong {
-        font-weight: var(--font-mono-weight-bold);
     }
 
     .frame-geometry__dim-label--frame-width {

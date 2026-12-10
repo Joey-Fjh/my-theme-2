@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "FG1",
-    "generatedAt": "2026-12-08T08:20:41.267Z",
+    "generatedAt": "2026-12-10T16:05:36.504Z",
     "spec": "docs/design/fidelity/FG1/spec.json",
     "design": "docs/design/inputs/home-desktop.png",
     "designHash": "186f8d3c712a715f7dd624f174ea165b57298a85145562c9de692ab93958145d",
@@ -10,25 +10,25 @@
     "diffThreshold": 48,
     "specHash": "5008a747996f611338ff2c4063d5a9787cfa540789418067cc92568b40479370",
     "sources": {
-        "sections/frame-geometry.liquid": "0314ad244136b150b4322bba48c85bd79ab8d5d8e26e3717f2e3106163137b8b",
+        "sections/frame-geometry.liquid": "7a1a185fb2d72ff3bd5d97802dcf9de69c80dcc98914121b92f38d152727c5aa",
         "blocks/_fit-option.liquid": "5c91324c1cdc9693372dd4dd95adf522047bb0345cad782167eeeff03ea8c776",
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
         "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
-        "config/settings_schema.json": "9473f54cafa157d2bc11219cb8dae811698b013d0e9ae2fb9e8c1170cff2017c",
+        "config/settings_schema.json": "c3c0459f09c1135730353c8645bad917132e6a6a5ffa37edd974fdafe4214eac",
         "templates/index.json": "25710f379923a7fdf579fa2f20de3e84ccde2b84be95acac1f19eee932db9d55",
         "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
-        "assets/tailwind.output.css": "e51c020307cec223505b2541519c82850a57ad1ae9733908a1e7e9b7622a5d41",
-        "locales/en.default.schema.json": "069092f764bb83f156d129462363295a30d1fea7ea19a369e6f6e5d658413716"
+        "assets/tailwind.output.css": "5923ad719ec01c629ca0dfdf24e7c291fb89cff7f399764258210916fd32a796",
+        "locales/en.default.schema.json": "6fb41b91efdd994bb1a9a8d0d1fe5191ac5f933c827df5bebfca680248e09a29"
     },
     "artifacts": {
-        "w1440-live.jpg": "77d76bddf135912942c8fd3e7569dd50e66cf2eead5e964531d923f0fb4e9a0b",
-        "w1440-design.jpg": "a03bc372578ac145a5a5f4c85dc92695bcc8db82650f18bfb7a0ab9140cc87ef",
-        "w1440-side.jpg": "6c46a3e672488c103bd9a691737e0fb11a05f784693bdcbce51139d9c805a9b5",
-        "w1440-overlay.jpg": "cb08158676fca697d7b84c7169f7431d4c03e9b848aec258f7a4d8a6cb71d879",
-        "w1440-diff.jpg": "c05114612c0977d1ce443c5b2668e4ab2c46fad9c3e0eca3c8bd3d9f5a3c519a",
-        "w1024-live.jpg": "2a020f1b06a20c290666074d035f977413a0e19b1199ff09b76f4982b2c626c6",
-        "w768-live.jpg": "2995bde8562738915a217f1cccce6698dd584a5a1b598dd091744c88a3e1fce9",
-        "w375-live.jpg": "3a5bcf3c54bfe2d9870b2d71c3f91b42292da759196a0c923ef7aa4afbeabdf9"
+        "w1440-live.jpg": "9e9f60c0c0d3b1be4196d7d26698ef208add33047ab154e43c7abbd236068e11",
+        "w1440-design.jpg": "8d03cd440b60b178beda36d1f17ed51476c8af63f3623814c538b784182f5868",
+        "w1440-side.jpg": "d8d57afb659a92f0401193816ecc4cdf2f99a13b8a65d573c6452a15e32a3172",
+        "w1440-overlay.jpg": "6d8b50d96f57e8a61c6156c6b2124f389a0e4bdd15d5ece91923dc453a614e5a",
+        "w1440-diff.jpg": "5186922d44782456c8744cf6e08551b6ecb1eb00d9a5b69c21d232a99de65690",
+        "w1024-live.jpg": "bf68e71995d9d09eb32045b911ebe47e1881fcb2000790e1e03ed240d615b02b",
+        "w768-live.jpg": "6d941726bde4c01b754a64f0cae4f95de1a86dd40b81b3040f3007a4751a400f",
+        "w375-live.jpg": "242e29f6316777a1db682ff8ce8cc22324b0a4a95155cf432f69aa4c9e7904ba"
     },
     "widths": [
         {
@@ -393,26 +393,26 @@
                 {
                     "name": "frame width line",
                     "live": {
-                        "x": 26.5,
-                        "y": 142.8,
-                        "width": 542.7,
-                        "height": 33.4
+                        "x": 15.4,
+                        "y": 167.1,
+                        "width": 560.8,
+                        "height": 59.5
                     }
                 },
                 {
                     "name": "temple length line",
                     "live": {
-                        "x": 96.1,
-                        "y": 733.4,
-                        "width": 570.6,
-                        "height": 32.1
+                        "x": 87.3,
+                        "y": 613.8,
+                        "width": 589.6,
+                        "height": 81.9
                     }
                 },
                 {
                     "name": "frame width label",
                     "live": {
-                        "x": 218,
-                        "y": 96.8,
+                        "x": 215.9,
+                        "y": 85.2,
                         "width": 159.7,
                         "height": 16
                     }
@@ -420,8 +420,8 @@
                 {
                     "name": "temple length label",
                     "live": {
-                        "x": 293.5,
-                        "y": 771.4,
+                        "x": 294.2,
+                        "y": 710.6,
                         "width": 175.8,
                         "height": 16
                     }
@@ -494,26 +494,26 @@
                 {
                     "name": "frame width line",
                     "live": {
-                        "x": 16.2,
-                        "y": 94.3,
-                        "width": 240.2,
-                        "height": 14.8
+                        "x": 7.5,
+                        "y": 102.5,
+                        "width": 254.3,
+                        "height": 27.3
                     }
                 },
                 {
                     "name": "temple length line",
                     "live": {
-                        "x": 47,
-                        "y": 359.6,
-                        "width": 252.5,
-                        "height": 14.2
+                        "x": 40.1,
+                        "y": 307.2,
+                        "width": 267.3,
+                        "height": 37.5
                     }
                 },
                 {
                     "name": "frame width label",
                     "live": {
-                        "x": 74.9,
-                        "y": 74,
+                        "x": 73.2,
+                        "y": 65,
                         "width": 122.8,
                         "height": 12.3
                     }
@@ -521,8 +521,8 @@
                 {
                     "name": "temple length label",
                     "live": {
-                        "x": 105.6,
-                        "y": 376.4,
+                        "x": 106.1,
+                        "y": 351.5,
                         "width": 135.2,
                         "height": 12.3
                     }
@@ -566,5 +566,5 @@
             ]
         }
     ],
-    "integrity": "e2d5ee9ebcfd1b17a779f5d850d5a8b4e05deb169da284510611ced59e926b8f"
+    "integrity": "a90ea3a583f90e5e4789d9fafe55f922dc6fde20d799f9863b2d8a908a2ad9a7"
 }

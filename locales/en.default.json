@@ -417,6 +417,19 @@
                 "success_message": "Thank you for your message. We will get back to you soon.",
                 "button_text": "Send message"
             }
+        },
+        "product-story": {
+            "accessibility": {
+                "region": "Product story"
+            }
+        },
+        "product-specs": {
+            "accessibility": {
+                "region": "Technical specifications"
+            },
+            "placeholders": {
+                "empty": "Add specification rows or frame drawing settings to display Technical Specifications."
+            }
         }
     },
     "accessibility": {

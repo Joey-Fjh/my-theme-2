@@ -1,0 +1,417 @@
+{% doc %}
+    Renders the shared front and side eyewear frame technical drawing with cobalt dimension lines
+    and mono measurement labels. Server-rendered from caller parameters; consumers keep their own
+    BEM namespace via `prefix` and supply layout positioning CSS for their section's proportions.
+
+    @param {string} [prefix] - BEM class prefix for caller-scoped classes (default: `'frame-drawing'`).
+    @param {image} [front_image] - Front view eyewear image.
+    @param {image} [side_image] - Side view eyewear image.
+    @param {image} [shared_front_image] - Optional section-level fallback front image (for interactive fit-option swap).
+    @param {image} [shared_side_image] - Optional section-level fallback side image (for interactive fit-option swap).
+    @param {string} [frame_width] - Frame width value (e.g. `'144.0'` or `'144.0 mm'`).
+    @param {string} [lens_width] - Lens width value.
+    @param {string} [bridge_width] - Bridge width value.
+    @param {string} [lens_height] - Lens height value.
+    @param {string} [temple_length] - Temple length value.
+    @param {string} [unit] - Optional unit appended to non-blank values (e.g. `'mm'`).
+    @param {string} [empty_value] - Optional fallback displayed when a dimension is blank and `hide_blank_dims` is false.
+    @param {boolean} [hide_blank_dims] - When true, omit any dimension line and label whose value is blank (default: `false`).
+    @param {string} [lens_height_side] - Side of the front view for the lens-height line: `'end'` (default) or `'start'`.
+    @param {boolean} [show_centerline] - Render the vertical dashed centerline on the front view (default: `true`).
+    @param {boolean} [interactive_fit] - Emit `data-fit-*` hooks and shared `<template>` elements for `frame-geometry.js` (default: `false`).
+{% enddoc %}
+
+{%- liquid
+    assign p = prefix | default: 'frame-drawing' | strip
+    if p == blank
+        assign p = 'frame-drawing'
+    endif
+
+    assign has_custom_prefix = false
+    if p != 'frame-drawing'
+        assign has_custom_prefix = true
+    endif
+
+    assign lh_side = lens_height_side | default: 'end' | strip | downcase
+    if lh_side != 'start'
+        assign lh_side = 'end'
+    endif
+
+    assign hide_blanks = false
+    if hide_blank_dims == true
+        assign hide_blanks = true
+    endif
+
+    assign render_centerline = true
+    if show_centerline == false
+        assign render_centerline = false
+    endif
+
+    assign is_interactive = false
+    if interactive_fit == true
+        assign is_interactive = true
+    endif
+
+    assign unit_str = unit | default: '' | strip
+    assign empty_str = empty_value | default: '' | strip
+
+    assign fw_val = frame_width | default: '' | strip
+    assign lw_val = lens_width | default: '' | strip
+    assign bw_val = bridge_width | default: '' | strip
+    assign lh_val = lens_height | default: '' | strip
+    assign tl_val = temple_length | default: '' | strip
+
+    assign front_alt_fallback = 'sections.frame-geometry.labels.front_view' | t
+    assign side_alt_fallback = 'sections.frame-geometry.labels.side_view' | t
+
+    assign resolved_front_img = front_image
+    if resolved_front_img == blank and shared_front_image != blank
+        assign resolved_front_img = shared_front_image
+    endif
+    assign front_alt = resolved_front_img.alt | default: front_alt_fallback
+
+    assign resolved_side_img = side_image
+    if resolved_side_img == blank and shared_side_image != blank
+        assign resolved_side_img = shared_side_image
+    endif
+    assign side_alt = resolved_side_img.alt | default: side_alt_fallback
+
+    assign show_fw = true
+    if hide_blanks and fw_val == blank
+        assign show_fw = false
+    endif
+    assign show_lh = true
+    if hide_blanks and lh_val == blank
+        assign show_lh = false
+    endif
+    assign show_lw = true
+    if hide_blanks and lw_val == blank
+        assign show_lw = false
+    endif
+    assign show_bw = true
+    if hide_blanks and bw_val == blank
+        assign show_bw = false
+    endif
+    assign show_tl = true
+    if hide_blanks and tl_val == blank
+        assign show_tl = false
+    endif
+-%}
+
+<div
+    class="frame-drawing__stage frame-drawing__stage--front{% if has_custom_prefix %} {{ p }}__stage {{ p }}__stage--front{% endif %}"
+    data-lens-height-side="{{ lh_side }}"
+>
+    <div class="frame-drawing__view frame-drawing__view--front{% if has_custom_prefix %} {{ p }}__view {{ p }}__view--front{% endif %}">
+        {%- if is_interactive -%}
+            {%- if shared_front_image != blank -%}
+                {%- assign shared_alt = shared_front_image.alt | default: front_alt_fallback -%}
+                {%- capture shared_image -%}
+                    {% render 'image',
+                        image: shared_front_image,
+                        mode: 'frame',
+                        fit: 'contain',
+                        alt: shared_alt,
+                        widths: '360,540,720,960,1200',
+                        sizes: '(min-width: 1024px) 42vw, 90vw'
+                    %}
+                {%- endcapture -%}
+                <template data-fit-shared="front">{{ shared_image }}</template>
+            {%- else -%}
+                {%- assign shared_image = '' -%}
+            {%- endif -%}
+            <div
+                class="frame-drawing__media{% if has_custom_prefix %} {{ p }}__media{% endif %}"
+                data-fit-media="front"
+                data-fit-fallback-alt="{{ front_alt_fallback | escape }}"
+                {%- if front_image != blank %}
+                    data-fit-override="{{ front_image | image_url: width: 1200 | escape }}"
+                {%- endif %}
+            >
+                {%- if front_image != blank -%}
+                    {% render 'image',
+                        image: front_image,
+                        mode: 'frame',
+                        fit: 'contain',
+                        alt: front_alt,
+                        widths: '360,540,720,960,1200',
+                        sizes: '(min-width: 1024px) 42vw, 90vw'
+                    %}
+                {%- else -%}
+                    {{ shared_image }}
+                {%- endif -%}
+            </div>
+        {%- else -%}
+            <div class="frame-drawing__media{% if has_custom_prefix %} {{ p }}__media{% endif %}">
+                {%- if resolved_front_img != blank -%}
+                    {% render 'image',
+                        image: resolved_front_img,
+                        mode: 'frame',
+                        fit: 'contain',
+                        alt: front_alt,
+                        widths: '360,540,720,960,1200',
+                        sizes: '(min-width: 1024px) 26vw, 90vw'
+                    %}
+                {%- endif -%}
+            </div>
+        {%- endif -%}
+    </div>
+
+    {%- if render_centerline -%}
+        <span
+            class="frame-drawing__centerline{% if has_custom_prefix %} {{ p }}__centerline{% endif %}"
+            aria-hidden="true"
+        ></span>
+    {%- endif -%}
+
+    {%- if show_fw -%}
+        <span
+            class="frame-drawing__dim frame-drawing__dim--h frame-drawing__dim--frame-width{% if has_custom_prefix %} {{ p }}__dim {{ p }}__dim--h {{ p }}__dim--frame-width{% endif %}"
+            aria-hidden="true"
+        ></span>
+        <p class="frame-drawing__dim-label frame-drawing__dim-label--frame-width{% if has_custom_prefix %} {{ p }}__dim-label {{ p }}__dim-label--frame-width{% endif %}">
+            <span class="frame-drawing__dim-name{% if has_custom_prefix %} {{ p }}__dim-name{% endif %}">
+                {{- 'sections.frame-geometry.labels.frame_width' | t -}}
+            </span>
+            <strong
+                {% if is_interactive %}
+                    data-dim-value="frame_width"
+                {% endif %}
+            >
+                {%- if fw_val != blank -%}
+                    {{- fw_val | escape -}}
+                    {%- if unit_str != blank %} {{ unit_str | escape }}{%- endif -%}
+                {%- else -%}
+                    {{- empty_str | escape -}}
+                {%- endif -%}
+            </strong>
+        </p>
+    {%- endif -%}
+
+    {%- if show_lh -%}
+        <span
+            class="frame-drawing__dim frame-drawing__dim--v frame-drawing__dim--lens-height{% if has_custom_prefix %} {{ p }}__dim {{ p }}__dim--v {{ p }}__dim--lens-height{% endif %}"
+            aria-hidden="true"
+        ></span>
+        <p class="frame-drawing__dim-label frame-drawing__dim-label--lens-height{% if has_custom_prefix %} {{ p }}__dim-label {{ p }}__dim-label--lens-height{% endif %}">
+            <span class="frame-drawing__dim-name{% if has_custom_prefix %} {{ p }}__dim-name{% endif %}">
+                {{- 'sections.frame-geometry.labels.lens_height_line_1' | t -}}
+            </span>
+            <span class="frame-drawing__dim-name{% if has_custom_prefix %} {{ p }}__dim-name{% endif %}">
+                {{- 'sections.frame-geometry.labels.lens_height_line_2' | t -}}
+            </span>
+            <strong
+                {% if is_interactive %}
+                    data-dim-value="lens_height"
+                {% endif %}
+            >
+                {%- if lh_val != blank -%}
+                    {{- lh_val | escape -}}
+                    {%- if unit_str != blank %} {{ unit_str | escape }}{%- endif -%}
+                {%- else -%}
+                    {{- empty_str | escape -}}
+                {%- endif -%}
+            </strong>
+        </p>
+    {%- endif -%}
+
+    {%- if show_lw -%}
+        <span
+            class="frame-drawing__dim frame-drawing__dim--h frame-drawing__dim--lens-width{% if has_custom_prefix %} {{ p }}__dim {{ p }}__dim--h {{ p }}__dim--lens-width{% endif %}"
+            aria-hidden="true"
+        ></span>
+        <p class="frame-drawing__dim-label frame-drawing__dim-label--lens-width{% if has_custom_prefix %} {{ p }}__dim-label {{ p }}__dim-label--lens-width{% endif %}">
+            <span class="frame-drawing__dim-name{% if has_custom_prefix %} {{ p }}__dim-name{% endif %}">
+                {{- 'sections.frame-geometry.labels.lens_width' | t -}}
+            </span>
+            <strong
+                {% if is_interactive %}
+                    data-dim-value="lens_width"
+                {% endif %}
+            >
+                {%- if lw_val != blank -%}
+                    {{- lw_val | escape -}}
+                    {%- if unit_str != blank %} {{ unit_str | escape }}{%- endif -%}
+                {%- else -%}
+                    {{- empty_str | escape -}}
+                {%- endif -%}
+            </strong>
+        </p>
+    {%- endif -%}
+
+    {%- if show_bw -%}
+        <span
+            class="frame-drawing__dim frame-drawing__dim--h frame-drawing__dim--bridge-width{% if has_custom_prefix %} {{ p }}__dim {{ p }}__dim--h {{ p }}__dim--bridge-width{% endif %}"
+            aria-hidden="true"
+        ></span>
+        <p class="frame-drawing__dim-label frame-drawing__dim-label--bridge-width{% if has_custom_prefix %} {{ p }}__dim-label {{ p }}__dim-label--bridge-width{% endif %}">
+            <span class="frame-drawing__dim-name{% if has_custom_prefix %} {{ p }}__dim-name{% endif %}">
+                {{- 'sections.frame-geometry.labels.bridge_width' | t -}}
+            </span>
+            <strong
+                {% if is_interactive %}
+                    data-dim-value="bridge_width"
+                {% endif %}
+            >
+                {%- if bw_val != blank -%}
+                    {{- bw_val | escape -}}
+                    {%- if unit_str != blank %} {{ unit_str | escape }}{%- endif -%}
+                {%- else -%}
+                    {{- empty_str | escape -}}
+                {%- endif -%}
+            </strong>
+        </p>
+    {%- endif -%}
+</div>
+
+<div class="frame-drawing__stage frame-drawing__stage--side{% if has_custom_prefix %} {{ p }}__stage {{ p }}__stage--side{% endif %}">
+    <div class="frame-drawing__view frame-drawing__view--side{% if has_custom_prefix %} {{ p }}__view {{ p }}__view--side{% endif %}">
+        {%- if is_interactive -%}
+            {%- if shared_side_image != blank -%}
+                {%- assign shared_alt = shared_side_image.alt | default: side_alt_fallback -%}
+                {%- capture shared_image -%}
+                    {% render 'image',
+                        image: shared_side_image,
+                        mode: 'frame',
+                        fit: 'contain',
+                        alt: shared_alt,
+                        widths: '360,540,720,960,1200',
+                        sizes: '(min-width: 1024px) 42vw, 90vw'
+                    %}
+                {%- endcapture -%}
+                <template data-fit-shared="side">{{ shared_image }}</template>
+            {%- else -%}
+                {%- assign shared_image = '' -%}
+            {%- endif -%}
+            <div
+                class="frame-drawing__media{% if has_custom_prefix %} {{ p }}__media{% endif %}"
+                data-fit-media="side"
+                data-fit-fallback-alt="{{ side_alt_fallback | escape }}"
+                {%- if side_image != blank %}
+                    data-fit-override="{{ side_image | image_url: width: 1200 | escape }}"
+                {%- endif %}
+            >
+                {%- if side_image != blank -%}
+                    {% render 'image',
+                        image: side_image,
+                        mode: 'frame',
+                        fit: 'contain',
+                        alt: side_alt,
+                        widths: '360,540,720,960,1200',
+                        sizes: '(min-width: 1024px) 42vw, 90vw'
+                    %}
+                {%- else -%}
+                    {{ shared_image }}
+                {%- endif -%}
+            </div>
+        {%- else -%}
+            <div class="frame-drawing__media{% if has_custom_prefix %} {{ p }}__media{% endif %}">
+                {%- if resolved_side_img != blank -%}
+                    {% render 'image',
+                        image: resolved_side_img,
+                        mode: 'frame',
+                        fit: 'contain',
+                        alt: side_alt,
+                        widths: '360,540,720,960,1200',
+                        sizes: '(min-width: 1024px) 26vw, 90vw'
+                    %}
+                {%- endif -%}
+            </div>
+        {%- endif -%}
+    </div>
+
+    {%- if show_tl -%}
+        <span
+            class="frame-drawing__dim frame-drawing__dim--h frame-drawing__dim--temple-length{% if has_custom_prefix %} {{ p }}__dim {{ p }}__dim--h {{ p }}__dim--temple-length{% endif %}"
+            aria-hidden="true"
+        ></span>
+        <p class="frame-drawing__dim-label frame-drawing__dim-label--temple-length{% if has_custom_prefix %} {{ p }}__dim-label {{ p }}__dim-label--temple-length{% endif %}">
+            <span class="frame-drawing__dim-name{% if has_custom_prefix %} {{ p }}__dim-name{% endif %}">
+                {{- 'sections.frame-geometry.labels.temple_length' | t -}}
+            </span>
+            <strong
+                {% if is_interactive %}
+                    data-dim-value="temple_length"
+                {% endif %}
+            >
+                {%- if tl_val != blank -%}
+                    {{- tl_val | escape -}}
+                    {%- if unit_str != blank %} {{ unit_str | escape }}{%- endif -%}
+                {%- else -%}
+                    {{- empty_str | escape -}}
+                {%- endif -%}
+            </strong>
+        </p>
+    {%- endif -%}
+</div>
+
+{% stylesheet %}
+    .frame-drawing__stage {
+        --fd-accent: rgb(var(--color-accent-background));
+        position: static;
+    }
+
+    .frame-drawing__view {
+        position: absolute;
+        margin: 0;
+    }
+
+    .frame-drawing__media {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .frame-drawing__media img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .frame-drawing__centerline {
+        position: absolute;
+        width: 1px;
+        border-inline-start: 1px dashed var(--fd-accent);
+        pointer-events: none;
+    }
+
+    .frame-drawing__dim {
+        position: absolute;
+        pointer-events: none;
+    }
+
+    .frame-drawing__dim--h {
+        background:
+            linear-gradient(var(--fd-accent), var(--fd-accent)) center / 100% 1px no-repeat,
+            linear-gradient(var(--fd-accent), var(--fd-accent)) left center / 1px 100% no-repeat,
+            linear-gradient(var(--fd-accent), var(--fd-accent)) right center / 1px 100% no-repeat;
+    }
+
+    .frame-drawing__dim--v {
+        background:
+            linear-gradient(var(--fd-accent), var(--fd-accent)) center / 1px 100% no-repeat,
+            linear-gradient(var(--fd-accent), var(--fd-accent)) center top / 100% 1px no-repeat,
+            linear-gradient(var(--fd-accent), var(--fd-accent)) center bottom / 100% 1px no-repeat;
+    }
+
+    .frame-drawing__dim-label {
+        position: absolute;
+        margin: 0;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight-bold);
+        line-height: calc(var(--font-body-line-height) * 0.88);
+        color: rgb(var(--color-foreground));
+        white-space: nowrap;
+    }
+
+    .frame-drawing__dim-name {
+        font-weight: var(--font-mono-weight-bold);
+        text-transform: uppercase;
+    }
+
+    .frame-drawing__dim-label strong {
+        font-weight: var(--font-mono-weight-bold);
+    }
+{% endstylesheet %}
