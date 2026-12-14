@@ -7,6 +7,49 @@ export const DEFAULT_DIFF_THRESHOLD = 48;
 
 const BOX_KEYS = ['designBox'];
 
+export const OPEN_ACTIONS = ['click', 'hover', 'focus', 'press'];
+const OPEN_ALLOWED_KEYS = new Set([...OPEN_ACTIONS, 'widths', 'waitFor']);
+
+/** Returns `{ action, value }` for the action key on an `open` step, or null. */
+export function openStepAction(step) {
+    if (!isPlainObject(step)) return null;
+    const action = OPEN_ACTIONS.find((key) => key in step);
+    return action ? { action, value: step[action] } : null;
+}
+
+/** Returns `{ index, step }` entries from `steps` that apply at `width`, preserving original indices. */
+export function openStepsForWidth(steps, width) {
+    if (!Array.isArray(steps)) return [];
+    const result = [];
+    steps.forEach((step, index) => {
+        if (!step.widths || step.widths.includes(width)) result.push({ index, step });
+    });
+    return result;
+}
+
+/** Formats the identifying prefix for an `open` step at a given width. */
+export function openStepLabel(index, action, value, width) {
+    return `open[${index}] (${action} "${value}") at ${width}px`;
+}
+
+/** Formats a fatal error message for an `open` step with its index, action, value, width and reason. */
+export function openStepErrorMessage(index, action, value, width, reason) {
+    return `${openStepLabel(index, action, value, width)}: ${reason}`;
+}
+
+/** First non-empty line of an Error or string, for compact fatal messages. */
+export function firstErrorLine(error) {
+    return String(error?.message || error || '')
+        .split('\n')[0]
+        .trim();
+}
+
+/** True when `target` is `activeElement` or contains it (mirrors the in-browser `focus` check). */
+export function focusTargetHoldsFocus(target, activeElement) {
+    if (!target || !activeElement) return false;
+    return target === activeElement || (typeof target.contains === 'function' && target.contains(activeElement));
+}
+
 function isBox(value) {
     return (
         Array.isArray(value) &&
@@ -28,7 +71,7 @@ function isWidthList(value) {
  * A spec names one design region and the live element it maps to:
  *   batch, url, design, frame { selector, designBox [x0, y0, x1, y1] },
  *   compareWidths [..], captureWidths [..]?, pad [x, y]?, masks [..]?, fills [..]?,
- *   measure [..]?, sources [..], maxDiffRatio?
+ *   open [..]?, measure [..]?, sources [..], maxDiffRatio?
  */
 export function validateSpec(spec) {
     const errors = [];
@@ -90,6 +133,52 @@ export function validateSpec(spec) {
                     errors.push(`${label}.${boxKey} must be [x0, y0, x1, y1]`);
             }
         });
+    }
+    if (spec.open !== undefined) {
+        if (!Array.isArray(spec.open)) {
+            errors.push('open must be a list');
+        } else {
+            const specWidths = new Set([
+                ...(Array.isArray(spec.compareWidths) ? spec.compareWidths : []),
+                ...(Array.isArray(spec.captureWidths) ? spec.captureWidths : []),
+            ]);
+            spec.open.forEach((step, index) => {
+                const label = `open[${index}]`;
+                if (!isPlainObject(step)) {
+                    errors.push(`${label} must be an object`);
+                    return;
+                }
+                const unknown = Object.keys(step).filter((key) => !OPEN_ALLOWED_KEYS.has(key));
+                if (unknown.length) errors.push(`${label} has unknown key(s): ${unknown.join(', ')}`);
+                const actions = OPEN_ACTIONS.filter((key) => key in step);
+                if (actions.length === 0) {
+                    errors.push(`${label} must set one action (${OPEN_ACTIONS.join(', ')})`);
+                } else if (actions.length > 1) {
+                    errors.push(`${label} must set only one action, found ${actions.join(', ')}`);
+                } else {
+                    const action = actions[0];
+                    if (typeof step[action] !== 'string' || !step[action].trim())
+                        errors.push(`${label}.${action} must be a non-empty string`);
+                }
+                if (step.waitFor !== undefined && (typeof step.waitFor !== 'string' || !step.waitFor.trim()))
+                    errors.push(`${label}.waitFor must be a non-empty string`);
+                if (step.widths !== undefined) {
+                    if (
+                        !Array.isArray(step.widths) ||
+                        step.widths.length === 0 ||
+                        !step.widths.every((n) => Number.isInteger(n))
+                    ) {
+                        errors.push(`${label}.widths must be a non-empty list of widths`);
+                    } else {
+                        const outside = step.widths.filter((w) => !specWidths.has(w));
+                        if (outside.length)
+                            errors.push(
+                                `${label}.widths contains width(s) not in compareWidths or captureWidths: ${outside.join(', ')}`,
+                            );
+                    }
+                }
+            });
+        }
     }
     return errors;
 }

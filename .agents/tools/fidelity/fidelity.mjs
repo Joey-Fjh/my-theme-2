@@ -23,7 +23,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { chromium, errors as playwrightErrors } from 'playwright-core';
 import {
     DEFAULT_DIFF_THRESHOLD,
     captureRegions,
@@ -31,6 +31,10 @@ import {
     designScale,
     designToLive,
     diffPixels,
+    firstErrorLine,
+    openStepAction,
+    openStepErrorMessage,
+    openStepsForWidth,
     TOOL_ID,
     reportIntegrity,
     sha256,
@@ -46,6 +50,7 @@ const ENV_PATH = path.join(REPO_ROOT, '.env');
 if (fs.existsSync(ENV_PATH)) process.loadEnvFile(ENV_PATH);
 const LAYOUT_CONFIG = path.join(REPO_ROOT, '.agents/tools/layout-check/layout-check.config.json');
 const VIEWPORT_HEIGHT = 1000;
+const OPEN_WAIT_TIMEOUT_MS = 5000;
 
 class FatalError extends Error {}
 
@@ -175,6 +180,93 @@ async function compose(imagePage, { liveUrl, designUrl, masks, threshold }) {
     );
 }
 
+async function runOpenSteps(page, spec, width) {
+    const scheduled = openStepsForWidth(spec.open, width);
+    if (scheduled.length === 0) return [];
+    const ran = [];
+    for (const { index, step } of scheduled) {
+        const { action, value } = openStepAction(step);
+        if (action === 'press') {
+            try {
+                await page.keyboard.press(value);
+            } catch (error) {
+                throw new FatalError(
+                    openStepErrorMessage(index, action, value, width, `action failed (${firstErrorLine(error)})`),
+                );
+            }
+        } else {
+            let matches;
+            try {
+                matches = await page.locator(value).count();
+            } catch (error) {
+                throw new FatalError(
+                    openStepErrorMessage(
+                        index,
+                        action,
+                        value,
+                        width,
+                        `invalid selector "${value}" (${firstErrorLine(error)})`,
+                    ),
+                );
+            }
+            if (matches === 0)
+                throw new FatalError(
+                    openStepErrorMessage(index, action, value, width, `selector "${value}" matched nothing`),
+                );
+            let handle = null;
+            try {
+                handle = await page.locator(value).first().elementHandle({ timeout: OPEN_WAIT_TIMEOUT_MS });
+                if (!handle) {
+                    throw new FatalError(
+                        openStepErrorMessage(index, action, value, width, `selector "${value}" matched nothing`),
+                    );
+                }
+                if (action === 'click') await handle.click({ timeout: OPEN_WAIT_TIMEOUT_MS });
+                else if (action === 'hover') await handle.hover({ timeout: OPEN_WAIT_TIMEOUT_MS });
+                else if (action === 'focus') {
+                    await handle.focus();
+                    const holdsFocus = await handle.evaluate(
+                        (el) => el === document.activeElement || el.contains(document.activeElement),
+                    );
+                    if (!holdsFocus) {
+                        throw new FatalError(
+                            openStepErrorMessage(
+                                index,
+                                action,
+                                value,
+                                width,
+                                `target "${value}" did not receive focus`,
+                            ),
+                        );
+                    }
+                }
+            } catch (error) {
+                if (error instanceof FatalError) throw error;
+                throw new FatalError(
+                    openStepErrorMessage(index, action, value, width, `action failed (${firstErrorLine(error)})`),
+                );
+            } finally {
+                if (handle) await handle.dispose();
+            }
+        }
+        if (step.waitFor) {
+            try {
+                await page.locator(step.waitFor).first().waitFor({ state: 'visible', timeout: OPEN_WAIT_TIMEOUT_MS });
+            } catch (error) {
+                const isTimeout = error instanceof playwrightErrors.TimeoutError || error?.name === 'TimeoutError';
+                const reason = isTimeout
+                    ? `waitFor "${step.waitFor}" did not become visible within ${OPEN_WAIT_TIMEOUT_MS}ms`
+                    : `waitFor "${step.waitFor}" failed (${firstErrorLine(error)})`;
+                throw new FatalError(openStepErrorMessage(index, action, value, width, reason));
+            }
+        }
+        const entry = { index, [action]: value };
+        if (step.waitFor) entry.waitFor = step.waitFor;
+        ran.push(entry);
+    }
+    return ran;
+}
+
 async function openSection(browser, url, width, spec, imagePage, designUrl) {
     const context = await browser.newContext({
         viewport: { width, height: VIEWPORT_HEIGHT },
@@ -211,11 +303,20 @@ async function openSection(browser, url, width, spec, imagePage, designUrl) {
             },
             { selector: fill.selector, fillUrl },
         );
-        if (applied === 0)
+        if (applied === 0) {
+            await context.close();
             throw new FatalError(`fills selector "${fill.selector}" matched nothing at ${width}px`);
+        }
+    }
+    let opened;
+    try {
+        opened = await runOpenSteps(page, spec, width);
+    } catch (error) {
+        await context.close();
+        throw error;
     }
     await page.waitForTimeout(250);
-    return { context, page };
+    return { context, page, opened };
 }
 
 async function pageRect(page, selector) {
@@ -228,7 +329,7 @@ async function pageRect(page, selector) {
 }
 
 async function runCompare(browser, spec, width, outDir, imagePage, designUrl) {
-    const { context, page } = await openSection(browser, spec.url, width, spec, imagePage, designUrl);
+    const { context, page, opened } = await openSection(browser, spec.url, width, spec, imagePage, designUrl);
     try {
         const frameBox = spec.frame.designBox;
         const frameRect = await pageRect(page, spec.frame.selector);
@@ -296,6 +397,7 @@ async function runCompare(browser, spec, width, outDir, imagePage, designUrl) {
             diffRatio: +composed.ratio.toFixed(4),
             comparedPixels: composed.compared,
             horizontalOverflow: overflow,
+            ...(opened.length ? { open: opened } : {}),
             measures,
         };
     } finally {
@@ -304,7 +406,7 @@ async function runCompare(browser, spec, width, outDir, imagePage, designUrl) {
 }
 
 async function runCapture(browser, spec, width, outDir, imagePage, designUrl) {
-    const { context, page } = await openSection(browser, spec.url, width, spec, imagePage, designUrl);
+    const { context, page, opened } = await openSection(browser, spec.url, width, spec, imagePage, designUrl);
     try {
         const rect = await pageRect(page, spec.frame.selector);
         const pad = 24;
@@ -328,7 +430,14 @@ async function runCapture(browser, spec, width, outDir, imagePage, designUrl) {
                     : { name: item.name, missing: true },
             );
         }
-        return { width, mode: 'capture', frame: { width: rect.width, height: rect.height }, horizontalOverflow: overflow, measures };
+        return {
+            width,
+            mode: 'capture',
+            frame: { width: rect.width, height: rect.height },
+            horizontalOverflow: overflow,
+            ...(opened.length ? { open: opened } : {}),
+            measures,
+        };
     } finally {
         await context.close();
     }
@@ -356,6 +465,20 @@ function writeMarkdown(file, report) {
         if (!rows.length) continue;
         lines.push(`## Measured against the design at ${w.width}`, '', '| Element | Δx | Δy | Δwidth | Δheight |', '| --- | --- | --- | --- | --- |');
         for (const m of rows) lines.push(`| ${m.name} | ${m.delta.x} | ${m.delta.y} | ${m.delta.width} | ${m.delta.height} |`);
+        lines.push('');
+    }
+    const withOpen = report.widths.filter((w) => w.open?.length);
+    if (withOpen.length) {
+        lines.push('## Open steps', '');
+        for (const w of withOpen) {
+            const summary = w.open
+                .map((s) => {
+                    const { action, value } = openStepAction(s);
+                    return `open[${s.index}] ${action} \`${value}\`${s.waitFor ? ` (waitFor \`${s.waitFor}\`)` : ''}`;
+                })
+                .join('; ');
+            lines.push(`- ${w.width}px: ${summary}`);
+        }
         lines.push('');
     }
     if (report.maxDiffRatio !== undefined)

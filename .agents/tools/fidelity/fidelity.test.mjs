@@ -11,6 +11,12 @@ import {
     designScale,
     designToLive,
     diffPixels,
+    firstErrorLine,
+    focusTargetHoldsFocus,
+    openStepAction,
+    openStepErrorMessage,
+    openStepLabel,
+    openStepsForWidth,
     sha256,
     shouldUnlockPassword,
     sourceHash,
@@ -331,4 +337,87 @@ test('shouldUnlockPassword skips unlock for /password targets and requires it on
     );
     // Normal unlocked page: no unlock needed.
     assert.equal(shouldUnlockPassword('http://127.0.0.1:9292/', 'http://127.0.0.1:9292/'), false);
+});
+
+test('validateSpec validates open steps and openStepsForWidth filters by width', () => {
+    const valid = validSpec({
+        compareWidths: [1440],
+        captureWidths: [375],
+        open: [
+            { click: '.menu-trigger', widths: [1440], waitFor: '.menu-panel' },
+            { hover: '.menu-item', widths: [1440] },
+            { focus: '.search-input' },
+            { press: 'ArrowDown', widths: [1440, 375] },
+        ],
+    });
+    assert.deepEqual(validateSpec(valid), []);
+
+    // Non-list open.
+    assert.ok(validateSpec(validSpec({ open: {} })).some((e) => /open must be a list/.test(e)));
+
+    // Step with no action.
+    const noAction = validateSpec(validSpec({ open: [{ waitFor: '.panel' }] }));
+    assert.ok(noAction.some((e) => /open\[0\].*one action/.test(e)), noAction.join('\n'));
+
+    // Step with two actions.
+    const twoActions = validateSpec(validSpec({ open: [{ click: '.a', hover: '.b' }] }));
+    assert.ok(twoActions.some((e) => /open\[0\].*only one action/.test(e)), twoActions.join('\n'));
+
+    // Non-string selector and empty string.
+    const nonString = validateSpec(validSpec({ open: [{ click: 42 }, { press: '   ' }, { click: '.a', waitFor: 99 }] }));
+    assert.ok(nonString.some((e) => /open\[0\]\.click/.test(e)), nonString.join('\n'));
+    assert.ok(nonString.some((e) => /open\[1\]\.press/.test(e)), nonString.join('\n'));
+    assert.ok(nonString.some((e) => /open\[2\]\.waitFor/.test(e)), nonString.join('\n'));
+
+    // Unknown key.
+    const unknownKey = validateSpec(validSpec({ open: [{ click: '.a', delay: 200 }] }));
+    assert.ok(unknownKey.some((e) => /open\[0\].*unknown key.*delay/.test(e)), unknownKey.join('\n'));
+
+    // Widths outside the spec's compareWidths / captureWidths.
+    const badWidths = validateSpec(
+        validSpec({
+            compareWidths: [1440],
+            captureWidths: [375],
+            open: [{ click: '.a', widths: [1024] }],
+        }),
+    );
+    assert.ok(badWidths.some((e) => /open\[0\]\.widths.*1024/.test(e)), badWidths.join('\n'));
+
+    // Width filter selects matching widths and preserves original indices.
+    const steps = [
+        { click: '.desktop-only', widths: [1440], waitFor: '.panel' },
+        { focus: '.always' },
+    ];
+    const at1440 = openStepsForWidth(steps, 1440);
+    assert.deepEqual(
+        at1440.map((entry) => entry.index),
+        [0, 1],
+    );
+    const at375 = openStepsForWidth(steps, 375);
+    assert.deepEqual(
+        at375.map((entry) => entry.index),
+        [1],
+    );
+    assert.deepEqual(openStepAction(steps[0]), { action: 'click', value: '.desktop-only' });
+    assert.deepEqual(openStepsForWidth(undefined, 1440), []);
+});
+
+test('open step error formatting and focusTargetHoldsFocus helpers', () => {
+    assert.equal(openStepLabel(0, 'focus', 'head', 1440), 'open[0] (focus "head") at 1440px');
+    assert.equal(
+        openStepErrorMessage(2, 'press', 'NotAKeyFX1', 375, 'action failed (Unknown key: "NotAKeyFX1")'),
+        'open[2] (press "NotAKeyFX1") at 375px: action failed (Unknown key: "NotAKeyFX1")',
+    );
+    assert.equal(firstErrorLine(new Error('first line\nsecond line')), 'first line');
+    assert.equal(firstErrorLine('  only line  '), 'only line');
+    assert.equal(firstErrorLine(null), '');
+
+    const child = {};
+    const container = { contains: (node) => node === child };
+    const other = { contains: () => false };
+    assert.equal(focusTargetHoldsFocus(container, container), true);
+    assert.equal(focusTargetHoldsFocus(container, child), true);
+    assert.equal(focusTargetHoldsFocus(container, other), false);
+    assert.equal(focusTargetHoldsFocus(null, child), false);
+    assert.equal(focusTargetHoldsFocus(container, null), false);
 });

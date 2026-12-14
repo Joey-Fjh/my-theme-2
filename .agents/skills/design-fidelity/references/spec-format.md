@@ -13,6 +13,7 @@
 | `captureWidths` | no | Extra widths captured without a design comparison (responsive evidence). A width cannot be in both lists. |
 | `pad` | no | `[x, y]` design pixels added around the frame, to include overshoots and edge marks. |
 | `fills` | no | `{ selector, designBox }`: inject the design crop into empty content slots (browser only). |
+| `open` | no | Ordered steps run after `fills` and before capture: one action (`click`, `hover`, `focus` selector, or `press` key), optional `widths` subset, optional `waitFor` selector (waits until visible). Several matches act on the first element; timeout is 5000 ms; any failure ends the run with exit 1. |
 | `masks` | no | `{ selector }` or `{ designBox }`: regions excluded from the diff ratio. |
 | `measure` | no | `{ name, selector, designBox? }`: live boxes, with deltas when a design box is given. |
 | `sources` | yes | Repository files the evidence covers. Their hashes go into the report; the harness treats the report as stale once any of them changes. |
