@@ -151,10 +151,16 @@ define('dropdown', () => ({
         current.setAttribute('open', '');
         this.setExpanded(current, true);
 
+        current.querySelectorAll('[data-dropdown-scroll-reset]').forEach((el) => {
+            el.scrollTop = 0;
+        });
+
         const megaPanel = current.querySelector('.mega-menu');
         if (megaPanel) {
             this.resetMegaPanel(megaPanel);
         }
+
+        this.$dispatch('dropdown-opened', { details: current });
 
         this.openEls[deep] = current;
     },

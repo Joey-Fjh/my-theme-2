@@ -55,63 +55,354 @@
                         <nav
                             class="header__drawer-panel dropdown-panel dropdown-open color-{{ section.settings.color_scheme }} surface-component"
                             aria-label="{{ 'accessibility.main_menu' | t }}"
+                            data-dropdown-scroll-reset
                         >
                             {%- if has_header_menu -%}
-                                <ul class="header__drawer-list" role="list">
-                                    {%- for link in header_menu.links -%}
-                                        <li class="header__drawer-item">
-                                            <a
-                                                class="header__drawer-link copy-m"
-                                                href="{{ link.url }}"
-                                                {% if link.current %}
-                                                    aria-current="page"
-                                                {% endif %}
-                                            >
-                                                {{- link.title | escape -}}
-                                            </a>
-                                            {%- if link.links != blank -%}
-                                                <ul class="header__drawer-sublist" role="list">
-                                                    {%- for childlink in link.links -%}
-                                                        <li class="header__drawer-subitem">
-                                                            <a
-                                                                class="header__drawer-sublink copy-s"
-                                                                href="{{ childlink.url }}"
-                                                                {% if childlink.current %}
-                                                                    aria-current="page"
+                                <div
+                                    class="header__drawer-menu"
+                                    x-data="accordion"
+                                    data-module-id="accordion"
+                                    data-initial-active="0"
+                                    :data-accordion-ready="true"
+                                    @dropdown-opened.window="resetFromEvent($event)"
+                                >
+                                    {% render 'crosshair', x: '0', y: '0', size: 'sm' %}
+                                    {% render 'crosshair', x: '100%', y: '0', size: 'sm' %}
+                                    {% render 'crosshair', x: '0', y: '100%', size: 'sm' %}
+                                    {% render 'crosshair', x: '100%', y: '100%', size: 'sm' %}
+
+                                    <ul class="header__drawer-list" role="list">
+                                        {%- assign drawer_accordion_index = 0 -%}
+                                        {%- for link in header_menu.links -%}
+                                            <li class="header__drawer-item">
+                                                {%- if link.links != blank -%}
+                                                    {%- assign drawer_panel_id = 'HeaderDrawerPanel-'
+                                                        | append: section.id
+                                                        | append: '-'
+                                                        | append: forloop.index
+                                                    -%}
+                                                    {%- assign is_first_accordion = false -%}
+                                                    {%- if drawer_accordion_index == 0 -%}
+                                                        {%- assign is_first_accordion = true -%}
+                                                    {%- endif -%}
+                                                    {%- assign show_drawer_media = false -%}
+                                                    {%- if is_first_accordion
+                                                        and section.settings.promo_image != blank
+                                                    -%}
+                                                        {%- assign show_drawer_media = true -%}
+                                                    {%- endif -%}
+
+                                                    <button
+                                                        type="button"
+                                                        class="header__drawer-trigger"
+                                                        data-index="{{ drawer_accordion_index }}"
+                                                        @click="toggle($el.dataset.index)"
+                                                        aria-expanded="true"
+                                                        :aria-expanded="isActive($el.dataset.index)"
+                                                        aria-controls="{{ drawer_panel_id }}"
+                                                    >
+                                                        <span class="header__drawer-title">
+                                                            <span
+                                                                class="header__drawer-slash"
+                                                                aria-hidden="true"
+                                                            >
+                                                                /
+                                                            </span>
+                                                            <span>{{- link.title | escape -}}</span>
+                                                        </span>
+                                                        <span
+                                                            class="header__drawer-toggle-icon"
+                                                            aria-hidden="true"
+                                                        >
+                                                            <span class="header__drawer-plus">
+                                                                {% render 'icons',
+                                                                    icon: 'icon-plus',
+                                                                    size: 'xs'
+                                                                %}
+                                                            </span>
+                                                            <span class="header__drawer-minus">
+                                                                {% render 'icons',
+                                                                    icon: 'icon-minus',
+                                                                    size: 'xs'
+                                                                %}
+                                                            </span>
+                                                        </span>
+                                                    </button>
+
+                                                    <div
+                                                        id="{{ drawer_panel_id }}"
+                                                        class="header__drawer-body"
+                                                        data-index="{{ drawer_accordion_index }}"
+                                                        :hidden="!isActive($el.dataset.index)"
+                                                    >
+                                                        <div
+                                                            class="header__drawer-content{% if show_drawer_media %} header__drawer-content--with-media{% endif %}"
+                                                        >
+                                                            {%- if show_drawer_media -%}
+                                                                <div class="header__drawer-media">
+                                                                    {%- render 'image',
+                                                                        image: section.settings.promo_image,
+                                                                        mode: 'frame',
+                                                                        aspect_ratio: 'square',
+                                                                        wrapper_class: 'header__drawer-image',
+                                                                        sizes: '(min-width: 600px) 280px, 42vw',
+                                                                        widths: '240,360,540',
+                                                                        alt: ''
+                                                                    -%}
+                                                                </div>
+                                                            {%- endif -%}
+
+                                                            {%- assign has_nested_children = false -%}
+                                                            {%- for childlink in link.links -%}
+                                                                {%- if childlink.links != blank -%}
+                                                                    {%- assign has_nested_children = true -%}
+                                                                    {%- break -%}
+                                                                {%- endif -%}
+                                                            {%- endfor -%}
+
+                                                            <ul
+                                                                class="header__drawer-sublist"
+                                                                role="list"
+                                                                {% if has_nested_children %}
+                                                                    x-data="accordion"
+                                                                    data-module-id="accordion"
+                                                                    data-initial-active="null"
+                                                                    :data-accordion-ready="true"
+                                                                    @dropdown-opened.window="resetFromEvent($event)"
                                                                 {% endif %}
                                                             >
-                                                                {{- childlink.title | escape -}}
-                                                            </a>
-                                                            {%- if childlink.links != blank -%}
-                                                                <ul
-                                                                    class="header__drawer-grandlist"
-                                                                    role="list"
-                                                                >
-                                                                    {%- for grandchildlink in childlink.links -%}
-                                                                        <li>
+                                                                <li class="header__drawer-subitem">
+                                                                    <a
+                                                                        class="header__drawer-sublink"
+                                                                        href="{{ link.url }}"
+                                                                        {% if link.current %}
+                                                                            aria-current="page"
+                                                                        {% endif %}
+                                                                    >
+                                                                        <span>
+                                                                            {{-
+                                                                                'sections.header.mobile_menu.view_all'
+                                                                                | t
+                                                                            -}}
+                                                                        </span>
+                                                                        {% render 'icons',
+                                                                            icon: 'icon-arrow-right',
+                                                                            size: 'xs',
+                                                                            class: 'header__drawer-arrow'
+                                                                        %}
+                                                                    </a>
+                                                                </li>
+
+                                                                {%- assign nested_accordion_index = 0 -%}
+                                                                {%- for childlink in link.links -%}
+                                                                    <li class="header__drawer-subitem">
+                                                                        {%- if childlink.links
+                                                                                != blank
+                                                                        -%}
+                                                                            {%- assign nested_panel_id = 'HeaderDrawerSubpanel-'
+                                                                                | append: section.id
+                                                                                | append: '-'
+                                                                                | append: forloop.parentloop.index
+                                                                                | append: '-'
+                                                                                | append: forloop.index
+                                                                            -%}
+                                                                            <button
+                                                                                type="button"
+                                                                                class="header__drawer-subtrigger"
+                                                                                data-index="{{ nested_accordion_index }}"
+                                                                                @click="toggle($el.dataset.index)"
+                                                                                aria-expanded="true"
+                                                                                :aria-expanded="isActive($el.dataset.index)"
+                                                                                aria-controls="{{ nested_panel_id }}"
+                                                                            >
+                                                                                <span>
+                                                                                    {{-
+                                                                                        childlink.title
+                                                                                        | escape
+                                                                                    -}}
+                                                                                </span>
+                                                                                <span
+                                                                                    class="header__drawer-toggle-icon"
+                                                                                    aria-hidden="true"
+                                                                                >
+                                                                                    <span class="header__drawer-plus">
+                                                                                        {% render 'icons',
+                                                                                            icon: 'icon-plus',
+                                                                                            size: 'xs'
+                                                                                        %}
+                                                                                    </span>
+                                                                                    <span class="header__drawer-minus">
+                                                                                        {% render 'icons',
+                                                                                            icon: 'icon-minus',
+                                                                                            size: 'xs'
+                                                                                        %}
+                                                                                    </span>
+                                                                                </span>
+                                                                            </button>
+
+                                                                            <div
+                                                                                id="{{ nested_panel_id }}"
+                                                                                class="header__drawer-grandbody"
+                                                                                data-index="{{ nested_accordion_index }}"
+                                                                                :hidden="!isActive($el.dataset.index)"
+                                                                            >
+                                                                                <ul
+                                                                                    class="header__drawer-grandlist"
+                                                                                    role="list"
+                                                                                >
+                                                                                    <li class="header__drawer-granditem">
+                                                                                        <a
+                                                                                            class="header__drawer-grandlink"
+                                                                                            href="{{ childlink.url }}"
+                                                                                            {% if childlink.current %}
+                                                                                                aria-current="page"
+                                                                                            {% endif %}
+                                                                                        >
+                                                                                            <span>
+                                                                                                {{-
+                                                                                                    'sections.header.mobile_menu.view_all'
+                                                                                                    | t
+                                                                                                -}}
+                                                                                            </span>
+                                                                                            {% render 'icons',
+                                                                                                icon: 'icon-arrow-right',
+                                                                                                size: 'xs',
+                                                                                                class: 'header__drawer-arrow'
+                                                                                            %}
+                                                                                        </a>
+                                                                                    </li>
+                                                                                    {%- for grandchildlink in childlink.links -%}
+                                                                                        <li class="header__drawer-granditem">
+                                                                                            <a
+                                                                                                class="header__drawer-grandlink"
+                                                                                                href="{{ grandchildlink.url }}"
+                                                                                                {% if grandchildlink.current %}
+                                                                                                    aria-current="page"
+                                                                                                {% endif %}
+                                                                                            >
+                                                                                                <span>
+                                                                                                    {{-
+                                                                                                        grandchildlink.title
+                                                                                                        | escape
+                                                                                                    -}}
+                                                                                                </span>
+                                                                                                {% render 'icons',
+                                                                                                    icon: 'icon-arrow-right',
+                                                                                                    size: 'xs',
+                                                                                                    class: 'header__drawer-arrow'
+                                                                                                %}
+                                                                                            </a>
+                                                                                        </li>
+                                                                                    {%- endfor -%}
+                                                                                </ul>
+                                                                            </div>
+                                                                            {%- assign nested_accordion_index = nested_accordion_index
+                                                                                | plus: 1
+                                                                            -%}
+                                                                        {%- else -%}
                                                                             <a
-                                                                                class="header__drawer-grandlink copy-s"
-                                                                                href="{{ grandchildlink.url }}"
-                                                                                {% if grandchildlink.current %}
+                                                                                class="header__drawer-sublink"
+                                                                                href="{{ childlink.url }}"
+                                                                                {% if childlink.current %}
                                                                                     aria-current="page"
                                                                                 {% endif %}
                                                                             >
-                                                                                {{-
-                                                                                    grandchildlink.title
-                                                                                    | escape
-                                                                                -}}
+                                                                                <span>
+                                                                                    {{-
+                                                                                        childlink.title
+                                                                                        | escape
+                                                                                    -}}
+                                                                                </span>
+                                                                                {% render 'icons',
+                                                                                    icon: 'icon-arrow-right',
+                                                                                    size: 'xs',
+                                                                                    class: 'header__drawer-arrow'
+                                                                                %}
                                                                             </a>
-                                                                        </li>
-                                                                    {%- endfor -%}
-                                                                </ul>
-                                                            {%- endif -%}
-                                                        </li>
-                                                    {%- endfor -%}
-                                                </ul>
-                                            {%- endif -%}
-                                        </li>
-                                    {%- endfor -%}
-                                </ul>
+                                                                        {%- endif -%}
+                                                                    </li>
+                                                                {%- endfor -%}
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                    {%- assign drawer_accordion_index = drawer_accordion_index
+                                                        | plus: 1
+                                                    -%}
+                                                {%- else -%}
+                                                    <a
+                                                        class="header__drawer-link"
+                                                        href="{{ link.url }}"
+                                                        {% if link.current %}
+                                                            aria-current="page"
+                                                        {% endif %}
+                                                    >
+                                                        <span class="header__drawer-title">
+                                                            <span
+                                                                class="header__drawer-slash"
+                                                                aria-hidden="true"
+                                                            >
+                                                                /
+                                                            </span>
+                                                            <span>{{- link.title | escape -}}</span>
+                                                        </span>
+                                                        {% render 'icons',
+                                                            icon: 'icon-arrow-right',
+                                                            size: 'xs',
+                                                            class: 'header__drawer-arrow'
+                                                        %}
+                                                    </a>
+                                                {%- endif -%}
+                                            </li>
+                                        {%- endfor -%}
+                                    </ul>
+                                </div>
+                            {%- endif -%}
+
+                            {%- if section.settings.promo_heading != blank -%}
+                                <div class="header__drawer-promo">
+                                    {% render 'crosshair', x: '0', y: '0', size: 'sm' %}
+                                    {% render 'crosshair', x: '100%', y: '0', size: 'sm' %}
+                                    {% render 'crosshair', x: '0', y: '100%', size: 'sm' %}
+                                    {% render 'crosshair', x: '100%', y: '100%', size: 'sm' %}
+
+                                    <div class="header__drawer-promo-body">
+                                        <p class="header__drawer-promo-heading">
+                                            <span class="header__drawer-slash" aria-hidden="true">
+                                                /
+                                            </span>
+                                            <span>
+                                                {{- section.settings.promo_heading | escape -}}
+                                            </span>
+                                        </p>
+
+                                        {%- if section.settings.promo_copy != blank -%}
+                                            <p class="header__drawer-promo-copy">
+                                                {{- section.settings.promo_copy | escape -}}
+                                            </p>
+                                        {%- endif -%}
+
+                                        {%- if section.settings.promo_button_label != blank
+                                            and section.settings.promo_button_link != blank
+                                        -%}
+                                            <a
+                                                class="header__drawer-promo-button"
+                                                href="{{ section.settings.promo_button_link }}"
+                                            >
+                                                <span>
+                                                    {{-
+                                                        section.settings.promo_button_label
+                                                        | escape
+                                                    -}}
+                                                </span>
+                                                {% render 'icons',
+                                                    icon: 'icon-arrow-right',
+                                                    size: 'xs',
+                                                    class: 'header__drawer-arrow'
+                                                %}
+                                            </a>
+                                        {%- endif -%}
+                                    </div>
+                                </div>
                             {%- endif -%}
 
                             {%- if shop.customer_accounts_enabled or has_localization -%}
@@ -377,7 +668,7 @@
     }
 
     .header__nav .mega-menu.dropdown-panel {
-        --mega-menu-max-height: calc(var(--screen-height) - var(--header-height, 8.4rem));
+        --mega-menu-max-height: calc(var(--screen-height) - max(var(--header-height), 8.4rem));
         position: absolute;
         inset-block-start: 100%;
         inset-inline: -1px;
@@ -916,20 +1207,36 @@
     }
 
     .header__drawer-panel {
+        --drawer-height: calc(var(--screen-height) - max(var(--header-height), 6.4rem));
         inset-block-start: 100%;
-        inset-inline-start: 0;
+        inset-inline: -1px;
+        width: auto;
+        min-width: 0;
+        max-width: none;
         display: flex;
         flex-direction: column;
-        min-width: min(32rem, calc(100cqi - var(--spacing-step-l)));
-        max-width: 100cqi;
-        max-height: calc(var(--screen-height) - 8rem);
-        overflow: hidden;
-        border: 1px solid var(--color-line);
-        padding: var(--spacing-step-s) var(--spacing-step-m);
+        gap: var(--spacing-step-l);
+        height: var(--drawer-height);
+        max-height: var(--drawer-height);
+        overflow-x: hidden;
+        overflow-y: auto;
+        border-inline: 1px solid var(--color-line);
+        border-block-start: 0;
+        border-block-end: 1px solid var(--color-line);
+        padding: var(--spacing-step-l) var(--spacing-step-m);
+        background-color: rgb(var(--color-background));
+        color: rgb(var(--color-foreground));
     }
 
     .header__drawer-panel :focus-visible {
+        outline: 2px solid rgb(var(--color-foreground));
         outline-offset: -2px;
+    }
+
+    .header__drawer-menu {
+        position: relative;
+        border: 1px solid var(--color-line);
+        background-color: rgb(var(--color-background));
     }
 
     .header__drawer-list,
@@ -937,49 +1244,223 @@
     .header__drawer-grandlist {
         list-style: none;
         padding: 0;
-    }
-
-    .header__drawer-list {
-        flex: 1 1 auto;
-        min-height: 0;
-        overflow-y: auto;
+        margin: 0;
     }
 
     .header__drawer-item + .header__drawer-item {
         border-block-start: 1px solid var(--color-line);
     }
 
+    .header__drawer-trigger,
     .header__drawer-link {
         display: flex;
         align-items: center;
-        min-height: 4.4rem;
-        font-weight: var(--font-heading-weight);
+        justify-content: space-between;
+        gap: var(--spacing-step-s);
+        width: 100%;
+        min-height: 4.8rem;
+        padding: var(--spacing-step-xs) var(--spacing-step-m);
+        border: 0;
+        background-color: transparent;
+        cursor: pointer;
+        text-align: start;
+        text-decoration: none;
+        font-family: var(--font-heading-family);
+        font-size: calc(var(--type-step-0) * var(--font-heading-scale) * 0.94);
+        font-weight: var(--font-heading-weight-bold);
+        line-height: var(--font-heading-line-height);
         text-transform: uppercase;
         letter-spacing: 0.08em;
-        text-decoration: none;
         color: rgb(var(--color-foreground));
         transition: color var(--motion-duration-fast) var(--motion-ease-default);
     }
 
-    .header__drawer-sublist {
-        padding-inline-start: var(--spacing-step-m);
-        padding-block-end: var(--spacing-step-xs);
+    .header__drawer-title {
+        display: inline-flex;
+        align-items: baseline;
+        gap: var(--spacing-step-xs);
+        min-width: 0;
+        overflow-wrap: break-word;
+    }
+
+    .header__drawer-slash {
+        color: rgb(var(--color-accent-background));
+        font-style: normal;
+        font-weight: var(--font-heading-weight-bold);
+        flex-shrink: 0;
+    }
+
+    .header__drawer-toggle-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        color: currentColor;
+    }
+
+    .header__drawer-trigger[aria-expanded='true'] .header__drawer-plus,
+    .header__drawer-trigger[aria-expanded='false'] .header__drawer-minus,
+    .header__drawer-subtrigger[aria-expanded='true'] .header__drawer-plus,
+    .header__drawer-subtrigger[aria-expanded='false'] .header__drawer-minus {
+        display: none;
+    }
+
+    .header__drawer-arrow {
+        width: 1.8rem;
+        height: 1rem;
+        flex-shrink: 0;
+        color: currentColor;
+    }
+
+    .header__drawer-body[hidden],
+    .header__drawer-grandbody[hidden] {
+        display: none;
+    }
+
+    .header__drawer-content {
+        padding: 0 var(--spacing-step-m) var(--spacing-step-m);
+    }
+
+    .header__drawer-content--with-media {
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+        gap: var(--spacing-step-m);
+        align-items: start;
+    }
+
+    .header__drawer-media {
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
+        background-color: var(--color-surface-muted);
+    }
+
+    .header__drawer-image {
+        width: 100%;
+    }
+
+    .header__drawer-subitem + .header__drawer-subitem {
+        border-block-start: 1px solid var(--color-line);
     }
 
     .header__drawer-sublink,
-    .header__drawer-grandlink {
+    .header__drawer-subtrigger {
         display: flex;
         align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-step-xs);
+        width: 100%;
         min-height: 4.4rem;
+        padding-block: var(--spacing-step-2xs);
+        border: 0;
+        background-color: transparent;
+        cursor: pointer;
+        text-align: start;
         text-decoration: none;
-        color: var(--color-muted);
+        font-family: var(--font-body-family);
+        font-size: calc(var(--type-step--1) * var(--font-body-scale) * 1.06);
+        font-weight: var(--font-body-weight);
+        line-height: calc(var(--font-body-line-height) * 0.9);
+        color: rgb(var(--color-foreground));
         transition: color var(--motion-duration-fast) var(--motion-ease-default);
     }
 
     .header__drawer-grandlist {
-        padding-inline-start: var(--spacing-step-m);
         margin-block-end: var(--spacing-step-2xs);
+        padding-inline-start: var(--spacing-step-m);
         border-inline-start: 1px solid var(--color-line);
+    }
+
+    .header__drawer-granditem + .header__drawer-granditem {
+        border-block-start: 1px solid var(--color-line);
+    }
+
+    .header__drawer-grandlink {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-step-xs);
+        width: 100%;
+        min-height: 4.4rem;
+        padding-block: var(--spacing-step-2xs);
+        text-decoration: none;
+        font-family: var(--font-body-family);
+        font-size: calc(var(--type-step--1) * var(--font-body-scale));
+        font-weight: var(--font-body-weight);
+        line-height: calc(var(--font-body-line-height) * 0.9);
+        color: var(--color-muted);
+        transition: color var(--motion-duration-fast) var(--motion-ease-default);
+    }
+
+    .header__drawer-promo {
+        position: relative;
+        border: 1px solid var(--color-line);
+        background-color: rgb(var(--color-background));
+    }
+
+    .header__drawer-promo::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background-color: rgb(var(--color-accent-background));
+        opacity: 0.075;
+        pointer-events: none;
+    }
+
+    .header__drawer-promo-body {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: var(--spacing-step-l) var(--spacing-step-m);
+    }
+
+    .header__drawer-promo-heading {
+        display: inline-flex;
+        align-items: baseline;
+        gap: var(--spacing-step-xs);
+        margin: 0;
+        font-family: var(--font-heading-family);
+        font-style: italic;
+        font-weight: var(--font-heading-weight-bold);
+        font-size: calc(var(--type-step-2) * var(--font-heading-scale) * 0.95);
+        line-height: var(--font-heading-line-height);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .header__drawer-promo-copy {
+        margin: var(--spacing-step-s) 0 0;
+        font-family: var(--font-mono-family);
+        font-size: calc(var(--type-step--2) * var(--font-body-scale) * 1.05);
+        font-weight: var(--font-mono-weight);
+        line-height: var(--font-body-line-height);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .header__drawer-promo-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-step-m);
+        min-height: 4.4rem;
+        padding: 0 var(--spacing-step-m);
+        margin-block-start: var(--spacing-step-m);
+        border: 1px solid rgb(var(--color-foreground));
+        background-color: transparent;
+        color: rgb(var(--color-foreground));
+        font-family: var(--font-mono-family);
+        font-size: calc(var(--type-step--2) * var(--font-body-scale) * 1.05);
+        font-weight: var(--font-mono-weight);
+        line-height: var(--font-heading-line-height);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration: none;
     }
 
     .header__drawer-utilities {
@@ -988,14 +1469,16 @@
         flex-direction: column;
         align-items: stretch;
         gap: var(--spacing-step-xs);
-        min-height: 0;
-        max-height: 100%;
-        overflow-y: auto;
+        margin-block-start: auto;
+        padding-block-start: var(--spacing-step-m);
+        border-block-start: 1px solid var(--color-line);
     }
 
-    .header__drawer-list + .header__drawer-utilities {
-        padding-block-start: var(--spacing-step-s);
-        border-block-start: 1px solid var(--color-line);
+    .header__drawer-account {
+        display: flex;
+        align-items: center;
+        padding-block-end: var(--spacing-step-2xs);
+        border-block-end: 1px solid var(--color-line);
     }
 
     .header__drawer-account shopify-account {
@@ -1130,11 +1613,19 @@
         }
     }
 
+    @container header-frame (max-width: 34rem) {
+        .header__drawer-content--with-media {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
     @media (prefers-reduced-motion: reduce) {
         .header__nav .header-dropdown-menu > ul > li > a,
         .header__nav .header-dropdown-menu > ul > li > details > .dropdown-trigger,
         .header__tool,
+        .header__drawer-trigger,
         .header__drawer-link,
+        .header__drawer-subtrigger,
         .header__drawer-sublink,
         .header__drawer-grandlink {
             transition-duration: 0.01ms;

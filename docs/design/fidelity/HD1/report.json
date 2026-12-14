@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "HD1",
-    "generatedAt": "2026-12-14T12:04:48.051Z",
+    "generatedAt": "2026-12-14T13:23:40.215Z",
     "spec": "docs/design/fidelity/HD1/spec.json",
     "design": "docs/design/inputs/home-desktop.png",
     "designHash": "186f8d3c712a715f7dd624f174ea165b57298a85145562c9de692ab93958145d",
@@ -10,7 +10,7 @@
     "diffThreshold": 48,
     "specHash": "29196c94cf66b8a969219fa0b80ba1b6297e8b241b5c2aa2f9e35539efb06201",
     "sources": {
-        "sections/header.liquid": "1478e614e8440b38eabfba9abf8fc83935dd6936d6d88b555cd35e23902ff1c1",
+        "sections/header.liquid": "01379e9b9863ece72062fa4348a3766ee7239395bcdfcf51b76f59a5620b6c48",
         "snippets/header-dropdown-menu.liquid": "4b9a4664d05006730a7b5485b88828dcc77e326b705b44a9317d1c22ff02a748",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
         "snippets/scripts.liquid": "cb55dc2ffd057a738f11ce966d7962b9408af87e22e6bedba06e98f1f0a6ae9e",
@@ -22,8 +22,8 @@
         "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
         "config/settings_schema.json": "c3c0459f09c1135730353c8645bad917132e6a6a5ffa37edd974fdafe4214eac",
         "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
-        "assets/tailwind.output.css": "2b4124b35fc6b649732e6de3fd496abe3bbb375c708e43bf964d8a3aca3ff085",
-        "locales/en.default.json": "f0d347828fefe3e1fa6a9fccfada0ff357b46c1fa7c5344a898440027d8f7357"
+        "assets/tailwind.output.css": "ca3cb08a54c77725ceaec4971e11d9c1556acb17a90551ff74aa025eaa4cb879",
+        "locales/en.default.json": "d84970be333f35adf8bced2d6efe608c1d4365f6627232d7dd4568f34a46a12c"
     },
     "artifacts": {
         "w1440-live.jpg": "0b39b25fbf12a5c11ff93beaccb632d9590985253963bc937e60908cd102bdca",
@@ -331,5 +331,5 @@
             ]
         }
     ],
-    "integrity": "eb69ba112fe27040373c54e78b9b9c8fd8c6e85c06d05828c79b5d9494c7431d"
+    "integrity": "8911b1580d89cd3b8dc62ae27c0bdda2536357053cf4d83f09a03b3322c3f27f"
 }

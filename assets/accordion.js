@@ -12,11 +12,26 @@ define('accordion', () => ({
         this.titleActiveClass = ds.titleActiveClass || this.titleActiveClass;
         this.titleInactiveClass = ds.titleInactiveClass || this.titleInactiveClass;
 
+        this.resetInitial();
+    },
+
+    resetInitial() {
+        const ds = this.$el?.dataset;
+        if (!ds) return;
+
         if (ds.initialActive === 'null') {
             this.active = null;
         } else {
             this.active = Number(ds.initialActive);
         }
+    },
+
+    resetFromEvent(event) {
+        const details = event?.detail?.details;
+        if (!(details instanceof Element)) return;
+        if (!details.contains(this.$el)) return;
+
+        this.resetInitial();
     },
 
     normalizeIndex(index) {
