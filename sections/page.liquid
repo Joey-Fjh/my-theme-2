@@ -11,11 +11,27 @@
     endif
 
     assign page_content_stripped = page.content | strip_html | strip
+    assign page_content = page.content | strip
+
+    assign title_raw = page.title | strip
+    assign has_colon = false
+    assign title_lead = title_raw
+    assign title_sub = ''
+    if title_raw contains ':'
+        assign title_parts = title_raw | split: ':'
+        assign lead_with_colon = title_parts.first | append: ':'
+        assign candidate_sub = title_raw | remove_first: lead_with_colon | strip
+        if candidate_sub != blank
+            assign has_colon = true
+            assign title_lead = title_parts.first | strip | append: ':'
+            assign title_sub = candidate_sub
+        endif
+    endif
 -%}
 
 <div
     data-section-id="{{ section.id }}"
-    class="section color-{{ section.settings.color_scheme }}"
+    class="section{% unless show_banner %} page-reading{% endunless %} color-{{ section.settings.color_scheme }}"
     style="
         --section-padding-top: {{ section.settings.padding_top }}px;
         --section-padding-bottom: {{ section.settings.padding_bottom }}px;
@@ -43,14 +59,228 @@
             <div class="page-section__content rte">{{ page.content }}</div>
         {%- endif -%}
     {%- else -%}
-        <h1 class="title-2xl">{{ page.title }}</h1>
-        <div class="rte">{{ page.content }}</div>
+        <div class="page-reading__container">
+            <span class="page-reading__rail" aria-hidden="true"></span>
+            {%- render 'crosshair',
+                x: '0.5px',
+                y: '4.8rem',
+                class: 'page-reading__crosshair page-reading__crosshair--top'
+            -%}
+            {%- render 'crosshair',
+                x: '0.5px',
+                y: '26.8rem',
+                class: 'page-reading__crosshair page-reading__crosshair--bottom'
+            -%}
+
+            <article class="page-reading__column">
+                <header class="page-reading__header">
+                    <nav
+                        class="page-reading__breadcrumb-nav"
+                        aria-label="{{ 'page.breadcrumb_label' | t }}"
+                    >
+                        <ol class="page-reading__breadcrumb">
+                            <li class="page-reading__breadcrumb-item">
+                                <a
+                                    href="{{ routes.root_url }}"
+                                    class="page-reading__breadcrumb-link"
+                                >
+                                    {{- 'page.breadcrumb_home' | t -}}
+                                </a>
+                            </li>
+                            <li class="page-reading__breadcrumb-item">
+                                <span class="page-reading__breadcrumb-sep" aria-hidden="true">
+                                    /
+                                </span>
+                                <span
+                                    class="page-reading__breadcrumb-current"
+                                    aria-current="page"
+                                >
+                                    {{- title_raw | escape -}}
+                                </span>
+                            </li>
+                        </ol>
+                        <span class="page-reading__breadcrumb-rule" aria-hidden="true"></span>
+                    </nav>
+
+                    <h1 class="page-reading__title">
+                        <span class="sr-only">{{- title_raw | escape -}}</span>
+                        <span class="page-reading__title-lead" aria-hidden="true">
+                            {{- title_lead | escape -}}
+                        </span>
+                        {%- if has_colon -%}
+                            <span class="page-reading__title-sub" aria-hidden="true">
+                                {{- title_sub | escape -}}
+                            </span>
+                        {%- endif -%}
+                    </h1>
+                </header>
+
+                {%- if page_content != blank -%}
+                    <div class="page-reading__content rte rte--prose">
+                        {{- page.content -}}
+                    </div>
+                {%- endif -%}
+            </article>
+        </div>
     {%- endif -%}
 </div>
 
 {% stylesheet %}
     .page-section__content {
         margin-block-start: var(--spacing-section);
+    }
+
+    .section.page-reading {
+        overflow-x: clip;
+    }
+
+    .page-reading__container {
+        container-type: inline-size;
+        container-name: page-reading-frame;
+        position: relative;
+    }
+
+    .page-reading__rail {
+        position: absolute;
+        z-index: 2;
+        inset-inline-start: 0;
+        inset-block-start: 4.8rem;
+        width: 1px;
+        height: 22rem;
+        background-color: var(--color-line);
+        pointer-events: none;
+    }
+
+    .page-reading__crosshair {
+        --crosshair-span: 4rem;
+        z-index: 3;
+    }
+
+    .page-reading__column {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        max-width: 78rem;
+        margin-inline: auto;
+        padding-block: 2.4rem 4rem;
+    }
+
+    @container page-reading-frame (width < 64rem) {
+        .page-reading__rail,
+        .page-reading__crosshair {
+            display: none;
+        }
+    }
+
+    @container page-reading-frame (width >= 64rem) {
+        .page-reading__column {
+            padding-inline: clamp(0px, 42.2rem - 50cqi, 3.2rem);
+        }
+    }
+
+    @container page-reading-frame (width >= 76rem) {
+        .page-reading__column {
+            padding-block: 4.8rem 6.4rem;
+        }
+    }
+
+    .page-reading__header {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .page-reading__breadcrumb-nav {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .page-reading__breadcrumb {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.9rem;
+        margin: 0;
+        padding: 0;
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight);
+        font-size: calc(var(--font-body-scale) * 1.2rem);
+        line-height: calc(var(--font-heading-line-height) * 1.1);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgb(var(--color-foreground));
+    }
+
+    .page-reading__breadcrumb-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.9rem;
+    }
+
+    .page-reading__breadcrumb-link {
+        display: inline-flex;
+        align-items: center;
+        min-width: 4.4rem;
+        min-height: 4.4rem;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .page-reading__breadcrumb-link:focus-visible {
+        outline: 2px solid rgb(var(--color-foreground));
+        outline-offset: 2px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .page-reading__breadcrumb-link:hover {
+            color: rgb(var(--color-accent-background));
+        }
+    }
+
+    .page-reading__breadcrumb-sep {
+        color: rgb(var(--color-accent-background));
+        font-weight: var(--font-mono-weight-bold);
+    }
+
+    .page-reading__breadcrumb-rule {
+        display: block;
+        width: 3.4rem;
+        height: 2px;
+        margin-block-start: -0.6rem;
+        background-color: rgb(var(--color-accent-background));
+    }
+
+    .page-reading__title {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        margin: 2rem 0 0;
+        font-family: var(--font-heading-family);
+        font-size: calc(var(--font-heading-scale) * clamp(2.6rem, 4.2cqi, 4.4rem));
+        line-height: calc(var(--font-heading-line-height) * 1.04);
+        letter-spacing: calc(var(--font-heading-letter-spacing) - 0.01em);
+        color: rgb(var(--color-foreground));
+        overflow-wrap: break-word;
+    }
+
+    .page-reading__title-lead {
+        display: block;
+        font-weight: var(--font-heading-weight-bold);
+        font-style: italic;
+        text-transform: uppercase;
+    }
+
+    .page-reading__title-sub {
+        display: block;
+        font-weight: var(--font-heading-weight-light);
+        font-style: italic;
+        text-transform: uppercase;
+    }
+
+    .page-reading__content {
+        margin-block-start: 2.8rem;
     }
 {% endstylesheet %}
 

@@ -325,7 +325,7 @@
                         {{- size_guide_page.title | escape -}}
                     </h2>
                 </div>
-                <div class="product-main__size-guide-body rte">
+                <div class="product-main__size-guide-body rte rte--prose">
                     {{- size_guide_page.content -}}
                 </div>
             </div>
@@ -947,12 +947,19 @@
     }
 
     .product-main__size-guide-body {
+        min-width: 0;
+        max-width: 100%;
         padding: var(--spacing-step-m);
         color: rgb(var(--color-foreground));
     }
 
     .product-main__size-guide-body > :first-child {
         margin-block-start: 0;
+    }
+
+    .product-main__size-guide-body > h2:first-child {
+        padding-block-start: 0;
+        border-block-start: 0;
     }
 
     .product-main__size-guide-body > :last-child {
