@@ -1,0 +1,492 @@
+{
+    "tool": "fidelity/1",
+    "batch": "MN1",
+    "generatedAt": "2026-12-14T12:05:40.283Z",
+    "spec": "docs/design/fidelity/MN1/spec.json",
+    "design": "docs/design/inputs/menu-desktop.png",
+    "designHash": "081e35b3d137fa7e5b2025f55da551d2d956c39640709ef218a9b741904a9a6a",
+    "baseUrl": "http://127.0.0.1:9292",
+    "url": "/",
+    "diffThreshold": 48,
+    "specHash": "08186c3fdbd142e13dcab04615cb5838d06c68509c04bdab9d04bd43e3baba03",
+    "sources": {
+        "sections/header.liquid": "1478e614e8440b38eabfba9abf8fc83935dd6936d6d88b555cd35e23902ff1c1",
+        "snippets/header-dropdown-menu.liquid": "4b9a4664d05006730a7b5485b88828dcc77e326b705b44a9317d1c22ff02a748",
+        "assets/dropdown.js": "e3fbbfead277d827b2f71570e0c69a1301ec7f29700b32c031bd7903e3986237",
+        "snippets/scripts.liquid": "cb55dc2ffd057a738f11ce966d7962b9408af87e22e6bedba06e98f1f0a6ae9e",
+        "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
+        "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
+        "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
+        "config/settings_schema.json": "c3c0459f09c1135730353c8645bad917132e6a6a5ffa37edd974fdafe4214eac",
+        "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
+        "assets/tailwind.output.css": "2b4124b35fc6b649732e6de3fd496abe3bbb375c708e43bf964d8a3aca3ff085",
+        "locales/en.default.json": "f0d347828fefe3e1fa6a9fccfada0ff357b46c1fa7c5344a898440027d8f7357",
+        "locales/en.default.schema.json": "f843d07ee60cf2180501297fbe1506719b70ba6d8ada75083940630b782f4cb5"
+    },
+    "artifacts": {
+        "w1440-live.jpg": "de47410c3dc7ec1529a1bdfc524ec862c3204b0651b598fde1c1338eda1efef7",
+        "w1440-design.jpg": "d3853fcec3c2d8caedd480333b1c365e606b6aa5cd9d1cd8f44a0c8445a84146",
+        "w1440-side.jpg": "afa7b88e5537cc645a864bf44ea643dc04ef18ac8ab1ddb1d63c6935014cbb0f",
+        "w1440-overlay.jpg": "998c146cd94f304e65117d314925242fecc75cf7a1f97d5ed35c293e31c50463",
+        "w1440-diff.jpg": "5fa5d9cfe8c4a43229df9750d1372e4f80d31653dc1d8900a862c620b17b41a3",
+        "w1280-live.jpg": "ccb92c84cfc2d29ac20178a9f93f3a7557762e86fb7660313afc56a32371992c",
+        "w1024-live.jpg": "d8aa781cfb44beb5e8c1bc3a58b023932cf43dfb5d785e2d7dc25b655b84d445"
+    },
+    "widths": [
+        {
+            "width": 1440,
+            "mode": "compare",
+            "scale": 0.7643,
+            "frame": {
+                "width": 1333,
+                "height": 820.28125
+            },
+            "clip": {
+                "x": 76,
+                "y": 84,
+                "width": 1333,
+                "height": 521
+            },
+            "masks": 47,
+            "diffRatio": 0.0572,
+            "comparedPixels": 300582,
+            "horizontalOverflow": false,
+            "open": [
+                {
+                    "index": 0,
+                    "click": ".header__nav details[data-deep=\"1\"] > summary",
+                    "waitFor": ".mega-menu"
+                }
+            ],
+            "measures": [
+                {
+                    "name": "label",
+                    "live": {
+                        "x": 55.2,
+                        "y": 42,
+                        "width": 59.6,
+                        "height": 11.5
+                    },
+                    "design": {
+                        "x": 54.3,
+                        "y": 42,
+                        "width": 62.7,
+                        "height": 9.9
+                    },
+                    "delta": {
+                        "x": 0.9,
+                        "y": 0,
+                        "width": -3.1,
+                        "height": 1.6
+                    }
+                },
+                {
+                    "name": "active row",
+                    "live": {
+                        "x": 26.2,
+                        "y": 80,
+                        "width": 269.2,
+                        "height": 49.7
+                    },
+                    "design": {
+                        "x": 25.2,
+                        "y": 79.5,
+                        "width": 269.8,
+                        "height": 49.7
+                    },
+                    "delta": {
+                        "x": 1,
+                        "y": 0.5,
+                        "width": -0.6,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "list column",
+                    "live": {
+                        "x": 26.2,
+                        "y": 19.1,
+                        "width": 270.2,
+                        "height": 786.4
+                    },
+                    "design": {
+                        "x": 25.2,
+                        "y": 19.1,
+                        "width": 270.6,
+                        "height": 487.6
+                    },
+                    "delta": {
+                        "x": 1,
+                        "y": 0,
+                        "width": -0.4,
+                        "height": 298.8
+                    }
+                },
+                {
+                    "name": "view all",
+                    "live": {
+                        "x": 53,
+                        "y": 419.5,
+                        "width": 217.2,
+                        "height": 13
+                    },
+                    "design": {
+                        "x": 52,
+                        "y": 418.9,
+                        "width": 217.8,
+                        "height": 14.5
+                    },
+                    "delta": {
+                        "x": 1,
+                        "y": 0.6,
+                        "width": -0.6,
+                        "height": -1.5
+                    }
+                },
+                {
+                    "name": "heading",
+                    "live": {
+                        "x": 326.8,
+                        "y": 41.3,
+                        "width": 219.8,
+                        "height": 19
+                    },
+                    "design": {
+                        "x": 326.4,
+                        "y": 41.3,
+                        "width": 162,
+                        "height": 15.3
+                    },
+                    "delta": {
+                        "x": 0.4,
+                        "y": 0,
+                        "width": 57.8,
+                        "height": 3.7
+                    }
+                },
+                {
+                    "name": "explore all",
+                    "live": {
+                        "x": 819,
+                        "y": 44.8,
+                        "width": 142.1,
+                        "height": 12
+                    },
+                    "design": {
+                        "x": 819.4,
+                        "y": 45.1,
+                        "width": 142.2,
+                        "height": 10.7
+                    },
+                    "delta": {
+                        "x": -0.4,
+                        "y": -0.3,
+                        "width": -0.1,
+                        "height": 1.3
+                    }
+                },
+                {
+                    "name": "first card image",
+                    "live": {
+                        "x": 323.8,
+                        "y": 94.8,
+                        "width": 201.2,
+                        "height": 268.2
+                    },
+                    "design": {
+                        "x": 323.3,
+                        "y": 94.8,
+                        "width": 201.8,
+                        "height": 268.3
+                    },
+                    "delta": {
+                        "x": 0.5,
+                        "y": 0,
+                        "width": -0.6,
+                        "height": -0.1
+                    }
+                },
+                {
+                    "name": "promo",
+                    "live": {
+                        "x": 992.3,
+                        "y": 0,
+                        "width": 339.7,
+                        "height": 819.3
+                    },
+                    "design": {
+                        "x": 992.9,
+                        "y": 0,
+                        "width": 340.1,
+                        "height": 520.5
+                    },
+                    "delta": {
+                        "x": -0.6,
+                        "y": 0,
+                        "width": -0.4,
+                        "height": 298.8
+                    }
+                },
+                {
+                    "name": "promo heading",
+                    "live": {
+                        "x": 1045.3,
+                        "y": 332.5,
+                        "width": 248,
+                        "height": 21.3
+                    },
+                    "design": {
+                        "x": 1046.4,
+                        "y": 332.5,
+                        "width": 246.9,
+                        "height": 19.1
+                    },
+                    "delta": {
+                        "x": -1.1,
+                        "y": 0,
+                        "width": 1.1,
+                        "height": 2.2
+                    }
+                },
+                {
+                    "name": "promo button",
+                    "live": {
+                        "x": 1045.3,
+                        "y": 432.4,
+                        "width": 202,
+                        "height": 38.2
+                    },
+                    "design": {
+                        "x": 1045.6,
+                        "y": 429.6,
+                        "width": 201.8,
+                        "height": 38.2
+                    },
+                    "delta": {
+                        "x": -0.3,
+                        "y": 2.8,
+                        "width": 0.2,
+                        "height": 0
+                    }
+                }
+            ]
+        },
+        {
+            "width": 1280,
+            "mode": "capture",
+            "frame": {
+                "width": 1173,
+                "height": 745.90625
+            },
+            "horizontalOverflow": false,
+            "open": [
+                {
+                    "index": 0,
+                    "click": ".header__nav details[data-deep=\"1\"] > summary",
+                    "waitFor": ".mega-menu"
+                }
+            ],
+            "measures": [
+                {
+                    "name": "label",
+                    "live": {
+                        "x": 55.2,
+                        "y": 42,
+                        "width": 59.6,
+                        "height": 11.5
+                    }
+                },
+                {
+                    "name": "active row",
+                    "live": {
+                        "x": 26.2,
+                        "y": 80,
+                        "width": 233.7,
+                        "height": 49.7
+                    }
+                },
+                {
+                    "name": "list column",
+                    "live": {
+                        "x": 26.2,
+                        "y": 19.1,
+                        "width": 234.7,
+                        "height": 712
+                    }
+                },
+                {
+                    "name": "view all",
+                    "live": {
+                        "x": 53,
+                        "y": 419.5,
+                        "width": 181.7,
+                        "height": 13
+                    }
+                },
+                {
+                    "name": "heading",
+                    "live": {
+                        "x": 291.3,
+                        "y": 41.3,
+                        "width": 219.8,
+                        "height": 19
+                    }
+                },
+                {
+                    "name": "explore all",
+                    "live": {
+                        "x": 699.8,
+                        "y": 44.8,
+                        "width": 142.1,
+                        "height": 12
+                    }
+                },
+                {
+                    "name": "first card image",
+                    "live": {
+                        "x": 288.3,
+                        "y": 94.8,
+                        "width": 173.3,
+                        "height": 231
+                    }
+                },
+                {
+                    "name": "promo",
+                    "live": {
+                        "x": 873.2,
+                        "y": 0,
+                        "width": 298.8,
+                        "height": 744.9
+                    }
+                },
+                {
+                    "name": "promo heading",
+                    "live": {
+                        "x": 919.8,
+                        "y": 332.5,
+                        "width": 228.2,
+                        "height": 42.6
+                    }
+                },
+                {
+                    "name": "promo button",
+                    "live": {
+                        "x": 919.8,
+                        "y": 453.7,
+                        "width": 202,
+                        "height": 38.2
+                    }
+                }
+            ]
+        },
+        {
+            "width": 1024,
+            "mode": "capture",
+            "frame": {
+                "width": 917,
+                "height": 787.234375
+            },
+            "horizontalOverflow": false,
+            "open": [
+                {
+                    "index": 0,
+                    "click": ".header__nav details[data-deep=\"1\"] > summary",
+                    "waitFor": ".mega-menu"
+                }
+            ],
+            "measures": [
+                {
+                    "name": "label",
+                    "live": {
+                        "x": 35,
+                        "y": 42,
+                        "width": 59.6,
+                        "height": 11.5
+                    }
+                },
+                {
+                    "name": "active row",
+                    "live": {
+                        "x": 17,
+                        "y": 80,
+                        "width": 239.2,
+                        "height": 49.7
+                    }
+                },
+                {
+                    "name": "list column",
+                    "live": {
+                        "x": 17,
+                        "y": 19.1,
+                        "width": 240.2,
+                        "height": 753.3
+                    }
+                },
+                {
+                    "name": "view all",
+                    "live": {
+                        "x": 35,
+                        "y": 419.5,
+                        "width": 203.2,
+                        "height": 13
+                    }
+                },
+                {
+                    "name": "heading",
+                    "live": {
+                        "x": 287.7,
+                        "y": 41.3,
+                        "width": 219.8,
+                        "height": 19
+                    }
+                },
+                {
+                    "name": "explore all",
+                    "live": {
+                        "x": 742.6,
+                        "y": 44.8,
+                        "width": 142.1,
+                        "height": 12
+                    }
+                },
+                {
+                    "name": "first card image",
+                    "live": {
+                        "x": 284.7,
+                        "y": 94.8,
+                        "width": 188.8,
+                        "height": 251.7
+                    }
+                },
+                {
+                    "name": "promo",
+                    "live": {
+                        "x": -76,
+                        "y": -83.5,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "promo heading",
+                    "live": {
+                        "x": -76,
+                        "y": -83.5,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "promo button",
+                    "live": {
+                        "x": -76,
+                        "y": -83.5,
+                        "width": 0,
+                        "height": 0
+                    }
+                }
+            ]
+        }
+    ],
+    "integrity": "c1045c3c574caf1c1b762d2b593cd3b74377087ec9b298192908866203fe52f7"
+}

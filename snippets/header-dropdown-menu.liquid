@@ -1,9 +1,18 @@
+{%- liquid
+    assign has_mega_promo = false
+    if section.settings.promo_image != blank or section.settings.promo_heading != blank
+        assign has_mega_promo = true
+    endif
+-%}
+
 <nav
     aria-label="{{ 'accessibility.main_menu' | t }}"
     class="header-dropdown-menu"
     x-data="dropdown"
     data-module-id="dropdown"
     @click.capture="onMenuTriggerClickEvent($event)"
+    @click="onMegaMenuClick($event)"
+    @pointerover="onMegaMenuPointerOver($event)"
     @focusin="onHeaderFocusIn()"
     @focusout="onHeaderFocusOut($event)"
     @click.outside="closeAndDeactivate()"
@@ -11,10 +20,19 @@
 >
     <ul role="list">
         {%- for link in section.settings.menu.links -%}
-            <li class="relative">
+            <li>
                 {%- if link.links != blank -%}
+                    {%- liquid
+                        assign has_grandchildren = false
+                        for childlink in link.links
+                            if childlink.links != blank
+                                assign has_grandchildren = true
+                                break
+                            endif
+                        endfor
+                    -%}
                     <details
-                        class="dropdown relative"
+                        class="dropdown"
                         data-dropdown
                         data-deep="1"
                     >
@@ -23,7 +41,7 @@
                             id="HeaderMenu-{{ link.handle }}"
                         >
                             <span>
-                                {{ link.title | escape }}
+                                {{- link.title | escape -}}
                             </span>
                             {% render 'icons',
                                 icon: 'icon-chevron-down',
@@ -31,65 +49,328 @@
                             %}
                         </summary>
 
-                        <ul
-                            class="dropdown-panel dropdown-open color-{{ section.settings.color_scheme }} surface-component"
-                            role="list"
-                            tabindex="-1"
+                        <div
+                            class="mega-menu dropdown-panel dropdown-open color-{{ section.settings.color_scheme }} surface-component{% unless has_mega_promo %} mega-menu--no-promo{% endunless %}"
                         >
-                            {%- for childlink in link.links -%}
-                                <li class="{% if childlink.links != blank %} relative{% endif %}">
-                                    {%- if childlink.links == blank -%}
-                                        <a
-                                            class="underline underline-offset-4"
-                                            href="{{ childlink.url }}"
-                                            {% if childlink.current %}
-                                                aria-current="page"
-                                            {% endif %}
-                                        >
-                                            {{ childlink.title | escape }}
-                                        </a>
-                                    {%- else -%}
-                                        <details
-                                            class="dropdown relative"
-                                            data-dropdown
-                                            data-deep="2"
-                                        >
-                                            <summary
-                                                class="dropdown-trigger"
-                                                id="HeaderMenu-{{ childlink.handle }}"
+                            <div class="mega-menu__list">
+                                <p class="mega-menu__label">
+                                    {{- 'sections.header.mega_menu.shop_by' | t -}}
+                                </p>
+
+                                {%- if has_grandchildren -%}
+                                    <ul class="mega-menu__items" role="list">
+                                        {%- for childlink in link.links -%}
+                                            <li>
+                                                {%- if childlink.links != blank -%}
+                                                    {%- assign column_id = 'MegaMenuColumn-'
+                                                        | append: section.id
+                                                        | append: '-'
+                                                        | append: forloop.parentloop.index
+                                                        | append: '-'
+                                                        | append: forloop.index
+                                                    -%}
+                                                    <button
+                                                        type="button"
+                                                        class="mega-menu__item"
+                                                        data-mega-trigger
+                                                        aria-expanded="true"
+                                                        aria-controls="{{ column_id }}"
+                                                    >
+                                                        <span class="mega-menu__item-title">
+                                                            {{- childlink.title | escape -}}
+                                                        </span>
+                                                        {% render 'icons',
+                                                            icon: 'icon-chevron-right',
+                                                            size: 'xs',
+                                                            class: 'mega-menu__item-chevron'
+                                                        %}
+                                                    </button>
+                                                {%- else -%}
+                                                    <a
+                                                        class="mega-menu__item"
+                                                        href="{{ childlink.url }}"
+                                                        {% if childlink.current %}
+                                                            aria-current="page"
+                                                        {% endif %}
+                                                    >
+                                                        <span class="mega-menu__item-title">
+                                                            {{- childlink.title | escape -}}
+                                                        </span>
+                                                        {% render 'icons',
+                                                            icon: 'icon-chevron-right',
+                                                            size: 'xs',
+                                                            class: 'mega-menu__item-chevron'
+                                                        %}
+                                                    </a>
+                                                {%- endif -%}
+                                            </li>
+                                        {%- endfor -%}
+                                    </ul>
+                                {%- endif -%}
+
+                                <div class="mega-menu__list-footer">
+                                    <span class="mega-menu__rule" aria-hidden="true"></span>
+                                    <a class="mega-menu__view-all" href="{{ link.url }}">
+                                        <span class="mega-menu__slash" aria-hidden="true">/</span>
+                                        <span class="mega-menu__view-all-label">
+                                            {{-
+                                                'sections.header.mega_menu.view_all_products'
+                                                | t
+                                            -}}
+                                        </span>
+                                        {% render 'icons',
+                                            icon: 'icon-arrow-right',
+                                            size: 'xs',
+                                            class: 'mega-menu__arrow'
+                                        %}
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="mega-menu__content">
+                                {%- if has_grandchildren -%}
+                                    {%- for childlink in link.links -%}
+                                        {%- if childlink.links != blank -%}
+                                            {%- assign column_id = 'MegaMenuColumn-'
+                                                | append: section.id
+                                                | append: '-'
+                                                | append: forloop.parentloop.index
+                                                | append: '-'
+                                                | append: forloop.index
+                                            -%}
+                                            <div
+                                                class="mega-menu__column"
+                                                id="{{ column_id }}"
+                                                data-mega-column
+                                            >
+                                                <div class="mega-menu__column-header">
+                                                    <p class="mega-menu__heading">
+                                                        <span
+                                                            class="mega-menu__slash"
+                                                            aria-hidden="true"
+                                                        >
+                                                            /
+                                                        </span>
+                                                        <span class="mega-menu__heading-title">
+                                                            {{- childlink.title | escape -}}
+                                                        </span>
+                                                    </p>
+                                                    <a
+                                                        class="mega-menu__explore"
+                                                        href="{{ childlink.url }}"
+                                                        aria-label="{{ 'sections.header.mega_menu.explore_category' | t: title: childlink.title | escape }}"
+                                                    >
+                                                        <span>
+                                                            {{-
+                                                                'sections.header.mega_menu.explore_all'
+                                                                | t
+                                                            -}}
+                                                        </span>
+                                                        {% render 'icons',
+                                                            icon: 'icon-arrow-right',
+                                                            size: 'xs',
+                                                            class: 'mega-menu__arrow'
+                                                        %}
+                                                    </a>
+                                                </div>
+
+                                                <ul class="mega-menu__cards" role="list">
+                                                    {%- for card_link in childlink.links -%}
+                                                        {%- liquid
+                                                            assign card_image = blank
+                                                            assign card_desc = blank
+                                                            if card_link.type == 'collection_link' and card_link.object != blank
+                                                                assign card_image = card_link.object.featured_image
+                                                                assign card_desc = card_link.object.description | strip_html | strip
+                                                            elsif card_link.type == 'product_link' and card_link.object != blank
+                                                                assign card_image = card_link.object.featured_media.preview_image | default: card_link.object.featured_media
+                                                                assign card_desc = card_link.object.description | strip_html | strip
+                                                            endif
+                                                        -%}
+                                                        <li>
+                                                            <a
+                                                                class="mega-menu__card"
+                                                                href="{{ card_link.url }}"
+                                                                {% if card_link.current %}
+                                                                    aria-current="page"
+                                                                {% endif %}
+                                                            >
+                                                                <div class="mega-menu__card-media">
+                                                                    {%- render 'image',
+                                                                        image: card_image,
+                                                                        mode: 'frame',
+                                                                        aspect_ratio: 'portrait',
+                                                                        placeholder_key: 'product-1',
+                                                                        wrapper_class: 'mega-menu__card-image',
+                                                                        sizes: '(min-width: 1280px) 16vw, 24vw',
+                                                                        widths: '200,400,600',
+                                                                        alt: ''
+                                                                    -%}
+                                                                </div>
+                                                                <span class="mega-menu__card-title">
+                                                                    {{- card_link.title | escape -}}
+                                                                </span>
+                                                                {%- if card_desc != blank -%}
+                                                                    <span class="mega-menu__card-text">
+                                                                        {{- card_desc | escape -}}
+                                                                    </span>
+                                                                {%- endif -%}
+                                                            </a>
+                                                        </li>
+                                                    {%- endfor -%}
+                                                </ul>
+                                            </div>
+                                        {%- endif -%}
+                                    {%- endfor -%}
+                                {%- else -%}
+                                    <div class="mega-menu__column" data-mega-column>
+                                        <div class="mega-menu__column-header">
+                                            <p class="mega-menu__heading">
+                                                <span class="mega-menu__slash" aria-hidden="true">
+                                                    /
+                                                </span>
+                                                <span class="mega-menu__heading-title">
+                                                    {{- link.title | escape -}}
+                                                </span>
+                                            </p>
+                                            <a
+                                                class="mega-menu__explore"
+                                                href="{{ link.url }}"
+                                                aria-label="{{ 'sections.header.mega_menu.explore_category' | t: title: link.title | escape }}"
                                             >
                                                 <span>
-                                                    {{ childlink.title | escape }}
+                                                    {{-
+                                                        'sections.header.mega_menu.explore_all'
+                                                        | t
+                                                    -}}
                                                 </span>
                                                 {% render 'icons',
-                                                    icon: 'icon-chevron-down',
-                                                    class: 'dropdown-icon dropdown-icon--tilt'
+                                                    icon: 'icon-arrow-right',
+                                                    size: 'xs',
+                                                    class: 'mega-menu__arrow'
                                                 %}
-                                            </summary>
+                                            </a>
+                                        </div>
 
-                                            <ul
-                                                class="dropdown-panel dropdown-open color-{{ section.settings.color_scheme }} surface-component"
-                                                role="list"
-                                            >
-                                                {%- for grandChildLink in childlink.links -%}
-                                                    <li>
-                                                        <a
-                                                            class="underline underline-offset-4"
-                                                            href="{{ grandChildLink.url }}"
-                                                            {% if grandChildLink.current %}
-                                                                aria-current="page"
-                                                            {% endif %}
-                                                        >
-                                                            {{ grandChildLink.title | escape }}
-                                                        </a>
-                                                    </li>
-                                                {%- endfor -%}
-                                            </ul>
-                                        </details>
+                                        <ul class="mega-menu__cards" role="list">
+                                            {%- for card_link in link.links -%}
+                                                {%- liquid
+                                                    assign card_image = blank
+                                                    assign card_desc = blank
+                                                    if card_link.type == 'collection_link' and card_link.object != blank
+                                                        assign card_image = card_link.object.featured_image
+                                                        assign card_desc = card_link.object.description | strip_html | strip
+                                                    elsif card_link.type == 'product_link' and card_link.object != blank
+                                                        assign card_image = card_link.object.featured_media.preview_image | default: card_link.object.featured_media
+                                                        assign card_desc = card_link.object.description | strip_html | strip
+                                                    endif
+                                                -%}
+                                                <li>
+                                                    <a
+                                                        class="mega-menu__card"
+                                                        href="{{ card_link.url }}"
+                                                        {% if card_link.current %}
+                                                            aria-current="page"
+                                                        {% endif %}
+                                                    >
+                                                        <div class="mega-menu__card-media">
+                                                            {%- render 'image',
+                                                                image: card_image,
+                                                                mode: 'frame',
+                                                                aspect_ratio: 'portrait',
+                                                                placeholder_key: 'product-1',
+                                                                wrapper_class: 'mega-menu__card-image',
+                                                                sizes: '(min-width: 1280px) 16vw, 24vw',
+                                                                widths: '200,400,600',
+                                                                alt: ''
+                                                            -%}
+                                                        </div>
+                                                        <span class="mega-menu__card-title">
+                                                            {{- card_link.title | escape -}}
+                                                        </span>
+                                                        {%- if card_desc != blank -%}
+                                                            <span class="mega-menu__card-text">
+                                                                {{- card_desc | escape -}}
+                                                            </span>
+                                                        {%- endif -%}
+                                                    </a>
+                                                </li>
+                                            {%- endfor -%}
+                                        </ul>
+                                    </div>
+                                {%- endif -%}
+                            </div>
+
+                            {%- if has_mega_promo -%}
+                                <div class="mega-menu__promo">
+                                    {%- if section.settings.promo_image != blank -%}
+                                        <div class="mega-menu__promo-media">
+                                            {%- render 'image',
+                                                image: section.settings.promo_image,
+                                                mode: 'frame',
+                                                aspect_ratio: 'adapt',
+                                                wrapper_class: 'mega-menu__promo-image',
+                                                sizes: '(min-width: 1280px) 25vw, 35vw',
+                                                widths: '360,540,720,960',
+                                                alt: ''
+                                            -%}
+                                        </div>
                                     {%- endif -%}
-                                </li>
-                            {%- endfor -%}
-                        </ul>
+
+                                    {%- if section.settings.promo_heading != blank
+                                        or section.settings.promo_copy != blank
+                                        or section.settings.promo_button_label != blank
+                                        and section.settings.promo_button_link != blank
+                                    -%}
+                                        <div class="mega-menu__promo-body">
+                                            {%- if section.settings.promo_heading != blank -%}
+                                                <p class="mega-menu__promo-heading">
+                                                    <span
+                                                        class="mega-menu__slash"
+                                                        aria-hidden="true"
+                                                    >
+                                                        /
+                                                    </span>
+                                                    <span>
+                                                        {{-
+                                                            section.settings.promo_heading
+                                                            | escape
+                                                        -}}
+                                                    </span>
+                                                </p>
+                                            {%- endif -%}
+
+                                            {%- if section.settings.promo_copy != blank -%}
+                                                <p class="mega-menu__promo-copy">
+                                                    {{- section.settings.promo_copy | escape -}}
+                                                </p>
+                                            {%- endif -%}
+
+                                            {%- if section.settings.promo_button_label != blank
+                                                and section.settings.promo_button_link != blank
+                                            -%}
+                                                <a
+                                                    class="mega-menu__promo-button"
+                                                    href="{{ section.settings.promo_button_link }}"
+                                                >
+                                                    <span>
+                                                        {{-
+                                                            section.settings.promo_button_label
+                                                            | escape
+                                                        -}}
+                                                    </span>
+                                                    {% render 'icons',
+                                                        icon: 'icon-arrow-right',
+                                                        size: 'xs',
+                                                        class: 'mega-menu__arrow'
+                                                    %}
+                                                </a>
+                                            {%- endif -%}
+                                        </div>
+                                    {%- endif -%}
+                                </div>
+                            {%- endif -%}
+                        </div>
                     </details>
                 {%- else -%}
                     <a
@@ -99,7 +380,7 @@
                             aria-current="page"
                         {% endif %}
                     >
-                        {{ link.title | escape }}
+                        {{- link.title | escape -}}
                     </a>
                 {%- endif -%}
             </li>

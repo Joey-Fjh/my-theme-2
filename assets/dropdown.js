@@ -7,6 +7,10 @@ define('dropdown', () => ({
         this.$el.querySelectorAll('[data-dropdown]').forEach((el) => {
             this.setExpanded(el, el.hasAttribute('open'));
         });
+
+        this.$el.querySelectorAll('.mega-menu').forEach((panel) => {
+            this.resetMegaPanel(panel);
+        });
     },
 
     // The `open` attribute is not reactive state, so the trigger's expanded state is written here.
@@ -40,6 +44,72 @@ define('dropdown', () => ({
         event.stopPropagation();
 
         this.toggle(trigger.parentElement);
+    },
+
+    onMegaMenuClick(event) {
+        const target = event?.target;
+
+        if (!(target instanceof Element)) return;
+
+        const trigger = target.closest('[data-mega-trigger]');
+        if (!trigger || !this.$el.contains(trigger)) return;
+
+        this.activateMegaTrigger(trigger);
+    },
+
+    onMegaMenuPointerOver(event) {
+        if (event?.pointerType && event.pointerType !== 'mouse') return;
+        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+        const target = event?.target;
+
+        if (!(target instanceof Element)) return;
+
+        const trigger = target.closest('[data-mega-trigger]');
+        if (!trigger || !this.$el.contains(trigger)) return;
+
+        this.activateMegaTrigger(trigger);
+    },
+
+    resetMegaPanel(panel) {
+        if (!(panel instanceof Element)) return;
+
+        panel.scrollTop = 0;
+
+        const firstTrigger = panel.querySelector('[data-mega-trigger]');
+        if (firstTrigger) {
+            this.activateMegaTrigger(firstTrigger);
+        }
+    },
+
+    activateMegaTrigger(trigger) {
+        const panel = trigger.closest('.mega-menu');
+        if (!panel) return;
+
+        const targetId = trigger.getAttribute('aria-controls');
+        const triggers = panel.querySelectorAll('[data-mega-trigger]');
+        const columns = panel.querySelectorAll('[data-mega-column]');
+        const activeEl = document.activeElement;
+
+        const hidingFocusedColumn = Array.from(columns).some(
+            (col) =>
+                col.id !== targetId &&
+                !col.hidden &&
+                activeEl instanceof Node &&
+                col.contains(activeEl),
+        );
+
+        if (hidingFocusedColumn && trigger instanceof HTMLElement) {
+            trigger.focus({ preventScroll: true });
+        }
+
+        triggers.forEach((btn) => {
+            btn.setAttribute('aria-expanded', String(btn === trigger));
+        });
+
+        columns.forEach((col) => {
+            col.hidden = col.id !== targetId;
+        });
     },
 
     onMenuKeydown(event) {
@@ -80,6 +150,11 @@ define('dropdown', () => ({
 
         current.setAttribute('open', '');
         this.setExpanded(current, true);
+
+        const megaPanel = current.querySelector('.mega-menu');
+        if (megaPanel) {
+            this.resetMegaPanel(megaPanel);
+        }
 
         this.openEls[deep] = current;
     },

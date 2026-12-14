@@ -1,0 +1,55 @@
+{
+    "batch": "MN1",
+    "url": "/",
+    "design": "docs/design/inputs/menu-desktop.png",
+    "frame": {
+        "selector": ".mega-menu",
+        "designBox": [0, 108, 1744, 789]
+    },
+    "compareWidths": [1440],
+    "captureWidths": [1280, 1024],
+    "open": [
+        {
+            "click": ".header__nav details[data-deep=\"1\"] > summary",
+            "waitFor": ".mega-menu"
+        }
+    ],
+    "masks": [
+        { "selector": ".mega-menu__item-title" },
+        { "designBox": [60, 225, 330, 530] },
+        { "selector": ".mega-menu__heading-title" },
+        { "designBox": [455, 155, 650, 190] },
+        { "selector": ".mega-menu__card-media" },
+        { "selector": ".mega-menu__card-title" },
+        { "selector": ".mega-menu__card-text" },
+        { "designBox": [423, 232, 1264, 672] },
+        { "selector": ".mega-menu__promo-media" },
+        { "designBox": [1299, 108, 1744, 530] }
+    ],
+    "measure": [
+        { "name": "label", "selector": ".mega-menu__label", "designBox": [71, 163, 153, 176] },
+        { "name": "active row", "selector": ".mega-menu__item[aria-expanded=\"true\"]", "designBox": [33, 212, 386, 277] },
+        { "name": "list column", "selector": ".mega-menu__list", "designBox": [33, 133, 387, 771] },
+        { "name": "view all", "selector": ".mega-menu__view-all", "designBox": [68, 656, 353, 675] },
+        { "name": "heading", "selector": ".mega-menu__heading", "designBox": [427, 162, 639, 182] },
+        { "name": "explore all", "selector": ".mega-menu__explore", "designBox": [1072, 167, 1258, 181] },
+        { "name": "first card image", "selector": ".mega-menu__card-media", "designBox": [423, 232, 687, 583] },
+        { "name": "promo", "selector": ".mega-menu__promo", "designBox": [1299, 108, 1744, 789] },
+        { "name": "promo heading", "selector": ".mega-menu__promo-heading", "designBox": [1369, 543, 1692, 568] },
+        { "name": "promo button", "selector": ".mega-menu__promo-button", "designBox": [1368, 670, 1632, 720] }
+    ],
+    "sources": [
+        "sections/header.liquid",
+        "snippets/header-dropdown-menu.liquid",
+        "assets/dropdown.js",
+        "snippets/scripts.liquid",
+        "snippets/icons.liquid",
+        "snippets/image.liquid",
+        "snippets/css-variables.liquid",
+        "config/settings_schema.json",
+        "tailwind/tailwind.typography.css",
+        "assets/tailwind.output.css",
+        "locales/en.default.json",
+        "locales/en.default.schema.json"
+    ]
+}
