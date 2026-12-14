@@ -76,6 +76,19 @@
         "empty": "Your cart is empty.",
         "discounts": "Discounts",
         "selling_plan_label": "Plan",
+        "drawer": {
+            "title_with_count": "Your Cart ({{ count }})",
+            "view_cart": "View Cart",
+            "free_shipping_remaining": "Spend {{ amount }} more for free shipping",
+            "free_shipping_reached": "You've unlocked free shipping",
+            "recommendations_heading": "You May Also Like",
+            "recommendation_add": "Add",
+            "recommendation_add_item": "Add {{ title }} to cart",
+            "quantity_for_item": "Quantity for {{ item }}",
+            "quantity_updated": "Cart updated. {{ count }} items in cart.",
+            "item_removed": "Item removed from cart.",
+            "refresh_error": "Your cart was updated, but we couldn't refresh the drawer. View your cart to see the latest items."
+        },
         "errors": {
             "generic": "Something went wrong. Please try again.",
             "rate_limited": "Too many requests. Please slow down.",

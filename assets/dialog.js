@@ -214,6 +214,24 @@ export function createDialogStore() {
             return state === 'open' || state === 'closing' ? state : '';
         },
 
+        openFromLink(id, event, opener) {
+            if (
+                !event ||
+                event.defaultPrevented ||
+                event.button !== 0 ||
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey
+            ) {
+                return;
+            }
+            const cleanId = normalizeDialogId(id);
+            if (!cleanId || !getDialogRoot(cleanId)) return;
+            event.preventDefault();
+            this.open(cleanId, { opener });
+        },
+
         open(id, { opener = null } = {}) {
             const cleanId = normalizeDialogId(id);
             if (!cleanId) return;

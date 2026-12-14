@@ -1,3 +1,5 @@
+import { ShopifyHttp, SectionRefresher } from 'https';
+
 const MIRRORED_KEYS = [
     'items',
     'item_count',
@@ -38,6 +40,7 @@ export function createCartUiStore(contract) {
         },
 
         _unsubscribe: null,
+        _registeredSections: [],
 
         configure(options) {
             if (options?.errorMessages) {
@@ -66,7 +69,37 @@ export function createCartUiStore(contract) {
 
         registerSection(sectionId) {
             if (!contract) return () => {};
-            return contract.registerSection(sectionId);
+            const normalized = typeof sectionId === 'string' ? sectionId.trim() : '';
+            if (normalized && !this._registeredSections.includes(normalized)) {
+                this._registeredSections.push(normalized);
+            }
+            const unregister = contract.registerSection(sectionId);
+            return () => {
+                if (normalized) {
+                    const idx = this._registeredSections.indexOf(normalized);
+                    if (idx >= 0) this._registeredSections.splice(idx, 1);
+                }
+                unregister();
+            };
+        },
+
+        refreshRegisteredSections() {
+            if (this._registeredSections.length === 0) return Promise.resolve();
+            const sectionsParam = this._registeredSections.join(',');
+            return ShopifyHttp.getJSON(window.location.href, {
+                params: { sections: sectionsParam },
+                headers: { Accept: '*/*' },
+                credentials: 'same-origin',
+            }).then((sections) => {
+                if (
+                    sections &&
+                    typeof sections === 'object' &&
+                    typeof SectionRefresher?.render === 'function'
+                ) {
+                    SectionRefresher.render(sections);
+                }
+                return sections;
+            });
         },
 
         fetchCart() {

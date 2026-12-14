@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "HD1",
-    "generatedAt": "2026-12-14T13:23:40.215Z",
+    "generatedAt": "2026-12-14T16:25:25.733Z",
     "spec": "docs/design/fidelity/HD1/spec.json",
     "design": "docs/design/inputs/home-desktop.png",
     "designHash": "186f8d3c712a715f7dd624f174ea165b57298a85145562c9de692ab93958145d",
@@ -10,20 +10,20 @@
     "diffThreshold": 48,
     "specHash": "29196c94cf66b8a969219fa0b80ba1b6297e8b241b5c2aa2f9e35539efb06201",
     "sources": {
-        "sections/header.liquid": "01379e9b9863ece72062fa4348a3766ee7239395bcdfcf51b76f59a5620b6c48",
+        "sections/header.liquid": "a268ec887baff90526e6e795625efa77d3950b6b2b38b45a2362c5575268f7bd",
         "snippets/header-dropdown-menu.liquid": "4b9a4664d05006730a7b5485b88828dcc77e326b705b44a9317d1c22ff02a748",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
-        "snippets/scripts.liquid": "cb55dc2ffd057a738f11ce966d7962b9408af87e22e6bedba06e98f1f0a6ae9e",
+        "snippets/scripts.liquid": "e811819dc68fd60e1a5df7141cf4aede968fec4d97ed09fff779d885ec57fc3b",
         "assets/header-cart.js": "620a41f5fa24d09436f0d192c72ec7edc0e4e3ab09aa4b4488f1a027f8a5111d",
         "assets/icon-search.svg": "ccf134697208abd757634f754e669154ff300e6eb8233797fb71b56e5fd01b18",
         "assets/icon-account.svg": "90da98e3ac17062ee8968a28daa0ea7c51ccdc9c9d7284dabfb8ce476c02d8a2",
         "assets/icon-cart.svg": "87066f74f744154bfca798b6d73d868fea27ea0f4e7c8516c3acd08357f39706",
         "snippets/page-rail.liquid": "d18357021b0b00813abdd369bd4c8ba533c8d00f71acaf0bad1dd928eafbd600",
         "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
-        "config/settings_schema.json": "c3c0459f09c1135730353c8645bad917132e6a6a5ffa37edd974fdafe4214eac",
+        "config/settings_schema.json": "4e0d3a9046a6011b589a2ff07406fcf29fb710bba41dffa46f5924e3576b3e65",
         "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
         "assets/tailwind.output.css": "ca3cb08a54c77725ceaec4971e11d9c1556acb17a90551ff74aa025eaa4cb879",
-        "locales/en.default.json": "d84970be333f35adf8bced2d6efe608c1d4365f6627232d7dd4568f34a46a12c"
+        "locales/en.default.json": "e0a557644342e6a9dbcaf64caadf7dd7ea8cf927e2dfcdc84088c0d1af6f1996"
     },
     "artifacts": {
         "w1440-live.jpg": "0b39b25fbf12a5c11ff93beaccb632d9590985253963bc937e60908cd102bdca",
@@ -331,5 +331,5 @@
             ]
         }
     ],
-    "integrity": "8911b1580d89cd3b8dc62ae27c0bdda2536357053cf4d83f09a03b3322c3f27f"
+    "integrity": "706397d91898587254ae8e650db1ab32d59ae493ebebd15b1e3cf93af44a2bb4"
 }

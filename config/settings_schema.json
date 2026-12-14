@@ -1421,5 +1421,32 @@
                 "placeholder": "t:config.social_icon.vimeo_placeholder"
             }
         ]
+    },
+    {
+        "name": "t:config.cart.name",
+        "settings": [
+            {
+                "type": "select",
+                "id": "cart_type",
+                "label": "t:config.cart.cart_type",
+                "options": [
+                    {
+                        "value": "drawer",
+                        "label": "t:config.cart.options.drawer"
+                    },
+                    {
+                        "value": "page",
+                        "label": "t:config.cart.options.page"
+                    }
+                ],
+                "default": "drawer"
+            },
+            {
+                "type": "number",
+                "id": "cart_free_shipping_threshold",
+                "label": "t:config.cart.free_shipping_threshold",
+                "info": "t:config.cart.free_shipping_threshold_info"
+            }
+        ]
     }
 ]

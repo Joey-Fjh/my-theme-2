@@ -192,6 +192,15 @@ define('BuyButtons', () => ({
         cart.add([this._buildCartItem()])
             .then(() => {
                 this._showSuccessState();
+                const dialogStore = store('dialog');
+                if (
+                    dialogStore &&
+                    typeof dialogStore.open === 'function' &&
+                    document.querySelector('dialog[data-dialog-root][data-dialog-id="cart-drawer"]')
+                ) {
+                    const opener = this.$el?.querySelector('button[type="submit"]') || this.$el;
+                    dialogStore.open('cart-drawer', { opener });
+                }
             })
             .catch((err) => {
                 this.errorMessage = cart.messageFromError(err);

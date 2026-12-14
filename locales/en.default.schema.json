@@ -120,6 +120,16 @@
         "layout": {
             "page_settings": "Page settings"
         },
+        "cart": {
+            "name": "Cart",
+            "cart_type": "Cart type",
+            "options": {
+                "drawer": "Drawer",
+                "page": "Page"
+            },
+            "free_shipping_threshold": "Free shipping threshold",
+            "free_shipping_threshold_info": "Amount in the store currency. Leave blank to hide the progress bar."
+        },
         "colors": {
             "general": "General colors",
             "feedback_messages": "Feedback messages",

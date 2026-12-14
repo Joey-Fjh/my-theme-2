@@ -1,0 +1,60 @@
+{
+    "batch": "OV1",
+    "url": "/cart/add?id[]=42213835538506&id[]=42693390663754&return_to=/",
+    "design": "docs/design/inputs/overlay/cart-overlay.png",
+    "frame": {
+        "selector": ".cart-drawer",
+        "designBox": [2233, 0, 3072, 2048]
+    },
+    "compareWidths": [1440],
+    "captureWidths": [768, 375],
+    "open": [
+        {
+            "click": ".header__cart",
+            "waitFor": ".cart-drawer"
+        }
+    ],
+    "masks": [
+        { "selector": ".cart-drawer__line-media" },
+        { "selector": ".cart-drawer__line-details" },
+        { "selector": ".cart-drawer__line-price" },
+        { "designBox": [2278, 360, 3040, 980] },
+        { "selector": ".cart-drawer__subtotal-value" },
+        { "designBox": [2900, 1060, 3045, 1115] },
+        { "selector": ".cart-drawer__shipping-text" },
+        { "designBox": [2350, 185, 2830, 228] },
+        { "selector": ".cart-drawer__recs-list" },
+        { "designBox": [2280, 1585, 3045, 1970] }
+    ],
+    "measure": [
+        { "name": "title", "selector": ".cart-drawer__title", "designBox": [2278, 66, 2553, 110] },
+        { "name": "close", "selector": ".cart-drawer__close", "designBox": [2982, 65, 3015, 97] },
+        { "name": "progress track", "selector": ".cart-drawer__progress", "designBox": [2277, 247, 3043, 265] },
+        { "name": "first line image", "selector": ".cart-drawer__line-media", "designBox": [2278, 376, 2446, 520] },
+        { "name": "first line remove", "selector": ".cart-drawer__remove", "designBox": [3002, 366, 3033, 402] },
+        { "name": "first line stepper", "selector": ".cart-drawer__stepper", "designBox": [2828, 434, 3040, 506] },
+        { "name": "subtotal label", "selector": ".cart-drawer__subtotal-label", "designBox": [2279, 1077, 2529, 1107] },
+        { "name": "checkout", "selector": ".cart-drawer__checkout", "designBox": [2277, 1157, 3043, 1253] },
+        { "name": "view cart", "selector": ".cart-drawer__view-cart", "designBox": [2277, 1282, 3043, 1377] },
+        { "name": "recommendations title", "selector": ".cart-drawer__recs-title", "designBox": [2282, 1502, 2633, 1541] },
+        { "name": "first recommendation add", "selector": ".cart-drawer__rec-add", "designBox": [2323, 1855, 2612, 1930] }
+    ],
+    "sources": [
+        "sections/header.liquid",
+        "snippets/cart-drawer.liquid",
+        "assets/cart-drawer.js",
+        "snippets/ui-dialog.liquid",
+        "assets/dialog.js",
+        "assets/alpine.store.cart.js",
+        "assets/header-cart.js",
+        "snippets/scripts.liquid",
+        "snippets/icons.liquid",
+        "snippets/image.liquid",
+        "snippets/css-variables.liquid",
+        "config/settings_schema.json",
+        "tailwind/tailwind.typography.css",
+        "assets/tailwind.output.css",
+        "locales/en.default.json",
+        "locales/en.default.schema.json"
+    ]
+}

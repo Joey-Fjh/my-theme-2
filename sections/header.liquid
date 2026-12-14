@@ -516,6 +516,9 @@
                     data-label-one="{{ 'accessibility.cart_with_count.one' | t: count: '__COUNT__' | escape }}"
                     data-label-other="{{ 'accessibility.cart_with_count.other' | t: count: '__COUNT__' | escape }}"
                     :aria-label="ariaLabel"
+                    {% if settings.cart_type != 'page' %}
+                        @click="$store.dialog.openFromLink('cart-drawer', $event, $el)"
+                    {% endif %}
                 >
                     {% render 'icons', icon: 'icon-cart', size: 'md', class: 'header__cart-icon' %}
                     <span
@@ -534,6 +537,13 @@
         </div>
     </div>
 </header>
+
+{%- if settings.cart_type != 'page' -%}
+    {%- render 'cart-drawer',
+        color_scheme: section.settings.color_scheme,
+        recommendations: recommendations
+    -%}
+{%- endif -%}
 
 {% stylesheet %}
     /* Transparent so section line work that overshoots into the header band
