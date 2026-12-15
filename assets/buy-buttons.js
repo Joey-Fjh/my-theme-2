@@ -36,6 +36,7 @@ define('BuyButtons', () => ({
 
     init() {
         const dataset = this.$el?.dataset || {};
+        this._closeDialogId = dataset.closeDialog;
         this._buttonLabels = {
             addToCart: dataset.addToCartText || '',
             soldOut: dataset.soldOutText || '',
@@ -191,15 +192,19 @@ define('BuyButtons', () => ({
 
         cart.add([this._buildCartItem()])
             .then(() => {
+                const dialogId = this._closeDialogId;
+                if (dialogId && !this.$el.isConnected) return;
                 this._showSuccessState();
                 const dialogStore = store('dialog');
+                const returnTo = dialogId && dialogStore?.openerFor(dialogId);
+                if (dialogId) dialogStore?.close(dialogId);
                 if (
                     dialogStore &&
                     typeof dialogStore.open === 'function' &&
                     document.querySelector('dialog[data-dialog-root][data-dialog-id="cart-drawer"]')
                 ) {
                     const opener = this.$el?.querySelector('button[type="submit"]') || this.$el;
-                    dialogStore.open('cart-drawer', { opener });
+                    dialogStore.open('cart-drawer', { opener: returnTo || opener });
                 }
             })
             .catch((err) => {

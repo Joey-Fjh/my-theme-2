@@ -6,6 +6,8 @@
     @param {string} [product_form_id] - Form ID. Defaults to product-form- plus section_id.
     @param {string} [section_id] - Section ID for Alpine sync and element IDs.
     @param {string} [gallery_id] - Product gallery element id.
+    @param {boolean} [update_url] - Update the page URL on selection (default: true).
+    @param {boolean} [show_selected_values] - Include the selected value in every legend.
     @param {string} [size_guide_dialog_id] - Optional `ui-dialog` id opened by the Size Guide link when JS is available.
 {% enddoc %}
 
@@ -58,7 +60,7 @@
         data-gallery-id="{{ gallery_id | escape }}"
         data-selected-variant-id="{{ current_variant.id | default: '' }}"
         data-color-option-index="{{ color_option_index }}"
-        data-update-url="true"
+        data-update-url="{{ update_url | default: true, allow_false: true }}"
         data-variants="{{ product.variants | json | escape }}"
         data-variants-quantity-meta="{{ variants_quantity_meta_json | strip | escape }}"
         data-variants-formatted-prices="{{ variants_formatted_prices_json | strip | escape }}"
@@ -95,7 +97,7 @@
                 aria-label="{{ option_name_escaped }}"
             >
                 <legend class="product-main__option-legend">
-                    {%- if is_color_option or has_swatches -%}
+                    {%- if is_color_option or has_swatches or show_selected_values -%}
                         <span class="product-main__option-name">{{ option.name }}:</span>
                         <span
                             class="product-main__option-value"

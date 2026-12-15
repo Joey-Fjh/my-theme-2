@@ -9,6 +9,22 @@
  */
 {
     "config": {
+        "quick_view": {
+            "name": "Quick view",
+            "info": "Fit & size and Material tabs appear when the product metafields custom.fit_and_size and custom.material have content, respectively. Clear a service label to hide that item.",
+            "icon_1": "First icon",
+            "icon_2": "Second icon",
+            "icon_3": "Third icon",
+            "icon_4": "Fourth icon",
+            "label_1": "First label",
+            "label_2": "Second label",
+            "label_3": "Third label",
+            "label_4": "Fourth label",
+            "default_1": "Virtual Try-On",
+            "default_2": "Prescription Ready",
+            "default_3": "Global Shipping",
+            "default_4": "Easy Returns"
+        },
         "logo": {
             "name": "Logo",
             "logo_label": "Logo",

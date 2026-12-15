@@ -207,6 +207,10 @@ export function createDialogStore() {
             return state === 'opening' || state === 'open';
         },
 
+        openerFor(id) {
+            return this._levels[this._findIndex(id)]?.returnFocusTo ?? null;
+        },
+
         dialogState(id) {
             const idx = this._findIndex(id);
             if (idx === -1) return '';
@@ -256,6 +260,9 @@ export function createDialogStore() {
             if (existingIndex !== -1) {
                 const [existing] = this._levels.splice(existingIndex, 1);
                 wasClosing = existing.state === 'closing';
+                if (wasClosing && trigger?.hasAttribute('data-dialog-update-opener')) {
+                    existing.returnFocusTo = trigger;
+                }
                 cancelLevelTimers(existing);
                 existing.state = wasClosing ? 'open' : 'opening';
                 level = existing;

@@ -1,0 +1,95 @@
+{% doc %}
+    The shared quick view shell. Product content is mounted only while the modal is in use.
+
+    @param {string} color_scheme - Header colour scheme.
+{% enddoc %}
+
+{%- capture content -%}
+    <div class="quick-view__root" x-data="quickView" data-module-id="quick-view">
+        <div class="quick-view__bar">
+            {%- render 'crosshair', x: '3.3rem', y: '50%' -%}
+            <h2 class="sr-only" id="dialog-title-quick-view" x-text="title"></h2>
+            <button
+                type="button"
+                class="quick-view__close"
+                aria-label="{{ 'accessibility.close_dialog' | t }}"
+                @click="closeThis()"
+            >
+                {%- render 'icons', icon: 'icon-close' -%}
+            </button>
+        </div>
+        <div role="status" aria-live="polite">
+            <p class="quick-view__message" x-show="loading">{{ 'accessibility.loading' | t }}</p>
+            <div class="quick-view__message" x-show="failed" x-cloak>
+                <p>{{ 'snippets.quick-view.failed' | t }}</p>
+                <a :href="url">{{ 'snippets.quick-view.full_details' | t }}</a>
+            </div>
+        </div>
+        <div id="shopify-section-quick-view"></div>
+    </div>
+{%- endcapture -%}
+
+{%- render 'ui-dialog',
+    id: 'quick-view',
+    type: 'modal',
+    panel_class: 'quick-view',
+    color_scheme: color_scheme,
+    content: content
+-%}
+
+{% stylesheet %}
+    .ui-dialog__panel.quick-view {
+        width: min(100%, 101.4rem);
+        scroll-padding-block-start: 6rem;
+    }
+
+    .quick-view__root {
+        --crosshair-span: 2rem;
+        min-width: 0;
+        flex: none;
+    }
+
+    .quick-view__bar {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 4;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        height: 5.8rem;
+        padding-inline: 1.15rem;
+        background: rgb(var(--color-background));
+    }
+
+    .quick-view__close {
+        display: grid;
+        place-items: center;
+        width: 4.4rem;
+        height: 4.4rem;
+        cursor: pointer;
+    }
+
+    .quick-view__close .icons,
+    .quick-view__close svg {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .quick-view__root :is(a, button, [tabindex]):focus-visible {
+        outline: 2px solid rgb(var(--color-foreground));
+        outline-offset: 2px;
+    }
+
+    .quick-view__message {
+        margin: 0;
+        padding: 2rem 3.2rem 5rem;
+        text-align: center;
+    }
+
+    .quick-view__message a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 4.4rem;
+        text-decoration: underline;
+    }
+{% endstylesheet %}

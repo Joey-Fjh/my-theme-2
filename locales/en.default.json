@@ -504,6 +504,14 @@
         "show_media": "Show media {{ index }}"
     },
     "snippets": {
+        "quick-view": {
+            "failed": "We couldn't load this product. You can still view it on the product page.",
+            "full_details": "View full details",
+            "information": "Product information",
+            "details": "Details",
+            "fit_and_size": "Fit & size",
+            "material": "Material"
+        },
         "listing-tabs": {
             "nav_label": "Categories"
         },
@@ -514,6 +522,7 @@
         },
         "product-card": {
             "accessibility": {
+                "quick_view": "Quick view for {{ title }}",
                 "rating": "{{ rating }} out of 5, {{ count }} reviews"
             },
             "labels": {

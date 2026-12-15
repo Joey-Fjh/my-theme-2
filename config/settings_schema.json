@@ -1448,5 +1448,214 @@
                 "info": "t:config.cart.free_shipping_threshold_info"
             }
         ]
+    },
+    {
+        "name": "t:config.quick_view.name",
+        "settings": [
+            {
+                "type": "paragraph",
+                "content": "t:config.quick_view.info"
+            },
+            {
+                "type": "select",
+                "id": "quick_view_icon_1",
+                "label": "t:config.quick_view.icon_1",
+                "options": [
+                    {
+                        "value": "none",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.none"
+                    },
+                    {
+                        "value": "eyewear",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.eyewear"
+                    },
+                    {
+                        "value": "prescription",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.prescription"
+                    },
+                    {
+                        "value": "model",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.model"
+                    },
+                    {
+                        "value": "returns",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.returns"
+                    },
+                    {
+                        "value": "check",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.check"
+                    },
+                    {
+                        "value": "info",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.info"
+                    },
+                    {
+                        "value": "document",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.document"
+                    },
+                    {
+                        "value": "eye",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.eye"
+                    }
+                ],
+                "default": "eyewear"
+            },
+            {
+                "type": "text",
+                "id": "quick_view_label_1",
+                "label": "t:config.quick_view.label_1",
+                "default": "t:config.quick_view.default_1"
+            },
+            {
+                "type": "select",
+                "id": "quick_view_icon_2",
+                "label": "t:config.quick_view.icon_2",
+                "options": [
+                    {
+                        "value": "none",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.none"
+                    },
+                    {
+                        "value": "eyewear",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.eyewear"
+                    },
+                    {
+                        "value": "prescription",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.prescription"
+                    },
+                    {
+                        "value": "model",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.model"
+                    },
+                    {
+                        "value": "returns",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.returns"
+                    },
+                    {
+                        "value": "check",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.check"
+                    },
+                    {
+                        "value": "info",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.info"
+                    },
+                    {
+                        "value": "document",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.document"
+                    },
+                    {
+                        "value": "eye",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.eye"
+                    }
+                ],
+                "default": "prescription"
+            },
+            {
+                "type": "text",
+                "id": "quick_view_label_2",
+                "label": "t:config.quick_view.label_2",
+                "default": "t:config.quick_view.default_2"
+            },
+            {
+                "type": "select",
+                "id": "quick_view_icon_3",
+                "label": "t:config.quick_view.icon_3",
+                "options": [
+                    {
+                        "value": "none",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.none"
+                    },
+                    {
+                        "value": "eyewear",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.eyewear"
+                    },
+                    {
+                        "value": "prescription",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.prescription"
+                    },
+                    {
+                        "value": "model",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.model"
+                    },
+                    {
+                        "value": "returns",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.returns"
+                    },
+                    {
+                        "value": "check",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.check"
+                    },
+                    {
+                        "value": "info",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.info"
+                    },
+                    {
+                        "value": "document",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.document"
+                    },
+                    {
+                        "value": "eye",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.eye"
+                    }
+                ],
+                "default": "model"
+            },
+            {
+                "type": "text",
+                "id": "quick_view_label_3",
+                "label": "t:config.quick_view.label_3",
+                "default": "t:config.quick_view.default_3"
+            },
+            {
+                "type": "select",
+                "id": "quick_view_icon_4",
+                "label": "t:config.quick_view.icon_4",
+                "options": [
+                    {
+                        "value": "none",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.none"
+                    },
+                    {
+                        "value": "eyewear",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.eyewear"
+                    },
+                    {
+                        "value": "prescription",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.prescription"
+                    },
+                    {
+                        "value": "model",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.model"
+                    },
+                    {
+                        "value": "returns",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.returns"
+                    },
+                    {
+                        "value": "check",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.check"
+                    },
+                    {
+                        "value": "info",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.info"
+                    },
+                    {
+                        "value": "document",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.document"
+                    },
+                    {
+                        "value": "eye",
+                        "label": "t:sections.service-strip.blocks.service_item.options.icon.eye"
+                    }
+                ],
+                "default": "returns"
+            },
+            {
+                "type": "text",
+                "id": "quick_view_label_4",
+                "label": "t:config.quick_view.label_4",
+                "default": "t:config.quick_view.default_4"
+            }
+        ]
     }
 ]

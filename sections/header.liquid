@@ -542,6 +542,8 @@
     </div>
 </header>
 
+{%- render 'quick-view-dialog', color_scheme: section.settings.color_scheme -%}
+
 {%- render 'search-drawer',
     color_scheme: section.settings.color_scheme,
     popular_terms: section.settings.search_popular_terms

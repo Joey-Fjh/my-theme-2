@@ -1,0 +1,59 @@
+{
+    "batch": "OV3",
+    "url": "/collections/all",
+    "design": "docs/design/inputs/overlay/quick-view.png",
+    "frame": {
+        "selector": ".quick-view",
+        "designBox": [217, 85, 1231, 1007]
+    },
+    "compareWidths": [1440],
+    "captureWidths": [768, 375],
+    "open": [
+        {
+            "click": ".product-card__quick-view",
+            "waitFor": ".quick-view__title"
+        }
+    ],
+    "masks": [
+        { "selector": ".quick-view__media" },
+        { "designBox": [249, 151, 786, 578] },
+        { "selector": ".quick-view__thumbs" },
+        { "designBox": [249, 591, 786, 693] },
+        { "designBox": [830, 150, 1205, 525] },
+        { "selector": ".quick-view__panel-copy" },
+        { "designBox": [270, 900, 1180, 960] }
+    ],
+    "measure": [
+        { "name": "close", "selector": ".quick-view__close", "designBox": [1187, 105, 1206, 124] },
+        { "name": "main media", "selector": ".quick-view__media", "designBox": [249, 151, 786, 578] },
+        { "name": "thumbnails", "selector": ".quick-view__thumbs", "designBox": [249, 591, 786, 693] },
+        { "name": "title", "selector": ".quick-view__title", "designBox": [837, 157, 1117, 186] },
+        { "name": "add to cart", "selector": ".quick-view__add", "designBox": [839, 552, 1198, 605] },
+        { "name": "full details", "selector": ".quick-view__details-link", "designBox": [839, 623, 1199, 677] },
+        { "name": "first service item", "selector": ".quick-view__service-item", "designBox": [310, 747, 422, 800] },
+        { "name": "first tab", "selector": ".quick-view__tab", "designBox": [300, 849, 381, 863] },
+        { "name": "panel copy", "selector": ".quick-view__panel-copy", "designBox": [281, 910, 1165, 955] }
+    ],
+    "sources": [
+        "sections/header.liquid",
+        "sections/quick-view.liquid",
+        "snippets/quick-view-dialog.liquid",
+        "assets/quick-view.js",
+        "snippets/product-card.liquid",
+        "snippets/product-variant-picker.liquid",
+        "snippets/buy-buttons.liquid",
+        "assets/variant-picker.js",
+        "assets/buy-buttons.js",
+        "snippets/ui-dialog.liquid",
+        "assets/dialog.js",
+        "snippets/scripts.liquid",
+        "snippets/icons.liquid",
+        "snippets/image.liquid",
+        "snippets/css-variables.liquid",
+        "config/settings_schema.json",
+        "tailwind/tailwind.typography.css",
+        "assets/tailwind.output.css",
+        "locales/en.default.json",
+        "locales/en.default.schema.json"
+    ]
+}

@@ -11,6 +11,8 @@
     @param {string} [product_form_id] - Form ID. Defaults to 'product-form-' + section_id when omitted.
     @param [quantity_block] - Optional quantity selector block rendered in the purchase row
     @param {boolean} [show_dynamic_checkout] - Show Shopify dynamic checkout buttons (default: true)
+    @param {string} [close_dialog_id] - Close this add-only dialog on success and restore focus to its opener.
+    @param {string} [submit_class] - Additional class for the add button.
 
     Usage: {% render 'buy-buttons', product: product, block: block, product_form_id:
     product_form_id, section_id: section_id %}
@@ -19,6 +21,9 @@
 {%- assign section_id = section_id | default: '' -%}
 {%- assign product_form_id = product_form_id | default: 'product-form-' | append: section_id -%}
 {%- assign show_dynamic_checkout = show_dynamic_checkout | default: true -%}
+{%- if close_dialog_id != blank -%}
+    {%- assign show_dynamic_checkout = false -%}
+{%- endif -%}
 {%- assign show_quantity_control = false -%}
 {%- if quantity_block != blank -%}
     {%- assign show_quantity_control = true -%}
@@ -64,6 +69,9 @@
         data-unavailable-text="{{ 'products.product.unavailable' | t | escape }}"
         x-data="BuyButtons()"
         data-module-id="buy-buttons"
+        {% if close_dialog_id != blank %}
+            data-close-dialog="{{ close_dialog_id | escape }}"
+        {% endif %}
         {{ block.shopify_attributes }}
     >
         {%- form 'product',
@@ -104,7 +112,7 @@
                     <button
                         type="submit"
                         name="add"
-                        class="buy-buttons__submit product-main__add btn"
+                        class="buy-buttons__submit product-main__add btn{% if submit_class != blank %} {{ submit_class | escape }}{% endif %}"
                         data-available-class="{{ available_classes | escape }}"
                         data-unavailable-class="{{ unavailable_classes | escape }}"
                         :class="
