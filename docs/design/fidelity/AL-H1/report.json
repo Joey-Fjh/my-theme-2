@@ -1,36 +1,36 @@
 {
     "tool": "fidelity/1",
     "batch": "AL-H1",
-    "generatedAt": "2026-12-01T11:11:10.941Z",
+    "generatedAt": "2026-12-15T15:32:00.150Z",
     "spec": "docs/design/fidelity/AL-H1/spec.json",
     "design": "docs/design/inputs/home-desktop.png",
     "designHash": "186f8d3c712a715f7dd624f174ea165b57298a85145562c9de692ab93958145d",
-    "baseUrl": "http://127.0.0.1:9292",
+    "baseUrl": "http://127.0.0.1:9293",
     "url": "/",
     "diffThreshold": 48,
     "specHash": "74fbfe5206789260b87d74ee616776e0fbea62b2d3b00a4d2c22d24e8a5aead9",
     "sources": {
-        "sections/hero.liquid": "406fa2775bf70d1d12e05e7525371695001010541bf869733c859af3cdd334a6",
-        "sections/header.liquid": "9103e32bc751e85adfa12313af6cd0ab8540210e91565b410ca673547f32270b",
+        "sections/hero.liquid": "6e807c7724da544271f35b68f30de724add5cf925d6a79b082a4a40bb801cbe4",
+        "sections/header.liquid": "d3efe5b0283bb139d8e0650c62480f40c6091b1f088a1e98a1024eb654acc00b",
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
-        "snippets/css-variables.liquid": "6570aa49742f909b09f512bd2aeed460eb396a6e22a1b54189d34890cde80571",
+        "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
         "blocks/button.liquid": "35d71e837533a3ff3b42c60541d64f2b1e9633ac3c09dea50b89921442218bb4",
         "blocks/dash.liquid": "e6b93f4c5ca87285a4bd1624f409e9d104887e4a66618efcb12712c6d7e366ba",
-        "blocks/heading.liquid": "3c4c648fe43a77965479a6dff389e2f908d8a9d49bb98d773f478ea284d47589",
-        "blocks/text.liquid": "9f3a9d22dec081b3de472c7aa404b5ad4764c73f3ccc5c2a56fcff7404e4a27a",
-        "templates/index.json": "4aa568d66278a0607aea38414c3541746bf3f30ad72f17f4eaae0881d7dd1d84",
-        "config/settings_schema.json": "c21c9c6c88fa414749702784ac6ce220928cca4511f07ca302f6c453ddd58351",
-        "assets/tailwind.output.css": "6849c4f2991e176afbb459324a954d5d354bb6e01255adfe4137c44886fb7ed7"
+        "blocks/heading.liquid": "0f5c0a87fce3c3efe062d34d3ac8d24c897bc6e2f0fa94cc4d68122481738db5",
+        "blocks/text.liquid": "0662842336484cd251f0b75a429326fbbc4fe1d004c6a232a08c814ac924ba37",
+        "templates/index.json": "25710f379923a7fdf579fa2f20de3e84ccde2b84be95acac1f19eee932db9d55",
+        "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
+        "assets/tailwind.output.css": "ca3cb08a54c77725ceaec4971e11d9c1556acb17a90551ff74aa025eaa4cb879"
     },
     "artifacts": {
-        "w1440-live.jpg": "76dd98ad3b4e280e00bb1e65466962b59d0aafa2c69d2066d09e0e999ca588cb",
+        "w1440-live.jpg": "e51669a7e04eab9d2505b3d971d18ce984a1cac760b7881d4507253f194e5452",
         "w1440-design.jpg": "02fb46c07d73dcb6660b31731bce464295c970ffb140987068af60a7df77c849",
-        "w1440-side.jpg": "4184bd9bd9f565b31d8681d7d23206981152f2efbb1db9289aacab99c944ca59",
-        "w1440-overlay.jpg": "0e10d908653f173864d9bf358c68abaeda705cb297b8d1dc79273b636c51821b",
-        "w1440-diff.jpg": "f4d1a6504df1e84d3091af5dcc04eeb02d158d906bdca242269ebc689cd402b2",
-        "w1024-live.jpg": "f6e42e5f151a2a96971813e93a13401451a63c39ab0c4e59447c4cca33d36829",
-        "w768-live.jpg": "a60af40ca06d04c2512d1ea4ec14ce3e50e1e96a452a52816a83a76445e0ebe5",
-        "w375-live.jpg": "0787419fc61dc7a12e55a7603f63a0ac14d2084781fb3e81bbc8760fed548966"
+        "w1440-side.jpg": "b063cca5292a17922cf920f72c365b9b023bd7a104875044f031d21f6c51512a",
+        "w1440-overlay.jpg": "141eb7428ad11655f69e1afd674c334362a68f427e9b49ac56c3191db731f90c",
+        "w1440-diff.jpg": "98102a9b4ccc0c4eb77535e37bd5201e7defcd7af5aeeea37c423f95540c1e11",
+        "w1024-live.jpg": "159166d3a1bef0423d2b05c367c5688fc145fc3c1145b8145fcfc8c5733f1431",
+        "w768-live.jpg": "76669259e9a6de390693db5ea7fbf5fbe8c9562176c89b70a898308a76b2a028",
+        "w375-live.jpg": "7fc34c7281889101c8ae6ff54f738a6de330a1e8897b2dae3fdd8403476b05c3"
     },
     "widths": [
         {
@@ -43,13 +43,13 @@
             },
             "clip": {
                 "x": 54,
-                "y": 40,
+                "y": 53,
                 "width": 1371,
                 "height": 836
             },
             "masks": 1,
-            "diffRatio": 0.0802,
-            "comparedPixels": 1106226,
+            "diffRatio": 0.0818,
+            "comparedPixels": 1104895,
             "horizontalOverflow": false,
             "measures": [
                 {
@@ -96,21 +96,11 @@
                 },
                 {
                     "name": "wordmark",
-                    "live": {
-                        "x": 31,
-                        "y": 204.9,
-                        "width": 431,
-                        "height": 80.8
-                    }
+                    "missing": true
                 },
                 {
                     "name": "descriptor",
-                    "live": {
-                        "x": 31,
-                        "y": 287.1,
-                        "width": 604.8,
-                        "height": 136.5
-                    }
+                    "missing": true
                 }
             ]
         },
@@ -143,21 +133,11 @@
                 },
                 {
                     "name": "wordmark",
-                    "live": {
-                        "x": 23,
-                        "y": 146.2,
-                        "width": 296.3,
-                        "height": 55.6
-                    }
+                    "missing": true
                 },
                 {
                     "name": "descriptor",
-                    "live": {
-                        "x": 23,
-                        "y": 202.7,
-                        "width": 425.7,
-                        "height": 93.8
-                    }
+                    "missing": true
                 }
             ]
         },
@@ -190,21 +170,11 @@
                 },
                 {
                     "name": "wordmark",
-                    "live": {
-                        "x": 18.3,
-                        "y": 122.3,
-                        "width": 232.8,
-                        "height": 43.7
-                    }
+                    "missing": true
                 },
                 {
                     "name": "descriptor",
-                    "live": {
-                        "x": 18.3,
-                        "y": 166.7,
-                        "width": 289.5,
-                        "height": 61.3
-                    }
+                    "missing": true
                 }
             ]
         },
@@ -213,48 +183,38 @@
             "mode": "capture",
             "frame": {
                 "width": 328,
-                "height": 727
+                "height": 753
             },
             "horizontalOverflow": false,
             "measures": [
                 {
                     "name": "outer ring",
                     "live": {
-                        "x": 28.5,
-                        "y": 357.8,
-                        "width": 271,
-                        "height": 271
+                        "x": 22,
+                        "y": 223.3,
+                        "width": 284,
+                        "height": 284
                     }
                 },
                 {
                     "name": "cta",
                     "live": {
                         "x": 10,
-                        "y": 288.8,
+                        "y": 665,
                         "width": 308,
                         "height": 51
                     }
                 },
                 {
                     "name": "wordmark",
-                    "live": {
-                        "x": 10,
-                        "y": 64.6,
-                        "width": 214.8,
-                        "height": 40.3
-                    }
+                    "missing": true
                 },
                 {
                     "name": "descriptor",
-                    "live": {
-                        "x": 10,
-                        "y": 105.3,
-                        "width": 308,
-                        "height": 61.3
-                    }
+                    "missing": true
                 }
             ]
         }
     ],
-    "integrity": "f81495782cb0fe9070aeabd626e65475181599945eba12822479293c1c50bc47"
+    "integrity": "4c3c595c13931719c3bdeeb9be10f269ad1c008f3a21be48f92e8c196001f016"
 }

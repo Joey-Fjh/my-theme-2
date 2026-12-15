@@ -594,31 +594,46 @@
 
     @container hero-frame (max-width: 59.99rem) {
         .hero__grid::before,
-        .hero__junction {
+        .hero__junction,
+        .hero__ring-mark--stage,
+        .hero__ring-scale,
+        .hero__model,
+        .hero__diameter {
             display: none;
         }
 
         .hero__grid {
+            --hero-ring-gap: max(5px, 1.35cqi);
             grid-template-columns: minmax(0, 1fr);
-            row-gap: var(--spacing-step-xl);
-            padding-block: var(--spacing-step-l);
+            row-gap: var(--spacing-step-l);
+            padding-block: calc(2 * var(--spacing-section));
             padding-inline: var(--spacing-step-m);
         }
 
         .hero__copy {
-            --hero-slot-gap: var(--spacing-group);
-            gap: var(--hero-slot-gap);
-            padding: 0;
+            /* stylelint-disable-next-line plugin/no-unsupported-browser-features -- HM2, user-approved 2026-12-15: caniuse marks this display value partial for semantic elements (buttons, lists, tables); .hero__copy is a plain div, and every browser in .browserslistrc supports the layout. */
+            display: contents;
         }
 
-        .hero__copy > .block-dash + *,
-        .hero__copy > .type-preset-h2 + *,
-        .hero__copy > div:has(.block-button--outline) {
-            margin-block-start: 0;
+        /* Only siblings after the first H2 move past the ring and rule.
+           Without that preset all copy stays before the visual. */
+        .hero__copy > .type-preset-h2 ~ * {
+            order: 1;
+        }
+
+        .hero__grid:has(> .hero__copy > .type-preset-h2 ~ *)::after {
+            content: '';
+            height: 1px;
+            background-color: var(--hero-line-color);
+        }
+
+        .hero__copy > .type-preset-h1 + .type-preset-h2 {
+            margin-block-start: calc(-1 * var(--spacing-tight));
         }
 
         .hero__copy > div:has(.block-button--outline) {
             width: 100%;
+            margin-block-start: var(--spacing-group);
         }
 
         .hero__copy .block-button--outline {
@@ -628,30 +643,45 @@
         }
 
         .hero__visual {
-            flex-direction: column;
-            gap: var(--spacing-group);
+            margin-inline: var(--spacing-step-l);
             padding: 0;
         }
 
-        .hero__stage {
-            width: 88%;
+        .hero__stage > .hero__ring-mark--side {
+            --crosshair-span: 1.6rem;
         }
 
-        .hero__specs {
-            position: static;
-            inset: auto;
-            pointer-events: auto;
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: var(--spacing-related) var(--spacing-group);
-            width: 100%;
-            padding-block-start: var(--spacing-related);
-            border-block-start: 1px solid var(--hero-line-color);
+        .hero__ring-mark--side::after {
+            content: '';
+            position: absolute;
+            inset-block: 0;
+            inset-inline-start: 50%;
+            width: 1px;
+            background-color: currentColor;
         }
 
-        .hero__note {
-            position: static;
-            inset: auto;
+        .hero__arcs {
+            --hero-arc-width: clamp(2px, 0.6cqi, 3.5px);
+            background: conic-gradient(
+                transparent 0 95deg,
+                rgb(var(--color-accent-background)) 95deg 146deg,
+                transparent 146deg 280deg,
+                rgb(var(--color-accent-background)) 280deg 339deg,
+                transparent 339deg
+            );
+        }
+
+        .hero__focus {
+            inset-inline-start: 10%;
+            inset-block-start: 65%;
+            transform: translateY(-50%);
+            max-width: 75%;
+            overflow-wrap: anywhere;
+        }
+
+        .hero__visual:has(.hero__portrait-media) .hero__focus {
+            padding: 0.25em 0.4em;
+            background-color: var(--color-veil);
         }
     }
 {% endstylesheet %}
