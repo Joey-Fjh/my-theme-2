@@ -1,0 +1,516 @@
+{% doc %}
+    Renders the header search drawer and the slot for the predictive-search section.
+
+    @param {string} color_scheme - Header colour scheme.
+    @param {string} [popular_terms] - One search term per line. Blank hides the list.
+{% enddoc %}
+
+{%- assign terms = popular_terms | newline_to_br | split: '<br />' -%}
+{%- capture popular_links -%}
+    {%- for line in terms -%}
+        {%- assign term = line | strip -%}
+        {%- if term != blank -%}
+            <li>
+                <a
+                    class="search-drawer__popular-link"
+                    href="{{ routes.search_url }}?q={{ term | url_encode }}"
+                >
+                    <span class="search-drawer__popular-term">{{ term | escape }}</span>
+                    {%- render 'icons',
+                        icon: 'icon-arrow-right',
+                        size: 'sm',
+                        class: 'search-drawer__popular-arrow'
+                    -%}
+                </a>
+            </li>
+        {%- endif -%}
+    {%- endfor -%}
+{%- endcapture -%}
+
+{%- capture drawer_content -%}
+    <div
+        class="search-drawer__root"
+        x-data="searchDrawer"
+        data-module-id="search-drawer"
+        data-predictive-search-url="{{ routes.predictive_search_url | escape }}"
+        data-search-error="{{ 'search.drawer.error' | t }}"
+    >
+        <div class="search-drawer__body">
+            <div class="search-drawer__header">
+                <h2 id="dialog-title-search-drawer" class="search-drawer__title">
+                    <span>{{ 'search.search' | t }}</span>
+                </h2>
+                <button
+                    class="search-drawer__close"
+                    type="button"
+                    aria-label="{{ 'accessibility.close_dialog' | t }}"
+                    @click="closeThis()"
+                >
+                    {%- render 'icons', icon: 'icon-close', class: 'search-drawer__close-icon' -%}
+                </button>
+            </div>
+
+            <p class="search-drawer__kicker">{{ 'search.drawer.kicker' | t }}</p>
+            <h3 class="search-drawer__heading">{{ 'search.drawer.heading' | t }}</h3>
+            <form action="{{ routes.search_url }}" method="get" role="search">
+                <div class="search-drawer__field">
+                    <label class="sr-only" for="SearchDrawerInput">{{ 'search.search' | t }}</label>
+                    <button
+                        class="search-drawer__submit"
+                        type="submit"
+                        aria-label="{{ 'search.submit' | t }}"
+                    >
+                        {%- render 'icons',
+                            icon: 'icon-search',
+                            class: 'search-drawer__search-icon'
+                        -%}
+                    </button>
+                    <input
+                        id="SearchDrawerInput"
+                        class="search-drawer__input"
+                        type="search"
+                        name="q"
+                        value="{{ search.terms | escape }}"
+                        placeholder="{{ 'search.placeholder' | t }}"
+                        autocomplete="off"
+                        @input="update()"
+                        @keydown.escape.prevent="closeThis()"
+                    >
+                    <button
+                        class="search-drawer__clear"
+                        type="button"
+                        aria-label="{{ 'search.clear' | t }}"
+                        x-show="query"
+                        x-cloak
+                        @click="clear()"
+                    >
+                        {%- render 'icons',
+                            icon: 'icon-close',
+                            size: 'xs',
+                            class: 'search-drawer__clear-icon'
+                        -%}
+                    </button>
+                </div>
+                <input type="hidden" name="type" value="product">
+                <input type="hidden" name="options[prefix]" value="last">
+            </form>
+
+            {%- if popular_links != blank -%}
+                <h3 class="search-drawer__popular-label">{{ 'search.drawer.popular' | t }}</h3>
+                <ul class="search-drawer__popular" role="list">
+                    {{- popular_links -}}
+                </ul>
+            {%- endif -%}
+
+            <div class="search-drawer__products" x-show="term" x-cloak>
+                <div class="search-drawer__products-header">
+                    <h3 class="search-drawer__products-label">
+                        {{- 'search.drawer.products' | t -}}
+                    </h3>
+                    <a class="search-drawer__view-all" :href="resultsUrl">
+                        {{- 'search.drawer.view_all' | t -}}
+                        {%- render 'icons',
+                            icon: 'icon-arrow-right',
+                            size: 'xs',
+                            class: 'search-drawer__view-arrow'
+                        -%}
+                    </a>
+                </div>
+                <div data-search-results>
+                    <div data-search-response></div>
+                </div>
+                <div class="search-drawer__message" x-show="failed" x-cloak>
+                    <p>{{ 'search.drawer.error' | t }}</p>
+                    <a :href="resultsUrl">{{ 'search.drawer.full_results' | t }}</a>
+                </div>
+            </div>
+            <span class="sr-only" role="status" aria-live="polite" x-text="status"></span>
+        </div>
+        <div class="search-drawer__tips">
+            <p class="search-drawer__tips-label">
+                {{- 'search.drawer.tips' | t: shop_name: shop.name -}}
+            </p>
+            <p>{{ 'search.drawer.tip_explore' | t }}</p>
+            <p>{{ 'search.drawer.tip_enter' | t }}</p>
+        </div>
+    </div>
+{%- endcapture -%}
+
+{%- render 'ui-dialog',
+    id: 'search-drawer',
+    type: 'drawer',
+    position: 'right',
+    panel_class: 'search-drawer',
+    color_scheme: color_scheme,
+    content: drawer_content
+-%}
+
+{% stylesheet %}
+    .ui-dialog__panel.search-drawer {
+        --search-gutter: 3.95rem;
+        --search-accent: rgb(var(--color-accent-background));
+        width: min(100%, 59.1rem);
+    }
+
+    .search-drawer__root {
+        display: flex;
+        flex-direction: column;
+        min-height: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .search-drawer__body {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: min(50%, 26rem);
+        padding: 3.8rem var(--search-gutter) 3rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .search-drawer__root :focus-visible {
+        outline: 2px solid var(--search-accent);
+        outline-offset: 2px;
+    }
+
+    .search-drawer__header,
+    .search-drawer__products-header {
+        display: flex;
+        justify-content: space-between;
+        gap: 1.2rem;
+        margin-inline: -0.5rem;
+        padding-inline: 0.5rem;
+        border-bottom: 1px solid var(--color-line);
+    }
+
+    .search-drawer__header {
+        align-items: flex-start;
+        padding-bottom: 1.7rem;
+    }
+
+    .search-drawer__title {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.7rem;
+        margin: 0;
+        font-family: var(--font-heading-family);
+        font-size: calc(var(--font-heading-scale) * 3.5rem);
+        font-weight: var(--font-heading-weight-bold);
+        line-height: calc(var(--font-heading-line-height) * 0.89);
+        letter-spacing: inherit;
+        text-transform: uppercase;
+    }
+
+    .search-drawer__title span {
+        position: relative;
+        top: 0.3rem;
+    }
+
+    .search-drawer__title::before {
+        flex: 0 0 0.8rem;
+        height: 3.2rem;
+        background-color: var(--search-accent);
+        content: '';
+    }
+
+    .search-drawer__close,
+    .search-drawer__submit,
+    .search-drawer__clear {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        min-width: 4.4rem;
+        min-height: 4.4rem;
+        padding: 0;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+    }
+
+    .search-drawer__close {
+        margin-block-start: 0.5rem;
+        margin-inline-end: -0.6rem;
+    }
+
+    .search-drawer__close-icon {
+        width: 2.9rem;
+        height: 2.9rem;
+    }
+
+    .search-drawer__kicker,
+    .search-drawer__popular-label,
+    .search-drawer__products-label,
+    .search-drawer__tips-label {
+        width: fit-content;
+        margin: 0;
+        font-family: var(--font-mono-family);
+        font-size: calc(var(--font-body-scale) * 1.55rem);
+        font-weight: var(--font-mono-weight);
+        line-height: calc(var(--font-body-line-height) * 0.5);
+        letter-spacing: inherit;
+        text-transform: uppercase;
+    }
+
+    .search-drawer__kicker {
+        margin-block-start: 3.4rem;
+    }
+
+    .search-drawer__heading {
+        width: fit-content;
+        margin: 3.1rem 0 3.8rem;
+        font-family: var(--font-heading-family);
+        font-size: calc(var(--font-heading-scale) * 2.33rem);
+        font-weight: var(--font-heading-weight-regular);
+        line-height: calc(var(--font-heading-line-height) * 0.69);
+        letter-spacing: inherit;
+        text-transform: uppercase;
+    }
+
+    .search-drawer__field {
+        display: flex;
+        align-items: center;
+        min-height: 8.1rem;
+        padding-inline: 0.75rem;
+        border: 2px solid var(--color-line-strong);
+    }
+
+    .search-drawer__field:focus-within {
+        outline: 2px solid rgb(var(--color-foreground));
+        outline-offset: -2px;
+    }
+
+    .search-drawer__input:focus-visible {
+        /* The outline follows the entire field, including its search and clear controls. */
+        outline: none;
+    }
+
+    .search-drawer__search-icon {
+        width: 5.8rem;
+        height: 5.8rem;
+    }
+
+    .search-drawer__input {
+        flex: 1 1 auto;
+        min-width: 0;
+        min-height: 4.4rem;
+        padding: 0 0.5rem;
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font-size: calc(var(--font-body-scale) * 2.4rem);
+        font-weight: var(--font-body-weight-light);
+    }
+
+    .search-drawer__input::-webkit-search-cancel-button {
+        appearance: none;
+    }
+
+    .search-drawer__clear-icon {
+        width: 1.7rem;
+        height: 1.7rem;
+    }
+
+    .search-drawer__popular-label {
+        margin-block-start: 2.9rem;
+        color: var(--color-subtle);
+    }
+
+    .search-drawer__popular {
+        margin-block-start: 0.55rem;
+    }
+
+    .search-drawer__popular-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.2rem;
+        min-height: 5.1rem;
+        padding-inline-end: 0.9rem;
+    }
+
+    .search-drawer__popular-term {
+        font-size: calc(var(--font-body-scale) * 2.06rem);
+        font-weight: var(--font-body-weight-light);
+        line-height: calc(var(--font-body-line-height) * 0.8);
+    }
+
+    /* Trim the outer leading while keeping a full line between wrapped terms. */
+    .search-drawer__popular-term::before,
+    .search-drawer__popular-term::after {
+        display: block;
+        margin-block: -0.19em;
+        content: '';
+    }
+
+    .search-drawer__popular-arrow {
+        width: 2rem;
+        height: 1.2rem;
+        transform: rotate(-45deg);
+        color: var(--search-accent);
+    }
+
+    .search-drawer__products {
+        margin-block-start: 2.4rem;
+        border-top: 1px solid var(--color-line);
+    }
+
+    .search-drawer__products-header {
+        align-items: center;
+        min-height: 6.7rem;
+    }
+
+    .search-drawer__products-label {
+        margin-block-start: 0.6rem;
+        font-size: calc(var(--font-body-scale) * 1.66rem);
+    }
+
+    .search-drawer__view-all,
+    .search-drawer__message a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        min-height: 4.4rem;
+        color: var(--search-accent);
+    }
+
+    .search-drawer__view-all {
+        flex-shrink: 0;
+        max-width: 45%;
+        margin-inline-end: 4.4rem;
+        margin-block-end: 0.3rem;
+        font-size: calc(var(--font-body-scale) * 1.45rem);
+        text-transform: uppercase;
+    }
+
+    .search-drawer__view-arrow {
+        width: 1.3rem;
+        height: 1rem;
+    }
+
+    .search-drawer__message {
+        margin-block-start: 2rem;
+    }
+
+    .search-drawer__tips {
+        flex: none;
+        padding: 1.9rem var(--search-gutter) 1.25rem;
+        border-top: 1px solid var(--color-line);
+        background: var(--color-surface-muted);
+        font-size: calc(var(--font-body-scale) * 1.8rem);
+        font-weight: var(--font-body-weight-light);
+    }
+
+    .search-drawer__tips-label {
+        margin-block-end: 1rem;
+        color: var(--search-accent);
+        letter-spacing: 0.04em;
+        line-height: var(--font-body-line-height);
+    }
+
+    .search-drawer__tips p:last-child {
+        margin-block-start: 0.4rem;
+        color: var(--color-subtle);
+    }
+
+    @media (width < 64rem) {
+        .ui-dialog__panel.search-drawer {
+            width: 100%;
+        }
+    }
+
+    @media (width < 48rem) {
+        .ui-dialog__panel.search-drawer {
+            --search-gutter: var(--spacing-step-l);
+        }
+
+        .search-drawer__body {
+            padding-block: 1.6rem;
+        }
+
+        .search-drawer__header {
+            align-items: center;
+            padding-bottom: 1.2rem;
+        }
+
+        .search-drawer__title {
+            align-items: center;
+            gap: 1rem;
+            font-size: calc(var(--font-heading-scale) * 2.6rem);
+        }
+
+        .search-drawer__title::before {
+            flex-basis: 0.5rem;
+            height: 2.4rem;
+        }
+
+        .search-drawer__close {
+            margin-block-start: 0;
+        }
+
+        .search-drawer__kicker,
+        .search-drawer__popular-label,
+        .search-drawer__products-label,
+        .search-drawer__tips-label,
+        .search-drawer__view-all {
+            margin-inline: 0;
+            font-size: calc(var(--font-body-scale) * 1.3rem);
+            line-height: var(--font-body-line-height);
+        }
+
+        .search-drawer__kicker,
+        .search-drawer__popular-label,
+        .search-drawer__products {
+            margin-block-start: 1.8rem;
+        }
+
+        .search-drawer__heading {
+            margin-block: 1rem 1.8rem;
+            font-size: calc(var(--font-heading-scale) * 1.9rem);
+            line-height: var(--font-heading-line-height);
+        }
+
+        .search-drawer__field {
+            min-height: 5.8rem;
+            padding-inline: 0.2rem;
+        }
+
+        .search-drawer__search-icon {
+            width: 4rem;
+            height: 4rem;
+        }
+
+        .search-drawer__input,
+        .search-drawer__popular-term {
+            font-size: calc(var(--font-body-scale) * 1.8rem);
+            line-height: var(--font-body-line-height);
+        }
+
+        .search-drawer__popular-link {
+            min-height: 4.4rem;
+        }
+
+        .search-drawer__products-header {
+            min-height: 5.4rem;
+        }
+
+        .search-drawer__products-label {
+            margin: 0;
+        }
+
+        .search-drawer__popular-term::before,
+        .search-drawer__popular-term::after {
+            display: none;
+        }
+
+        .search-drawer__tips {
+            padding-block: 1.4rem;
+            font-size: calc(var(--font-body-scale) * 1.4rem);
+        }
+
+        .search-drawer__tips-label {
+            margin-block-end: 0.5rem;
+        }
+    }
+{% endstylesheet %}

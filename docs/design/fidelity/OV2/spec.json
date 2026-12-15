@@ -1,0 +1,53 @@
+{
+    "batch": "OV2",
+    "url": "/search?q=shirt&type=product",
+    "design": "docs/design/inputs/overlay/search-overlay.png",
+    "frame": {
+        "selector": ".search-drawer",
+        "designBox": [849, 0, 1440, 1000]
+    },
+    "compareWidths": [1440],
+    "captureWidths": [768, 375],
+    "open": [
+        {
+            "click": ".header__search",
+            "waitFor": ".search-drawer__product"
+        }
+    ],
+    "masks": [
+        { "designBox": [955, 255, 1340, 300] },
+        { "selector": ".search-drawer__products-list" },
+        { "designBox": [880, 615, 1405, 1000] },
+        { "selector": ".search-drawer__tips" }
+    ],
+    "measure": [
+        { "name": "title", "selector": ".search-drawer__title", "designBox": [888, 38, 1055, 72] },
+        { "name": "close", "selector": ".search-drawer__close", "designBox": [1375, 56, 1393, 74] },
+        { "name": "kicker", "selector": ".search-drawer__kicker", "designBox": [890, 139, 1028, 150] },
+        { "name": "heading", "selector": ".search-drawer__heading", "designBox": [889, 181, 1185, 199] },
+        { "name": "field", "selector": ".search-drawer__field", "designBox": [888, 237, 1400, 318] },
+        { "name": "popular label", "selector": ".search-drawer__popular-label", "designBox": [890, 347, 1023, 357] },
+        { "name": "first popular term", "selector": ".search-drawer__popular-term", "designBox": [889, 381, 1018, 396] },
+        { "name": "products label", "selector": ".search-drawer__products-label", "designBox": [889, 571, 1068, 583] },
+        { "name": "view all", "selector": ".search-drawer__view-all", "designBox": [1271, 567, 1354, 578] },
+        { "name": "first product image", "selector": ".search-drawer__product-media", "designBox": [888, 629, 1075, 771] },
+        { "name": "first product title", "selector": ".search-drawer__product-title", "designBox": [1096, 643, 1251, 660] },
+        { "name": "tips", "selector": ".search-drawer__tips" }
+    ],
+    "sources": [
+        "sections/header.liquid",
+        "snippets/search-drawer.liquid",
+        "sections/predictive-search.liquid",
+        "assets/search-drawer.js",
+        "snippets/ui-dialog.liquid",
+        "assets/dialog.js",
+        "snippets/scripts.liquid",
+        "snippets/icons.liquid",
+        "snippets/image.liquid",
+        "snippets/css-variables.liquid",
+        "tailwind/tailwind.typography.css",
+        "assets/tailwind.output.css",
+        "locales/en.default.json",
+        "locales/en.default.schema.json"
+    ]
+}

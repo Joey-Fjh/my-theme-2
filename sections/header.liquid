@@ -479,9 +479,13 @@
 
             <div class="header__tools">
                 <a
-                    class="header__tool"
+                    class="header__tool header__search"
                     href="{{ routes.search_url }}"
                     aria-label="{{ 'accessibility.search' | t }}"
+                    x-data="dialogTrigger"
+                    data-module-id="dialog"
+                    data-dialog-target="search-drawer"
+                    @click="onTriggerClick($event)"
                 >
                     {% render 'icons',
                         icon: 'icon-search',
@@ -537,6 +541,11 @@
         </div>
     </div>
 </header>
+
+{%- render 'search-drawer',
+    color_scheme: section.settings.color_scheme,
+    popular_terms: section.settings.search_popular_terms
+-%}
 
 {%- if settings.cart_type != 'page' -%}
     {%- render 'cart-drawer',
@@ -1715,6 +1724,13 @@
             "id": "menu",
             "label": "t:labels.menu",
             "default": "main-menu"
+        },
+        {
+            "type": "textarea",
+            "id": "search_popular_terms",
+            "label": "t:sections.header.settings.search_popular_terms",
+            "info": "t:sections.header.settings.search_popular_terms_info",
+            "default": "t:sections.header.settings.search_popular_terms_default"
         },
         {
             "type": "header",

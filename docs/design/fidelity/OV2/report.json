@@ -1,0 +1,560 @@
+{
+    "tool": "fidelity/1",
+    "batch": "OV2",
+    "generatedAt": "2026-12-15T08:28:07.049Z",
+    "spec": "docs/design/fidelity/OV2/spec.json",
+    "design": "docs/design/inputs/overlay/search-overlay.png",
+    "designHash": "4431474b656b0778b137373bf439f2964d9a6252fba72cdac3e328d48328fdd0",
+    "baseUrl": "http://127.0.0.1:9292",
+    "url": "/search?q=shirt&type=product",
+    "diffThreshold": 48,
+    "specHash": "a5010dc555a83170405eaf8a79c1f76fc86106b973448db00645abd8e2880082",
+    "sources": {
+        "sections/header.liquid": "6c6fb741a84319005e1bee1caae46b9f42cee0aefa988149b1381b919fd36c0e",
+        "snippets/search-drawer.liquid": "d143b8f1d5f26093ce8489feae30fc713d64165fb390af3f1d7bd74dcc0c8d86",
+        "sections/predictive-search.liquid": "06e8ea81ad079d751700d12ff44dd333fb6c935879895076e4aeb1ee14931860",
+        "assets/search-drawer.js": "d66d830d146dbfe9b456b73a0bcc4cae4db7fe133874d405a7fa509767c856e9",
+        "snippets/ui-dialog.liquid": "fe8541501e7122d2aa6a8ca616b37ee789238839df566fb25de4542bc5123e2e",
+        "assets/dialog.js": "bc133c63f2bbf0e4b17991ae215c1ff6bf6bc84a7088113281ad5e14f1365e3a",
+        "snippets/scripts.liquid": "dedae5546e93b207e822c859e71ef2f59f1e599d30d016c76aa1a5f6e865a4b2",
+        "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
+        "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
+        "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
+        "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
+        "assets/tailwind.output.css": "ca3cb08a54c77725ceaec4971e11d9c1556acb17a90551ff74aa025eaa4cb879",
+        "locales/en.default.json": "0f35b22433b4a2f72f723435a54d05351e5fa50a3d04b9a95f35275e67276d7c",
+        "locales/en.default.schema.json": "ba7ac7811d59df4b4f720b45611677d51a14053a111dc0fd7a99cdd431469d40"
+    },
+    "artifacts": {
+        "w1440-live.jpg": "2c355582c90f20ed102190c3f0a0fe665b071a22286ed10c8725b549429fd02c",
+        "w1440-design.jpg": "1e5580be7796757325d7fa337974fddf8c4a348499e85dc98f6bbc748f5a66c0",
+        "w1440-side.jpg": "b46e76ffdc9b3bac89ed6ae2a1aa8b802b0bc4b11da5b569be7f8ad28a013cec",
+        "w1440-overlay.jpg": "bee49851c30ed155f7776778f0e07e43f5f9982a85793876f3eb7fb1155c8dd3",
+        "w1440-diff.jpg": "9d670acdafbad2bae746b344657c14ca1e7507244d0a4b70132ff94cd254601f",
+        "w768-live.jpg": "dfb434b52aaea075baf950d5cf202a9183157f3a486d2908fafb7200017b3667",
+        "w375-live.jpg": "343154f4b2edb1a84999837b677736c906d3f825050db93c5af24b97ae167297"
+    },
+    "widths": [
+        {
+            "width": 1440,
+            "mode": "compare",
+            "scale": 1,
+            "frame": {
+                "width": 591,
+                "height": 1000
+            },
+            "clip": {
+                "x": 834,
+                "y": 0,
+                "width": 591,
+                "height": 1000
+            },
+            "masks": 4,
+            "diffRatio": 0.0314,
+            "comparedPixels": 360178,
+            "horizontalOverflow": false,
+            "open": [
+                {
+                    "index": 0,
+                    "click": ".header__search",
+                    "waitFor": ".search-drawer__product"
+                }
+            ],
+            "measures": [
+                {
+                    "name": "title",
+                    "live": {
+                        "x": 39.5,
+                        "y": 38,
+                        "width": 167.3,
+                        "height": 34.3
+                    },
+                    "design": {
+                        "x": 39,
+                        "y": 38,
+                        "width": 167,
+                        "height": 34
+                    },
+                    "delta": {
+                        "x": 0.5,
+                        "y": 0,
+                        "width": 0.3,
+                        "height": 0.3
+                    }
+                },
+                {
+                    "name": "close",
+                    "live": {
+                        "x": 513.5,
+                        "y": 43,
+                        "width": 44,
+                        "height": 44
+                    },
+                    "design": {
+                        "x": 526,
+                        "y": 56,
+                        "width": 18,
+                        "height": 18
+                    },
+                    "delta": {
+                        "x": -12.5,
+                        "y": -13,
+                        "width": 26,
+                        "height": 26
+                    }
+                },
+                {
+                    "name": "kicker",
+                    "live": {
+                        "x": 39.5,
+                        "y": 139,
+                        "width": 139.5,
+                        "height": 10.8
+                    },
+                    "design": {
+                        "x": 41,
+                        "y": 139,
+                        "width": 138,
+                        "height": 11
+                    },
+                    "delta": {
+                        "x": -1.5,
+                        "y": 0,
+                        "width": 1.5,
+                        "height": -0.2
+                    }
+                },
+                {
+                    "name": "heading",
+                    "live": {
+                        "x": 39.5,
+                        "y": 180.8,
+                        "width": 296.2,
+                        "height": 17.7
+                    },
+                    "design": {
+                        "x": 40,
+                        "y": 181,
+                        "width": 296,
+                        "height": 18
+                    },
+                    "delta": {
+                        "x": -0.5,
+                        "y": -0.2,
+                        "width": 0.2,
+                        "height": -0.3
+                    }
+                },
+                {
+                    "name": "field",
+                    "live": {
+                        "x": 39.5,
+                        "y": 236.5,
+                        "width": 512,
+                        "height": 81
+                    },
+                    "design": {
+                        "x": 39,
+                        "y": 237,
+                        "width": 512,
+                        "height": 81
+                    },
+                    "delta": {
+                        "x": 0.5,
+                        "y": -0.5,
+                        "width": 0,
+                        "height": 0
+                    }
+                },
+                {
+                    "name": "popular label",
+                    "live": {
+                        "x": 39.5,
+                        "y": 346.5,
+                        "width": 148.8,
+                        "height": 10.8
+                    },
+                    "design": {
+                        "x": 41,
+                        "y": 347,
+                        "width": 133,
+                        "height": 10
+                    },
+                    "delta": {
+                        "x": -1.5,
+                        "y": -0.5,
+                        "width": 15.8,
+                        "height": 0.8
+                    }
+                },
+                {
+                    "name": "first popular term",
+                    "live": {
+                        "x": 39.5,
+                        "y": 380.7,
+                        "width": 129.2,
+                        "height": 15.3
+                    },
+                    "design": {
+                        "x": 40,
+                        "y": 381,
+                        "width": 129,
+                        "height": 15
+                    },
+                    "delta": {
+                        "x": -0.5,
+                        "y": -0.3,
+                        "width": 0.2,
+                        "height": 0.3
+                    }
+                },
+                {
+                    "name": "products label",
+                    "live": {
+                        "x": 39.5,
+                        "y": 571,
+                        "width": 179.3,
+                        "height": 11.6
+                    },
+                    "design": {
+                        "x": 40,
+                        "y": 571,
+                        "width": 179,
+                        "height": 12
+                    },
+                    "delta": {
+                        "x": -0.5,
+                        "y": 0,
+                        "width": 0.3,
+                        "height": -0.4
+                    }
+                },
+                {
+                    "name": "view all",
+                    "live": {
+                        "x": 421.2,
+                        "y": 550.4,
+                        "width": 86.3,
+                        "height": 44
+                    },
+                    "design": {
+                        "x": 422,
+                        "y": 567,
+                        "width": 83,
+                        "height": 11
+                    },
+                    "delta": {
+                        "x": -0.8,
+                        "y": -16.6,
+                        "width": 3.3,
+                        "height": 33
+                    }
+                },
+                {
+                    "name": "first product image",
+                    "live": {
+                        "x": 39.5,
+                        "y": 628.9,
+                        "width": 187.5,
+                        "height": 140.6
+                    },
+                    "design": {
+                        "x": 39,
+                        "y": 629,
+                        "width": 187,
+                        "height": 142
+                    },
+                    "delta": {
+                        "x": 0.5,
+                        "y": -0.1,
+                        "width": 0.5,
+                        "height": -1.4
+                    }
+                },
+                {
+                    "name": "first product title",
+                    "live": {
+                        "x": 247,
+                        "y": 642.9,
+                        "width": 215.8,
+                        "height": 17.6
+                    },
+                    "design": {
+                        "x": 247,
+                        "y": 643,
+                        "width": 155,
+                        "height": 17
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": -0.1,
+                        "width": 60.8,
+                        "height": 0.6
+                    }
+                },
+                {
+                    "name": "tips",
+                    "live": {
+                        "x": 0,
+                        "y": 881.4,
+                        "width": 591,
+                        "height": 118.6
+                    }
+                }
+            ]
+        },
+        {
+            "width": 768,
+            "mode": "capture",
+            "frame": {
+                "width": 753,
+                "height": 1000
+            },
+            "horizontalOverflow": false,
+            "open": [
+                {
+                    "index": 0,
+                    "click": ".header__search",
+                    "waitFor": ".search-drawer__product"
+                }
+            ],
+            "measures": [
+                {
+                    "name": "title",
+                    "live": {
+                        "x": 39.5,
+                        "y": 38,
+                        "width": 167.3,
+                        "height": 34.3
+                    }
+                },
+                {
+                    "name": "close",
+                    "live": {
+                        "x": 675.5,
+                        "y": 43,
+                        "width": 44,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "kicker",
+                    "live": {
+                        "x": 39.5,
+                        "y": 139,
+                        "width": 139.5,
+                        "height": 10.8
+                    }
+                },
+                {
+                    "name": "heading",
+                    "live": {
+                        "x": 39.5,
+                        "y": 180.8,
+                        "width": 296.2,
+                        "height": 17.7
+                    }
+                },
+                {
+                    "name": "field",
+                    "live": {
+                        "x": 39.5,
+                        "y": 236.5,
+                        "width": 674,
+                        "height": 81
+                    }
+                },
+                {
+                    "name": "popular label",
+                    "live": {
+                        "x": 39.5,
+                        "y": 346.5,
+                        "width": 148.8,
+                        "height": 10.8
+                    }
+                },
+                {
+                    "name": "first popular term",
+                    "live": {
+                        "x": 39.5,
+                        "y": 380.7,
+                        "width": 129.2,
+                        "height": 15.3
+                    }
+                },
+                {
+                    "name": "products label",
+                    "live": {
+                        "x": 39.5,
+                        "y": 571,
+                        "width": 179.3,
+                        "height": 11.6
+                    }
+                },
+                {
+                    "name": "view all",
+                    "live": {
+                        "x": 583.2,
+                        "y": 550.4,
+                        "width": 86.3,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "first product image",
+                    "live": {
+                        "x": 39.5,
+                        "y": 628.9,
+                        "width": 187.5,
+                        "height": 140.6
+                    }
+                },
+                {
+                    "name": "first product title",
+                    "live": {
+                        "x": 247,
+                        "y": 642.9,
+                        "width": 215.8,
+                        "height": 17.6
+                    }
+                },
+                {
+                    "name": "tips",
+                    "live": {
+                        "x": 0,
+                        "y": 881.4,
+                        "width": 753,
+                        "height": 118.6
+                    }
+                }
+            ]
+        },
+        {
+            "width": 375,
+            "mode": "capture",
+            "frame": {
+                "width": 360,
+                "height": 1000
+            },
+            "horizontalOverflow": false,
+            "open": [
+                {
+                    "index": 0,
+                    "click": ".header__search",
+                    "waitFor": ".search-drawer__product"
+                }
+            ],
+            "measures": [
+                {
+                    "name": "title",
+                    "live": {
+                        "x": 12,
+                        "y": 25.3,
+                        "width": 121.5,
+                        "height": 25.5
+                    }
+                },
+                {
+                    "name": "close",
+                    "live": {
+                        "x": 310,
+                        "y": 16,
+                        "width": 44,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "kicker",
+                    "live": {
+                        "x": 12,
+                        "y": 91,
+                        "width": 117,
+                        "height": 18.2
+                    }
+                },
+                {
+                    "name": "heading",
+                    "live": {
+                        "x": 12,
+                        "y": 119.2,
+                        "width": 244,
+                        "height": 20.9
+                    }
+                },
+                {
+                    "name": "field",
+                    "live": {
+                        "x": 12,
+                        "y": 158.1,
+                        "width": 336,
+                        "height": 58
+                    }
+                },
+                {
+                    "name": "popular label",
+                    "live": {
+                        "x": 12,
+                        "y": 234.1,
+                        "width": 124.8,
+                        "height": 18.2
+                    }
+                },
+                {
+                    "name": "first popular term",
+                    "live": {
+                        "x": 12,
+                        "y": 267.2,
+                        "width": 114.6,
+                        "height": 25.2
+                    }
+                },
+                {
+                    "name": "products label",
+                    "live": {
+                        "x": 12,
+                        "y": 426.2,
+                        "width": 140.4,
+                        "height": 18.2
+                    }
+                },
+                {
+                    "name": "view all",
+                    "live": {
+                        "x": 268.6,
+                        "y": 411.8,
+                        "width": 79.4,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "first product image",
+                    "live": {
+                        "x": 12,
+                        "y": 483.8,
+                        "width": 107.5,
+                        "height": 80.6
+                    }
+                },
+                {
+                    "name": "first product title",
+                    "live": {
+                        "x": 131.5,
+                        "y": 483.8,
+                        "width": 152.9,
+                        "height": 17.6
+                    }
+                },
+                {
+                    "name": "tips",
+                    "live": {
+                        "x": 0,
+                        "y": 904.6,
+                        "width": 360,
+                        "height": 95.4
+                    }
+                }
+            ]
+        }
+    ],
+    "integrity": "8dbc863eb45a3a491240c20fa12c2094434f6fcbedb8a16aeeabf4e59507c342"
+}

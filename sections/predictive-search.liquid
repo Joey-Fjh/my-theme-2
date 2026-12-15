@@ -1,0 +1,172 @@
+{%- if predictive_search.performed -%}
+    {%- assign suggestions = predictive_search.resources.products -%}
+    <div data-search-results>
+        <div data-search-response>
+            {%- if suggestions.size > 0 -%}
+                {%- liquid
+                    assign count = suggestions.size | at_most: 3
+                    if count == 1
+                        assign status = 'search.drawer.count.one' | t: count: count, terms: predictive_search.terms
+                    else
+                        assign status = 'search.drawer.count.other' | t: count: count, terms: predictive_search.terms
+                    endif
+                -%}
+                <ul
+                    class="search-drawer__products-list"
+                    role="list"
+                    data-search-status="{{ status }}"
+                >
+                    {%- for suggestion in suggestions limit: 3 -%}
+                        <li>
+                            <a class="search-drawer__product" href="{{ suggestion.url | escape }}">
+                                {%- render 'image',
+                                    image: suggestion.featured_image,
+                                    mode: 'frame',
+                                    aspect_ratio: 'landscape',
+                                    fit: 'contain',
+                                    placeholder_key: 'product-1',
+                                    wrapper_class: 'search-drawer__product-media',
+                                    sizes: '(max-width: 540px) 32vw, 187px',
+                                    widths: '180,240,375,560',
+                                    loading: 'eager',
+                                    alt: ''
+                                -%}
+                                <div class="search-drawer__details">
+                                    <span class="search-drawer__product-title">
+                                        {{- suggestion.title | escape -}}
+                                    </span>
+                                    {%- if suggestion.type != blank -%}
+                                        <span class="search-drawer__product-type">
+                                            {{- suggestion.type | escape -}}
+                                        </span>
+                                    {%- endif -%}
+                                    <span class="search-drawer__price">
+                                        {{- suggestion.price | money -}}
+                                    </span>
+                                </div>
+                                {%- render 'icons',
+                                    icon: 'icon-arrow-right',
+                                    size: 'sm',
+                                    class: 'search-drawer__product-arrow'
+                                -%}
+                            </a>
+                        </li>
+                    {%- endfor -%}
+                </ul>
+            {%- else -%}
+                <p class="search-drawer__empty" data-search-status>
+                    {{- 'search.no_results' | t: terms: predictive_search.terms -}}
+                </p>
+            {%- endif -%}
+        </div>
+    </div>
+{%- endif -%}
+
+{% stylesheet %}
+    .search-drawer__empty {
+        padding-block-start: 2rem;
+    }
+
+    .search-drawer__products-list {
+        padding-block-start: 0.7rem;
+    }
+
+    .search-drawer__product {
+        position: relative;
+        display: grid;
+        grid-template-columns: min(39%, 18.75rem) minmax(0, 1fr);
+        align-items: start;
+        gap: 2rem;
+        padding-block: 1.4rem 1.55rem;
+        border-bottom: 1px solid var(--color-line);
+    }
+
+    .search-drawer__product .search-drawer__product-media {
+        height: auto;
+        background: var(--color-surface-muted);
+    }
+
+    .search-drawer__details {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-block-start: 1.4rem;
+        padding-inline-end: 3.6rem;
+        font-size: calc(var(--font-body-scale) * 2.2rem);
+    }
+
+    .search-drawer__product-title {
+        font-family: var(--font-heading-family);
+        font-size: calc(var(--font-heading-scale) * 2.3rem);
+        line-height: calc(var(--font-heading-line-height) * 1.04);
+        text-transform: uppercase;
+    }
+
+    .search-drawer__product-title::before,
+    .search-drawer__product-title::after {
+        display: block;
+        margin-block: -0.19em;
+        content: '';
+    }
+
+    .search-drawer__product-type {
+        margin-block-start: 1.8rem;
+        font-size: calc(var(--font-body-scale) * 1.8rem);
+        font-weight: var(--font-body-weight-light);
+        color: var(--color-subtle);
+    }
+
+    .search-drawer__price {
+        margin-block-start: 0.8rem;
+    }
+
+    .search-drawer__product-arrow {
+        position: absolute;
+        inset-inline-end: 0.55rem;
+        bottom: 3.4rem;
+        width: 2.3rem;
+        height: 1.3rem;
+        color: var(--search-accent);
+    }
+
+    @media (width < 48rem) {
+        .search-drawer__product {
+            grid-template-columns: 32% minmax(0, 1fr);
+            gap: 1.2rem;
+        }
+
+        .search-drawer__details {
+            padding: 0 3rem 0 0;
+            font-size: calc(var(--font-body-scale) * 1.6rem);
+        }
+
+        .search-drawer__product-title {
+            font-size: calc(var(--font-heading-scale) * 1.6rem);
+            line-height: var(--font-heading-line-height);
+        }
+
+        .search-drawer__product-title::before,
+        .search-drawer__product-title::after {
+            display: none;
+        }
+
+        .search-drawer__product-type {
+            font-size: calc(var(--font-body-scale) * 1.4rem);
+        }
+
+        .search-drawer__product-type,
+        .search-drawer__price {
+            margin-block-start: 0.4rem;
+        }
+
+        .search-drawer__product-arrow {
+            bottom: 1.9rem;
+        }
+    }
+{% endstylesheet %}
+
+{% schema %}
+{
+    "name": "t:general.search"
+}
+{% endschema %}

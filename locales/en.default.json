@@ -249,6 +249,22 @@
         "placeholder": "Search products",
         "clear": "Clear search",
         "submit": "Submit search",
+        "drawer": {
+            "kicker": "Find your frame",
+            "heading": "Search the collection",
+            "popular": "Popular searches",
+            "products": "Suggested products",
+            "view_all": "View all",
+            "count": {
+                "one": "{{ count }} suggested product for “{{ terms }}”.",
+                "other": "{{ count }} suggested products for “{{ terms }}”."
+            },
+            "error": "We couldn’t load suggestions.",
+            "full_results": "View all search results",
+            "tips": "Search tips / {{ shop_name }}",
+            "tip_explore": "Explore by model, material, or color.",
+            "tip_enter": "Press Enter to view all matching frames."
+        },
         "results_for_prefix": "Results for",
         "quoted_terms": "“{{ terms }}”",
         "results_count": {
