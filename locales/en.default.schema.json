@@ -195,6 +195,7 @@
         "footer": "Footer",
         "header": "Header",
         "layout": "Layout",
+        "overlays": "Overlays",
         "page": "Page",
         "password": "Password",
         "product": "Product",
@@ -659,6 +660,33 @@
             },
             "defaults": {
                 "link_column_heading": "Catalog"
+            }
+        },
+        "newsletter-popup": {
+            "name": "Newsletter popup",
+            "settings": {
+                "display_mode": "Display mode",
+                "off": "Off",
+                "on": "On",
+                "test": "Test in theme editor only",
+                "delay": "Delay in seconds",
+                "days": "Days before showing again after closing",
+                "kicker": "Kicker",
+                "title": "Title",
+                "title_info": "Leave blank to use the shop name.",
+                "subtitle": "Subtitle",
+                "copy": "Description",
+                "image": "Image",
+                "color_scheme": "Color scheme"
+            },
+            "benefit": {
+                "name": "Benefit",
+                "icon": "Icon",
+                "eyewear": "Eyewear",
+                "prescription": "Prescription (Rx)",
+                "cube": "Cube",
+                "gift": "Gift",
+                "label": "Label"
             }
         },
         "optician-endorsement": {

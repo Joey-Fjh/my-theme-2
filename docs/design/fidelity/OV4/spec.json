@@ -1,0 +1,52 @@
+{
+    "batch": "OV4",
+    "url": "/",
+    "design": "docs/design/inputs/overlay/subscription-overlay.png",
+    "frame": {
+        "selector": ".newsletter-popup",
+        "designBox": [353, 216, 1096, 842]
+    },
+    "compareWidths": [1440],
+    "captureWidths": [768, 375],
+    "open": [
+        {
+            "press": "Shift",
+            "waitFor": ".newsletter-popup__title"
+        }
+    ],
+    "masks": [
+        { "selector": ".newsletter-popup__media" },
+        { "designBox": [700, 216, 1096, 575] }
+    ],
+    "measure": [
+        { "name": "close", "selector": ".newsletter-popup .ui-dialog__close", "designBox": [1023, 258, 1041, 276] },
+        { "name": "kicker", "selector": ".newsletter-popup__kicker", "designBox": [410, 266, 568, 281] },
+        { "name": "title", "selector": ".newsletter-popup__title", "designBox": [405, 341, 701, 441] },
+        { "name": "copy", "selector": ".newsletter-popup__copy", "designBox": [409, 466, 690, 542] },
+        { "name": "email field", "selector": ".newsletter-popup__field", "designBox": [409, 579, 1039, 633] },
+        { "name": "submit", "selector": ".newsletter-popup__submit", "designBox": [946, 580, 1039, 633] },
+        { "name": "consent", "selector": ".newsletter-popup__consent", "designBox": [410, 652, 907, 672] },
+        { "name": "benefits", "selector": ".newsletter-popup__benefits", "designBox": [409, 705, 1039, 793] },
+        { "name": "first benefit", "selector": ".newsletter-popup__benefit", "designBox": [437, 705, 518, 789] }
+    ],
+    "sources": [
+        "layout/theme.liquid",
+        "sections/newsletter-popup.liquid",
+        "assets/newsletter-popup.js",
+        "snippets/ui-dialog.liquid",
+        "assets/dialog.js",
+        "snippets/scripts.liquid",
+        "snippets/image.liquid",
+        "snippets/css-variables.liquid",
+        "assets/icon-eyewear.svg",
+        "assets/icon-prescription.svg",
+        "assets/icon-cube.svg",
+        "assets/icon-gift.svg",
+        "assets/icon-close.svg",
+        "assets/icon-arrow-right.svg",
+        "tailwind/tailwind.typography.css",
+        "assets/tailwind.output.css",
+        "locales/en.default.json",
+        "locales/en.default.schema.json"
+    ]
+}

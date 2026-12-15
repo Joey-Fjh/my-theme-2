@@ -207,6 +207,8 @@
         }
     },
     "newsletter": {
+        "consent_html": "I agree to receive marketing emails from <em>{{ shop_name }}</em>.",
+        "email_placeholder": "Enter your email",
         "subscribe": "Subscribe",
         "email_address": "Email address",
         "success_message": "Thanks for subscribing."

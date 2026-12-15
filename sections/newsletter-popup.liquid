@@ -1,0 +1,561 @@
+{%- liquid
+    assign display_mode = section.settings.display_mode
+    if display_mode == 'test'
+        unless request.design_mode
+            assign display_mode = 'off'
+        endunless
+    endif
+-%}
+
+{%- if display_mode == 'on' or display_mode == 'test' -%}
+    {%- liquid
+        assign popup_id = 'newsletter-popup-' | append: section.id
+        assign form_id = 'newsletter-popup-form-' | append: section.id
+        assign email_id = 'newsletter-popup-email-' | append: section.id
+        assign error_id = 'newsletter-popup-error-' | append: section.id
+        assign shop_name = shop.name | escape
+    -%}
+    {%- capture popup_content -%}
+        <div
+            class="newsletter-popup__body"
+            x-data="newsletterPopup"
+            data-module-id="newsletter-popup"
+            data-display-mode="{{ display_mode }}"
+            data-delay="{{ section.settings.delay }}"
+            data-days="{{ section.settings.days }}"
+        >
+            {%- render 'crosshair', x: 'var(--popup-x)', y: 'var(--popup-y)' -%}
+            {%- render 'crosshair', x: 'calc(100% - var(--popup-x))', y: 'var(--popup-y)' -%}
+            {%- render 'crosshair', x: 'var(--popup-x)', y: 'calc(100% - var(--popup-y))' -%}
+            {%- render 'crosshair', x: 'calc(100% - var(--popup-x))', y: 'calc(100% - var(--popup-y))' -%}
+
+            <div class="newsletter-popup__media" aria-hidden="true">
+                {%- if section.settings.image != blank or request.design_mode -%}
+                    {%- render 'image',
+                        image: section.settings.image,
+                        alt: '',
+                        mode: 'frame',
+                        sizes: '(min-width: 1024px) 396px, 54vw',
+                        widths: '400, 600, 800, 1100',
+                        loading: 'lazy',
+                        placeholder_style: 'plain'
+                    -%}
+                {%- endif -%}
+            </div>
+
+            <div class="newsletter-popup__intro">
+                {%- if section.settings.kicker != blank -%}
+                    <p class="newsletter-popup__kicker">{{ section.settings.kicker | escape }}</p>
+                {%- endif -%}
+                <h2 class="newsletter-popup__title" id="dialog-title-{{ popup_id }}">
+                    {{- section.settings.title | default: shop.name | escape -}}
+                    {%- if section.settings.subtitle != blank -%}
+                        <span>{{ section.settings.subtitle | escape }}</span>
+                    {%- endif -%}
+                </h2>
+                {%- if section.settings.copy != blank -%}
+                    <p class="newsletter-popup__copy">{{ section.settings.copy | escape }}</p>
+                {%- endif -%}
+            </div>
+
+            {% form 'customer', id: form_id, return_to: 'back', data-shopify-captcha: 'true' %}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                <label class="sr-only" for="{{ email_id }}">{{ 'newsletter.email_address' | t }}</label>
+                <div class="newsletter-popup__field">
+                    <input
+                        id="{{ email_id }}"
+                        type="email"
+                        name="contact[email]"
+                        value="{{ form.email | escape }}"
+                        placeholder="{{ 'newsletter.email_placeholder' | t | escape }}"
+                        autocomplete="email"
+                        autocorrect="off"
+                        autocapitalize="off"
+                        required
+                        {% if form.errors %}
+                            aria-invalid="true"
+                            aria-describedby="{{ error_id }}"
+                        {% endif %}
+                    >
+                    <button
+                        class="newsletter-popup__submit"
+                        type="submit"
+                        name="commit"
+                        aria-label="{{ 'newsletter.subscribe' | t | escape }}"
+                    >
+                        {%- render 'icons', icon: 'icon-arrow-right' -%}
+                    </button>
+                </div>
+                {%- if form.errors -%}
+                    <div id="{{ error_id }}" class="newsletter-popup__error" data-newsletter-status role="alert">
+                        {{ form.errors | default_errors }}
+                    </div>
+                {%- elsif form.posted_successfully? -%}
+                    <p class="newsletter-popup__success" data-newsletter-status role="status">
+                        {{ 'newsletter.success_message' | t }}
+                    </p>
+                {%- endif -%}
+                <label class="newsletter-popup__consent">
+                    <input type="checkbox" required>
+                    <span>{{ 'newsletter.consent_html' | t: shop_name: shop_name }}</span>
+                </label>
+            {% endform %}
+
+            {%- if section.blocks.size > 0 -%}
+                <ul class="newsletter-popup__benefits" role="list">
+                    {%- for block in section.blocks -%}
+                        {%- assign benefit_icon = 'icon-' | append: block.settings.icon -%}
+                        <li class="newsletter-popup__benefit" {{ block.shopify_attributes }}>
+                            {%- render 'icons', icon: benefit_icon -%}
+                            <span class="newsletter-popup__label">{{ block.settings.label | escape }}</span>
+                        </li>
+                    {%- endfor -%}
+                </ul>
+            {%- endif -%}
+        </div>
+    {%- endcapture -%}
+
+    <div class="color-{{ section.settings.color_scheme }}">
+        {%- render 'ui-dialog',
+            id: popup_id,
+            panel_class: 'newsletter-popup',
+            show_close_button: true,
+            content: popup_content
+        -%}
+    </div>
+{%- endif -%}
+
+{% stylesheet %}
+    .ui-dialog__panel.newsletter-popup {
+        width: min(100%, 73.9rem);
+        border: 0;
+        overscroll-behavior: contain;
+    }
+
+    .newsletter-popup .ui-dialog__close {
+        inset-block-start: 2.85rem;
+        inset-inline-end: 4.2rem;
+        background: rgb(var(--color-background));
+    }
+
+    .newsletter-popup .ui-dialog__close .icons,
+    .newsletter-popup .ui-dialog__close svg {
+        width: 2.9rem;
+        height: 2.9rem;
+    }
+
+    .newsletter-popup__body {
+        --popup-x: 2.9rem;
+        --popup-y: 2.4rem;
+        --crosshair-span: 2.2rem;
+        position: relative;
+        flex: none;
+        padding: 5rem 5.55rem 4.85rem;
+        overflow-wrap: anywhere;
+    }
+
+    .newsletter-popup__media {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-end: 0;
+        width: 53.3%;
+        height: 35.7rem;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    /* The upper-left segment of the instrument ring, clipped at the field. */
+    .newsletter-popup__media::before,
+    .newsletter-popup__media::after {
+        content: '';
+        position: absolute;
+        inset-block-start: 5.65rem;
+        inset-inline-start: 1.3rem;
+        width: 37rem;
+        height: 37rem;
+        border-radius: 50%;
+    }
+
+    .newsletter-popup__media::before {
+        border: 1px solid var(--color-line-accent);
+    }
+
+    .newsletter-popup__media::after {
+        background: conic-gradient(
+            from -81.6deg,
+            rgb(var(--color-accent-background)) 0 94.6deg,
+            transparent 94.6deg
+        );
+        -webkit-mask-image: radial-gradient(closest-side, transparent 97.5%, currentColor 98%);
+        mask-image: radial-gradient(closest-side, transparent 97.5%, currentColor 98%);
+    }
+
+    .newsletter-popup__intro {
+        position: relative;
+        max-width: 48%;
+        margin-block-end: 3.4rem;
+    }
+
+    .newsletter-popup__kicker {
+        position: relative;
+        width: fit-content;
+        margin: 0 0 5.95rem;
+        font-family: var(--font-mono-family);
+        font-size: calc(var(--font-body-scale) * 1.95rem);
+        font-weight: var(--font-mono-weight);
+        line-height: calc(var(--font-body-line-height) * 0.55);
+        letter-spacing: 0.03em;
+    }
+
+    .newsletter-popup__kicker::after {
+        content: '';
+        position: absolute;
+        inset-block-start: calc(100% + 2.45rem);
+        inset-inline-start: 0;
+        width: 3.6rem;
+        height: 2px;
+        background: currentColor;
+    }
+
+    .newsletter-popup__title {
+        width: fit-content;
+        margin: 0;
+        margin-inline-start: -0.35rem;
+        font-family: var(--font-heading-family);
+        font-size: calc(var(--font-heading-scale) * 5.45rem);
+        font-weight: var(--font-heading-weight-bold);
+        font-style: italic;
+        line-height: calc(var(--font-heading-line-height) * 0.7);
+        letter-spacing: calc(var(--font-heading-letter-spacing) - 0.035em);
+        text-transform: uppercase;
+    }
+
+    .newsletter-popup__title span {
+        display: block;
+        margin-block-start: 2.55rem;
+        font-size: 77%;
+        font-weight: var(--font-heading-light-weight);
+        letter-spacing: calc(var(--font-heading-letter-spacing) - 0.015em);
+    }
+
+    .newsletter-popup__copy {
+        width: fit-content;
+        max-width: 28.5rem;
+        margin: 1.85rem 0 0;
+        font-size: calc(var(--font-body-scale) * 2.1rem);
+        line-height: calc(var(--font-body-line-height) * 0.95);
+    }
+
+    .newsletter-popup__field {
+        display: flex;
+        min-height: 5.4rem;
+    }
+
+    .newsletter-popup__field input {
+        flex: 1;
+        min-width: 0;
+        padding-inline: 2.35rem;
+        border: 1px solid var(--color-indicator-strong);
+        border-inline-end: 0;
+        border-radius: 0;
+        font-size: calc(var(--font-body-scale) * 2rem);
+    }
+
+    .newsletter-popup__field input::placeholder {
+        color: inherit;
+        opacity: 1;
+    }
+
+    .newsletter-popup__submit {
+        display: grid;
+        place-items: center;
+        width: 9.3rem;
+        background: rgb(var(--color-accent-background));
+        color: rgb(var(--color-accent-foreground));
+        cursor: pointer;
+    }
+
+    .newsletter-popup__submit .icons,
+    .newsletter-popup__submit svg {
+        width: 3.2rem;
+        height: 1.8rem;
+    }
+
+    .newsletter-popup__consent {
+        display: flex;
+        align-items: center;
+        gap: 2.1rem;
+        width: fit-content;
+        min-height: 4.4rem;
+        margin-block-start: 0.65rem;
+        font-size: calc(var(--font-body-scale) * 1.7rem);
+        cursor: pointer;
+    }
+
+    .newsletter-popup__consent input {
+        flex: none;
+        width: 2.1rem;
+        height: 2.1rem;
+        accent-color: rgb(var(--color-accent-background));
+        cursor: pointer;
+    }
+
+    .newsletter-popup__body :is(input, button):focus-visible {
+        outline: 2px solid rgb(var(--color-foreground));
+        outline-offset: 2px;
+    }
+
+    .newsletter-popup__error,
+    .newsletter-popup__success {
+        margin-block-start: 1rem;
+        padding: 1rem;
+    }
+
+    .newsletter-popup__error {
+        background: rgb(var(--color-error-background));
+        color: rgb(var(--color-error-foreground));
+    }
+
+    .newsletter-popup__success {
+        background: rgb(var(--color-success-background));
+        color: rgb(var(--color-success-foreground));
+    }
+
+    .newsletter-popup__benefits {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+        column-gap: 4rem;
+        /* The design's benefit row sits slightly right of the field's left edge. */
+        margin: 2.05rem -0.4rem 0 0;
+        padding: 0 0 0 0.4rem;
+        list-style: none;
+    }
+
+    .newsletter-popup__benefit {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.95rem;
+        min-height: 8.75rem;
+        text-align: center;
+    }
+
+    .newsletter-popup__benefit + .newsletter-popup__benefit::before {
+        content: '';
+        position: absolute;
+        inset-block: 0.7rem 0;
+        inset-inline-start: -2rem;
+        width: 1px;
+        background: var(--color-indicator-strong);
+    }
+
+    .newsletter-popup__benefit .icons,
+    .newsletter-popup__benefit svg {
+        width: 5.6rem;
+        height: 3.8rem;
+    }
+
+    .newsletter-popup__label {
+        max-width: min(100%, 10ch);
+        font-family: var(--font-mono-family);
+        font-size: calc(var(--font-body-scale) * 1.75rem);
+        font-weight: var(--font-mono-weight);
+        line-height: calc(var(--font-body-line-height) * 0.86);
+    }
+
+    @media (width < 64rem) {
+        .ui-dialog__panel.newsletter-popup {
+            width: 100%;
+        }
+    }
+
+    @media (width < 48rem) {
+        .newsletter-popup__body {
+            --popup-x: 1.6rem;
+            --popup-y: 1.6rem;
+            --crosshair-span: 1.6rem;
+            padding: 4rem 2.2rem 3.6rem;
+        }
+
+        .newsletter-popup .ui-dialog__close {
+            inset-block-start: 2.45rem;
+            inset-inline-end: 1.2rem;
+        }
+
+        .newsletter-popup__media {
+            display: none;
+        }
+
+        .newsletter-popup__intro {
+            max-width: none;
+            margin-block-end: 2.4rem;
+        }
+
+        .newsletter-popup__kicker {
+            max-width: calc(100% - 4rem);
+            margin-block-end: 4.2rem;
+            font-size: calc(var(--font-body-scale) * 1.55rem);
+        }
+
+        .newsletter-popup__kicker::after {
+            inset-block-start: calc(100% + 1.7rem);
+        }
+
+        .newsletter-popup__title {
+            font-size: calc(var(--font-heading-scale) * 4rem);
+            line-height: calc(var(--font-heading-line-height) * 0.9);
+        }
+
+        .newsletter-popup__title span {
+            margin-block-start: 1.2rem;
+        }
+
+        .newsletter-popup__copy {
+            max-width: none;
+            margin-block-start: 1.6rem;
+            font-size: calc(var(--font-body-scale) * 1.7rem);
+        }
+
+        .newsletter-popup__field input {
+            padding-inline: 1.2rem;
+            font-size: calc(var(--font-body-scale) * 1.6rem);
+        }
+
+        .newsletter-popup__submit {
+            width: 5.6rem;
+        }
+
+        .newsletter-popup__consent {
+            gap: 1.2rem;
+            margin-block-start: 1rem;
+            font-size: calc(var(--font-body-scale) * 1.45rem);
+        }
+
+        .newsletter-popup__benefits {
+            grid-auto-flow: row;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.8rem;
+            margin-inline-end: 0;
+            padding-inline-start: 0;
+        }
+
+        .newsletter-popup__benefit:nth-child(odd)::before {
+            content: none;
+        }
+
+        .newsletter-popup__benefit:nth-child(even)::before {
+            inset-inline-start: -0.9rem;
+        }
+
+        .newsletter-popup__label {
+            font-size: calc(var(--font-body-scale) * 1.5rem);
+        }
+    }
+{% endstylesheet %}
+
+{% schema %}
+{
+    "name": "t:sections.newsletter-popup.name",
+    "limit": 1,
+    "enabled_on": {
+        "groups": ["custom.overlay"]
+    },
+    "settings": [
+        {
+            "type": "select",
+            "id": "display_mode",
+            "label": "t:sections.newsletter-popup.settings.display_mode",
+            "options": [
+                { "value": "off", "label": "t:sections.newsletter-popup.settings.off" },
+                { "value": "on", "label": "t:sections.newsletter-popup.settings.on" },
+                { "value": "test", "label": "t:sections.newsletter-popup.settings.test" }
+            ],
+            "default": "off"
+        },
+        {
+            "type": "range",
+            "id": "delay",
+            "min": 0,
+            "max": 30,
+            "step": 1,
+            "default": 5,
+            "label": "t:sections.newsletter-popup.settings.delay"
+        },
+        {
+            "type": "range",
+            "id": "days",
+            "min": 1,
+            "max": 90,
+            "step": 1,
+            "default": 7,
+            "label": "t:sections.newsletter-popup.settings.days"
+        },
+        {
+            "type": "text",
+            "id": "kicker",
+            "label": "t:sections.newsletter-popup.settings.kicker"
+        },
+        {
+            "type": "text",
+            "id": "title",
+            "label": "t:sections.newsletter-popup.settings.title",
+            "info": "t:sections.newsletter-popup.settings.title_info"
+        },
+        {
+            "type": "text",
+            "id": "subtitle",
+            "label": "t:sections.newsletter-popup.settings.subtitle"
+        },
+        {
+            "type": "textarea",
+            "id": "copy",
+            "label": "t:sections.newsletter-popup.settings.copy"
+        },
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "t:sections.newsletter-popup.settings.image"
+        },
+        {
+            "type": "color_scheme",
+            "id": "color_scheme",
+            "default": "scheme-1",
+            "label": "t:sections.newsletter-popup.settings.color_scheme"
+        }
+    ],
+    "max_blocks": 4,
+    "blocks": [
+        {
+            "type": "benefit",
+            "name": "t:sections.newsletter-popup.benefit.name",
+            "settings": [
+                {
+                    "type": "select",
+                    "id": "icon",
+                    "label": "t:sections.newsletter-popup.benefit.icon",
+                    "options": [
+                        {
+                            "value": "eyewear",
+                            "label": "t:sections.newsletter-popup.benefit.eyewear"
+                        },
+                        {
+                            "value": "prescription",
+                            "label": "t:sections.newsletter-popup.benefit.prescription"
+                        },
+                        { "value": "cube", "label": "t:sections.newsletter-popup.benefit.cube" },
+                        { "value": "gift", "label": "t:sections.newsletter-popup.benefit.gift" }
+                    ],
+                    "default": "eyewear"
+                },
+                {
+                    "type": "text",
+                    "id": "label",
+                    "label": "t:sections.newsletter-popup.benefit.label"
+                }
+            ]
+        }
+    ]
+}
+{% endschema %}

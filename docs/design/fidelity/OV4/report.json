@@ -1,0 +1,459 @@
+{
+    "tool": "fidelity/1",
+    "batch": "OV4",
+    "generatedAt": "2026-12-15T14:37:40.068Z",
+    "spec": "docs/design/fidelity/OV4/spec.json",
+    "design": "docs/design/inputs/overlay/subscription-overlay.png",
+    "designHash": "3948b0cd4726a82505413b1525f6d97ac90ace43ddddf3a67cfb90997474e468",
+    "baseUrl": "http://127.0.0.1:9292",
+    "url": "/",
+    "diffThreshold": 48,
+    "specHash": "edab4f66e3c6da3045dff33e84468585f7b9339b121927d1395b4b690c14f100",
+    "sources": {
+        "layout/theme.liquid": "7b03e164b8723c237f3950d039fa3da437a1269b13e2fb71f1fadd5dadc24bcf",
+        "sections/newsletter-popup.liquid": "ef2b96a51a546ecafb6a7ae01b0f995ece0d0d1cfffd84d37e2695249d0c6ed8",
+        "assets/newsletter-popup.js": "7027898de582963344609e4522c9b8a353cd71cbb994198afa32d2c0510eb6b9",
+        "snippets/ui-dialog.liquid": "fe8541501e7122d2aa6a8ca616b37ee789238839df566fb25de4542bc5123e2e",
+        "assets/dialog.js": "7ea208c6716d16e3d8303c11a8c60c050471598617d006928c623a8f1f70d8e0",
+        "snippets/scripts.liquid": "2e0f3d222981f1a53192cc9421453dd5fdec5c435be8bc021c3551adc14a25a8",
+        "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
+        "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
+        "assets/icon-eyewear.svg": "a17e3c43bb6dd712ed3d1e7cc19aff58659921cfa1154646193af300fdeb3949",
+        "assets/icon-prescription.svg": "f3b2923d3f9e74607b3a023a7c9849f201b6d695e48d01802a224dc0d4cf90b8",
+        "assets/icon-cube.svg": "952a01c9eb51f997fdcddf63586504af14fed6c5b65a82a6c8c9ea676ba89221",
+        "assets/icon-gift.svg": "0d950d4400a5859a2a2b8686795023d0d7ad25061fe39ea313573ef69491c30e",
+        "assets/icon-close.svg": "423fb0c0e25754a375dab9561d3fa636b10f1abdfbbfe72dbb31d17cf5644e64",
+        "assets/icon-arrow-right.svg": "361e5c0ec58db30e3dcf397ee5953f24c52a7fdea03cef526098d0314be31a00",
+        "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
+        "assets/tailwind.output.css": "ca3cb08a54c77725ceaec4971e11d9c1556acb17a90551ff74aa025eaa4cb879",
+        "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7",
+        "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
+    },
+    "artifacts": {
+        "w1440-live.jpg": "6cfde11295add24a3b9c66961c39f0cce1ce7da30a24e5e232f0156113478aaa",
+        "w1440-design.jpg": "8e379c55521bd76fa086c39b676d067f838fe19fd48f5e901339cf02204fa438",
+        "w1440-side.jpg": "9aa749c966723cc08f36df49f0a13f7596b6abb3d080e6e4f74c68938b6504dc",
+        "w1440-overlay.jpg": "098b6df69154f6a97a8584add01445d4a025381814f3de3e7627f9b1df220b17",
+        "w1440-diff.jpg": "8919a28b5ed6537e16fa6987c9266a2e1afe7f11d50f9bbdc424fb8d5fdd4a5c",
+        "w768-live.jpg": "b6a5c431abd6b129261987a685738b7f391a8518308025aa0dfab5f73cd3a363",
+        "w375-live.jpg": "ebbcb65464f76985d324ca7ac5bc5feb8f7059e9faff4d9eb99707beda0b67f3"
+    },
+    "widths": [
+        {
+            "width": 1440,
+            "mode": "compare",
+            "scale": 0.9946,
+            "frame": {
+                "width": 739,
+                "height": 623.65625
+            },
+            "clip": {
+                "x": 343,
+                "y": 188,
+                "width": 739,
+                "height": 623
+            },
+            "masks": 2,
+            "diffRatio": 0.0884,
+            "comparedPixels": 320096,
+            "horizontalOverflow": false,
+            "open": [
+                {
+                    "index": 0,
+                    "press": "Shift",
+                    "waitFor": ".newsletter-popup__title"
+                }
+            ],
+            "measures": [
+                {
+                    "name": "close",
+                    "live": {
+                        "x": 653,
+                        "y": 28.5,
+                        "width": 44,
+                        "height": 44
+                    },
+                    "design": {
+                        "x": 666.4,
+                        "y": 41.8,
+                        "width": 17.9,
+                        "height": 17.9
+                    },
+                    "delta": {
+                        "x": -13.4,
+                        "y": -13.3,
+                        "width": 26.1,
+                        "height": 26.1
+                    }
+                },
+                {
+                    "name": "kicker",
+                    "live": {
+                        "x": 55.5,
+                        "y": 50,
+                        "width": 159.7,
+                        "height": 15
+                    },
+                    "design": {
+                        "x": 56.7,
+                        "y": 49.7,
+                        "width": 157.1,
+                        "height": 14.9
+                    },
+                    "delta": {
+                        "x": -1.2,
+                        "y": 0.3,
+                        "width": 2.6,
+                        "height": 0.1
+                    }
+                },
+                {
+                    "name": "title",
+                    "live": {
+                        "x": 52,
+                        "y": 124.5,
+                        "width": 279.1,
+                        "height": 99.8
+                    },
+                    "design": {
+                        "x": 51.7,
+                        "y": 124.3,
+                        "width": 294.4,
+                        "height": 99.5
+                    },
+                    "delta": {
+                        "x": 0.3,
+                        "y": 0.2,
+                        "width": -15.3,
+                        "height": 0.3
+                    }
+                },
+                {
+                    "name": "copy",
+                    "live": {
+                        "x": 55.5,
+                        "y": 242.8,
+                        "width": 285,
+                        "height": 83.8
+                    },
+                    "design": {
+                        "x": 55.7,
+                        "y": 248.7,
+                        "width": 279.5,
+                        "height": 75.6
+                    },
+                    "delta": {
+                        "x": -0.2,
+                        "y": -5.9,
+                        "width": 5.5,
+                        "height": 8.2
+                    }
+                },
+                {
+                    "name": "email field",
+                    "live": {
+                        "x": 55.5,
+                        "y": 360.5,
+                        "width": 628,
+                        "height": 54
+                    },
+                    "design": {
+                        "x": 55.7,
+                        "y": 361,
+                        "width": 626.6,
+                        "height": 53.7
+                    },
+                    "delta": {
+                        "x": -0.2,
+                        "y": -0.5,
+                        "width": 1.4,
+                        "height": 0.3
+                    }
+                },
+                {
+                    "name": "submit",
+                    "live": {
+                        "x": 590.5,
+                        "y": 360.5,
+                        "width": 93,
+                        "height": 54
+                    },
+                    "design": {
+                        "x": 589.8,
+                        "y": 362,
+                        "width": 92.5,
+                        "height": 52.7
+                    },
+                    "delta": {
+                        "x": 0.7,
+                        "y": -1.5,
+                        "width": 0.5,
+                        "height": 1.3
+                    }
+                },
+                {
+                    "name": "consent",
+                    "live": {
+                        "x": 55.5,
+                        "y": 421,
+                        "width": 490,
+                        "height": 44
+                    },
+                    "design": {
+                        "x": 56.7,
+                        "y": 433.7,
+                        "width": 494.3,
+                        "height": 19.9
+                    },
+                    "delta": {
+                        "x": -1.2,
+                        "y": -12.7,
+                        "width": -4.3,
+                        "height": 24.1
+                    }
+                },
+                {
+                    "name": "benefits",
+                    "live": {
+                        "x": 55.5,
+                        "y": 485.5,
+                        "width": 632,
+                        "height": 89.6
+                    },
+                    "design": {
+                        "x": 55.7,
+                        "y": 486.4,
+                        "width": 626.6,
+                        "height": 87.5
+                    },
+                    "delta": {
+                        "x": -0.2,
+                        "y": -0.9,
+                        "width": 5.4,
+                        "height": 2.1
+                    }
+                },
+                {
+                    "name": "first benefit",
+                    "live": {
+                        "x": 59.5,
+                        "y": 485.5,
+                        "width": 127,
+                        "height": 89.6
+                    },
+                    "design": {
+                        "x": 83.5,
+                        "y": 486.4,
+                        "width": 80.6,
+                        "height": 83.5
+                    },
+                    "delta": {
+                        "x": -24,
+                        "y": -0.9,
+                        "width": 46.4,
+                        "height": 6.1
+                    }
+                }
+            ]
+        },
+        {
+            "width": 768,
+            "mode": "capture",
+            "frame": {
+                "width": 737.53125,
+                "height": 623.65625
+            },
+            "horizontalOverflow": false,
+            "open": [
+                {
+                    "index": 0,
+                    "press": "Shift",
+                    "waitFor": ".newsletter-popup__title"
+                }
+            ],
+            "measures": [
+                {
+                    "name": "close",
+                    "live": {
+                        "x": 651.5,
+                        "y": 28.5,
+                        "width": 44,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "kicker",
+                    "live": {
+                        "x": 55.5,
+                        "y": 50,
+                        "width": 159.7,
+                        "height": 15
+                    }
+                },
+                {
+                    "name": "title",
+                    "live": {
+                        "x": 52,
+                        "y": 124.5,
+                        "width": 279.1,
+                        "height": 99.8
+                    }
+                },
+                {
+                    "name": "copy",
+                    "live": {
+                        "x": 55.5,
+                        "y": 242.8,
+                        "width": 285,
+                        "height": 83.8
+                    }
+                },
+                {
+                    "name": "email field",
+                    "live": {
+                        "x": 55.5,
+                        "y": 360.5,
+                        "width": 626.5,
+                        "height": 54
+                    }
+                },
+                {
+                    "name": "submit",
+                    "live": {
+                        "x": 589,
+                        "y": 360.5,
+                        "width": 93,
+                        "height": 54
+                    }
+                },
+                {
+                    "name": "consent",
+                    "live": {
+                        "x": 55.5,
+                        "y": 421,
+                        "width": 490,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "benefits",
+                    "live": {
+                        "x": 55.5,
+                        "y": 485.5,
+                        "width": 630.5,
+                        "height": 89.6
+                    }
+                },
+                {
+                    "name": "first benefit",
+                    "live": {
+                        "x": 59.5,
+                        "y": 485.5,
+                        "width": 126.6,
+                        "height": 89.6
+                    }
+                }
+            ]
+        },
+        {
+            "width": 375,
+            "mode": "capture",
+            "frame": {
+                "width": 348,
+                "height": 618.71875
+            },
+            "horizontalOverflow": false,
+            "open": [
+                {
+                    "index": 0,
+                    "press": "Shift",
+                    "waitFor": ".newsletter-popup__title"
+                }
+            ],
+            "measures": [
+                {
+                    "name": "close",
+                    "live": {
+                        "x": 292,
+                        "y": 24.5,
+                        "width": 44,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "kicker",
+                    "live": {
+                        "x": 22,
+                        "y": 40,
+                        "width": 127,
+                        "height": 11.9
+                    }
+                },
+                {
+                    "name": "title",
+                    "live": {
+                        "x": 18.5,
+                        "y": 93.9,
+                        "width": 204.9,
+                        "height": 82.1
+                    }
+                },
+                {
+                    "name": "copy",
+                    "live": {
+                        "x": 22,
+                        "y": 192,
+                        "width": 304,
+                        "height": 45.2
+                    }
+                },
+                {
+                    "name": "email field",
+                    "live": {
+                        "x": 22,
+                        "y": 261.2,
+                        "width": 304,
+                        "height": 54
+                    }
+                },
+                {
+                    "name": "submit",
+                    "live": {
+                        "x": 270,
+                        "y": 261.2,
+                        "width": 56,
+                        "height": 54
+                    }
+                },
+                {
+                    "name": "consent",
+                    "live": {
+                        "x": 22,
+                        "y": 325.2,
+                        "width": 304,
+                        "height": 44
+                    }
+                },
+                {
+                    "name": "benefits",
+                    "live": {
+                        "x": 22,
+                        "y": 389.7,
+                        "width": 304,
+                        "height": 193
+                    }
+                },
+                {
+                    "name": "first benefit",
+                    "live": {
+                        "x": 22,
+                        "y": 389.7,
+                        "width": 143,
+                        "height": 87.5
+                    }
+                }
+            ]
+        }
+    ],
+    "integrity": "5bf5d1b25ca7bf62dfeab1e8037005e6730cd1e2ba9e84c9788fdfac027a8e01"
+}

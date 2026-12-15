@@ -1,0 +1,48 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+    "type": "custom.overlay",
+    "name": "t:general.overlays",
+    "sections": {
+        "newsletter": {
+            "type": "newsletter-popup",
+            "blocks": {
+                "releases": {
+                    "type": "benefit",
+                    "settings": { "icon": "eyewear", "label": "NEW RELEASES" }
+                },
+                "insights": {
+                    "type": "benefit",
+                    "settings": { "icon": "prescription", "label": "EXPERT INSIGHTS" }
+                },
+                "drops": {
+                    "type": "benefit",
+                    "settings": { "icon": "cube", "label": "EXCLUSIVE DROPS" }
+                },
+                "offers": {
+                    "type": "benefit",
+                    "settings": { "icon": "gift", "label": "SPECIAL OFFERS" }
+                }
+            },
+            "block_order": ["releases", "insights", "drops", "offers"],
+            "settings": {
+                "display_mode": "off",
+                "delay": 5,
+                "days": 7,
+                "kicker": "STAY IN FOCUS",
+                "title": "AXIS / LAYR",
+                "subtitle": "JOIN OUR LIST",
+                "copy": "Subscribe for new releases, exclusive drops, and optical insights.",
+                "color_scheme": "scheme-1"
+            }
+        }
+    },
+    "order": ["newsletter"]
+}
