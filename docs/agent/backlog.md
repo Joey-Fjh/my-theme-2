@@ -2,7 +2,7 @@
 
 Accepted work that no batch has taken yet. One line per item: `- <item>. Source: <batch or date>. Surface: <files, sections or pages>.`, plus the governing decision when there is one. An item leaves this file when a batch plan takes it into `docs/agent/context.md`; finished work leaves no record here (history is in Git). Undecided matters stay on `docs/agent/board.md`.
 
-Last updated: 2026-12-14.
+Last updated: 2026-12-15.
 
 - Page order after PW1 (user, 2026-12-08), one batch each, each opened as a board topic with scope options first: about (done, AB1), contact (done, CN1), blog (done, BL1), article (done, AR1), search (done, SR1), collection (done, CO1, CO2a, CO2b), then the product page (done, PD1a, PD1b, PD2, PD4). Source: 2026-12-08 user decision. Surface: the pages listed.
 - Give `optician-endorsement` a panel height option ("fit content" against the homepage proportion), so the About manifesto, the Contact support philosophy and the Blog journal panel can match their designs; the homepage default stays. Re-run OE1-dependent pages (homepage, AB1, CN1, BL1). Source: BL1 checkpoint 2 (user, 2026-12-08). Surface: `sections/optician-endorsement.liquid`, locales, `templates/page.about.json`, `templates/page.contact.json`, `templates/blog.json`.
