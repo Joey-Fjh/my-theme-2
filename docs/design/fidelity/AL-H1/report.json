@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "AL-H1",
-    "generatedAt": "2026-12-16T16:18:41.726Z",
+    "generatedAt": "2026-12-16T17:34:57.044Z",
     "spec": "docs/design/fidelity/AL-H1/spec.json",
     "design": "docs/design/inputs/home-desktop.png",
     "designHash": "186f8d3c712a715f7dd624f174ea165b57298a85145562c9de692ab93958145d",
@@ -13,14 +13,14 @@
         "sections/hero.liquid": "34746c1536e847dc749ce7df06126694f92a7ef1ee041b30b43ca711d72b9797",
         "sections/header.liquid": "5547527d7c397554f22a8996b3420ba72f8111fbc9fb052ec114cc319b7b8ec2",
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
-        "snippets/css-variables.liquid": "c3b4bae6d95ba02991ef6293b00cba64c44302c3075e5727a4df59c307287814",
+        "snippets/css-variables.liquid": "bc6ba96ddd6654c4e2af6c84a38c8a3beff7514f126ef3c690b2a7a82ab5f4db",
         "blocks/button.liquid": "35d71e837533a3ff3b42c60541d64f2b1e9633ac3c09dea50b89921442218bb4",
         "blocks/dash.liquid": "e6b93f4c5ca87285a4bd1624f409e9d104887e4a66618efcb12712c6d7e366ba",
         "blocks/heading.liquid": "0f5c0a87fce3c3efe062d34d3ac8d24c897bc6e2f0fa94cc4d68122481738db5",
         "blocks/text.liquid": "0662842336484cd251f0b75a429326fbbc4fe1d004c6a232a08c814ac924ba37",
         "templates/index.json": "25710f379923a7fdf579fa2f20de3e84ccde2b84be95acac1f19eee932db9d55",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
-        "assets/tailwind.output.css": "430a050c789ea980b130247da68627ac87579f200ea5482111acc25c875bc6a1"
+        "assets/tailwind.output.css": "ab75c9fed9e74341c565921850645a3ecd6a9fe4defd96ba6f2858612fb97b51"
     },
     "artifacts": {
         "w1440-live.jpg": "26a21d9e661b19819bea0ca90eac62c0693331d8f7b56be512a7cbda232a88de",
@@ -216,5 +216,5 @@
             ]
         }
     ],
-    "integrity": "b95e751e6e38277ed8551b77aa86c174204d86f1a3d4daaaed5dbe32ef1ddce0"
+    "integrity": "c4bed7ccd0a28ed56fd21e837bc10992a2f52c85cb6d3db2254344cc5ec4d84c"
 }

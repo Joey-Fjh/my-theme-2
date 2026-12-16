@@ -1,12 +1,12 @@
 # Fidelity report — CN1
 
-Generated 2026-12-16T16:05:42.519Z from `docs/design/fidelity/CN1/spec.json` against `docs/design/inputs/page-contact-desktop.png` at http://127.0.0.1:9292/pages/contact?view=contact.
+Generated 2026-12-16T17:35:54.858Z from `docs/design/fidelity/CN1/spec.json` against `docs/design/inputs/page-contact-desktop.png` at http://127.0.0.1:9292/pages/contact?view=contact.
 
 Spec hash `e7e53f450f5f8ad5d52a66e7e052a1c5bc8724bcc8bdf34f5952593ea6452321`. Design image hash `00ad1ac2375b61f288032bdd968a4af5013adb10e9ab108222eedca4ed6c5a4b`.
 
 | Width | Mode | Diff ratio | Frame (CSS px) | Horizontal overflow |
 | --- | --- | --- | --- | --- |
-| 1440 | compare | 0.061 | 1425×2015 | no |
+| 1440 | compare | 0.0615 | 1425×2015 | no |
 | 1024 | capture | — | 1009×1462 | no |
 | 768 | capture | — | 753×1742 | no |
 | 375 | capture | — | 360×1676 | no |

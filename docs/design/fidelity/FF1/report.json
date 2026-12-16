@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "FF1",
-    "generatedAt": "2026-12-16T16:17:35.195Z",
+    "generatedAt": "2026-12-16T17:37:19.734Z",
     "spec": "docs/design/fidelity/FF1/spec.json",
     "design": "docs/design/inputs/home-desktop.png",
     "designHash": "186f8d3c712a715f7dd624f174ea165b57298a85145562c9de692ab93958145d",
@@ -16,11 +16,11 @@
         "snippets/section-header.liquid": "eb4842a68e8cad3bfe3f1aadb84ed3773d01fc8c5ff27a7349f1d3e66a7ae0e8",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
-        "snippets/css-variables.liquid": "c3b4bae6d95ba02991ef6293b00cba64c44302c3075e5727a4df59c307287814",
+        "snippets/css-variables.liquid": "bc6ba96ddd6654c4e2af6c84a38c8a3beff7514f126ef3c690b2a7a82ab5f4db",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "templates/index.json": "25710f379923a7fdf579fa2f20de3e84ccde2b84be95acac1f19eee932db9d55",
-        "tailwind/tailwind.typography.css": "dab007065eaf219a199528c5428df7b7b7236c97e1149401cd5d230e13405c28",
-        "assets/tailwind.output.css": "430a050c789ea980b130247da68627ac87579f200ea5482111acc25c875bc6a1",
+        "tailwind/tailwind.typography.css": "05d504b867b4a47132c67b7fdb3cbe6948a9dc4b9caac8bba342a308fb691878",
+        "assets/tailwind.output.css": "ab75c9fed9e74341c565921850645a3ecd6a9fe4defd96ba6f2858612fb97b51",
         "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7",
         "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
     },
@@ -570,5 +570,5 @@
             ]
         }
     ],
-    "integrity": "b5cb029861ccf975263a4820fce49aafb233bc37258efe4b45b5c2d9bdbe6b5a"
+    "integrity": "6a50053ccc6a1cdae8abca8897c73cc3032ba90cb367efcea94ae0aec9052337"
 }

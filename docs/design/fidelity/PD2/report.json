@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "PD2",
-    "generatedAt": "2026-12-10T16:39:02.849Z",
+    "generatedAt": "2026-12-16T17:40:08.597Z",
     "spec": "docs/design/fidelity/PD2/spec.json",
     "design": "docs/design/inputs/product-desktop.png",
     "designHash": "1bd1f6584cad044cd8a5cee9c6fd1fb446dce98cd214227d5da5a9a1b21ced15",
@@ -11,28 +11,28 @@
     "specHash": "50828afc6bc07bbfcef290a0f9a1c040608f0e946e4ba35357c9b7cf52be6422",
     "sources": {
         "templates/product.json": "ee7f6020546e36b1e9efd38dc4dd92e1a31151bba0295f93051b7f36cc6d2a1a",
-        "sections/service-strip.liquid": "10e30ab853f668fc762bf69542e5b88fdb759f466f60cc7e40166e4dc2ebee9b",
-        "sections/product-story.liquid": "cf0570a8cfa449c4600de722b6f14e83f48b614d26fada0ab3a598b3777c098f",
-        "sections/product-specs.liquid": "ad1d8e5ff0a14c12eb55c822f76e69796ecd47733fea5404f6afc91abb4eb05e",
-        "sections/frame-geometry.liquid": "7a1a185fb2d72ff3bd5d97802dcf9de69c80dcc98914121b92f38d152727c5aa",
+        "sections/service-strip.liquid": "f73c032b9c02e2171625c4b93ff45c70c4c3d64a2ee89e6c19f023b129d377c9",
+        "sections/product-story.liquid": "003498be9f42d0f5036255b96dee4d4ba1859dd4409128ef798b142a2f297409",
+        "sections/product-specs.liquid": "00e63499e74ac3640dfc811fdc8989b46cbd718660f31365e3a9f296812252b6",
+        "sections/frame-geometry.liquid": "9cd8fc056aef76db16d0d3cb6e64e8459f9f846977d2fbcef4f33593a85513e7",
         "snippets/frame-drawing.liquid": "851a17c84afc8d3ffbfe7d5981c6021aaa155d8cc0b720c272fc34f90091db64",
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
-        "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
-        "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
-        "assets/tailwind.output.css": "5923ad719ec01c629ca0dfdf24e7c291fb89cff7f399764258210916fd32a796",
-        "locales/en.default.json": "b36d8ac3cb04e9a48415c7aeea88b61f4b15ed1180e2680e25bc433ab7ae8c47",
-        "locales/en.default.schema.json": "ec247ceb3115794852ef1d6ac88cd39b070d1630522aade1fc2703258b8e463a"
+        "snippets/css-variables.liquid": "bc6ba96ddd6654c4e2af6c84a38c8a3beff7514f126ef3c690b2a7a82ab5f4db",
+        "tailwind/tailwind.typography.css": "05d504b867b4a47132c67b7fdb3cbe6948a9dc4b9caac8bba342a308fb691878",
+        "assets/tailwind.output.css": "ab75c9fed9e74341c565921850645a3ecd6a9fe4defd96ba6f2858612fb97b51",
+        "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7",
+        "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
     },
     "artifacts": {
-        "w1440-live.jpg": "a02f3f08ae4605407150692a559118791817afd646c28ad9c38ffebf3368ca56",
+        "w1440-live.jpg": "af03e8728dac18389294d4f82581e4349b3e736406294e9daa4a4566f5f5293f",
         "w1440-design.jpg": "0deacb6f2a7bd60b3c4a53deaa5440b7a025a6f0817b880539f4a41a44c9d3c4",
-        "w1440-side.jpg": "82039a9b04632533cf44b681cef2e244c289a5d12ec3d8d315765c0d5c1e30ad",
-        "w1440-overlay.jpg": "a5010ce24e0350c3cdad53fc65157ee1d61244b6f3b66fa92c85fac184df5563",
-        "w1440-diff.jpg": "cc78a3adde5a5a3e14f4d7f4283369b307a029f55c4293f506f149b33ef06807",
-        "w1024-live.jpg": "8433816d8ea685f1d3ca31361c397a2d52662d1e7ee8df4ea20491370aad82df",
-        "w768-live.jpg": "93a7340b162a4a635b01fbab869a03a0373b635ac1c55d3ac65e3facc943bd4d",
-        "w375-live.jpg": "4f701323b2e9d38b10c0c731bd198ff2a1d6ab01f3f97dee6d7b56fc22493e76"
+        "w1440-side.jpg": "7830c906b6c635aa9e0d576cd9aec1809d8e91dd7238eb43a8dce949b4918d19",
+        "w1440-overlay.jpg": "80e9e05ae39dc84939ea2e616958e97b6be8ae586cece2b14d4d065ab20433d9",
+        "w1440-diff.jpg": "d14308ab525142d553fe9ac1839a5038d63a63689dbf6eeb7748c96399dd6c11",
+        "w1024-live.jpg": "0884b2db78154edd5768f863718575d0378211251b422f6123087378a0aa02fb",
+        "w768-live.jpg": "c561e660b83c4c95bce4dc89e2d71e877e2de6b35279a1e4c25ed8f8774b0bb0",
+        "w375-live.jpg": "838819461435be84961d0ffb7b661d4da7926be23e72065e86666ec9e7145f16"
     },
     "widths": [
         {
@@ -50,7 +50,7 @@
                 "height": 311
             },
             "masks": 0,
-            "diffRatio": 0.0523,
+            "diffRatio": 0.0542,
             "comparedPixels": 442553,
             "horizontalOverflow": false,
             "measures": [
@@ -80,8 +80,8 @@
                     "live": {
                         "x": 29.7,
                         "y": -395.3,
-                        "width": 252.1,
-                        "height": 88.3
+                        "width": 313.4,
+                        "height": 92.4
                     },
                     "design": {
                         "x": 28.7,
@@ -92,17 +92,17 @@
                     "delta": {
                         "x": 1,
                         "y": 0,
-                        "width": 0.3,
-                        "height": -1
+                        "width": 61.6,
+                        "height": 3.1
                     }
                 },
                 {
                     "name": "story tagline",
                     "live": {
                         "x": 29.7,
-                        "y": -278,
-                        "width": 293.7,
-                        "height": 25.3
+                        "y": -273.9,
+                        "width": 258.3,
+                        "height": 23.4
                     },
                     "design": {
                         "x": 28.7,
@@ -112,16 +112,16 @@
                     },
                     "delta": {
                         "x": 1,
-                        "y": 0.4,
-                        "width": 3.6,
-                        "height": 5.1
+                        "y": 4.5,
+                        "width": -31.8,
+                        "height": 3.2
                     }
                 },
                 {
                     "name": "story dash",
                     "live": {
                         "x": 31.8,
-                        "y": -220.4,
+                        "y": -218.2,
                         "width": 32.9,
                         "height": 2
                     },
@@ -133,7 +133,7 @@
                     },
                     "delta": {
                         "x": 1,
-                        "y": 1.7,
+                        "y": 3.9,
                         "width": 0,
                         "height": -0.1
                     }
@@ -142,9 +142,9 @@
                     "name": "story copy",
                     "live": {
                         "x": 32.9,
-                        "y": -175,
+                        "y": -172.8,
                         "width": 394.4,
-                        "height": 98.6
+                        "height": 91.4
                     },
                     "design": {
                         "x": 31.9,
@@ -154,9 +154,9 @@
                     },
                     "delta": {
                         "x": 1,
-                        "y": 1.4,
+                        "y": 3.6,
                         "width": -1.9,
-                        "height": -4.5
+                        "height": -11.7
                     }
                 },
                 {
@@ -185,8 +185,8 @@
                     "live": {
                         "x": 36.1,
                         "y": 27.6,
-                        "width": 393.5,
-                        "height": 25.1
+                        "width": 345.6,
+                        "height": 23.4
                     },
                     "design": {
                         "x": 35.1,
@@ -197,8 +197,8 @@
                     "delta": {
                         "x": 1,
                         "y": 0,
-                        "width": -3.9,
-                        "height": 3.8
+                        "width": -51.8,
+                        "height": 2.1
                     }
                 },
                 {
@@ -228,7 +228,7 @@
                         "x": 40.3,
                         "y": 87.1,
                         "width": 439.9,
-                        "height": 148.9
+                        "height": 148.8
                     },
                     "design": {
                         "x": 39.3,
@@ -240,7 +240,7 @@
                         "x": 1,
                         "y": 0,
                         "width": 0,
-                        "height": 1.2
+                        "height": 1.1
                     }
                 },
                 {
@@ -309,10 +309,10 @@
                 {
                     "name": "frame width label",
                     "live": {
-                        "x": 694,
+                        "x": 696.4,
                         "y": 66,
-                        "width": 166.3,
-                        "height": 16.1
+                        "width": 161.4,
+                        "height": 15.8
                     },
                     "design": {
                         "x": 693.8,
@@ -321,19 +321,19 @@
                         "height": 9.6
                     },
                     "delta": {
-                        "x": 0.2,
+                        "x": 2.6,
                         "y": 0.1,
-                        "width": -0.5,
-                        "height": 6.5
+                        "width": -5.4,
+                        "height": 6.2
                     }
                 },
                 {
                     "name": "temple length label",
                     "live": {
-                        "x": 1113.1,
+                        "x": 1115.8,
                         "y": 241.2,
-                        "width": 183.2,
-                        "height": 16.1
+                        "width": 177.8,
+                        "height": 15.8
                     },
                     "design": {
                         "x": 1112.5,
@@ -342,10 +342,10 @@
                         "height": 9.6
                     },
                     "delta": {
-                        "x": 0.6,
+                        "x": 3.3,
                         "y": 0,
-                        "width": -2.7,
-                        "height": 6.5
+                        "width": -8.1,
+                        "height": 6.2
                     }
                 }
             ]
@@ -355,7 +355,7 @@
             "mode": "capture",
             "frame": {
                 "width": 977,
-                "height": 200.453125
+                "height": 1217.171875
             },
             "horizontalOverflow": false,
             "measures": [
@@ -363,7 +363,7 @@
                     "name": "strip items",
                     "live": {
                         "x": 1,
-                        "y": -397.8,
+                        "y": -275.5,
                         "width": 975,
                         "height": 78.1
                     }
@@ -371,118 +371,118 @@
                 {
                     "name": "story title",
                     "live": {
-                        "x": 21.1,
-                        "y": -277.2,
-                        "width": 176.8,
-                        "height": 61.9
+                        "x": 25,
+                        "y": -169.4,
+                        "width": 877,
+                        "height": 43.8
                     }
                 },
                 {
                     "name": "story tagline",
                     "live": {
-                        "x": 21.1,
-                        "y": -195,
-                        "width": 212.5,
-                        "height": 17.7
+                        "x": 25,
+                        "y": -117.6,
+                        "width": 253.2,
+                        "height": 22.9
                     }
                 },
                 {
                     "name": "story dash",
                     "live": {
-                        "x": 22.6,
-                        "y": -154.6,
-                        "width": 23.1,
+                        "x": 25,
+                        "y": -80.8,
+                        "width": 24,
                         "height": 2
                     }
                 },
                 {
                     "name": "story copy",
                     "live": {
-                        "x": 23.3,
-                        "y": -122.2,
-                        "width": 276.4,
-                        "height": 74.3
+                        "x": 25,
+                        "y": -64.8,
+                        "width": 927,
+                        "height": 44.8
                     }
                 },
                 {
                     "name": "story bracket",
                     "live": {
-                        "x": 249.2,
-                        "y": -295.9,
-                        "width": 39.5,
-                        "height": 34.3
+                        "x": 916,
+                        "y": -169.4,
+                        "width": 36,
+                        "height": 28
                     }
                 },
                 {
                     "name": "specs title",
                     "live": {
-                        "x": 25.6,
-                        "y": 19.4,
-                        "width": 279.8,
-                        "height": 17.6
+                        "x": 25,
+                        "y": 28,
+                        "width": 927,
+                        "height": 22.9
                     }
                 },
                 {
                     "name": "specs bracket",
                     "live": {
-                        "x": 332.6,
-                        "y": 20.1,
-                        "width": 38.8,
-                        "height": 26.8
+                        "x": -16,
+                        "y": -1076.8,
+                        "width": 0,
+                        "height": 0
                     }
                 },
                 {
                     "name": "specs rows",
                     "live": {
-                        "x": 28.6,
-                        "y": 61.1,
-                        "width": 308.5,
-                        "height": 105.9
+                        "x": 25,
+                        "y": 66.9,
+                        "width": 927,
+                        "height": 207
                     }
                 },
                 {
                     "name": "frame width line",
                     "live": {
-                        "x": 424.2,
-                        "y": 56.6,
-                        "width": 243.9,
-                        "height": 10.4
+                        "x": 228.9,
+                        "y": 360.1,
+                        "width": 686,
+                        "height": 41.5
                     }
                 },
                 {
                     "name": "lens height line",
                     "live": {
-                        "x": 413,
-                        "y": 84.9,
-                        "width": 8.9,
-                        "height": 64.1
+                        "x": 182.6,
+                        "y": 432.8,
+                        "width": 27.8,
+                        "height": 197.3
                     }
                 },
                 {
                     "name": "temple length line",
                     "live": {
-                        "x": 726.8,
-                        "y": 154.3,
-                        "width": 232,
-                        "height": 10.4
+                        "x": 117.7,
+                        "y": 1083.5,
+                        "width": 760.1,
+                        "height": 38.7
                     }
                 },
                 {
                     "name": "frame width label",
                     "live": {
-                        "x": 486.7,
-                        "y": 46.3,
-                        "width": 116.7,
-                        "height": 11.3
+                        "x": 490.3,
+                        "y": 297.8,
+                        "width": 163.3,
+                        "height": 16
                     }
                 },
                 {
                     "name": "temple length label",
                     "live": {
-                        "x": 780.5,
-                        "y": 169.1,
-                        "width": 128.5,
-                        "height": 11.3
+                        "x": 407.8,
+                        "y": 1132.8,
+                        "width": 179.9,
+                        "height": 16
                     }
                 }
             ]
@@ -492,7 +492,7 @@
             "mode": "capture",
             "frame": {
                 "width": 721,
-                "height": 955.09375
+                "height": 955.765625
             },
             "horizontalOverflow": false,
             "measures": [
@@ -500,34 +500,34 @@
                     "name": "strip items",
                     "live": {
                         "x": 1,
-                        "y": -248,
+                        "y": -291.1,
                         "width": 719,
-                        "height": 77.6
+                        "height": 104.7
                     }
                 },
                 {
                     "name": "story title",
                     "live": {
                         "x": 25,
-                        "y": -142.4,
+                        "y": -158.4,
                         "width": 621,
-                        "height": 28.4
+                        "height": 41.4
                     }
                 },
                 {
                     "name": "story tagline",
                     "live": {
                         "x": 25,
-                        "y": -106,
-                        "width": 202.5,
-                        "height": 16.8
+                        "y": -109,
+                        "width": 248,
+                        "height": 22.3
                     }
                 },
                 {
                     "name": "story dash",
                     "live": {
                         "x": 25,
-                        "y": -75.2,
+                        "y": -72.7,
                         "width": 24,
                         "height": 2
                     }
@@ -536,16 +536,16 @@
                     "name": "story copy",
                     "live": {
                         "x": 25,
-                        "y": -59.2,
+                        "y": -56.7,
                         "width": 671,
-                        "height": 39.2
+                        "height": 36.7
                     }
                 },
                 {
                     "name": "story bracket",
                     "live": {
                         "x": 660,
-                        "y": -142.4,
+                        "y": -158.4,
                         "width": 36,
                         "height": 28
                     }
@@ -556,14 +556,14 @@
                         "x": 25,
                         "y": 28,
                         "width": 671,
-                        "height": 22.4
+                        "height": 22.3
                     }
                 },
                 {
                     "name": "specs bracket",
                     "live": {
                         "x": -16,
-                        "y": -894.6,
+                        "y": -1114.6,
                         "width": 0,
                         "height": 0
                     }
@@ -572,16 +572,16 @@
                     "name": "specs rows",
                     "live": {
                         "x": 25,
-                        "y": 66.4,
+                        "y": 66.3,
                         "width": 671,
-                        "height": 185.9
+                        "height": 186.7
                     }
                 },
                 {
                     "name": "frame width line",
                     "live": {
                         "x": 172.6,
-                        "y": 321.5,
+                        "y": 322.1,
                         "width": 496.5,
                         "height": 30
                     }
@@ -590,7 +590,7 @@
                     "name": "lens height line",
                     "live": {
                         "x": 139.1,
-                        "y": 374.1,
+                        "y": 374.7,
                         "width": 20.1,
                         "height": 142.8
                     }
@@ -599,7 +599,7 @@
                     "name": "temple length line",
                     "live": {
                         "x": 92.1,
-                        "y": 850.6,
+                        "y": 851.3,
                         "width": 550.2,
                         "height": 28
                     }
@@ -607,19 +607,19 @@
                 {
                     "name": "frame width label",
                     "live": {
-                        "x": 347.5,
-                        "y": 276.4,
-                        "width": 146.8,
-                        "height": 14.8
+                        "x": 351.5,
+                        "y": 277,
+                        "width": 138.7,
+                        "height": 13.5
                     }
                 },
                 {
                     "name": "temple length label",
                     "live": {
-                        "x": 286.4,
-                        "y": 886.3,
-                        "width": 161.7,
-                        "height": 14.8
+                        "x": 290.8,
+                        "y": 887,
+                        "width": 152.8,
+                        "height": 13.5
                     }
                 }
             ]
@@ -629,7 +629,7 @@
             "mode": "capture",
             "frame": {
                 "width": 328,
-                "height": 627.0625
+                "height": 627.53125
             },
             "horizontalOverflow": false,
             "measures": [
@@ -637,34 +637,34 @@
                     "name": "strip items",
                     "live": {
                         "x": 0,
-                        "y": -287.4,
+                        "y": -365.8,
                         "width": 328,
-                        "height": 89.2
+                        "height": 166.6
                     }
                 },
                 {
                     "name": "story title",
                     "live": {
                         "x": 0,
-                        "y": -170.3,
+                        "y": -171.3,
                         "width": 278,
-                        "height": 20.8
+                        "height": 23.7
                     }
                 },
                 {
                     "name": "story tagline",
                     "live": {
                         "x": 0,
-                        "y": -141.5,
-                        "width": 159.9,
-                        "height": 13.1
+                        "y": -139.6,
+                        "width": 171.5,
+                        "height": 15
                     }
                 },
                 {
                     "name": "story dash",
                     "live": {
                         "x": 0,
-                        "y": -114.4,
+                        "y": -110.6,
                         "width": 24,
                         "height": 2
                     }
@@ -673,16 +673,16 @@
                     "name": "story copy",
                     "live": {
                         "x": 0,
-                        "y": -98.4,
+                        "y": -94.6,
                         "width": 328,
-                        "height": 78.4
+                        "height": 74.6
                     }
                 },
                 {
                     "name": "story bracket",
                     "live": {
                         "x": 292,
-                        "y": -170.3,
+                        "y": -171.3,
                         "width": 36,
                         "height": 28
                     }
@@ -693,14 +693,14 @@
                         "x": 0,
                         "y": 28,
                         "width": 328,
-                        "height": 16.8
+                        "height": 15
                     }
                 },
                 {
                     "name": "specs bracket",
                     "live": {
                         "x": -16,
-                        "y": -1391.1,
+                        "y": -1489,
                         "width": 0,
                         "height": 0
                     }
@@ -709,16 +709,16 @@
                     "name": "specs rows",
                     "live": {
                         "x": 0,
-                        "y": 60.8,
+                        "y": 59,
                         "width": 328,
-                        "height": 185.9
+                        "height": 188.3
                     }
                 },
                 {
                     "name": "frame width line",
                     "live": {
                         "x": 72.2,
-                        "y": 292.8,
+                        "y": 293.3,
                         "width": 242.7,
                         "height": 14.7
                     }
@@ -727,7 +727,7 @@
                     "name": "lens height line",
                     "live": {
                         "x": 55.8,
-                        "y": 318.5,
+                        "y": 319,
                         "width": 9.8,
                         "height": 69.8
                     }
@@ -736,7 +736,7 @@
                     "name": "temple length line",
                     "live": {
                         "x": 32.8,
-                        "y": 561.7,
+                        "y": 562.1,
                         "width": 269,
                         "height": 13.7
                     }
@@ -744,23 +744,23 @@
                 {
                     "name": "frame width label",
                     "live": {
-                        "x": 135.4,
-                        "y": 270.8,
-                        "width": 116.2,
-                        "height": 11.7
+                        "x": 123.5,
+                        "y": 271.2,
+                        "width": 140.1,
+                        "height": 13.7
                     }
                 },
                 {
                     "name": "temple length label",
                     "live": {
-                        "x": 103.3,
-                        "y": 579.1,
-                        "width": 128,
-                        "height": 11.7
+                        "x": 90.1,
+                        "y": 579.6,
+                        "width": 154.3,
+                        "height": 13.7
                     }
                 }
             ]
         }
     ],
-    "integrity": "e77feaa09e928f0a2540102b32252e6f58a4be5bfe41412777c202015aeab96a"
+    "integrity": "1c2029578054d9e6375e868b60d9f822f5419400ad1470e94052953cfd237bf9"
 }

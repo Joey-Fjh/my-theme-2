@@ -54,7 +54,7 @@
             assign icon_file = icon | prepend: 'icon-'
         -%}
         <li class="quick-view__service">
-            <div class="quick-view__service-item">
+            <div class="quick-view__service-item type-preset-custom">
                 {%- if icon != blank and icon != 'none' -%}
                     {%- render 'icons', icon: icon_file -%}
                 {%- endif -%}
@@ -147,18 +147,18 @@
                     </div>
                 {%- endif -%}
             </div>
-            <div class="quick-view__buy">
+            <div class="quick-view__buy [&_.product-main\_\_option-name]:label-m [&_.product-main\_\_option-name]:label-mono [&_.product-main\_\_option-value]:note-l [&_.quick-view\_\_add]:label-m [&_.quick-view\_\_add]:label-mono [&_.variant-picker\_\_pill]:label-m [&_.variant-picker\_\_pill]:label-mono">
                 {%- render 'crosshair', x: '100%', y: '0', size: 'sm' -%}
-                <h2 class="quick-view__title{% if product.title.size > 15 %} quick-view__title--long{% endif %}">
+                <h2 class="quick-view__title{% if product.title.size > 15 %} quick-view__title--long title-m{% else %} title-l max-desktop:title-m{% endif %}">
                     {{- product.title | escape -}}
                 </h2>
                 {%- if selected_color != blank -%}
-                    <p class="quick-view__subtitle" data-product-subtitle>
+                    <p class="quick-view__subtitle copy-l" data-product-subtitle>
                         {{- selected_color | escape -}}
                     </p>
                 {%- endif -%}
                 {%- if rating != blank and count != blank -%}
-                    <div class="quick-view__rating">
+                    <div class="quick-view__rating note-l">
                         <span aria-hidden="true">
                             {%- for i in (1..5) -%}
                                 {%- assign star_class = '' -%}
@@ -177,7 +177,7 @@
                         </span>
                     </div>
                 {%- endif -%}
-                <p class="quick-view__price" data-product-price>
+                <p class="quick-view__price price-xl" data-product-price>
                     {{- current_variant.price | money -}}
                 </p>
                 {%- render 'product-variant-picker',
@@ -194,7 +194,10 @@
                         close_dialog_id: 'quick-view',
                         submit_class: 'quick-view__add'
                     -%}
-                    <a href="{{ product.url | escape }}" class="quick-view__details-link">
+                    <a
+                        href="{{ product.url | escape }}"
+                        class="quick-view__details-link label-m label-mono"
+                    >
                         {{- 'snippets.quick-view.full_details' | t -}}
                     </a>
                 </div>
@@ -217,7 +220,7 @@
                 {%- for key in tabs -%}
                     <button
                         type="button"
-                        class="quick-view__tab"
+                        class="quick-view__tab label-m label-mono"
                         role="tab"
                         id="quick-view-tab-{{ key }}"
                         aria-controls="quick-view-panel-{{ key }}"
@@ -240,13 +243,15 @@
         {%- else -%}
             <div class="quick-view__tabs">
                 <h3 class="quick-view__single">
-                    <span class="quick-view__tab">{{ 'snippets.quick-view.details' | t }}</span>
+                    <span class="quick-view__tab label-m label-mono">
+                        {{ 'snippets.quick-view.details' | t }}
+                    </span>
                 </h3>
             </div>
         {%- endif -%}
         {%- for key in tabs -%}
             <div
-                class="quick-view__panel-copy rte"
+                class="quick-view__panel-copy rte copy-l max-desktop:copy-m"
                 {% if tabs.size > 1 %}
                     role="tabpanel"
                     id="quick-view-panel-{{ key }}"
@@ -380,11 +385,7 @@
     .quick-view__title,
     .quick-view__price {
         margin: 0;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-size: calc(var(--font-heading-scale) * 3.9rem);
         line-height: var(--font-heading-line-height);
-        letter-spacing: var(--font-heading-letter-spacing);
     }
 
     .quick-view__title {
@@ -393,20 +394,13 @@
     }
 
     .quick-view__title--long {
-        font-size: calc(var(--font-heading-scale) * 3rem);
         line-height: calc(var(--font-heading-line-height) * 0.92);
     }
 
     .quick-view__subtitle,
     .quick-view__rating {
         margin: 1.3rem 0 0;
-        font-size: calc(var(--font-body-scale) * 2rem);
         line-height: var(--font-body-line-height);
-    }
-
-    .quick-view__rating {
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * 1.8rem);
     }
 
     .quick-view__rating .icons,
@@ -445,8 +439,6 @@
         gap: 0 1.2rem;
         padding: 0;
         margin: 0 0 1.2rem;
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * 1.7rem);
         line-height: var(--font-body-line-height);
     }
 
@@ -500,8 +492,10 @@
         place-items: center;
         min-height: 4.4rem;
         padding: 0.3em;
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * 1.6rem);
+        font-family: var(--font-mono-family);
+        font-weight: var(--font-mono-weight-bold);
+        letter-spacing: var(--font-caps-letter-spacing);
+        text-transform: uppercase;
         text-align: center;
         border: 1px solid var(--color-line-strong);
         background: rgb(var(--color-background));
@@ -529,9 +523,6 @@
         width: 100%;
         min-height: 5.3rem;
         padding: 0.5em;
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * 2.1rem);
-        font-weight: var(--font-mono-weight);
         line-height: var(--font-heading-line-height);
         text-transform: uppercase;
     }
@@ -556,7 +547,6 @@
         min-height: 5.4rem;
         color: inherit;
         border: 1px solid currentColor;
-        font-size: calc(var(--font-body-scale) * 2rem);
         text-align: center;
         text-decoration: none;
     }
@@ -581,10 +571,16 @@
     }
 
     .quick-view__service-item {
+        --font-preset-custom-family: var(--font-heading-family);
+        --font-preset-custom-style: var(--font-heading-style);
+        --font-preset-custom-weight: var(--font-heading-weight);
+        --font-preset-custom-scale: var(--font-heading-scale);
+        --font-preset-custom-step: var(--type-step-0);
+        --font-preset-custom-tracking: var(--font-heading-letter-spacing);
+        --font-preset-custom-tracking-factor: var(--font-heading-tracking-factor-0);
         display: grid;
         justify-items: center;
         gap: 0.5rem;
-        font-size: calc(var(--font-body-scale) * 1.7rem);
         line-height: var(--font-heading-line-height);
     }
 
@@ -616,11 +612,7 @@
     }
 
     .quick-view__tab {
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * 2rem);
         line-height: calc(var(--font-heading-line-height) * 0.7);
-        letter-spacing: var(--font-body-letter-spacing);
         text-transform: uppercase;
     }
 
@@ -636,7 +628,6 @@
 
     .quick-view__panel-copy {
         margin: 2.1rem 3.2rem 0;
-        font-size: calc(var(--font-body-scale) * 1.9rem);
         line-height: calc(var(--font-body-line-height) * 0.85);
     }
 
@@ -666,7 +657,6 @@
 
         .quick-view__title,
         .quick-view__price {
-            font-size: calc(var(--font-heading-scale) * 2.8rem);
             line-height: var(--font-heading-line-height);
         }
 
@@ -678,10 +668,6 @@
 
         .quick-view__service:nth-child(odd) {
             border: 0;
-        }
-
-        .quick-view__service-item {
-            font-size: calc(var(--font-body-scale) * 1.4rem);
         }
 
         .quick-view__tabs {
@@ -697,13 +683,8 @@
             padding-inline: 0.5em;
         }
 
-        .quick-view__tab {
-            font-size: calc(var(--font-body-scale) * 1.6rem);
-        }
-
         .quick-view__panel-copy {
             margin: 1.6rem 0 0;
-            font-size: calc(var(--font-body-scale) * 1.6rem);
             line-height: var(--font-body-line-height);
         }
     }

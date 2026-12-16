@@ -1,12 +1,12 @@
 # Fidelity report — OV3
 
-Generated 2026-12-15T09:26:24.812Z from `docs/design/fidelity/OV3/spec.json` against `docs/design/inputs/overlay/quick-view.png` at http://127.0.0.1:9292/collections/all.
+Generated 2026-12-16T17:39:36.043Z from `docs/design/fidelity/OV3/spec.json` against `docs/design/inputs/overlay/quick-view.png` at http://127.0.0.1:9292/collections/all.
 
 Spec hash `448734e2e7a1e57bc6214274ecfd7697c0a843b9988b43cd234f8a5bbc2b0cd1`. Design image hash `34c947633f0154e4613784f571b18e2e8ebfb68e2f367d62f63836080f054401`.
 
 | Width | Mode | Diff ratio | Frame (CSS px) | Horizontal overflow |
 | --- | --- | --- | --- | --- |
-| 1440 | compare | 0.0303 | 1014×922 | no |
+| 1440 | compare | 0.0317 | 1014×923 | no |
 | 768 | capture | — | 738×985 | no |
 | 375 | capture | — | 348×988 | no |
 
@@ -17,12 +17,12 @@ Spec hash `448734e2e7a1e57bc6214274ecfd7697c0a843b9988b43cd234f8a5bbc2b0cd1`. De
 | close | -12.5 | -12 | 25 | 25 |
 | main media | 0 | 0 | 0 | 0 |
 | thumbnails | 0 | 0 | 0 | 0 |
-| title | 2 | 0 | 20.8 | 1.4 |
+| title | 2 | 0 | -27.5 | -3.7 |
 | add to cart | 0 | 0 | 1 | 0 |
 | full details | 0 | 0 | 0 | 0 |
-| first service item | 1.6 | 0 | -0.5 | 0.7 |
-| first tab | 0.5 | -0.5 | 3 | 1.4 |
-| panel copy | 0 | -0.3 | 2 | 0.2 |
+| first service item | 3 | 0 | -3.3 | -0.4 |
+| first tab | 6.6 | -0.1 | -9.3 | -1.7 |
+| panel copy | 0 | -1.4 | 2 | 2.6 |
 
 ## Open steps
 

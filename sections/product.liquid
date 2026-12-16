@@ -75,7 +75,7 @@
                 </div>
             {%- when 'vendor' -%}
                 {%- if product.vendor != blank -%}
-                    <p class="product-main__vendor" {{ block.shopify_attributes }}>
+                    <p class="product-main__vendor note-m" {{ block.shopify_attributes }}>
                         {{- product.vendor | escape -}}
                     </p>
                 {%- endif -%}
@@ -86,7 +86,7 @@
                             class="product-main__breadcrumb-nav"
                             aria-label="{{ 'products.product.breadcrumb_label' | t | escape }}"
                         >
-                            <ol class="product-main__breadcrumb" role="list">
+                            <ol class="product-main__breadcrumb label-s label-mono @max-[64rem]/product-main-frame:note-s" role="list">
                                 <li>
                                     <a
                                         class="product-main__breadcrumb-link"
@@ -123,10 +123,10 @@
                         </nav>
                     {%- endif -%}
 
-                    <h1 class="product-main__title">{{- product.title | escape -}}</h1>
+                    <h1 class="product-main__title title-l title-wordmark">{{- product.title | escape -}}</h1>
 
                     {%- if block.settings.show_color_subtitle and selected_color != blank -%}
-                        <p class="product-main__subtitle" data-product-subtitle>
+                        <p class="product-main__subtitle type-preset-custom" data-product-subtitle>
                             {{- selected_color | escape -}}
                         </p>
                     {%- endif -%}
@@ -149,7 +149,7 @@
                                     -%}
                                 {%- endfor -%}
                             </span>
-                            <span class="product-main__rating-text" aria-hidden="true">
+                            <span class="product-main__rating-text note-l" aria-hidden="true">
                                 {{- rating_val }} ({{ rating_count }})
                             </span>
                             <span class="sr-only">{{ rating_aria | escape }}</span>
@@ -158,7 +158,7 @@
                 </div>
             {%- when 'price' -%}
                 <div class="product-main__price-block" {{ block.shopify_attributes }}>
-                    <p class="product-main__price" data-product-price>
+                    <p class="product-main__price price-xl" data-product-price>
                         {{- current_variant.price | money -}}
                     </p>
                     {%- render 'product-tax-note', class: 'product-main__tax-note' -%}
@@ -166,7 +166,7 @@
             {%- when 'description' -%}
                 {%- if product.description != blank -%}
                     <div
-                        class="product-main__description rte"
+                        class="product-main__description rte copy-m @max-[64rem]/product-main-frame:copy-s"
                         {{ block.shopify_attributes }}
                     >
                         {{ product.description }}
@@ -276,13 +276,13 @@
     "
 >
     <div class="product-main__container">
-        <div class="product-main__frame">
+        <div class="product-main__frame [&_.product-main\_\_focus]:note-l @max-[112rem]/product-main-frame:[&_.product-main\_\_focus]:note-s [&_.product-main\_\_label]:note-l @max-[112rem]/product-main-frame:[&_.product-main\_\_label]:note-s [&_.product-main\_\_readout]:note-m @max-[112rem]/product-main-frame:[&_.product-main\_\_readout]:note-s [&_.product-main\_\_specs]:note-m @max-[112rem]/product-main-frame:[&_.product-main\_\_specs]:note-s">
             <span class="product-main__divider" aria-hidden="true"></span>
             <span class="product-main__rule" aria-hidden="true"></span>
             <span class="product-main__tick product-main__tick--start" aria-hidden="true"></span>
             <span class="product-main__tick product-main__tick--end" aria-hidden="true"></span>
 
-            <div class="product-main__header">
+            <div class="product-main__header [&_.product-main\_\_subtitle]:title-descriptor [&_.product-tax-note]:copy-s">
                 {{- header_blocks_html -}}
             </div>
 
@@ -308,7 +308,7 @@
                 color_scheme: section.settings.color_scheme
             -%}
 
-            <div class="product-main__controls">
+            <div class="product-main__controls [&_.product-main\_\_add]:label-m [&_.product-main\_\_option-name]:label-m [&_.product-main\_\_option-name]:label-mono [&_.product-main\_\_option-value]:note-l [&_.product-main\_\_quantity-label]:label-m [&_.product-main\_\_quantity-label]:label-mono [&_.product-main\_\_size-guide]:label-m [&_.shopify-payment-button\_\_button]:label-m [&_.shopify-payment-button\_\_button--unbranded]:label-m [&_.variant-picker\_\_pill]:label-m [&_.variant-picker\_\_pill]:label-mono">
                 {{- controls_blocks_html -}}
             </div>
         </div>
@@ -320,7 +320,7 @@
                 <div class="product-main__size-guide-head">
                     <h2
                         id="dialog-title-{{ size_guide_dialog_id | escape }}"
-                        class="product-main__size-guide-title"
+                        class="product-main__size-guide-title title-m title-wordmark"
                     >
                         {{- size_guide_page.title | escape -}}
                     </h2>
@@ -423,11 +423,7 @@
         display: flex;
         flex-direction: column;
         margin: 0;
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.08cqi, 1.52rem));
         line-height: calc(var(--font-heading-line-height) * 1.15);
-        letter-spacing: 0.04em;
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
@@ -555,12 +551,8 @@
         z-index: 3;
         inset-inline-start: 50cqi;
         inset-block-start: 2.52cqi;
-        max-width: 8.5cqi;
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 0.98cqi, 1.4rem));
+        max-width: 10.5cqi;
         line-height: calc(var(--font-body-line-height) * 0.93);
-        letter-spacing: 0.04em;
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
@@ -586,12 +578,6 @@
     .product-main__specs-term,
     .product-main__specs-val {
         margin: 0;
-        white-space: nowrap;
-    }
-
-    .product-main__specs-val {
-        overflow: hidden;
-        text-overflow: ellipsis;
     }
 
     .product-main__specs-dash {
@@ -606,26 +592,19 @@
         display: flex;
         flex-direction: column;
         gap: 0.12cqi;
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.05cqi, 1.48rem));
         line-height: calc(var(--font-body-line-height) * 0.94);
-        letter-spacing: 0.025em;
         color: rgb(var(--color-foreground));
         white-space: nowrap;
     }
 
     .product-main__readout {
+        text-transform: none;
         position: absolute;
         z-index: 3;
         inset-inline-start: 51.14cqi;
         inset-block-start: 34.98cqi;
         margin: 0;
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.04cqi, 1.48rem));
         line-height: var(--font-heading-line-height);
-        letter-spacing: 0.03em;
         color: rgb(var(--color-foreground));
         white-space: nowrap;
     }
@@ -701,11 +680,7 @@
 
     .product-main__vendor {
         margin: 0 0 0.6cqi;
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 0.96cqi, 1.35rem));
         line-height: var(--font-heading-line-height);
-        letter-spacing: 0.04em;
         text-transform: uppercase;
         color: var(--color-subtle);
     }
@@ -724,11 +699,7 @@
         gap: 0.7cqi;
         margin: 0;
         padding: 0;
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 0.98cqi, 1.38rem));
         line-height: var(--font-heading-line-height);
-        letter-spacing: 0.04em;
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
@@ -757,23 +728,22 @@
 
     .product-main__title {
         margin: 1.83cqi 0 0;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-style: italic;
-        font-size: calc(var(--font-heading-scale) * clamp(2.2rem, 3.05cqi, 4.3rem));
         line-height: calc(var(--font-heading-line-height) * 0.92);
-        letter-spacing: calc(var(--font-heading-letter-spacing) - 0.01em);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
         overflow-wrap: break-word;
     }
 
     .product-main__subtitle {
+        --font-preset-custom-family: var(--font-heading-family);
+        --font-preset-custom-style: var(--font-heading-style);
+        --font-preset-custom-weight: var(--font-heading-weight);
+        --font-preset-custom-scale: var(--font-heading-scale);
+        --font-preset-custom-step: var(--type-step-2);
+        --font-preset-custom-cap: var(--font-heading-cap-2);
+        --font-preset-custom-tracking: var(--font-heading-letter-spacing);
+        --font-preset-custom-tracking-factor: var(--font-heading-tracking-factor-2);
         margin: 0.85cqi 0 0;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-light);
-        font-style: italic;
-        font-size: calc(var(--font-heading-scale) * clamp(1.6rem, 2.05cqi, 2.9rem));
         line-height: calc(var(--font-heading-line-height) * 1.04);
         color: rgb(var(--color-foreground));
     }
@@ -802,9 +772,6 @@
     }
 
     .product-main__rating-text {
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.2rem, 1.15cqi, 1.6rem));
         line-height: var(--font-heading-line-height);
         color: rgb(var(--color-foreground));
     }
@@ -818,17 +785,11 @@
 
     .product-main__price {
         margin: 0;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-size: calc(var(--font-heading-scale) * clamp(2rem, 2.4cqi, 3.4rem));
         line-height: var(--font-heading-line-height);
         color: rgb(var(--color-foreground));
     }
 
     .product-main__tax-note {
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 0.85cqi, 1.25rem));
         line-height: calc(var(--font-body-line-height) * 0.9);
         color: var(--color-subtle);
     }
@@ -836,9 +797,6 @@
     .product-main__description {
         margin: 0;
         max-width: 29.5cqi;
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.25rem, 1.12cqi, 1.58rem));
         line-height: calc(var(--font-body-line-height) * 0.94);
         color: rgb(var(--color-foreground));
     }
@@ -881,19 +839,12 @@
     }
 
     .product-main__option-name {
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-size: calc(var(--font-body-scale) * clamp(1.3rem, 1.37cqi, 1.95rem));
         line-height: var(--font-heading-line-height);
-        letter-spacing: 0.04em;
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 
     .product-main__option-value {
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.2rem, 1.15cqi, 1.65rem));
         line-height: var(--font-heading-line-height);
         color: rgb(var(--color-foreground));
     }
@@ -905,9 +856,6 @@
         display: inline-flex;
         align-items: center;
         gap: 0.45cqi;
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.05cqi, 1.5rem));
         line-height: var(--font-heading-line-height);
         color: rgb(var(--color-foreground));
         text-decoration: none;
@@ -936,12 +884,7 @@
 
     .product-main__size-guide-title {
         margin: 0;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-style: italic;
-        font-size: calc(var(--font-heading-scale) * clamp(1.8rem, 2vw, 2.4rem));
         line-height: var(--font-heading-line-height);
-        letter-spacing: var(--font-heading-letter-spacing);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
@@ -1024,10 +967,10 @@
         background-color: rgb(var(--color-background));
         color: rgb(var(--color-foreground));
         font-family: var(--font-mono-family);
-        font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.15rem, 1.14cqi, 1.65rem));
+        font-weight: var(--font-mono-weight-bold);
+        letter-spacing: var(--font-caps-letter-spacing);
+        text-transform: uppercase;
         line-height: var(--font-heading-line-height);
-        letter-spacing: 0.02em;
         text-align: center;
     }
 
@@ -1060,11 +1003,7 @@
     }
 
     .product-main__quantity-label {
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-size: calc(var(--font-body-scale) * clamp(1.3rem, 1.32cqi, 1.9rem));
         line-height: var(--font-heading-line-height);
-        letter-spacing: 0.04em;
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
@@ -1104,9 +1043,6 @@
         min-height: 3.2rem;
         padding: 0;
         border: 0;
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.2rem, 1.12cqi, 1.55rem));
         line-height: var(--font-heading-line-height);
         color: rgb(var(--color-foreground));
     }
@@ -1130,11 +1066,7 @@
         border-radius: 0;
         background-color: rgb(var(--color-accent-background));
         color: rgb(var(--color-accent-foreground));
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-size: calc(var(--font-body-scale) * clamp(1.25rem, 1.29cqi, 1.85rem));
         line-height: var(--font-heading-line-height);
-        letter-spacing: 0.08em;
         text-transform: uppercase;
         cursor: pointer;
     }
@@ -1179,11 +1111,8 @@
         border-radius: 0;
         background-color: rgb(var(--color-background));
         color: rgb(var(--color-foreground));
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-size: calc(var(--font-body-scale) * clamp(1.25rem, 1.29cqi, 1.85rem));
+        font-weight: var(--font-body-weight-bold);
         line-height: var(--font-heading-line-height);
-        letter-spacing: 0.08em;
         text-transform: uppercase;
     }
 
@@ -1191,6 +1120,16 @@
     .product-main__buy-now .shopify-payment-button__button--unbranded:focus-visible {
         outline: 2px solid rgb(var(--color-foreground));
         outline-offset: 2px;
+    }
+
+    @container product-main-frame (width < 112rem) {
+        .product-main__specs-row {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .product-main__readout {
+            inset-inline: auto 1cqi;
+        }
     }
 
     @container product-main-frame (max-width: 64rem) {
@@ -1219,7 +1158,6 @@
 
         .product-main__breadcrumb {
             gap: 0.6rem;
-            font-size: calc(var(--font-body-scale) * 1.1rem);
         }
 
         .product-main__breadcrumb-link {
@@ -1237,12 +1175,10 @@
 
         .product-main__title {
             margin: 1.4rem 0 0;
-            font-size: calc(var(--font-heading-scale) * clamp(2.4rem, 7.2cqi, 3.6rem));
         }
 
         .product-main__subtitle {
             margin: 0.4rem 0 0;
-            font-size: calc(var(--font-heading-scale) * 1.8rem);
         }
 
         .product-main__rating {
@@ -1257,10 +1193,6 @@
 
         .product-main__price-block {
             margin-block-start: 0.8rem;
-        }
-
-        .product-main__price {
-            font-size: calc(var(--font-heading-scale) * 2.4rem);
         }
 
         .product-main__gallery {
@@ -1342,7 +1274,6 @@
         .product-main__description {
             max-width: 100%;
             margin: 0;
-            font-size: calc(var(--font-body-scale) * 1.4rem);
         }
 
         .product-main__picker {

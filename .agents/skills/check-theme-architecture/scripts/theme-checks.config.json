@@ -6,7 +6,7 @@
         "stylesheet-font-size": {
             "enabled": true,
             "scales": ["--type-step-*"],
-            "namespaces": ["--type-step-*", "--font-heading-floor-*"],
+            "namespaces": ["--type-step-*", "--font-heading-floor-*", "--font-*-floor"],
             "cqiMultipliers": ["--font-heading-cap-*"],
             "multipliers": ["--*-scale", "--*-ratio"]
         },

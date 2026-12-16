@@ -462,6 +462,31 @@
   .align-middle {
     vertical-align: middle;
   }
+  .title-4xl {
+    font-family: var(--font-heading-family);
+    font-style: var(--font-heading-style);
+    font-weight: var(--font-heading-weight);
+    line-height: var(--font-heading-line-height);
+    letter-spacing: var(--font-heading-letter-spacing);
+    text-transform: var(--font-heading-text-transform);
+    word-break: break-word;
+    text-wrap: balance;
+    color: rgb(var(--color-foreground));
+    --font-heading-tier-size: clamp(
+        calc(var(--font-heading-scale) * var(--font-heading-floor-4)),
+        min(
+            calc(var(--font-heading-scale) * var(--type-step-8)),
+            calc(var(--font-heading-scale) * var(--font-heading-cap-8) * 1cqi)
+        ),
+        calc(var(--font-heading-scale) * var(--type-step-8))
+    );
+    font-size: var(--font-heading-tier-size);
+    letter-spacing: var(--font-heading-tier-tracking);
+    line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-8)));
+    --font-heading-tier-tracking: calc(
+        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-8)
+    );
+  }
   .title-l {
     font-family: var(--font-heading-family);
     font-style: var(--font-heading-style);
@@ -587,6 +612,41 @@
         var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-0)
     );
   }
+  .price-l {
+    font-family: var(--font-body-family);
+    font-weight: var(--font-body-weight-bold);
+    line-height: var(--font-body-line-height);
+    letter-spacing: var(--font-body-letter-spacing);
+    text-transform: none;
+    font-variant-numeric: tabular-nums;
+    font-size: calc(var(--font-body-scale) * var(--type-step-1));
+  }
+  .price-m {
+    font-family: var(--font-body-family);
+    font-weight: var(--font-body-weight-bold);
+    line-height: var(--font-body-line-height);
+    letter-spacing: var(--font-body-letter-spacing);
+    text-transform: none;
+    font-variant-numeric: tabular-nums;
+    font-size: calc(var(--font-body-scale) * var(--type-step-0));
+  }
+  .price-xl {
+    font-family: var(--font-body-family);
+    font-weight: var(--font-body-weight-bold);
+    line-height: var(--font-body-line-height);
+    letter-spacing: var(--font-body-letter-spacing);
+    text-transform: none;
+    font-variant-numeric: tabular-nums;
+    font-size: calc(var(--font-body-scale) * var(--type-step-3));
+  }
+  .label-m {
+    line-height: var(--font-body-line-height);
+    letter-spacing: var(--font-caps-letter-spacing);
+    text-transform: uppercase;
+    font-family: var(--font-body-family);
+    font-weight: var(--font-body-weight-bold);
+    font-size: calc(var(--font-body-scale) * var(--type-step-0));
+  }
   .label-s {
     line-height: var(--font-body-line-height);
     letter-spacing: var(--font-caps-letter-spacing);
@@ -646,9 +706,26 @@
     word-break: break-word;
     font-size: calc(var(--font-body-scale) * var(--type-step--1));
   }
+  .copy-xl {
+    font-family: var(--font-body-family);
+    font-style: var(--font-body-style);
+    line-height: var(--font-body-line-height);
+    letter-spacing: var(--font-body-letter-spacing);
+    text-transform: var(--font-body-text-transform);
+    word-break: break-word;
+    font-size: calc(var(--font-body-scale) * var(--type-step-2));
+  }
   .label-mono {
     font-family: var(--font-mono-family);
     font-weight: var(--font-mono-weight-bold);
+  }
+  .title-descriptor {
+    font-weight: var(--font-heading-light-weight);
+    font-style: italic;
+  }
+  .title-wordmark {
+    font-weight: var(--font-heading-weight-bold);
+    font-style: italic;
   }
   .text-wrap {
     text-wrap: wrap;
@@ -823,6 +900,103 @@
       display: none;
     }
   }
+  .max-desktop\:title-m {
+    @media (width < 64rem) {
+      font-family: var(--font-heading-family);
+      font-style: var(--font-heading-style);
+      font-weight: var(--font-heading-weight);
+      line-height: var(--font-heading-line-height);
+      letter-spacing: var(--font-heading-letter-spacing);
+      text-transform: var(--font-heading-text-transform);
+      word-break: break-word;
+      text-wrap: balance;
+      color: rgb(var(--color-foreground));
+      --font-heading-tier-size: clamp(
+        calc(var(--font-heading-scale) * var(--font-heading-floor-0)),
+        min(
+            calc(var(--font-heading-scale) * var(--type-step-2)),
+            calc(var(--font-heading-scale) * var(--font-heading-cap-2) * 1cqi)
+        ),
+        calc(var(--font-heading-scale) * var(--type-step-2))
+    );
+      font-size: var(--font-heading-tier-size);
+      letter-spacing: var(--font-heading-tier-tracking);
+      line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-2)));
+      --font-heading-tier-tracking: calc(
+        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-2)
+    );
+    }
+  }
+  .max-desktop\:price-m {
+    @media (width < 64rem) {
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: none;
+      font-variant-numeric: tabular-nums;
+      font-size: calc(var(--font-body-scale) * var(--type-step-0));
+    }
+  }
+  .max-desktop\:copy-m {
+    @media (width < 64rem) {
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: var(--font-body-text-transform);
+      word-break: break-word;
+      font-size: calc(var(--font-body-scale) * var(--type-step-0));
+    }
+  }
+  .max-tablet\:note-l {
+    @media (width < 48rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: calc(var(--font-body-scale) * var(--type-step-0));
+      font-weight: var(--font-mono-weight-bold);
+    }
+  }
+  .\@max-\[124rem\]\/cart-frame\:title-3xl {
+    @container cart-frame (width < 124rem) {
+      font-family: var(--font-heading-family);
+      font-style: var(--font-heading-style);
+      font-weight: var(--font-heading-weight);
+      line-height: var(--font-heading-line-height);
+      letter-spacing: var(--font-heading-letter-spacing);
+      text-transform: var(--font-heading-text-transform);
+      word-break: break-word;
+      text-wrap: balance;
+      color: rgb(var(--color-foreground));
+      --font-heading-tier-size: clamp(
+        calc(var(--font-heading-scale) * var(--font-heading-floor-3)),
+        min(
+            calc(var(--font-heading-scale) * var(--type-step-7)),
+            calc(var(--font-heading-scale) * var(--font-heading-cap-7) * 1cqi)
+        ),
+        calc(var(--font-heading-scale) * var(--type-step-7))
+    );
+      font-size: var(--font-heading-tier-size);
+      letter-spacing: var(--font-heading-tier-tracking);
+      line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-7)));
+      --font-heading-tier-tracking: calc(
+        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-7)
+    );
+    }
+  }
+  .\@max-\[120rem\]\/cart-frame\:copy-l {
+    @container cart-frame (width < 120rem) {
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: var(--font-body-text-transform);
+      word-break: break-word;
+      font-size: calc(var(--font-body-scale) * var(--type-step-1));
+    }
+  }
   .\@max-\[112rem\]\/frame-geometry\:note-m {
     @container frame-geometry (width < 112rem) {
       line-height: var(--font-body-line-height);
@@ -833,6 +1007,43 @@
       font-weight: var(--font-mono-weight-bold);
     }
   }
+  .\@max-\[104rem\]\/cart-frame\:title-2xl {
+    @container cart-frame (width < 104rem) {
+      font-family: var(--font-heading-family);
+      font-style: var(--font-heading-style);
+      font-weight: var(--font-heading-weight);
+      line-height: var(--font-heading-line-height);
+      letter-spacing: var(--font-heading-letter-spacing);
+      text-transform: var(--font-heading-text-transform);
+      word-break: break-word;
+      text-wrap: balance;
+      color: rgb(var(--color-foreground));
+      --font-heading-tier-size: clamp(
+        calc(var(--font-heading-scale) * var(--font-heading-floor-2)),
+        min(
+            calc(var(--font-heading-scale) * var(--type-step-6)),
+            calc(var(--font-heading-scale) * var(--font-heading-cap-6) * 1cqi)
+        ),
+        calc(var(--font-heading-scale) * var(--type-step-6))
+    );
+      font-size: var(--font-heading-tier-size);
+      letter-spacing: var(--font-heading-tier-tracking);
+      line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-6)));
+      --font-heading-tier-tracking: calc(
+        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-6)
+    );
+    }
+  }
+  .\@max-\[96rem\]\/cart-recs\:label-s {
+    @container cart-recs (width < 96rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+    }
+  }
   .\@max-\[96rem\]\/material-detail\:note-s {
     @container material-detail (width < 96rem) {
       line-height: var(--font-body-line-height);
@@ -841,6 +1052,17 @@
       font-family: var(--font-mono-family);
       font-size: max(var(--font-note-floor), calc(var(--font-body-scale) * var(--type-step--2)));
       font-weight: var(--font-mono-weight);
+    }
+  }
+  .\@max-\[96rem\]\/cart-frame\:copy-m {
+    @container cart-frame (width < 96rem) {
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: var(--font-body-text-transform);
+      word-break: break-word;
+      font-size: calc(var(--font-body-scale) * var(--type-step-0));
     }
   }
   .\@max-\[90rem\]\/service-strip-frame\:note-m {
@@ -863,6 +1085,33 @@
       font-weight: var(--font-mono-weight);
     }
   }
+  .\@max-\[84rem\]\/cart-frame\:title-xl {
+    @container cart-frame (width < 84rem) {
+      font-family: var(--font-heading-family);
+      font-style: var(--font-heading-style);
+      font-weight: var(--font-heading-weight);
+      line-height: var(--font-heading-line-height);
+      letter-spacing: var(--font-heading-letter-spacing);
+      text-transform: var(--font-heading-text-transform);
+      word-break: break-word;
+      text-wrap: balance;
+      color: rgb(var(--color-foreground));
+      --font-heading-tier-size: clamp(
+        calc(var(--font-heading-scale) * var(--font-heading-floor-1)),
+        min(
+            calc(var(--font-heading-scale) * var(--type-step-5)),
+            calc(var(--font-heading-scale) * var(--font-heading-cap-5) * 1cqi)
+        ),
+        calc(var(--font-heading-scale) * var(--type-step-5))
+    );
+      font-size: var(--font-heading-tier-size);
+      letter-spacing: var(--font-heading-tier-tracking);
+      line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-5)));
+      --font-heading-tier-tracking: calc(
+        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-5)
+    );
+    }
+  }
   .\@max-\[82rem\]\/frame-geometry\:note-s {
     @container frame-geometry (width < 82rem) {
       line-height: var(--font-body-line-height);
@@ -871,6 +1120,38 @@
       font-family: var(--font-mono-family);
       font-size: max(var(--font-note-floor), calc(var(--font-body-scale) * var(--type-step--2)));
       font-weight: var(--font-mono-weight);
+    }
+  }
+  .\@max-\[82rem\]\/product-specs-frame\:note-s {
+    @container product-specs-frame (width < 82rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: max(var(--font-note-floor), calc(var(--font-body-scale) * var(--type-step--2)));
+      font-weight: var(--font-mono-weight);
+    }
+  }
+  .\@max-\[82rem\]\/product-specs-frame\:copy-s {
+    @container product-specs-frame (width < 82rem) {
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: var(--font-body-text-transform);
+      word-break: break-word;
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+    }
+  }
+  .\@max-\[82rem\]\/product-story-frame\:copy-s {
+    @container product-story-frame (width < 82rem) {
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: var(--font-body-text-transform);
+      word-break: break-word;
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
     }
   }
   .\@max-\[76rem\]\/endorsement-frame\:note-m {
@@ -902,6 +1183,102 @@
       text-transform: var(--font-body-text-transform);
       word-break: break-word;
       font-size: calc(var(--font-body-scale) * var(--type-step--1));
+    }
+  }
+  .\@max-\[64rem\]\/product-main-frame\:note-s {
+    @container product-main-frame (width < 64rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: max(var(--font-note-floor), calc(var(--font-body-scale) * var(--type-step--2)));
+      font-weight: var(--font-mono-weight);
+    }
+  }
+  .\@max-\[64rem\]\/product-main-frame\:copy-s {
+    @container product-main-frame (width < 64rem) {
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: var(--font-body-text-transform);
+      word-break: break-word;
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+    }
+  }
+  .\@max-\[56rem\]\/cart-frame\:price-m {
+    @container cart-frame (width < 56rem) {
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: none;
+      font-variant-numeric: tabular-nums;
+      font-size: calc(var(--font-body-scale) * var(--type-step-0));
+    }
+  }
+  .\@max-\[56rem\]\/cart-frame\:label-s {
+    @container cart-frame (width < 56rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+    }
+  }
+  .\@max-\[48rem\]\/faq-frame\:title-xs {
+    @container faq-frame (width < 48rem) {
+      font-family: var(--font-heading-family);
+      font-style: var(--font-heading-style);
+      font-weight: var(--font-heading-weight);
+      line-height: var(--font-heading-line-height);
+      letter-spacing: var(--font-heading-letter-spacing);
+      text-transform: var(--font-heading-text-transform);
+      word-break: break-word;
+      text-wrap: balance;
+      color: rgb(var(--color-foreground));
+      --font-heading-tier-size: clamp(
+        calc(var(--font-heading-scale) * var(--font-heading-floor-0)),
+        min(
+            calc(var(--font-heading-scale) * var(--type-step-0)),
+            calc(var(--font-heading-scale) * var(--font-heading-cap-0) * 1cqi)
+        ),
+        calc(var(--font-heading-scale) * var(--type-step-0))
+    );
+      font-size: var(--font-heading-tier-size);
+      letter-spacing: var(--font-heading-tier-tracking);
+      line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-0)));
+      --font-heading-tier-tracking: calc(
+        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-0)
+    );
+    }
+  }
+  .\@max-\[48rem\]\/faq-frame\:label-s {
+    @container faq-frame (width < 48rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+    }
+  }
+  .\@max-\[48rem\]\/faq-frame\:copy-s {
+    @container faq-frame (width < 48rem) {
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: var(--font-body-text-transform);
+      word-break: break-word;
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+    }
+  }
+  .\@min-\[56rem\]\/cart-frame\:title-descriptor {
+    @container cart-frame (width >= 56rem) {
+      font-weight: var(--font-heading-light-weight);
+      font-style: italic;
     }
   }
   .\[\&_\.block-button--outline\]\:label-m {
@@ -1095,6 +1472,19 @@
       font-size: calc(var(--font-body-scale) * var(--type-step-1));
     }
   }
+  .\@max-\[96rem\]\/cart-recs\:\[\&_\.product-card\\_\\_price\]\:price-m {
+    @container cart-recs (width < 96rem) {
+      & .product-card__price {
+        font-family: var(--font-body-family);
+        font-weight: var(--font-body-weight-bold);
+        line-height: var(--font-body-line-height);
+        letter-spacing: var(--font-body-letter-spacing);
+        text-transform: none;
+        font-variant-numeric: tabular-nums;
+        font-size: calc(var(--font-body-scale) * var(--type-step-0));
+      }
+    }
+  }
   .\@max-\[96rem\]\/featured-frames\:\[\&_\.product-card\\_\\_price\]\:price-m {
     @container featured-frames (width < 96rem) {
       & .product-card__price {
@@ -1129,6 +1519,19 @@
       font-size: calc(var(--font-body-scale) * var(--type-step-0));
     }
   }
+  .\@max-\[96rem\]\/cart-recs\:\[\&_\.product-card\\_\\_subtitle\]\:copy-s {
+    @container cart-recs (width < 96rem) {
+      & .product-card__subtitle {
+        font-family: var(--font-body-family);
+        font-style: var(--font-body-style);
+        line-height: var(--font-body-line-height);
+        letter-spacing: var(--font-body-letter-spacing);
+        text-transform: var(--font-body-text-transform);
+        word-break: break-word;
+        font-size: calc(var(--font-body-scale) * var(--type-step--1));
+      }
+    }
+  }
   .\@max-\[96rem\]\/featured-frames\:\[\&_\.product-card\\_\\_subtitle\]\:copy-s {
     @container featured-frames (width < 96rem) {
       & .product-card__subtitle {
@@ -1142,6 +1545,195 @@
       }
     }
   }
+  .\[\&_\.product-main\\_\\_add\]\:label-m {
+    & .product-main__add {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      font-size: calc(var(--font-body-scale) * var(--type-step-0));
+    }
+  }
+  .\[\&_\.product-main\\_\\_focus\]\:note-l {
+    & .product-main__focus {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: calc(var(--font-body-scale) * var(--type-step-0));
+      font-weight: var(--font-mono-weight-bold);
+    }
+  }
+  .\@max-\[112rem\]\/product-main-frame\:\[\&_\.product-main\\_\\_focus\]\:note-s {
+    @container product-main-frame (width < 112rem) {
+      & .product-main__focus {
+        line-height: var(--font-body-line-height);
+        letter-spacing: var(--font-caps-letter-spacing);
+        text-transform: uppercase;
+        font-family: var(--font-mono-family);
+        font-size: max(var(--font-note-floor), calc(var(--font-body-scale) * var(--type-step--2)));
+        font-weight: var(--font-mono-weight);
+      }
+    }
+  }
+  .\[\&_\.product-main\\_\\_label\]\:note-l {
+    & .product-main__label {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: calc(var(--font-body-scale) * var(--type-step-0));
+      font-weight: var(--font-mono-weight-bold);
+    }
+  }
+  .\@max-\[112rem\]\/product-main-frame\:\[\&_\.product-main\\_\\_label\]\:note-s {
+    @container product-main-frame (width < 112rem) {
+      & .product-main__label {
+        line-height: var(--font-body-line-height);
+        letter-spacing: var(--font-caps-letter-spacing);
+        text-transform: uppercase;
+        font-family: var(--font-mono-family);
+        font-size: max(var(--font-note-floor), calc(var(--font-body-scale) * var(--type-step--2)));
+        font-weight: var(--font-mono-weight);
+      }
+    }
+  }
+  .\[\&_\.product-main\\_\\_option-name\]\:label-m {
+    & .product-main__option-name {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      font-size: calc(var(--font-body-scale) * var(--type-step-0));
+    }
+  }
+  .\[\&_\.product-main\\_\\_option-name\]\:label-mono {
+    & .product-main__option-name {
+      font-family: var(--font-mono-family);
+      font-weight: var(--font-mono-weight-bold);
+    }
+  }
+  .\[\&_\.product-main\\_\\_option-value\]\:note-l {
+    & .product-main__option-value {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: calc(var(--font-body-scale) * var(--type-step-0));
+      font-weight: var(--font-mono-weight-bold);
+    }
+  }
+  .\[\&_\.product-main\\_\\_quantity-label\]\:label-m {
+    & .product-main__quantity-label {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      font-size: calc(var(--font-body-scale) * var(--type-step-0));
+    }
+  }
+  .\[\&_\.product-main\\_\\_quantity-label\]\:label-mono {
+    & .product-main__quantity-label {
+      font-family: var(--font-mono-family);
+      font-weight: var(--font-mono-weight-bold);
+    }
+  }
+  .\[\&_\.product-main\\_\\_readout\]\:note-m {
+    & .product-main__readout {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+      font-weight: var(--font-mono-weight-bold);
+    }
+  }
+  .\@max-\[112rem\]\/product-main-frame\:\[\&_\.product-main\\_\\_readout\]\:note-s {
+    @container product-main-frame (width < 112rem) {
+      & .product-main__readout {
+        line-height: var(--font-body-line-height);
+        letter-spacing: var(--font-caps-letter-spacing);
+        text-transform: uppercase;
+        font-family: var(--font-mono-family);
+        font-size: max(var(--font-note-floor), calc(var(--font-body-scale) * var(--type-step--2)));
+        font-weight: var(--font-mono-weight);
+      }
+    }
+  }
+  .\[\&_\.product-main\\_\\_size-guide\]\:label-m {
+    & .product-main__size-guide {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      font-size: calc(var(--font-body-scale) * var(--type-step-0));
+    }
+  }
+  .\[\&_\.product-main\\_\\_specs\]\:note-m {
+    & .product-main__specs {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+      font-weight: var(--font-mono-weight-bold);
+    }
+  }
+  .\@max-\[112rem\]\/product-main-frame\:\[\&_\.product-main\\_\\_specs\]\:note-s {
+    @container product-main-frame (width < 112rem) {
+      & .product-main__specs {
+        line-height: var(--font-body-line-height);
+        letter-spacing: var(--font-caps-letter-spacing);
+        text-transform: uppercase;
+        font-family: var(--font-mono-family);
+        font-size: max(var(--font-note-floor), calc(var(--font-body-scale) * var(--type-step--2)));
+        font-weight: var(--font-mono-weight);
+      }
+    }
+  }
+  .\[\&_\.product-main\\_\\_subtitle\]\:title-descriptor {
+    & .product-main__subtitle {
+      font-weight: var(--font-heading-light-weight);
+      font-style: italic;
+    }
+  }
+  .\[\&_\.product-story\\_\\_tagline\]\:title-descriptor {
+    & .product-story__tagline {
+      font-weight: var(--font-heading-light-weight);
+      font-style: italic;
+    }
+  }
+  .\[\&_\.product-tax-note\]\:copy-s {
+    & .product-tax-note {
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: var(--font-body-text-transform);
+      word-break: break-word;
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+    }
+  }
+  .\[\&_\.quick-view\\_\\_add\]\:label-m {
+    & .quick-view__add {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      font-size: calc(var(--font-body-scale) * var(--type-step-0));
+    }
+  }
+  .\[\&_\.quick-view\\_\\_add\]\:label-mono {
+    & .quick-view__add {
+      font-family: var(--font-mono-family);
+      font-weight: var(--font-mono-weight-bold);
+    }
+  }
   .\@max-\[56rem\]\/service-strip-frame\:\[\&_\.service-strip\\_\\_title\]\:copy-s {
     @container service-strip-frame (width < 56rem) {
       & .service-strip__title {
@@ -1153,6 +1745,42 @@
         word-break: break-word;
         font-size: calc(var(--font-body-scale) * var(--type-step--1));
       }
+    }
+  }
+  .\[\&_\.shopify-payment-button\\_\\_button\]\:label-m {
+    & .shopify-payment-button__button {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      font-size: calc(var(--font-body-scale) * var(--type-step-0));
+    }
+  }
+  .\[\&_\.shopify-payment-button\\_\\_button--unbranded\]\:label-m {
+    & .shopify-payment-button__button--unbranded {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      font-size: calc(var(--font-body-scale) * var(--type-step-0));
+    }
+  }
+  .\[\&_\.variant-picker\\_\\_pill\]\:label-m {
+    & .variant-picker__pill {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      font-size: calc(var(--font-body-scale) * var(--type-step-0));
+    }
+  }
+  .\[\&_\.variant-picker\\_\\_pill\]\:label-mono {
+    & .variant-picker__pill {
+      font-family: var(--font-mono-family);
+      font-weight: var(--font-mono-weight-bold);
     }
   }
   .\[\&_figcaption\]\:note-m {

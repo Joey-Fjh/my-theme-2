@@ -51,7 +51,7 @@ Liquid files under `layout/`, `sections/`, `snippets/`, `blocks/`, and `template
 | `forbidden-viewport-unit` | No vh/lvh dimensions in first-party CSS, static Liquid styles or compiled Tailwind class/apply candidates; every magnitude fails, including zero. |
 | `stylesheet-media-query` | `{% stylesheet %}` media queries use only the tokenized widths, the hover pair, and reduced motion. |
 | `stylesheet-layer` | No `@layer` inside `{% stylesheet %}`. |
-| `stylesheet-font-size` | In Liquid stylesheet blocks, use the configured `--type-step-*` scale or local detail. Display headings follow `title-*` with a `--font-heading-floor-*` floor. |
+| `stylesheet-font-size` | In Liquid stylesheet blocks, use the configured `--type-step-*` scale or local detail. Display headings follow `title-*` with a `--font-heading-floor-*` floor. Code-owned `--font-*-floor` tokens (note, input) are controlled floors for `max()`. |
 | `stylesheet-spacing` | For margin, padding and gaps in first-party CSS, use the configured `--spacing-*`, `--page-*` or `--section-padding-*` scales, local detail, `auto` or zero with any unit. |
 | `raw-spacing` | Use named spacing utilities in Liquid markup. Numeric and bracketed margin, padding, gap and space utilities count, except the zero step. This check ignores `lint-allow`. |
 | `mixed-element` | A per-element class sink owned by its file's stylesheet cannot also carry core Tailwind utilities; project `@utility` vocabulary is allowed. |

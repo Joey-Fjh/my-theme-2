@@ -42,7 +42,7 @@
             <div class="product-specs__frame{% unless has_content %} product-specs__frame--empty{% endunless %}">
                 {%- if has_content -%}
                     {%- if heading_text != blank -%}
-                        <h2 id="{{ heading_id }}" class="product-specs__title">
+                        <h2 id="{{ heading_id }}" class="product-specs__title title-m">
                             {{- heading_text | escape -}}
                         </h2>
                     {%- endif -%}
@@ -57,7 +57,10 @@
                                     assign row_value = block.settings.value | strip
                                 -%}
                                 {%- if row_value != blank -%}
-                                    <div class="product-specs__row" {{ block.shopify_attributes }}>
+                                    <div
+                                        class="product-specs__row copy-m @max-[82rem]/product-specs-frame:copy-s"
+                                        {{ block.shopify_attributes }}
+                                    >
                                         <dt class="product-specs__row-label">
                                             {{- row_label | escape -}}
                                         </dt>
@@ -75,7 +78,7 @@
                     {%- endif -%}
 
                     {%- if has_drawing -%}
-                        <div class="product-specs__drawing">
+                        <div class="product-specs__drawing note-m @max-[82rem]/product-specs-frame:note-s">
                             {%- render 'frame-drawing',
                                 prefix: 'product-specs',
                                 front_image: section.settings.front_image,
@@ -97,7 +100,7 @@
                         {%- if heading_text != blank -%}
                             <h2
                                 id="{{ heading_id }}"
-                                class="product-specs__title product-specs__title--empty"
+                                class="product-specs__title product-specs__title--empty title-m"
                             >
                                 {{- heading_text | escape -}}
                             </h2>
@@ -143,11 +146,7 @@
         inset-inline-start: 2.5172cqi;
         inset-block-start: 1.9832cqi;
         margin: 0;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-size: calc(var(--font-heading-scale) * clamp(1.5rem, 1.93cqi, 2.75rem));
         line-height: calc(var(--font-heading-line-height) * 0.85);
-        letter-spacing: 0.025em;
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
         white-space: nowrap;
@@ -186,8 +185,6 @@
         gap: 1.2cqi;
         padding-block: 0.38cqi;
         border-block-end: 1px solid var(--color-line);
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.15cqi, 1.65rem));
         line-height: calc(var(--font-body-line-height) * 0.86);
         color: rgb(var(--color-foreground));
     }
@@ -271,9 +268,8 @@
         height: 5.2045%;
     }
 
-    .product-specs__dim-label {
-        font-size: calc(var(--font-body-scale) * clamp(0.9rem, 0.94cqi, 1.35rem));
-        letter-spacing: 0.045em;
+    .product-specs__dim-label strong {
+        text-transform: none;
     }
 
     .product-specs__dim-label--frame-width {
@@ -332,7 +328,7 @@
         pointer-events: none;
     }
 
-    @container product-specs-frame (max-width: 82rem) {
+    @container product-specs-frame (max-width: 116rem) {
         .product-specs__frame {
             height: auto;
             padding-block: 2.8rem;
@@ -350,7 +346,6 @@
         .product-specs__title {
             position: static;
             inset: auto;
-            font-size: calc(var(--font-heading-scale) * clamp(1.8rem, 5cqi, 2.4rem));
             white-space: normal;
         }
 
@@ -362,7 +357,6 @@
 
         .product-specs__row {
             padding-block: 1rem;
-            font-size: calc(var(--font-body-scale) * 1.3rem);
             line-height: var(--font-body-line-height);
         }
 
@@ -461,11 +455,6 @@
         .product-specs__dim-label--temple-length {
             inset-inline-start: 51%;
             inset-block-start: 84%;
-        }
-
-        .product-specs__dim-label {
-            font-size: calc(var(--font-body-scale) * clamp(0.95rem, 2.4cqi, 1.2rem));
-            letter-spacing: 0.02em;
         }
 
         .product-specs__rule {

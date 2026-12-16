@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "NF1",
-    "generatedAt": "2026-12-08T08:22:19.257Z",
+    "generatedAt": "2026-12-16T17:38:54.726Z",
     "spec": "docs/design/fidelity/NF1/spec.json",
     "design": "docs/design/inputs/404-desktop.png",
     "designHash": "a50abe7530b2877698ad9eab4ad75b85656554643b6dc46dc7dfe7dd0f8de31e",
@@ -12,26 +12,26 @@
     "sources": {
         "sections/404.liquid": "7e5434dd2de03c165159b54f20c093b111b837a0d983a696383dbd7f5989ff89",
         "templates/404.json": "abbf5619593bbac63138004f189fff901f3029c5912a25dfb0bb0ee1a98e7936",
-        "layout/theme.liquid": "67325f666d02e2ad8c7f6f177f0dba3ea7cc503def68a77c46c2a257f8edccbe",
+        "layout/theme.liquid": "7b03e164b8723c237f3950d039fa3da437a1269b13e2fb71f1fadd5dadc24bcf",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
         "assets/icon-arrow-right.svg": "361e5c0ec58db30e3dcf397ee5953f24c52a7fdea03cef526098d0314be31a00",
-        "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
-        "config/settings_schema.json": "9473f54cafa157d2bc11219cb8dae811698b013d0e9ae2fb9e8c1170cff2017c",
-        "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
-        "assets/tailwind.output.css": "e51c020307cec223505b2541519c82850a57ad1ae9733908a1e7e9b7622a5d41",
-        "locales/en.default.json": "a6199598eee354328bb37984ad0f4edb9e49246c85c4e071c0b24fe7c59a63b7"
+        "snippets/css-variables.liquid": "bc6ba96ddd6654c4e2af6c84a38c8a3beff7514f126ef3c690b2a7a82ab5f4db",
+        "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
+        "tailwind/tailwind.typography.css": "05d504b867b4a47132c67b7fdb3cbe6948a9dc4b9caac8bba342a308fb691878",
+        "assets/tailwind.output.css": "ab75c9fed9e74341c565921850645a3ecd6a9fe4defd96ba6f2858612fb97b51",
+        "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7"
     },
     "artifacts": {
-        "w1440-live.jpg": "23a35808ca08bc9370ab564554ecaedca4c7c0e2d1bc6e4d76568cf876f59f6e",
-        "w1440-design.jpg": "56a38d3cac5eeba427b6807ef676a45af457426f8011783a0f07d08da48b3be8",
-        "w1440-side.jpg": "abd434decb00357040e179c3ac45733abe26c81318c165eb1088d59230398acb",
-        "w1440-overlay.jpg": "6735b969b947476542ba13ff6f27e06e6facd64720747b793a74073c552dbede",
-        "w1440-diff.jpg": "ec3a4d922703b457ea5c715b38e8f865330cc00225e17c35cdc9e152cc462277",
-        "w1024-live.jpg": "294f5844038ff43d12064cf923db835a207b8f22aed2a325edf135551e70cb4c",
-        "w768-live.jpg": "aa8ac76bd033181f619e01e092b7bfd5660ff392f1963cc895580d57bebb043a",
-        "w375-live.jpg": "b4afed12bb628de72dc5d4772dcccc3efddcc23ac281cb368385ed94fa6cf803"
+        "w1440-live.jpg": "96a4e1ac2eee314bbb4e650667d287fd29b5e974ed257b9f011d77eb62f9795d",
+        "w1440-design.jpg": "c464d6cf6379bd142b7a1744f62b8517d75d1df8479442038ae28fab7bd2c4ce",
+        "w1440-side.jpg": "4b1d535be268a8735a53c9eef76cfc8dcaa5ce023b131fc93c8d9d3ea50d4ef7",
+        "w1440-overlay.jpg": "d1c8591e89afd51c2f2b3cae8b853179d1b6bda7ee0f0c3112ee8fff7ffd9e11",
+        "w1440-diff.jpg": "92eb6dc25bcc7be9e89033f548a71153f3d833574787b308156acc8ea4a999c7",
+        "w1024-live.jpg": "8093eb12b4177b2be82f3dc6575ee4bcbe0a2ff7c4389f4101f7a66729e59f9a",
+        "w768-live.jpg": "5e3b655aede24ae1d0dc5c6cf489f204d318b292037f46a2070f9e47c4fbcbbb",
+        "w375-live.jpg": "cdb8834bede04081c63588fe93d6c0e29d4f646deedc7b93e24b237396a57a04"
     },
     "widths": [
         {
@@ -49,7 +49,7 @@
                 "height": 1734
             },
             "masks": 9,
-            "diffRatio": 0.0319,
+            "diffRatio": 0.0318,
             "comparedPixels": 1388272,
             "horizontalOverflow": false,
             "measures": [
@@ -473,5 +473,5 @@
             ]
         }
     ],
-    "integrity": "a645e3f26e7bd20da1a6f1a7c2ad5249d552967bacebf09c69b588cc53c3ad9b"
+    "integrity": "035d0e867d1b7d2dc98c47fc64e07a89a9de00bf6cd0dc2884d94c02458dd400"
 }

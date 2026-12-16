@@ -26,7 +26,9 @@
     <div class="product-recommendations__content" data-count="{{ recommendations.products_count }}">
         {%- if has_results or request.design_mode -%}
             {%- if heading_text != blank -%}
-                <h2 class="product-recommendations__title">{{ heading_text | escape }}</h2>
+                <h2 class="product-recommendations__title title-l title-wordmark">
+                    {{ heading_text | escape }}
+                </h2>
             {%- endif -%}
             <ul class="product-recommendations__grid" role="list">
                 {%- if has_results -%}
@@ -77,10 +79,6 @@
     .product-recommendations__title {
         margin: 0 0 0.86cqi 2.3cqi;
         width: fit-content;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-style: italic;
-        font-size: calc(var(--font-heading-scale) * clamp(2rem, 2.41cqi, 3.5rem));
         line-height: var(--font-heading-line-height);
         color: rgb(var(--color-foreground));
     }

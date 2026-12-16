@@ -51,7 +51,7 @@
             data-cart-drawer-first-product="{{ first_product_id }}"
         >
             <div class="cart-drawer__header">
-                <h2 id="dialog-title-{{ drawer_id }}" class="cart-drawer__title">
+                <h2 id="dialog-title-{{ drawer_id }}" class="cart-drawer__title title-s">
                     {{- 'cart.drawer.title_with_count' | t: count: cart.item_count -}}
                 </h2>
                 <button
@@ -79,7 +79,7 @@
                 >
                     <div class="cart-drawer__shipping-row">
                         {%- render 'icons', icon: 'icon-truck', size: 'sm', class: 'cart-drawer__shipping-icon' -%}
-                        <p class="cart-drawer__shipping-text" data-cart-drawer-shipping-text></p>
+                        <p class="cart-drawer__shipping-text copy-s" data-cart-drawer-shipping-text></p>
                     </div>
                     <div class="cart-drawer__progress" aria-hidden="true">
                         <span
@@ -91,7 +91,7 @@
             {%- endif -%}
 
             <div
-                class="cart-drawer__error"
+                class="cart-drawer__error copy-s"
                 role="alert"
                 tabindex="-1"
                 data-cart-drawer-error
@@ -100,7 +100,7 @@
             >
                 <p class="cart-drawer__error-text" x-text="errorMessage"></p>
                 <a
-                    class="cart-drawer__error-link"
+                    class="cart-drawer__error-link label-s"
                     href="{{ routes.cart_url }}"
                     data-cart-drawer-recovery-link
                     x-show="refreshFailed"
@@ -135,19 +135,19 @@
 
                             <div class="cart-drawer__line-details">
                                 <a
-                                    class="cart-drawer__line-title"
+                                    class="cart-drawer__line-title type-preset-custom"
                                     href="{{ item.url }}"
                                     data-focus-key="title-{{ item.key | escape }}"
                                 >
                                     {{- item.product.title | escape -}}
                                 </a>
                                 {%- if item.product.type != blank -%}
-                                    <p class="cart-drawer__line-type">
+                                    <p class="cart-drawer__line-type note-m">
                                         {{- item.product.type | escape -}}
                                     </p>
                                 {%- endif -%}
                                 {%- unless item.product.has_only_default_variant -%}
-                                    <ul class="cart-drawer__line-options" role="list">
+                                    <ul class="cart-drawer__line-options note-m" role="list">
                                         {%- for option in item.options_with_values -%}
                                             {%- unless option.name == 'Title'
                                                 and option.value == 'Default Title'
@@ -191,7 +191,7 @@
                                     </button>
                                     <input
                                         type="number"
-                                        class="cart-drawer__stepper-input"
+                                        class="cart-drawer__stepper-input note-m max-tablet:note-l"
                                         value="{{ item.quantity }}"
                                         min="0"
                                         step="{{ item.variant.quantity_rule.increment | default: 1 }}"
@@ -220,7 +220,7 @@
                                     </button>
                                 </div>
 
-                                <p class="cart-drawer__line-price">
+                                <p class="cart-drawer__line-price price-m">
                                     {{- item.final_line_price | money_without_trailing_zeros -}}
                                 </p>
                             </div>
@@ -230,14 +230,14 @@
 
                 <div class="cart-drawer__summary">
                     <div class="cart-drawer__subtotal">
-                        <span class="cart-drawer__subtotal-label">
+                        <span class="cart-drawer__subtotal-label price-m">
                             {%- if cart.item_count == 1 -%}
                                 {{- 'cart.subtotal_items.one' | t: count: cart.item_count -}}
                             {%- else -%}
                                 {{- 'cart.subtotal_items.other' | t: count: cart.item_count -}}
                             {%- endif -%}
                         </span>
-                        <span class="cart-drawer__subtotal-value">
+                        <span class="cart-drawer__subtotal-value price-l">
                             {{- cart.total_price | money_without_trailing_zeros -}}
                         </span>
                     </div>
@@ -246,7 +246,7 @@
                         <button
                             type="submit"
                             name="checkout"
-                            class="cart-drawer__checkout"
+                            class="cart-drawer__checkout label-m"
                             data-focus-key="cart-drawer-checkout"
                             :disabled="busy"
                         >
@@ -256,7 +256,7 @@
                     </form>
 
                     <a
-                        class="cart-drawer__view-cart"
+                        class="cart-drawer__view-cart label-m"
                         href="{{ routes.cart_url }}"
                         data-focus-key="cart-drawer-view-cart"
                     >
@@ -265,9 +265,9 @@
                 </div>
             {%- else -%}
                 <div class="cart-drawer__empty">
-                    <p class="cart-drawer__empty-text">{{ 'cart.empty' | t }}</p>
+                    <p class="cart-drawer__empty-text copy-m">{{ 'cart.empty' | t }}</p>
                     <a
-                        class="cart-drawer__continue"
+                        class="cart-drawer__continue label-s label-mono"
                         href="{{ routes.all_products_collection_url }}"
                         data-focus-key="cart-drawer-continue"
                     >
@@ -287,7 +287,7 @@
             {% endif %}
         >
             {%- if recs_count > 0 -%}
-                <h3 class="cart-drawer__recs-title">
+                <h3 class="cart-drawer__recs-title title-s">
                     {{- 'cart.drawer.recommendations_heading' | t -}}
                 </h3>
                 <ul class="cart-drawer__recs-list" role="list">
@@ -311,16 +311,16 @@
                                     alt: ''
                                 -%}
                             </a>
-                            <a class="cart-drawer__rec-title" href="{{ rec_product.url }}">
+                            <a class="cart-drawer__rec-title type-preset-custom" href="{{ rec_product.url }}">
                                 {{- rec_product.title | escape -}}
                             </a>
-                            <p class="cart-drawer__rec-price">
+                            <p class="cart-drawer__rec-price price-l max-desktop:price-m">
                                 {{- rec_product.price | money_without_trailing_zeros -}}
                             </p>
                             {%- if rec_product.variants.size == 1 and rec_product.available -%}
                                 <button
                                     type="button"
-                                    class="cart-drawer__rec-add"
+                                    class="cart-drawer__rec-add label-s"
                                     data-rec-variant-id="{{ rec_product.selected_or_first_available_variant.id }}"
                                     @click="addRecommendation($el)"
                                     :disabled="busy || refreshFailed"
@@ -330,7 +330,7 @@
                                 </button>
                             {%- else -%}
                                 <a
-                                    class="cart-drawer__rec-add"
+                                    class="cart-drawer__rec-add label-s"
                                     href="{{ rec_product.url }}"
                                     aria-label="{{ 'cart.drawer.recommendation_add_item' | t: title: rec_product.title | escape }}"
                                 >
@@ -385,11 +385,7 @@
 
     .cart-drawer__title {
         margin: 0;
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-heading-scale) * 2.15rem);
-        font-weight: var(--font-heading-weight-bold);
         line-height: calc(var(--font-heading-line-height) * 0.96);
-        letter-spacing: 0.01em;
         color: rgb(var(--color-foreground));
     }
 
@@ -437,9 +433,6 @@
 
     .cart-drawer__shipping-text {
         margin: 0;
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * 1.4rem);
-        font-weight: var(--font-body-weight);
         line-height: calc(var(--font-body-line-height) * 0.86);
         color: rgb(var(--color-foreground));
     }
@@ -469,8 +462,6 @@
         border: 1px solid rgb(var(--color-error-background));
         background-color: rgb(var(--color-error-background));
         color: rgb(var(--color-error-foreground));
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * 1.3rem);
         line-height: var(--font-body-line-height);
     }
 
@@ -485,7 +476,6 @@
         min-width: 4.4rem;
         min-height: 4.4rem;
         color: inherit;
-        font-weight: var(--font-heading-weight-bold);
         text-decoration: underline;
     }
 
@@ -524,14 +514,18 @@
     }
 
     .cart-drawer__line-title {
+        --font-preset-custom-family: var(--font-heading-family);
+        --font-preset-custom-style: var(--font-heading-style);
+        --font-preset-custom-weight: var(--font-heading-weight);
+        --font-preset-custom-scale: var(--font-heading-scale);
+        --font-preset-custom-step: var(--type-step-0);
+        --font-preset-custom-tracking: var(--font-heading-letter-spacing);
+        --font-preset-custom-tracking-factor: var(--font-heading-tracking-factor-0);
         display: inline-flex;
         align-items: center;
         min-height: 4.4rem;
         margin-block: -0.6rem;
         text-decoration: none;
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-heading-scale) * 1.45rem);
-        font-weight: var(--font-heading-weight-bold);
         line-height: calc(var(--font-heading-line-height) * 1.05);
         color: rgb(var(--color-foreground));
         overflow-wrap: break-word;
@@ -539,9 +533,6 @@
 
     .cart-drawer__line-type {
         margin: 0.4rem 0 0;
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * 1.25rem);
-        font-weight: var(--font-body-weight);
         line-height: calc(var(--font-body-line-height) * 0.9);
         color: var(--color-subtle);
     }
@@ -553,9 +544,6 @@
         display: flex;
         flex-direction: column;
         gap: 0.25rem;
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * 1.2rem);
-        font-weight: var(--font-body-weight);
         line-height: calc(var(--font-body-line-height) * 0.88);
         color: var(--color-subtle);
     }
@@ -614,9 +602,6 @@
         border: 0;
         background-color: transparent;
         text-align: center;
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * 1.4rem);
-        font-weight: var(--font-heading-weight);
         line-height: var(--font-heading-line-height);
         color: rgb(var(--color-foreground));
         appearance: textfield;
@@ -630,9 +615,6 @@
 
     .cart-drawer__line-price {
         margin: 0.8rem 0 0;
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-heading-scale) * 1.5rem);
-        font-weight: var(--font-heading-weight-bold);
         line-height: var(--font-heading-line-height);
         color: rgb(var(--color-foreground));
         white-space: nowrap;
@@ -650,17 +632,11 @@
     }
 
     .cart-drawer__subtotal-label {
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * 1.5rem);
-        font-weight: var(--font-body-weight);
         line-height: var(--font-heading-line-height);
         color: rgb(var(--color-foreground));
     }
 
     .cart-drawer__subtotal-value {
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-heading-scale) * 2.1rem);
-        font-weight: var(--font-heading-weight-bold);
         line-height: var(--font-heading-line-height);
         color: rgb(var(--color-foreground));
         white-space: nowrap;
@@ -681,9 +657,6 @@
         border: 1px solid rgb(var(--color-accent-background));
         background-color: rgb(var(--color-accent-background));
         color: rgb(var(--color-accent-foreground));
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-body-scale) * 1.55rem);
-        font-weight: var(--font-heading-weight);
         line-height: var(--font-heading-line-height);
         cursor: pointer;
     }
@@ -704,9 +677,6 @@
         border: 1px solid rgb(var(--color-accent-background));
         background-color: rgb(var(--color-background));
         color: rgb(var(--color-accent-background));
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-body-scale) * 1.55rem);
-        font-weight: var(--font-heading-weight);
         line-height: var(--font-heading-line-height);
         text-decoration: none;
     }
@@ -723,8 +693,6 @@
 
     .cart-drawer__empty-text {
         margin: 0;
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * 1.5rem);
         line-height: var(--font-body-line-height);
         color: var(--color-subtle);
     }
@@ -737,11 +705,7 @@
         padding: 0 2.4rem;
         border: 1px solid rgb(var(--color-foreground));
         color: rgb(var(--color-foreground));
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * 1.25rem);
-        font-weight: var(--font-mono-weight);
         line-height: var(--font-heading-line-height);
-        letter-spacing: 0.08em;
         text-transform: uppercase;
         text-decoration: none;
     }
@@ -758,9 +722,6 @@
     .cart-drawer__recs-title {
         margin: 0 0 1.4rem;
         width: fit-content;
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-heading-scale) * 1.85rem);
-        font-weight: var(--font-heading-weight-bold);
         line-height: var(--font-heading-line-height);
         color: rgb(var(--color-foreground));
     }
@@ -798,13 +759,18 @@
     }
 
     .cart-drawer__rec-title {
+        --font-preset-custom-family: var(--font-heading-family);
+        --font-preset-custom-style: var(--font-heading-style);
+        --font-preset-custom-weight: var(--font-heading-weight);
+        --font-preset-custom-scale: var(--font-heading-scale);
+        --font-preset-custom-step: var(--type-step-1);
+        --font-preset-custom-cap: var(--font-heading-cap-1);
+        --font-preset-custom-tracking: var(--font-heading-letter-spacing);
+        --font-preset-custom-tracking-factor: var(--font-heading-tracking-factor-1);
         display: inline-flex;
         align-items: center;
         min-height: 4.4rem;
         margin-block-start: 0;
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-heading-scale) * 1.35rem);
-        font-weight: var(--font-heading-weight-bold);
         line-height: calc(var(--font-heading-line-height) * 1.05);
         color: rgb(var(--color-foreground));
         text-decoration: none;
@@ -813,9 +779,6 @@
 
     .cart-drawer__rec-price {
         margin: -0.4rem 0 0.4rem;
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * 1.35rem);
-        font-weight: var(--font-heading-weight);
         line-height: var(--font-heading-line-height);
         color: rgb(var(--color-foreground));
     }
@@ -833,9 +796,6 @@
         border: 1px solid rgb(var(--color-accent-background));
         background-color: rgb(var(--color-background));
         color: rgb(var(--color-accent-background));
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-body-scale) * 1.4rem);
-        font-weight: var(--font-heading-weight);
         line-height: var(--font-heading-line-height);
         text-decoration: none;
         cursor: pointer;

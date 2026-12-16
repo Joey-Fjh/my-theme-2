@@ -52,12 +52,16 @@
             -%}
 
             <div class="cart-hero__content">
-                <p class="cart-hero__label">
+                <p class="cart-hero__label label-m">
                     <span class="cart-hero__slash" aria-hidden="true">/</span>
                     <span>{{- 'cart.title' | t -}}</span>
                 </p>
-                <h1 class="cart-hero__title">{{- 'cart.heading' | t -}}</h1>
-                <p class="cart-hero__copy">{{- 'cart.hero_copy_html' | t -}}</p>
+                <h1 class="cart-hero__title title-4xl @max-[124rem]/cart-frame:title-3xl @max-[104rem]/cart-frame:title-2xl @max-[84rem]/cart-frame:title-xl @min-[56rem]/cart-frame:title-descriptor">
+                    {{- 'cart.heading' | t -}}
+                </h1>
+                <p class="cart-hero__copy copy-xl @max-[120rem]/cart-frame:copy-l @max-[96rem]/cart-frame:copy-m">
+                    {{- 'cart.hero_copy_html' | t -}}
+                </p>
                 <span class="cart-hero__dash" aria-hidden="true"></span>
             </div>
 
@@ -122,7 +126,7 @@
                     class: 'cart-page__crosshair cart-panel__corner'
                 -%}
 
-                <p class="cart-empty__message">{{ 'cart.empty' | t }}</p>
+                <p class="cart-empty__message copy-xl">{{ 'cart.empty' | t }}</p>
                 <div class="cart-empty__actions">
                     <a
                         class="cart-empty__cta cart-empty__cta--primary btn"
@@ -180,12 +184,12 @@
                     -%}
 
                     <div class="cart-items__header">
-                        <h2 class="cart-items__heading">
+                        <h2 class="cart-items__heading title-m">
                             <span class="cart-panel__slashes" aria-hidden="true">//</span>
                             <span>{{- 'cart.items_heading' | t: count: cart.item_count -}}</span>
                         </h2>
                         <a
-                            class="cart-items__continue"
+                            class="cart-items__continue label-m @max-[56rem]/cart-frame:label-s"
                             href="{{ routes.all_products_collection_url }}"
                         >
                             <span>{{- 'cart.continue_shopping' | t -}}</span>
@@ -269,12 +273,18 @@
                                     <div class="cart-line__details">
                                         <div class="cart-line__top">
                                             <div class="cart-line__info">
-                                                <a href="{{ item.url }}" class="cart-line__title">
+                                                <a
+                                                    href="{{ item.url }}"
+                                                    class="cart-line__title type-preset-custom"
+                                                >
                                                     {{- item.product.title | escape -}}
                                                 </a>
 
                                                 {%- unless item.product.has_only_default_variant -%}
-                                                    <ul class="cart-line__options" role="list">
+                                                    <ul
+                                                        class="cart-line__options note-l"
+                                                        role="list"
+                                                    >
                                                         {%- for option in item.options_with_values -%}
                                                             <li>
                                                                 {{- option.value | escape -}}
@@ -284,7 +294,7 @@
                                                 {%- endunless -%}
 
                                                 {%- if item.selling_plan_allocation -%}
-                                                    <p class="cart-line__meta">
+                                                    <p class="cart-line__meta note-m">
                                                         {{ 'cart.selling_plan_label' | t }}:
                                                         {{
                                                             item.selling_plan_allocation.selling_plan.name
@@ -294,7 +304,10 @@
                                                 {%- endif -%}
 
                                                 {%- if item.properties.size > 0 -%}
-                                                    <ul class="cart-line__meta-list" role="list">
+                                                    <ul
+                                                        class="cart-line__meta-list note-m"
+                                                        role="list"
+                                                    >
                                                         {%- for property in item.properties -%}
                                                             {%- assign property_key = property.first -%}
                                                             {%- assign property_value = property.last -%}
@@ -346,7 +359,7 @@
                                             </div>
 
                                             <div class="cart-line__pricing">
-                                                <p class="cart-line__price">
+                                                <p class="cart-line__price price-l @max-[56rem]/cart-frame:price-m">
                                                     {%- if item.original_line_price
                                                             > item.final_line_price
                                                     -%}
@@ -460,14 +473,14 @@
                     -%}
 
                     <div class="cart-summary__header">
-                        <h2 class="cart-summary__heading">
+                        <h2 class="cart-summary__heading title-m">
                             <span class="cart-panel__slashes" aria-hidden="true">//</span>
                             <span>{{- 'cart.order_summary' | t -}}</span>
                         </h2>
                     </div>
 
                     <div class="cart-summary__body">
-                        <div class="cart-summary__row cart-summary__row--subtotal">
+                        <div class="cart-summary__row cart-summary__row--subtotal copy-l">
                             <span class="cart-summary__row-label">
                                 {%- if cart.item_count == 1 -%}
                                     {{- 'cart.subtotal_items.one' | t: count: cart.item_count -}}
@@ -475,7 +488,7 @@
                                     {{- 'cart.subtotal_items.other' | t: count: cart.item_count -}}
                                 {%- endif -%}
                             </span>
-                            <span class="cart-summary__subtotal-value">
+                            <span class="cart-summary__subtotal-value price-l">
                                 {{- cart.items_subtotal_price | money -}}
                             </span>
                         </div>
@@ -503,20 +516,20 @@
                             </div>
                         {%- endif -%}
 
-                        <div class="cart-summary__row cart-summary__row--shipping">
+                        <div class="cart-summary__row cart-summary__row--shipping copy-l">
                             <span class="cart-summary__row-label">
                                 {{- 'cart.shipping' | t -}}
                             </span>
-                            <span class="cart-summary__row-muted">
+                            <span class="cart-summary__row-muted copy-l">
                                 {{- 'cart.calculated_at_checkout' | t -}}
                             </span>
                         </div>
 
-                        <div class="cart-summary__row cart-summary__row--tax">
+                        <div class="cart-summary__row cart-summary__row--tax copy-l">
                             <span class="cart-summary__row-label">
                                 {{- 'cart.tax' | t -}}
                             </span>
-                            <span class="cart-summary__row-muted">
+                            <span class="cart-summary__row-muted copy-l">
                                 {%- if cart.taxes_included -%}
                                     {{- 'cart.tax_included' | t -}}
                                 {%- else -%}
@@ -526,14 +539,14 @@
                         </div>
 
                         <div class="cart-summary__total-row">
-                            <span class="cart-summary__total-label">
+                            <span class="cart-summary__total-label price-xl">
                                 {{- 'cart.estimate_total' | t -}}
                             </span>
                             <span class="cart-summary__total-group">
-                                <span class="cart-summary__currency">
+                                <span class="cart-summary__currency note-l">
                                     {{- cart.currency.iso_code -}}
                                 </span>
-                                <span class="cart-summary__total-value">
+                                <span class="cart-summary__total-value price-xl">
                                     {{- cart.total_price | money -}}
                                 </span>
                             </span>
@@ -557,7 +570,7 @@
                             <button
                                 type="submit"
                                 name="checkout"
-                                class="cart-summary__checkout btn"
+                                class="cart-summary__checkout btn label-m @max-[56rem]/cart-frame:label-s"
                             >
                                 <span>{{- 'cart.checkout' | t -}}</span>
                                 {%- render 'icons',
@@ -570,7 +583,7 @@
 
                         {%- if additional_checkout_buttons -%}
                             <div class="cart-summary__express">
-                                <p class="cart-summary__express-divider">
+                                <p class="cart-summary__express-divider note-s">
                                     <span>{{- 'cart.express_checkout_divider' | t -}}</span>
                                 </p>
                                 <div class="additional-checkout-buttons">
@@ -660,11 +673,7 @@
         align-items: baseline;
         gap: 0.55cqi;
         margin: 0;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-regular);
-        font-size: calc(var(--font-heading-scale) * clamp(1.3rem, 1.62cqi, 2.35rem));
         line-height: calc(var(--font-heading-line-height) * 0.91);
-        letter-spacing: calc(var(--font-heading-letter-spacing) + 0.1em);
         text-transform: uppercase;
         color: rgb(var(--color-accent-background));
     }
@@ -674,12 +683,7 @@
         inset-inline-start: 3.7cqi;
         inset-block-start: 9.01cqi;
         margin: 0;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-regular);
-        font-style: italic;
-        font-size: calc(var(--font-heading-scale) * clamp(3.6rem, 6.4cqi, 9.2rem));
         line-height: calc(var(--font-heading-line-height) * 0.77);
-        letter-spacing: calc(var(--font-heading-letter-spacing) + 0.01em);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
         white-space: nowrap;
@@ -690,9 +694,6 @@
         inset-inline-start: 3.69cqi;
         inset-block-start: 17.19cqi;
         margin: 0;
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.4rem, 1.72cqi, 2.45rem));
         line-height: calc(var(--font-body-line-height) * 0.92);
         color: rgb(var(--color-foreground));
     }
@@ -827,11 +828,7 @@
         align-items: baseline;
         gap: 0.75cqi;
         margin: 0;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-regular);
-        font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 1.72cqi, 2.45rem));
         line-height: calc(var(--font-heading-line-height) * 0.91);
-        letter-spacing: calc(var(--font-heading-letter-spacing) + 0.14em);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
         white-space: nowrap;
@@ -850,11 +847,7 @@
         min-height: 2.4rem;
         padding-block: 0.45rem;
         margin-block: -0.45rem;
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.08cqi, 1.55rem));
         line-height: calc(var(--font-heading-line-height) * 0.91);
-        letter-spacing: calc(var(--font-body-letter-spacing) + 0.08em);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
         text-decoration: none;
@@ -936,17 +929,20 @@
     }
 
     .cart-line__title {
+        --font-preset-custom-family: var(--font-heading-family);
+        --font-preset-custom-style: italic;
+        --font-preset-custom-weight: var(--font-heading-light-weight);
+        --font-preset-custom-scale: var(--font-heading-scale);
+        --font-preset-custom-step: var(--type-step-1);
+        --font-preset-custom-cap: var(--font-heading-cap-1);
+        --font-preset-custom-tracking: var(--font-heading-letter-spacing);
+        --font-preset-custom-tracking-factor: var(--font-heading-tracking-factor-1);
         display: inline-flex;
         align-items: center;
         min-height: 2.4rem;
         padding-block: 0.15rem;
         margin-block: calc(0.35cqi - 0.15rem) -0.15rem;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-regular);
-        font-style: italic;
-        font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 1.45cqi, 2.1rem));
         line-height: var(--font-heading-line-height);
-        letter-spacing: calc(var(--font-heading-letter-spacing) + 0.06em);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
         text-decoration: none;
@@ -959,8 +955,6 @@
         display: flex;
         flex-direction: column;
         gap: 1.35cqi;
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * clamp(1.3rem, 1.35cqi, 1.95rem));
         line-height: calc(var(--font-body-line-height) * 0.92);
         color: var(--color-text-muted);
     }
@@ -970,8 +964,6 @@
         margin: 0.5cqi 0 0;
         padding: 0;
         list-style: none;
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * clamp(1.2rem, 0.98cqi, 1.4rem));
         line-height: var(--font-body-line-height);
         color: var(--color-text-muted);
     }
@@ -987,9 +979,6 @@
 
     .cart-line__price {
         margin: 0;
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight-bold);
-        font-size: calc(var(--font-body-scale) * clamp(1.5rem, 1.5cqi, 2.15rem));
         line-height: var(--font-heading-line-height);
         color: rgb(var(--color-foreground));
         white-space: nowrap;
@@ -1075,9 +1064,6 @@
         min-height: 0;
         padding: 0;
         border-bottom: none;
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight-bold);
-        font-size: calc(var(--font-body-scale) * clamp(1.4rem, 1.68cqi, 2.35rem));
         text-align: center;
         color: rgb(var(--color-foreground));
     }
@@ -1117,10 +1103,7 @@
         justify-content: space-between;
         gap: 1.2rem;
         border-block-start: 1px solid var(--color-line);
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * clamp(1.4rem, 1.56cqi, 2.25rem));
         line-height: calc(var(--font-body-line-height) * 0.86);
-        letter-spacing: calc(var(--font-body-letter-spacing) + 0.015em);
         color: rgb(var(--color-foreground));
     }
 
@@ -1139,13 +1122,10 @@
     }
 
     .cart-summary__subtotal-value {
-        font-weight: var(--font-body-weight-bold);
         white-space: nowrap;
     }
 
     .cart-summary__row-muted {
-        font-size: calc(var(--font-body-scale) * clamp(1.3rem, 1.34cqi, 1.95rem));
-        letter-spacing: var(--font-body-letter-spacing);
         color: var(--color-text-muted);
         white-space: nowrap;
     }
@@ -1180,9 +1160,6 @@
     }
 
     .cart-summary__total-label {
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight-bold);
-        font-size: calc(var(--font-body-scale) * clamp(1.8rem, 2.05cqi, 2.95rem));
         line-height: calc(var(--font-heading-line-height) * 0.91);
         color: rgb(var(--color-foreground));
     }
@@ -1194,18 +1171,12 @@
     }
 
     .cart-summary__currency {
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.2rem, 1.15cqi, 1.65rem));
         line-height: calc(var(--font-heading-line-height) * 0.91);
         color: var(--color-text-muted);
         text-transform: uppercase;
     }
 
     .cart-summary__total-value {
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight-bold);
-        font-size: calc(var(--font-body-scale) * clamp(2rem, 2.25cqi, 3.2rem));
         line-height: calc(var(--font-heading-line-height) * 0.91);
         color: rgb(var(--color-foreground));
         white-space: nowrap;
@@ -1227,11 +1198,7 @@
         border: 1px solid rgb(var(--color-accent-background));
         background-color: rgb(var(--color-accent-background));
         color: rgb(var(--color-accent-foreground));
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight-bold);
-        font-size: calc(var(--font-body-scale) * clamp(1.35rem, 1.42cqi, 2.05rem));
         line-height: calc(var(--font-heading-line-height) * 0.91);
-        letter-spacing: calc(var(--font-body-letter-spacing) + 0.08em);
         text-transform: uppercase;
     }
 
@@ -1255,11 +1222,7 @@
         align-items: center;
         gap: 1.2cqi;
         margin: 0 0 1.4cqi;
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 0.85cqi, 1.2rem));
         line-height: calc(var(--font-heading-line-height) * 0.91);
-        letter-spacing: 0.1em;
         text-transform: uppercase;
         color: var(--color-text-muted);
     }
@@ -1284,9 +1247,6 @@
 
     .cart-empty__message {
         margin: 0;
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.6rem, 1.8cqi, 2.4rem));
         line-height: var(--font-body-line-height);
         color: rgb(var(--color-foreground));
     }
@@ -1504,9 +1464,6 @@
         }
 
         .cart-hero__title {
-            font-style: normal;
-            font-weight: var(--font-heading-weight-bold);
-            font-size: calc(var(--font-heading-scale) * 3.2rem);
             line-height: var(--font-heading-line-height);
         }
 
@@ -1585,9 +1542,8 @@
             min-height: 4.4rem;
             padding-block: 0.8rem;
             margin-block: -0.8rem -0.4rem;
-            font-style: normal;
-            font-weight: var(--font-heading-weight-bold);
-            font-size: calc(var(--font-heading-scale) * 1.4rem);
+            --font-preset-custom-style: var(--font-heading-style);
+            --font-preset-custom-weight: var(--font-heading-weight);
         }
 
         .cart-line__options {
@@ -1599,10 +1555,6 @@
         .cart-line__pricing {
             align-items: flex-start;
             text-align: start;
-        }
-
-        .cart-line__price {
-            font-size: calc(var(--font-body-scale) * 1.6rem);
         }
 
         .cart-line__bottom {
@@ -1680,11 +1632,6 @@
 
         .cart-summary__total-label {
             text-transform: uppercase;
-            font-size: calc(var(--font-body-scale) * 1.8rem);
-        }
-
-        .cart-summary__total-value {
-            font-size: calc(var(--font-body-scale) * 2rem);
         }
 
         .cart-summary__checkout {
@@ -1692,7 +1639,6 @@
             min-height: 4.8rem;
             justify-content: space-between;
             padding-inline: 2rem;
-            font-size: calc(var(--font-body-scale) * 1.4rem);
         }
 
         .cart-empty {

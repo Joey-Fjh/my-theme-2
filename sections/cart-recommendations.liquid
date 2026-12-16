@@ -64,7 +64,10 @@
                 -%}
 
                 <div class="cart-recommendations__header">
-                    <h2 class="cart-recommendations__heading" id="{{ heading_id }}">
+                    <h2
+                        class="cart-recommendations__heading title-m title-descriptor"
+                        id="{{ heading_id }}"
+                    >
                         <span class="cart-recommendations__slashes" aria-hidden="true">//</span>
                         <span class="cart-recommendations__heading-text">
                             {{- heading_text | escape -}}
@@ -72,7 +75,7 @@
                     </h2>
                     {%- if view_all_url != blank -%}
                         <a
-                            class="cart-recommendations__view-all"
+                            class="cart-recommendations__view-all label-m @max-[96rem]/cart-recs:label-s"
                             href="{{ view_all_url }}"
                             aria-label="{{ 'sections.cart-recommendations.view_all_label' | t | escape }}"
                         >
@@ -87,7 +90,10 @@
                 </div>
 
                 {%- if has_results -%}
-                    <ul class="cart-recommendations__grid" role="list">
+                    <ul
+                        class="cart-recommendations__grid [&_.product-card\_\_link]:label-s [&_.product-card\_\_link]:label-mono [&_.product-card\_\_mobile-label]:note-s [&_.product-card\_\_price]:price-l @max-[96rem]/cart-recs:[&_.product-card\_\_price]:price-m [&_.product-card\_\_rating-text]:note-m [&_.product-card\_\_subtitle]:copy-m @max-[96rem]/cart-recs:[&_.product-card\_\_subtitle]:copy-s"
+                        role="list"
+                    >
                         {%- for product in recommendations.products limit: 4 -%}
                             <li class="cart-recommendations__item">
                                 {%- render 'crosshair',
@@ -125,7 +131,7 @@
                         {%- endfor -%}
                     </ul>
                 {%- else -%}
-                    <p class="cart-recommendations__editor-hint">
+                    <p class="cart-recommendations__editor-hint note-m">
                         {{- 'sections.cart-recommendations.editor_hint' | t -}}
                     </p>
                 {%- endif -%}
@@ -172,12 +178,7 @@
         align-items: baseline;
         gap: 1.2cqi;
         margin: 0;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-regular);
-        font-style: italic;
-        font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 1.72cqi, 2.45rem));
         line-height: calc(var(--font-heading-line-height) * 0.91);
-        letter-spacing: calc(var(--font-heading-letter-spacing) + 0.108em);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
         white-space: nowrap;
@@ -196,11 +197,7 @@
         min-height: 2.4rem;
         padding-block: 0.45rem;
         margin-block: -0.45rem;
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.08cqi, 1.55rem));
         line-height: calc(var(--font-heading-line-height) * 0.91);
-        letter-spacing: calc(var(--font-body-letter-spacing) + 0.025em);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
         text-decoration: none;
@@ -246,11 +243,7 @@
         margin-inline: 2.324cqi;
         padding-block: 2.4cqi;
         border-block-start: 1px solid var(--cr-line);
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 0.95cqi, 1.4rem));
-        font-weight: var(--font-mono-weight-regular);
         line-height: var(--font-body-line-height);
-        letter-spacing: 0.04em;
         text-transform: uppercase;
         color: var(--color-subtle);
     }
@@ -307,17 +300,9 @@
     }
 
     .cart-recommendations .product-card__title {
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 1;
-        overflow: hidden;
         max-width: 100%;
         margin: 0;
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-heading-scale) * clamp(1.3rem, 1.5cqi, 2.1rem));
-        font-weight: var(--font-heading-weight-regular);
         line-height: calc(var(--font-heading-line-height) * 0.85);
-        letter-spacing: 0.08em;
         text-transform: uppercase;
         overflow-wrap: break-word;
         color: rgb(var(--color-foreground));
@@ -349,11 +334,7 @@
         overflow: hidden;
         text-overflow: ellipsis;
         margin: 0;
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.12cqi, 1.6rem));
-        font-weight: var(--font-body-weight);
         line-height: calc(var(--font-body-line-height) * 0.82);
-        letter-spacing: 0.03em;
         color: var(--color-subtle);
         white-space: nowrap;
     }
@@ -385,9 +366,6 @@
     }
 
     .cart-recommendations .product-card__rating-text {
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 0.95cqi, 1.4rem));
-        font-weight: var(--font-mono-weight-regular);
         line-height: calc(var(--font-heading-line-height) * 0.91);
         color: var(--color-subtle);
         white-space: nowrap;
@@ -398,9 +376,6 @@
         inset-inline-end: 1.72cqi;
         inset-block-start: 22.75cqi;
         margin: 0;
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 1.62cqi, 2.3rem));
-        font-weight: var(--font-heading-weight-regular);
         line-height: calc(var(--font-heading-line-height) * 0.91);
         color: rgb(var(--color-foreground));
         white-space: nowrap;
@@ -455,11 +430,7 @@
         display: inline-flex;
         align-items: center;
         gap: 0.5cqi;
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 0.95cqi, 1.5rem));
-        font-weight: var(--font-mono-weight-bold);
         line-height: calc(var(--font-heading-line-height) * 0.82);
-        letter-spacing: 0.055em;
         text-transform: uppercase;
         white-space: nowrap;
         color: var(--cr-accent);
@@ -482,12 +453,7 @@
         }
 
         .cart-recommendations__heading {
-            font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 3.6cqi, 2rem));
             white-space: normal;
-        }
-
-        .cart-recommendations__view-all {
-            font-size: calc(var(--font-body-scale) * 1.2rem);
         }
 
         .cart-recommendations__view-all {
@@ -525,11 +491,7 @@
             align-items: baseline;
             gap: 0.35em;
             margin: 0 0 var(--spacing-related);
-            font-family: var(--font-mono-family);
-            font-size: calc(var(--font-body-scale) * 1.2rem);
-            font-weight: var(--font-mono-weight-regular);
             line-height: var(--font-heading-line-height);
-            letter-spacing: 0.06em;
             text-transform: uppercase;
             color: var(--color-subtle);
         }
@@ -569,8 +531,6 @@
         }
 
         .cart-recommendations .product-card__title {
-            -webkit-line-clamp: 2;
-            font-size: calc(var(--font-heading-scale) * clamp(1.5rem, 3.6cqi, 2rem));
             line-height: var(--font-heading-line-height);
         }
 
@@ -581,7 +541,6 @@
         }
 
         .cart-recommendations .product-card__subtitle {
-            font-size: calc(var(--font-body-scale) * clamp(1.2rem, 2.6cqi, 1.4rem));
             line-height: var(--font-body-line-height);
             white-space: normal;
         }
@@ -596,12 +555,7 @@
             height: 1.2rem;
         }
 
-        .cart-recommendations .product-card__rating-text {
-            font-size: calc(var(--font-body-scale) * 1.2rem);
-        }
-
         .cart-recommendations .product-card__price {
-            font-size: calc(var(--font-heading-scale) * clamp(1.6rem, 3.8cqi, 2rem));
             line-height: var(--font-heading-line-height);
         }
 
@@ -628,7 +582,6 @@
             gap: 0.6rem;
             min-height: 2.4rem;
             min-width: 2.4rem;
-            font-size: calc(var(--font-body-scale) * 1.2rem);
             line-height: var(--font-heading-line-height);
         }
 

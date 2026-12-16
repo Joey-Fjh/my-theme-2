@@ -21,7 +21,7 @@
     >
         <div class="faq__frame">
             {%- if heading_text != blank -%}
-                <h2 class="faq__title">{{ heading_text | escape }}</h2>
+                <h2 class="faq__title title-l title-wordmark">{{ heading_text | escape }}</h2>
                 <span class="faq__divider" aria-hidden="true"></span>
             {%- endif -%}
             {%- if visible_count > 0 -%}
@@ -47,9 +47,9 @@
                             {{ block.shopify_attributes }}
                         >
                             {% if heading_text != blank %}
-                                <h3 class="faq__heading">
+                                <h3 class="faq__heading title-s">
                             {% else %}
-                                <h2 class="faq__heading">
+                                <h2 class="faq__heading title-l @max-[48rem]/faq-frame:title-xs">
                             {% endif %}
                             <button
                                 type="button"
@@ -101,11 +101,14 @@
                                 <div class="faq__panel-inner">
                                     <div class="faq__body">
                                         <div class="faq__rule" aria-hidden="true"></div>
-                                        <div class="faq__answer rte">
+                                        <div class="faq__answer rte copy-xl @max-[48rem]/faq-frame:copy-s">
                                             {{- block.settings.answer -}}
                                         </div>
                                         {%- if link_url != blank and link_label != blank -%}
-                                            <a href="{{ link_url }}" class="faq__link">
+                                            <a
+                                                href="{{ link_url }}"
+                                                class="faq__link label-m label-mono @max-[48rem]/faq-frame:label-s"
+                                            >
                                                 <span>{{- link_label | escape -}}</span>
                                                 {%- render 'icons',
                                                     icon: 'icon-arrow-right',
@@ -154,11 +157,7 @@
         margin: 0;
         width: fit-content;
         align-self: start;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-style: italic;
-        font-size: calc(var(--font-heading-scale) * clamp(2.2rem, 2.75cqi, 4rem));
-        line-height: var(--font-heading-line-height);
+        line-height: calc(var(--font-heading-line-height) * 0.75);
         color: rgb(var(--color-foreground));
     }
 
@@ -188,10 +187,7 @@
     }
 
     .faq-section--split .faq__question {
-        font-weight: var(--font-heading-weight-regular);
-        font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 1.45cqi, 2rem));
         line-height: var(--font-heading-line-height);
-        letter-spacing: var(--font-heading-letter-spacing);
         text-transform: none;
     }
 
@@ -263,6 +259,7 @@
     }
 
     .faq__trigger {
+        font: inherit;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -284,11 +281,7 @@
     }
 
     .faq__question {
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 2.38cqi, 3.4rem));
         line-height: calc(var(--font-heading-line-height) * 1.1);
-        letter-spacing: calc(var(--font-heading-letter-spacing) + 0.04em);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
@@ -350,11 +343,7 @@
         margin-block-start: 1.85cqi;
         padding-inline: 3.01cqi;
         max-width: 85cqi;
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.35rem, 1.9cqi, 2.7rem));
         line-height: calc(var(--font-body-line-height) * 0.89);
-        letter-spacing: calc(var(--font-body-letter-spacing) + 0.015em);
         color: rgb(var(--color-foreground));
     }
 
@@ -364,11 +353,7 @@
         gap: 2.3cqi;
         margin-block-start: 1.9cqi;
         margin-inline-start: 3.01cqi;
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.15rem, 1.68cqi, 2.35rem));
         line-height: calc(var(--font-body-line-height) * 0.8);
-        letter-spacing: 0.01em;
         text-transform: uppercase;
         text-decoration: none;
         color: rgb(var(--color-accent-background));
@@ -425,10 +410,6 @@
             gap: 1.2rem;
         }
 
-        .faq__question {
-            font-size: calc(var(--font-heading-scale) * 1.4rem);
-        }
-
         .faq__icon {
             width: 2rem;
             height: 2rem;
@@ -446,7 +427,6 @@
             max-width: none;
             margin-block-start: 1.4rem;
             padding-inline: 1.4rem;
-            font-size: calc(var(--font-body-scale) * 1.35rem);
         }
 
         .faq__link {
@@ -454,7 +434,6 @@
             margin-block-start: 0.8rem;
             margin-inline-start: 1.4rem;
             gap: 1rem;
-            font-size: calc(var(--font-body-scale) * 1.15rem);
         }
 
         .faq__link-arrow {

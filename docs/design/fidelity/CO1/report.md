@@ -1,15 +1,15 @@
 # Fidelity report — CO1
 
-Generated 2026-12-15T09:18:07.233Z from `docs/design/fidelity/CO1/spec.json` against `docs/design/inputs/collection-desktop.png` at http://127.0.0.1:9292/collections/all.
+Generated 2026-12-16T17:36:10.968Z from `docs/design/fidelity/CO1/spec.json` against `docs/design/inputs/collection-desktop.png` at http://127.0.0.1:9292/collections/all.
 
 Spec hash `d1151718af279c450008fd2d5e4aadcfc0e77d7817a8599bf922386b78321b21`. Design image hash `e150ae745a8175b674b382999bec58754d25201f8daaff73400d40be31637664`.
 
 | Width | Mode | Diff ratio | Frame (CSS px) | Horizontal overflow |
 | --- | --- | --- | --- | --- |
-| 1440 | compare | 0.0673 | 1425×1823 | no |
+| 1440 | compare | 0.0668 | 1425×1823 | no |
 | 1024 | capture | — | 1009×2762 | no |
-| 768 | capture | — | 753×2603 | no |
-| 375 | capture | — | 360×1811 | no |
+| 768 | capture | — | 753×2630 | no |
+| 375 | capture | — | 360×1888 | no |
 
 ## Measured against the design at 1440
 

@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "TY1",
-    "generatedAt": "2026-12-08T08:23:05.985Z",
+    "generatedAt": "2026-12-16T17:41:25.865Z",
     "spec": "docs/design/fidelity/TY1/spec.json",
     "design": "docs/design/inputs/home-desktop.png",
     "designHash": "186f8d3c712a715f7dd624f174ea165b57298a85145562c9de692ab93958145d",
@@ -12,29 +12,29 @@
     "withinThreshold": true,
     "specHash": "56e3e74a4fecad2bb0181fb26eb1eb432f834ac91806904fcfe40810039316f6",
     "sources": {
-        "sections/hero.liquid": "fc844dfa31b8947bc310f9abba7d553d88ef77f93adc1adf1cc3d7ececcfbcc3",
-        "sections/header.liquid": "2496806612277363ea0785f1106518cd7fc8c1dd780d61fc5befff1de1c02f0c",
+        "sections/hero.liquid": "34746c1536e847dc749ce7df06126694f92a7ef1ee041b30b43ca711d72b9797",
+        "sections/header.liquid": "5547527d7c397554f22a8996b3420ba72f8111fbc9fb052ec114cc319b7b8ec2",
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
-        "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
+        "snippets/css-variables.liquid": "bc6ba96ddd6654c4e2af6c84a38c8a3beff7514f126ef3c690b2a7a82ab5f4db",
         "blocks/button.liquid": "35d71e837533a3ff3b42c60541d64f2b1e9633ac3c09dea50b89921442218bb4",
         "blocks/dash.liquid": "e6b93f4c5ca87285a4bd1624f409e9d104887e4a66618efcb12712c6d7e366ba",
         "blocks/heading.liquid": "0f5c0a87fce3c3efe062d34d3ac8d24c897bc6e2f0fa94cc4d68122481738db5",
         "blocks/text.liquid": "0662842336484cd251f0b75a429326fbbc4fe1d004c6a232a08c814ac924ba37",
         "templates/index.json": "25710f379923a7fdf579fa2f20de3e84ccde2b84be95acac1f19eee932db9d55",
-        "config/settings_schema.json": "9473f54cafa157d2bc11219cb8dae811698b013d0e9ae2fb9e8c1170cff2017c",
-        "assets/tailwind.output.css": "e51c020307cec223505b2541519c82850a57ad1ae9733908a1e7e9b7622a5d41",
-        "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
-        "locales/en.default.schema.json": "069092f764bb83f156d129462363295a30d1fea7ea19a369e6f6e5d658413716"
+        "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
+        "assets/tailwind.output.css": "ab75c9fed9e74341c565921850645a3ecd6a9fe4defd96ba6f2858612fb97b51",
+        "tailwind/tailwind.typography.css": "05d504b867b4a47132c67b7fdb3cbe6948a9dc4b9caac8bba342a308fb691878",
+        "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
     },
     "artifacts": {
-        "w1440-live.jpg": "e55de56d006c0e1edcef97fc0b35455d8b5be1c764a1bf9ef854d4ca003a00a5",
-        "w1440-design.jpg": "6b6dbe3bc05ee61ddb1c7340b411814d80085e60365a857db0918d55bebb0c32",
-        "w1440-side.jpg": "bf8a5905233c02b8e513d7cc4160f76b608c10ce73a8459648bf0223156e8a3a",
-        "w1440-overlay.jpg": "c377e67b34da053a6d52c3c1baff72745e5ae785d97d400783e95657849fb69d",
-        "w1440-diff.jpg": "f34749e18f77f1e1cd9831b01155b2c762f01aa69e65a74439e519e7580bb4cb",
-        "w1024-live.jpg": "1add170a1981768177db1a9ad97b569189367e2f56fc9a2b9d325dbac46b7c78",
-        "w768-live.jpg": "6bca5f31ff5916805dd8769b493c3a80f33b30476921d2800a925ad48f58f50d",
-        "w375-live.jpg": "38a966832e7ded887fcfa176d2b7d32cae7193f1e8ac727abb286406baefa612"
+        "w1440-live.jpg": "26a21d9e661b19819bea0ca90eac62c0693331d8f7b56be512a7cbda232a88de",
+        "w1440-design.jpg": "02fb46c07d73dcb6660b31731bce464295c970ffb140987068af60a7df77c849",
+        "w1440-side.jpg": "53060bd05d75fad46df20652bcc4dcf4b4038d6d51b9a37d58fbfefdb404abbb",
+        "w1440-overlay.jpg": "6ab04759a97c09d1f5e75961f536f88961ff59a651b3a75429d8a82bc31e23a2",
+        "w1440-diff.jpg": "900d673d7ad04bcb6f6c8655215958b855e3b35310dae6b6117a276b06ab596c",
+        "w1024-live.jpg": "0c53d4d827933e757a41fceb0c2a45505a797b7a245bd1ceb31ddb41394cfe52",
+        "w768-live.jpg": "4d4622c217c1067f4470b5ebce4975bffd65b6b9ff4229f4339ce23f75810c14",
+        "w375-live.jpg": "2386b7aa2d78dd95b50aea6f67cbb1395971a5f3abb1a1a33a8d0753895a5d99"
     },
     "widths": [
         {
@@ -52,7 +52,7 @@
                 "height": 836
             },
             "masks": 1,
-            "diffRatio": 0.0818,
+            "diffRatio": 0.0817,
             "comparedPixels": 1104895,
             "horizontalOverflow": false,
             "measures": [
@@ -141,7 +141,7 @@
                     "live": {
                         "x": 23,
                         "y": 462.6,
-                        "width": 238.5,
+                        "width": 289.4,
                         "height": 51
                     }
                 },
@@ -188,7 +188,7 @@
                     "live": {
                         "x": 18.3,
                         "y": 380,
-                        "width": 236.8,
+                        "width": 287.7,
                         "height": 51
                     }
                 },
@@ -217,24 +217,24 @@
             "mode": "capture",
             "frame": {
                 "width": 328,
-                "height": 727
+                "height": 753
             },
             "horizontalOverflow": false,
             "measures": [
                 {
                     "name": "outer ring",
                     "live": {
-                        "x": 28.5,
-                        "y": 357.8,
-                        "width": 271,
-                        "height": 271
+                        "x": 22,
+                        "y": 223.3,
+                        "width": 284,
+                        "height": 284
                     }
                 },
                 {
                     "name": "cta",
                     "live": {
                         "x": 10,
-                        "y": 288.8,
+                        "y": 665,
                         "width": 308,
                         "height": 51
                     }
@@ -243,8 +243,8 @@
                     "name": "wordmark",
                     "live": {
                         "x": 10,
-                        "y": 64.6,
-                        "width": 214.8,
+                        "y": 100.8,
+                        "width": 308,
                         "height": 40.3
                     }
                 },
@@ -252,7 +252,7 @@
                     "name": "descriptor",
                     "live": {
                         "x": 10,
-                        "y": 105.3,
+                        "y": 150.1,
                         "width": 308,
                         "height": 61.3
                     }
@@ -260,5 +260,5 @@
             ]
         }
     ],
-    "integrity": "c8a2e7cf283f52436f80ca36929ab7aabb3eef029c94e79b95dcc878679a7c5d"
+    "integrity": "aee1202b22385bbfab7095d0c80bf0e1bb4fc8886e12dabaf3686b4b951159b2"
 }

@@ -41,17 +41,22 @@
             <div class="product-story__frame">
                 <div class="product-story__inner{% unless show_mosaic %} product-story__inner--text-only{% endunless %}">
                     {%- if has_text -%}
-                        <div class="product-story__content">
+                        <div class="product-story__content [&_.product-story\_\_tagline]:title-descriptor">
                             <span class="product-story__bracket" aria-hidden="true"></span>
 
                             {%- if heading_text != blank -%}
-                                <h2 id="{{ heading_id }}" class="product-story__title">
+                                <h2
+                                    id="{{ heading_id }}"
+                                    class="product-story__title title-xl title-wordmark"
+                                >
                                     {{- heading_text | escape -}}
                                 </h2>
                             {%- endif -%}
 
                             {%- if tagline_text != blank -%}
-                                <p class="product-story__tagline">{{- tagline_text | escape -}}</p>
+                                <p class="product-story__tagline type-preset-custom">
+                                    {{- tagline_text | escape -}}
+                                </p>
                             {%- endif -%}
 
                             {%- if tagline_text != blank or heading_text != blank -%}
@@ -59,7 +64,7 @@
                             {%- endif -%}
 
                             {%- if copy_html != blank -%}
-                                <div class="product-story__copy rte">
+                                <div class="product-story__copy rte copy-m @max-[82rem]/product-story-frame:copy-s">
                                     {{- section.settings.copy -}}
                                 </div>
                             {%- endif -%}
@@ -156,27 +161,25 @@
 
     .product-story__title {
         margin: 0;
-        max-width: 18.1cqi;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-style: italic;
-        font-size: calc(var(--font-heading-scale) * clamp(2.4rem, 3.35cqi, 4.8rem));
+        max-width: 22.5cqi;
         line-height: calc(var(--font-heading-line-height) * 0.86);
-        letter-spacing: calc(var(--font-heading-letter-spacing) - 0.01em);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
         overflow-wrap: break-word;
     }
 
     .product-story__tagline {
+        --font-preset-custom-family: var(--font-heading-family);
+        --font-preset-custom-style: var(--font-heading-style);
+        --font-preset-custom-weight: var(--font-heading-weight);
+        --font-preset-custom-scale: var(--font-heading-scale);
+        --font-preset-custom-step: var(--type-step-2);
+        --font-preset-custom-cap: var(--font-heading-cap-2);
+        --font-preset-custom-tracking: var(--font-heading-letter-spacing);
+        --font-preset-custom-tracking-factor: var(--font-heading-tracking-factor-2);
         margin: 2.08cqi 0 0;
         width: fit-content;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-light);
-        font-style: italic;
-        font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 1.94cqi, 2.75rem));
         line-height: calc(var(--font-heading-line-height) * 0.85);
-        letter-spacing: 0.02em;
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
@@ -194,9 +197,6 @@
         margin-block-start: 3.12cqi;
         margin-inline-start: 0.2288cqi;
         max-width: 28.45cqi;
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.3rem, 1.24cqi, 1.75rem));
         line-height: calc(var(--font-body-line-height) * 1.02);
         color: rgb(var(--color-foreground));
     }
@@ -242,7 +242,7 @@
         pointer-events: none;
     }
 
-    @container product-story-frame (max-width: 82rem) {
+    @container product-story-frame (max-width: 100rem) {
         .product-story__frame {
             padding-inline: 2.4rem;
         }
@@ -268,12 +268,10 @@
 
         .product-story__title {
             max-width: calc(100% - 5rem);
-            font-size: calc(var(--font-heading-scale) * clamp(2.2rem, 6.2cqi, 3rem));
         }
 
         .product-story__tagline {
             margin-block-start: 0.8rem;
-            font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 4cqi, 1.8rem));
         }
 
         .product-story__dash {
@@ -287,7 +285,6 @@
             margin-block-start: 1.4rem;
             margin-inline-start: 0;
             max-width: 100%;
-            font-size: calc(var(--font-body-scale) * 1.4rem);
             line-height: var(--font-body-line-height);
         }
 

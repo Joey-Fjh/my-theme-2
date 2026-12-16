@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "CT1",
-    "generatedAt": "2026-12-14T16:25:09.165Z",
+    "generatedAt": "2026-12-16T17:36:44.588Z",
     "spec": "docs/design/fidelity/CT1/spec.json",
     "design": "docs/design/inputs/cart-desktop.png",
     "designHash": "0f79988bcc4e805a425c5400659eba0c7ecf23111d8bf2fb4cfe7aaf1f29f98e",
@@ -10,13 +10,13 @@
     "diffThreshold": 48,
     "specHash": "39c244b80d238af0a825db468addf991a48be6b969019759a191718dd72256ad",
     "sources": {
-        "sections/cart.liquid": "10b2f8ffbffe477848b754c8f97384b4dbdec81f09eb17f122745cbb5ebc6fb8",
+        "sections/cart.liquid": "bf2ddfa3a086bcd9e7af8a540b5d33d6dbf1e39acd8d0be46945f4eb190dd902",
         "assets/cart-page.js": "4713ecf3b5df8d4f67846afbc15b6694edf16cac6745728c6bda6fb309feb0b0",
         "templates/cart.json": "2c797a34acaecd2359b5456904903b68be1a282db68f76e375e9f6c71a3b72ed",
-        "layout/theme.liquid": "67325f666d02e2ad8c7f6f177f0dba3ea7cc503def68a77c46c2a257f8edccbe",
+        "layout/theme.liquid": "7b03e164b8723c237f3950d039fa3da437a1269b13e2fb71f1fadd5dadc24bcf",
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
-        "snippets/quantity-selector.liquid": "ba20561b0361b5148c53375bb5d72e38cda779d1985b110446a12855f1da53fc",
+        "snippets/quantity-selector.liquid": "c49e398744c9a778438a2da53a044e1cc5741378fe207c89273ed43c5b12716d",
         "snippets/unit-price.liquid": "7293700f5ae57eef36160423fcb57117dd3587e5472cc478a7899d2e7d68ebde",
         "snippets/product-tax-note.liquid": "d00a31c75f4e62881e24ac6c37b355c66e9ca6c2ccac51c7e7362c132df93fdc",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
@@ -24,21 +24,21 @@
         "assets/icon-trash.svg": "f4cda0aaca519a1fc301585b296e8e8bf8bf81f91d8d63434daa49e0459e8743",
         "assets/icon-minus.svg": "4093e4d3a8642ea6f9d33e20ec0628b9c202263a353fcd036f96b35f160b1ddd",
         "assets/icon-plus.svg": "250659ff866354d0d46fee336778cfac1514ca6ac8e34f3e207c94d93faae4b6",
-        "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
-        "config/settings_schema.json": "4e0d3a9046a6011b589a2ff07406fcf29fb710bba41dffa46f5924e3576b3e65",
-        "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
-        "assets/tailwind.output.css": "ca3cb08a54c77725ceaec4971e11d9c1556acb17a90551ff74aa025eaa4cb879",
-        "locales/en.default.json": "e0a557644342e6a9dbcaf64caadf7dd7ea8cf927e2dfcdc84088c0d1af6f1996"
+        "snippets/css-variables.liquid": "bc6ba96ddd6654c4e2af6c84a38c8a3beff7514f126ef3c690b2a7a82ab5f4db",
+        "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
+        "tailwind/tailwind.typography.css": "05d504b867b4a47132c67b7fdb3cbe6948a9dc4b9caac8bba342a308fb691878",
+        "assets/tailwind.output.css": "ab75c9fed9e74341c565921850645a3ecd6a9fe4defd96ba6f2858612fb97b51",
+        "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7"
     },
     "artifacts": {
-        "w1440-live.jpg": "a6fa4bcdd322a8d9e3df09fe498c8b832d2d8229447b5760b66b1232bc6b11c9",
+        "w1440-live.jpg": "3386382bb9a3a3710173e37ed49c846fac48c9f316486a2629bd9bb879ed7df0",
         "w1440-design.jpg": "8458c79eb64a9eb62b6bb513e438b6692b2b3a5c3664931e63bbfc136bf48e08",
-        "w1440-side.jpg": "8d627eb512e9c42be80fb19e2d8e9b71197f6d17856ab65ad1736789d6ce89c9",
-        "w1440-overlay.jpg": "0eba01e10c15200e9b171619e22404883ceb8a76e797d1d6ebeeba6501f77710",
-        "w1440-diff.jpg": "82afdd13e14c260d4caec4f3bef01d5f85dc0557eaa06640e48477fb28644e2e",
-        "w1024-live.jpg": "98c483fdcfbd06cd4f4e75eb220eb3462b26dad3df55fecdf6db29ac27fdb5d4",
-        "w768-live.jpg": "f8e1c68912c1889f2e1be256af24bffc5dfb626eab699fdbaeaf8eabff531a6b",
-        "w375-live.jpg": "bfe2f99ababbd822913643c8e726ef615e0aaffba80198ec267aa64c6e59db40"
+        "w1440-side.jpg": "c55c8c02f858bf286891c96c9e971ddb2640053c60d7e5ec715b2abc97ade302",
+        "w1440-overlay.jpg": "c0ba7e6a7742ab692e09b1bfde151f74477549eccba2976a7ca716e21c6f45d3",
+        "w1440-diff.jpg": "51f19d7e7f0178962b86f1a49b9b159dc51e3caee2a8cd625f6a44e7876695a6",
+        "w1024-live.jpg": "867a30ccf7a74f17613b4da507e067549078ff7c670381fcfdb32029c4ae7d33",
+        "w768-live.jpg": "b5167b2bdca31f78035cac585626ac9b2d34498b17cbcd733f04a6688d0832d0",
+        "w375-live.jpg": "662d7171c2a60e9d5418b96a3534a35bba7843acf1e1570c3451ea4061e75d10"
     },
     "widths": [
         {
@@ -56,8 +56,8 @@
                 "height": 1089
             },
             "masks": 14,
-            "diffRatio": 0.049,
-            "comparedPixels": 1013645,
+            "diffRatio": 0.052,
+            "comparedPixels": 1019884,
             "horizontalOverflow": false,
             "measures": [
                 {
@@ -65,8 +65,8 @@
                     "live": {
                         "x": 44.9,
                         "y": 59.5,
-                        "width": 85.1,
-                        "height": 22.6
+                        "width": 61.4,
+                        "height": 16
                     },
                     "design": {
                         "x": 43.9,
@@ -77,8 +77,8 @@
                     "delta": {
                         "x": 1,
                         "y": 1,
-                        "width": -2.7,
-                        "height": -2.5
+                        "width": -26.4,
+                        "height": -9.1
                     }
                 },
                 {
@@ -86,8 +86,8 @@
                     "live": {
                         "x": 52.5,
                         "y": 126.5,
-                        "width": 491.1,
-                        "height": 75.5
+                        "width": 501.2,
+                        "height": 80.8
                     },
                     "design": {
                         "x": 60.6,
@@ -98,8 +98,8 @@
                     "delta": {
                         "x": -8.1,
                         "y": -3.1,
-                        "width": 8.3,
-                        "height": 6.5
+                        "width": 18.4,
+                        "height": 11.8
                     }
                 },
                 {
@@ -107,8 +107,8 @@
                     "live": {
                         "x": 52.4,
                         "y": 240.5,
-                        "width": 392.1,
-                        "height": 61.7
+                        "width": 407,
+                        "height": 64.4
                     },
                     "design": {
                         "x": 53.3,
@@ -119,8 +119,8 @@
                     "delta": {
                         "x": -0.9,
                         "y": -4,
-                        "width": 4.4,
-                        "height": 10.5
+                        "width": 19.3,
+                        "height": 13.2
                     }
                 },
                 {
@@ -190,9 +190,9 @@
                     "name": "items heading",
                     "live": {
                         "x": 33.4,
-                        "y": 436.8,
-                        "width": 159.2,
-                        "height": 24
+                        "y": 436.3,
+                        "width": 137.5,
+                        "height": 25
                     },
                     "design": {
                         "x": 32.4,
@@ -202,18 +202,18 @@
                     },
                     "delta": {
                         "x": 1,
-                        "y": -1.1,
-                        "width": -1.7,
-                        "height": 1
+                        "y": -1.6,
+                        "width": -23.4,
+                        "height": 2
                     }
                 },
                 {
                     "name": "continue link",
                     "live": {
-                        "x": 627.9,
-                        "y": 436.7,
-                        "width": 201.9,
-                        "height": 24
+                        "x": 626.1,
+                        "y": 436.3,
+                        "width": 203.7,
+                        "height": 25
                     },
                     "design": {
                         "x": 627,
@@ -222,10 +222,10 @@
                         "height": 12.5
                     },
                     "delta": {
-                        "x": 0.9,
-                        "y": -6.4,
-                        "width": -1.9,
-                        "height": 11.5
+                        "x": -0.9,
+                        "y": -6.8,
+                        "width": -0.1,
+                        "height": 12.5
                     }
                 },
                 {
@@ -254,8 +254,8 @@
                     "live": {
                         "x": 339.5,
                         "y": 532,
-                        "width": 267.9,
-                        "height": 25.2
+                        "width": 236.3,
+                        "height": 25
                     },
                     "design": {
                         "x": 338.6,
@@ -266,8 +266,8 @@
                     "delta": {
                         "x": 0.9,
                         "y": 0.1,
-                        "width": 82.9,
-                        "height": 6.4
+                        "width": 51.3,
+                        "height": 6.2
                     }
                 },
                 {
@@ -316,9 +316,9 @@
                     "name": "summary heading",
                     "live": {
                         "x": 922.7,
-                        "y": 436.8,
-                        "width": 271.3,
-                        "height": 24
+                        "y": 436.3,
+                        "width": 242.1,
+                        "height": 25
                     },
                     "design": {
                         "x": 921.7,
@@ -328,18 +328,18 @@
                     },
                     "delta": {
                         "x": 1,
-                        "y": -1.1,
-                        "width": -2.5,
-                        "height": 4.1
+                        "y": -1.6,
+                        "width": -31.7,
+                        "height": 5.1
                     }
                 },
                 {
                     "name": "total label",
                     "live": {
                         "x": 922.7,
-                        "y": 721.9,
-                        "width": 65.7,
-                        "height": 28.6
+                        "y": 719.9,
+                        "width": 71.1,
+                        "height": 31.3
                     },
                     "design": {
                         "x": 922.7,
@@ -349,16 +349,16 @@
                     },
                     "delta": {
                         "x": 0,
-                        "y": -1.2,
-                        "width": -3.3,
-                        "height": 6.7
+                        "y": -3.2,
+                        "width": 2.1,
+                        "height": 9.4
                     }
                 },
                 {
                     "name": "checkout button",
                     "live": {
                         "x": 922.7,
-                        "y": 797.9,
+                        "y": 797.8,
                         "width": 439,
                         "height": 64.8
                     },
@@ -370,7 +370,7 @@
                     },
                     "delta": {
                         "x": 1,
-                        "y": 0.6,
+                        "y": 0.5,
                         "width": -3,
                         "height": 0
                     }
@@ -391,8 +391,8 @@
                     "live": {
                         "x": 31.8,
                         "y": 42,
-                        "width": 60.5,
-                        "height": 15.8
+                        "width": 59.1,
+                        "height": 16
                     }
                 },
                 {
@@ -400,8 +400,8 @@
                     "live": {
                         "x": 37.1,
                         "y": 89,
-                        "width": 344.4,
-                        "height": 53
+                        "width": 301.6,
+                        "height": 48.5
                     }
                 },
                 {
@@ -409,8 +409,8 @@
                     "live": {
                         "x": 37,
                         "y": 168.9,
-                        "width": 285.1,
-                        "height": 43.3
+                        "width": 330.5,
+                        "height": 50.9
                     }
                 },
                 {
@@ -444,18 +444,18 @@
                     "name": "items heading",
                     "live": {
                         "x": 23.7,
-                        "y": 306.6,
-                        "width": 114.5,
-                        "height": 16.8
+                        "y": 302.8,
+                        "width": 131.8,
+                        "height": 24.5
                     }
                 },
                 {
                     "name": "continue link",
                     "live": {
-                        "x": 430.7,
-                        "y": 303,
-                        "width": 150.9,
-                        "height": 24
+                        "x": 380.5,
+                        "y": 302.5,
+                        "width": 201.2,
+                        "height": 25
                     }
                 },
                 {
@@ -472,8 +472,8 @@
                     "live": {
                         "x": 238.4,
                         "y": 373.3,
-                        "width": 191.1,
-                        "height": 24
+                        "width": 233.8,
+                        "height": 24.8
                     }
                 },
                 {
@@ -498,25 +498,25 @@
                     "name": "summary heading",
                     "live": {
                         "x": 647.4,
-                        "y": 306.6,
-                        "width": 193.1,
-                        "height": 16.8
+                        "y": 302.8,
+                        "width": 234,
+                        "height": 24.5
                     }
                 },
                 {
                     "name": "total label",
                     "live": {
                         "x": 647.4,
-                        "y": 507.2,
-                        "width": 47.5,
-                        "height": 20
+                        "y": 505.2,
+                        "width": 69.1,
+                        "height": 30.3
                     }
                 },
                 {
                     "name": "checkout button",
                     "live": {
                         "x": 647.4,
-                        "y": 560,
+                        "y": 568.2,
                         "width": 307.3,
                         "height": 45.4
                     }
@@ -528,7 +528,7 @@
             "mode": "capture",
             "frame": {
                 "width": 721,
-                "height": 1004.515625
+                "height": 1034.03125
             },
             "horizontalOverflow": false,
             "measures": [
@@ -537,8 +537,8 @@
                     "live": {
                         "x": 23.7,
                         "y": 31.3,
-                        "width": 49.5,
-                        "height": 13
+                        "width": 57.7,
+                        "height": 16
                     }
                 },
                 {
@@ -546,8 +546,8 @@
                     "live": {
                         "x": 27.7,
                         "y": 66,
-                        "width": 254.2,
-                        "height": 39.1
+                        "width": 230.4,
+                        "height": 37
                     }
                 },
                 {
@@ -555,8 +555,8 @@
                     "live": {
                         "x": 27.6,
                         "y": 124.9,
-                        "width": 240.9,
-                        "height": 36.1
+                        "width": 272.6,
+                        "height": 41.2
                     }
                 },
                 {
@@ -574,34 +574,34 @@
                         "x": 0,
                         "y": 218.5,
                         "width": 721,
-                        "height": 424
+                        "height": 430.2
                     }
                 },
                 {
                     "name": "summary panel",
                     "live": {
                         "x": 0,
-                        "y": 666.5,
+                        "y": 672.7,
                         "width": 721,
-                        "height": 338
+                        "height": 361.3
                     }
                 },
                 {
                     "name": "items heading",
                     "live": {
                         "x": 21,
-                        "y": 238.5,
-                        "width": 95.7,
-                        "height": 14
+                        "y": 233.5,
+                        "width": 127.3,
+                        "height": 23.9
                     }
                 },
                 {
                     "name": "continue link",
                     "live": {
-                        "x": 550.6,
-                        "y": 233.5,
-                        "width": 149.4,
-                        "height": 24
+                        "x": 500.3,
+                        "y": 233,
+                        "width": 199.7,
+                        "height": 25
                     }
                 },
                 {
@@ -618,15 +618,15 @@
                     "live": {
                         "x": 221,
                         "y": 297.8,
-                        "width": 189,
-                        "height": 24
+                        "width": 231.2,
+                        "height": 24.5
                     }
                 },
                 {
                     "name": "first line quantity",
                     "live": {
                         "x": 510.3,
-                        "y": 392.5,
+                        "y": 398.7,
                         "width": 132,
                         "height": 44
                     }
@@ -635,7 +635,7 @@
                     "name": "first line remove icon",
                     "live": {
                         "x": 668,
-                        "y": 403.5,
+                        "y": 409.7,
                         "width": 20,
                         "height": 22
                     }
@@ -644,25 +644,25 @@
                     "name": "summary heading",
                     "live": {
                         "x": 21,
-                        "y": 686.5,
-                        "width": 161.1,
-                        "height": 14
+                        "y": 687.8,
+                        "width": 227.3,
+                        "height": 23.9
                     }
                 },
                 {
                     "name": "total label",
                     "live": {
                         "x": 21,
-                        "y": 885.5,
-                        "width": 43,
-                        "height": 18
+                        "y": 903.8,
+                        "width": 67,
+                        "height": 29.2
                     }
                 },
                 {
                     "name": "checkout button",
                     "live": {
                         "x": 21,
-                        "y": 927.5,
+                        "y": 957,
                         "width": 679,
                         "height": 52
                     }
@@ -674,7 +674,7 @@
             "mode": "capture",
             "frame": {
                 "width": 328,
-                "height": 793.125
+                "height": 816.734375
             },
             "horizontalOverflow": false,
             "measures": [
@@ -683,7 +683,7 @@
                     "live": {
                         "x": 0,
                         "y": 20,
-                        "width": 63.2,
+                        "width": 59.2,
                         "height": 16
                     }
                 },
@@ -692,15 +692,15 @@
                     "live": {
                         "x": 0,
                         "y": 48,
-                        "width": 180.2,
-                        "height": 35.2
+                        "width": 140.4,
+                        "height": 27.5
                     }
                 },
                 {
                     "name": "hero copy",
                     "live": {
                         "x": 0,
-                        "y": 95.2,
+                        "y": 87.5,
                         "width": 315.7,
                         "height": 37.3
                     }
@@ -709,7 +709,7 @@
                     "name": "hero dash",
                     "live": {
                         "x": 0,
-                        "y": 144.5,
+                        "y": 136.9,
                         "width": 48,
                         "height": 2
                     }
@@ -718,35 +718,35 @@
                     "name": "items panel",
                     "live": {
                         "x": 0,
-                        "y": 170.5,
+                        "y": 162.9,
                         "width": 328,
-                        "height": 382.5
+                        "height": 392.7
                     }
                 },
                 {
                     "name": "summary panel",
                     "live": {
                         "x": 0,
-                        "y": 577,
+                        "y": 579.5,
                         "width": 328,
-                        "height": 216.1
+                        "height": 237.2
                     }
                 },
                 {
                     "name": "items heading",
                     "live": {
                         "x": 0,
-                        "y": 181,
-                        "width": 92.7,
-                        "height": 14
+                        "y": 172.3,
+                        "width": 86.1,
+                        "height": 16
                     }
                 },
                 {
                     "name": "continue link",
                     "live": {
-                        "x": 173,
-                        "y": 166,
-                        "width": 155,
+                        "x": 152.7,
+                        "y": 158.4,
+                        "width": 175.3,
                         "height": 44
                     }
                 },
@@ -754,7 +754,7 @@
                     "name": "first line media",
                     "live": {
                         "x": 13,
-                        "y": 230.5,
+                        "y": 222.9,
                         "width": 96,
                         "height": 96
                     }
@@ -763,16 +763,16 @@
                     "name": "first line title",
                     "live": {
                         "x": 121,
-                        "y": 222.5,
-                        "width": 192.2,
-                        "height": 44
+                        "y": 217.9,
+                        "width": 194,
+                        "height": 51.2
                     }
                 },
                 {
                     "name": "first line quantity",
                     "live": {
                         "x": 121,
-                        "y": 338.4,
+                        "y": 341,
                         "width": 134,
                         "height": 46
                     }
@@ -781,7 +781,7 @@
                     "name": "first line remove icon",
                     "live": {
                         "x": 283,
-                        "y": 350.4,
+                        "y": 353,
                         "width": 20,
                         "height": 22
                     }
@@ -799,16 +799,16 @@
                     "name": "total label",
                     "live": {
                         "x": 0,
-                        "y": 707.1,
-                        "width": 58.2,
-                        "height": 18
+                        "y": 721.1,
+                        "width": 87,
+                        "height": 27.7
                     }
                 },
                 {
                     "name": "checkout button",
                     "live": {
                         "x": 0,
-                        "y": 745.1,
+                        "y": 768.7,
                         "width": 328,
                         "height": 48
                     }
@@ -816,5 +816,5 @@
             ]
         }
     ],
-    "integrity": "eb5c3310c1129191ad121b1f69a6156093dccebf1c6b485d73324562dd4ecb1b"
+    "integrity": "7ac5af6bd6c8732e2d15d0097a8a6ccdb0be214ef64f9260d8a2c0bd0e952241"
 }

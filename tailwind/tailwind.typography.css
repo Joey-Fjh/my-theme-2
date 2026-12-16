@@ -255,6 +255,10 @@ font body
     @apply price-base;
     font-size: calc(var(--font-body-scale) * var(--type-step-1));
 }
+@utility price-xl {
+    @apply price-base;
+    font-size: calc(var(--font-body-scale) * var(--type-step-3));
+}
 
 /* =========================================================
 Custom size utilities. Apply heading-base / body-base; override
