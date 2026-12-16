@@ -8,6 +8,7 @@ The versioned visual source for this theme: the images that `DESIGN.md` is measu
 - **Native canvas:** keep each design at its own canvas size. Spec boxes and `DESIGN.md` measurements are in that canvas's pixels, so never resize a listed file without re-measuring them.
 - **Resolution floor:** the region a spec compares must be at least as large on the canvas as in the live capture at its compare width (captures use device scale factor 1).
 - **Provenance lives in the table below,** not in file names: source tool, canvas size, whether upscaled, date. Update the table in the same change that adds or replaces a file.
+- **Mobile images are the mobile target where they exist** (user, 2026-12-16). "Design direction, not a pixel target" in the table means the image has no fidelity spec: its batch follows it and the browser pass at 375 accepts the mobile layout against it, proposing fixes where the AI output is weak. It does not make the image optional. Only a page or section with no mobile image is set by `DESIGN.md` text rules and judged in the browser.
 - A page gets its own subfolder only when it has several inputs (Figma frames, crops).
 
 ## Files
