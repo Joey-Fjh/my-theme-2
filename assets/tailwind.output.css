@@ -487,6 +487,38 @@
         var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-2)
     );
   }
+  .label-s {
+    line-height: var(--font-body-line-height);
+    letter-spacing: var(--font-caps-letter-spacing);
+    text-transform: uppercase;
+    font-family: var(--font-body-family);
+    font-weight: var(--font-body-weight-bold);
+    font-size: calc(var(--font-body-scale) * var(--type-step--1));
+  }
+  .note-l {
+    line-height: var(--font-body-line-height);
+    letter-spacing: var(--font-caps-letter-spacing);
+    text-transform: uppercase;
+    font-family: var(--font-mono-family);
+    font-size: calc(var(--font-body-scale) * var(--type-step-0));
+    font-weight: var(--font-mono-weight-bold);
+  }
+  .note-m {
+    line-height: var(--font-body-line-height);
+    letter-spacing: var(--font-caps-letter-spacing);
+    text-transform: uppercase;
+    font-family: var(--font-mono-family);
+    font-size: calc(var(--font-body-scale) * var(--type-step--1));
+    font-weight: var(--font-mono-weight-bold);
+  }
+  .note-s {
+    line-height: var(--font-body-line-height);
+    letter-spacing: var(--font-caps-letter-spacing);
+    text-transform: uppercase;
+    font-family: var(--font-mono-family);
+    font-size: max(var(--font-note-floor), calc(var(--font-body-scale) * var(--type-step--2)));
+    font-weight: var(--font-mono-weight);
+  }
   .copy-l {
     font-family: var(--font-body-family);
     font-style: var(--font-body-style);
@@ -504,6 +536,19 @@
     text-transform: var(--font-body-text-transform);
     word-break: break-word;
     font-size: calc(var(--font-body-scale) * var(--type-step-0));
+  }
+  .copy-s {
+    font-family: var(--font-body-family);
+    font-style: var(--font-body-style);
+    line-height: var(--font-body-line-height);
+    letter-spacing: var(--font-body-letter-spacing);
+    text-transform: var(--font-body-text-transform);
+    word-break: break-word;
+    font-size: calc(var(--font-body-scale) * var(--type-step--1));
+  }
+  .label-mono {
+    font-family: var(--font-mono-family);
+    font-weight: var(--font-mono-weight-bold);
   }
   .text-wrap {
     text-wrap: wrap;
@@ -676,6 +721,76 @@
   .empty\:hidden {
     &:empty {
       display: none;
+    }
+  }
+  .\@max-\[112rem\]\/frame-geometry\:note-m {
+    @container frame-geometry (width < 112rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+      font-weight: var(--font-mono-weight-bold);
+    }
+  }
+  .\@max-\[82rem\]\/frame-geometry\:note-s {
+    @container frame-geometry (width < 82rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: max(var(--font-note-floor), calc(var(--font-body-scale) * var(--type-step--2)));
+      font-weight: var(--font-mono-weight);
+    }
+  }
+  .\[\&_p\]\:note-m {
+    & p {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+      font-weight: var(--font-mono-weight-bold);
+    }
+  }
+  .\@max-\[82rem\]\/frame-geometry\:\[\&_p\]\:note-s {
+    @container frame-geometry (width < 82rem) {
+      & p {
+        line-height: var(--font-body-line-height);
+        letter-spacing: var(--font-caps-letter-spacing);
+        text-transform: uppercase;
+        font-family: var(--font-mono-family);
+        font-size: max(var(--font-note-floor), calc(var(--font-body-scale) * var(--type-step--2)));
+        font-weight: var(--font-mono-weight);
+      }
+    }
+  }
+  .\[\&\>button\]\:label-s {
+    &>button {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+    }
+  }
+  .\[\&\>button\]\:label-mono {
+    &>button {
+      font-family: var(--font-mono-family);
+      font-weight: var(--font-mono-weight-bold);
+    }
+  }
+  .\@max-\[32rem\]\/frame-geometry\:\[\&\>button\]\:note-s {
+    @container frame-geometry (width < 32rem) {
+      &>button {
+        line-height: var(--font-body-line-height);
+        letter-spacing: var(--font-caps-letter-spacing);
+        text-transform: uppercase;
+        font-family: var(--font-mono-family);
+        font-size: max(var(--font-note-floor), calc(var(--font-body-scale) * var(--type-step--2)));
+        font-weight: var(--font-mono-weight);
+      }
     }
   }
 }

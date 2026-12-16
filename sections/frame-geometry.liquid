@@ -98,7 +98,7 @@
                 data-shared-side-alt="{{ shared_side_alt }}"
             {%- endif %}
         >
-            <div class="frame-geometry__head">
+            <div class="frame-geometry__head [&_p]:note-m @max-[82rem]/frame-geometry:[&_p]:note-s">
                 {%- assign heading_id = 'FrameGeometryHeading-' | append: section.id -%}
                 {%- render 'section-header',
                     number: section_number,
@@ -126,7 +126,7 @@
                 -%}
             </div>
 
-            <div class="frame-geometry__diagram">
+            <div class="frame-geometry__diagram note-l @max-[112rem]/frame-geometry:note-m @max-[82rem]/frame-geometry:note-s">
                 {%- render 'frame-drawing',
                     prefix: 'frame-geometry',
                     front_image: init_front_img,
@@ -167,13 +167,13 @@
             <div class="frame-geometry__bar">
                 <span
                     id="FrameGeometryFitLabel-{{ section.id }}"
-                    class="frame-geometry__fit-heading"
+                    class="frame-geometry__fit-heading label-s"
                 >
                     {{- select_fit_label | escape -}}
                 </span>
 
                 <div
-                    class="frame-geometry__fits"
+                    class="frame-geometry__fits [&>button]:label-s [&>button]:label-mono @max-[32rem]/frame-geometry:[&>button]:note-s"
                     role="radiogroup"
                     aria-labelledby="FrameGeometryFitLabel-{{ section.id }}"
                 >
@@ -183,11 +183,11 @@
                 <span class="frame-geometry__bar-divider" aria-hidden="true"></span>
 
                 <div class="frame-geometry__readout-panel">
-                    <p class="frame-geometry__readout-heading">
+                    <p class="frame-geometry__readout-heading note-m @max-[82rem]/frame-geometry:note-s">
                         {{- 'sections.frame-geometry.labels.frame_size' | t -}}
                     </p>
 
-                    <dl class="frame-geometry__readout-values">
+                    <dl class="frame-geometry__readout-values note-l @max-[112rem]/frame-geometry:note-m @max-[82rem]/frame-geometry:note-s">
                         <div class="frame-geometry__metric">
                             <dt>{{ 'sections.frame-geometry.metrics.frame_short' | t }}</dt>
                             <dd data-readout-value="frame_width">
@@ -217,7 +217,7 @@
                     {%- if info_text != blank -%}
                         <button
                             type="button"
-                            class="frame-geometry__info-btn"
+                            class="frame-geometry__info-btn label-s label-mono"
                             aria-label="{{ 'sections.frame-geometry.accessibility.size_info' | t }}"
                             aria-expanded="false"
                             :aria-expanded="infoOpen ? 'true' : 'false'"
@@ -231,7 +231,7 @@
                         </button>
                         <div
                             id="FrameGeometryInfo-{{ section.id }}"
-                            class="frame-geometry__info-panel"
+                            class="frame-geometry__info-panel copy-s"
                             :hidden="!infoOpen"
                             hidden
                         >
@@ -322,31 +322,21 @@
         position: absolute;
         inset-inline-start: 0.3374%;
         inset-block-start: 4.5884cqi;
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-heading-scale) * clamp(1.2rem, 1.55cqi, 2.4rem));
-        font-weight: var(--font-heading-weight-regular);
         line-height: calc(var(--font-heading-line-height) * 0.91);
-        letter-spacing: 0.02em;
         color: rgb(var(--color-foreground));
     }
 
     .frame-geometry__slash {
         position: absolute;
-        inset-inline-start: 2.834%;
+        inset-inline-start: max(2.834%, 1.4em);
         inset-block-start: 4.6559cqi;
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-heading-scale) * clamp(1.2rem, 1.55cqi, 2.4rem));
-        font-weight: var(--font-heading-weight-regular);
         line-height: calc(var(--font-heading-line-height) * 0.91);
         color: var(--fg-accent);
     }
 
     .frame-geometry__title {
-        --font-preset-h3-size: calc(var(--font-heading-scale) * clamp(1.6rem, 2.02cqi, 3.2rem));
-        --font-preset-h3-tracking: 0.12em;
-        --font-preset-h3-tracking-factor: 1;
         position: absolute;
-        inset-inline-start: 4.6559%;
+        inset-inline-start: max(4.6559%, 2.1em);
         inset-block-start: 4.5884cqi;
         line-height: calc(var(--font-heading-line-height) * 0.67);
         white-space: nowrap;
@@ -357,12 +347,7 @@
         inset-inline-end: 1.8893%;
         inset-block-start: 4.9258cqi;
         margin: 0;
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.04cqi, 1.6rem));
-        font-weight: var(--font-mono-weight-bold);
         line-height: calc(var(--font-heading-line-height) * 0.71);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
         white-space: nowrap;
         color: rgb(var(--color-foreground));
     }
@@ -433,9 +418,10 @@
         height: 6.4103%;
     }
 
-    .frame-geometry__dim-label {
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.12cqi, 1.7rem));
-        letter-spacing: 0.055em;
+    /* Preserve the unit symbol in the drawing and the translated readout. */
+    .frame-geometry__dim-label strong,
+    .frame-geometry__readout-heading {
+        text-transform: none;
     }
 
     .frame-geometry__dim-label--frame-width {
@@ -490,12 +476,7 @@
         position: absolute;
         inset-inline-start: 1.0796%;
         inset-block-start: 38.3648%;
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.05cqi, 1.6rem));
-        font-weight: var(--font-heading-weight-bold);
         line-height: calc(var(--font-heading-line-height) * 0.91);
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
         white-space: nowrap;
     }
@@ -523,21 +504,12 @@
         border-radius: 0;
         background-color: transparent;
         color: rgb(var(--color-foreground));
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.04cqi, 1.6rem));
-        font-weight: var(--font-mono-weight-bold);
         line-height: calc(var(--font-heading-line-height) * 0.91);
-        text-transform: uppercase;
         white-space: nowrap;
         cursor: pointer;
     }
 
-    .frame-geometry__fit-label {
-        letter-spacing: 0.04em;
-    }
-
     .frame-geometry__fit-code {
-        letter-spacing: 0.01em;
         word-spacing: -0.26em;
     }
 
@@ -568,11 +540,7 @@
         inset-inline-start: 71.1201%;
         inset-block-start: 17.6101%;
         margin: 0;
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 0.96cqi, 1.6rem));
-        font-weight: var(--font-mono-weight-bold);
         line-height: calc(var(--font-heading-line-height) * 0.91);
-        letter-spacing: 0.03em;
         color: rgb(var(--color-foreground));
         white-space: nowrap;
     }
@@ -587,7 +555,6 @@
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         align-items: center;
-        font-family: var(--font-mono-family);
         color: rgb(var(--color-foreground));
     }
 
@@ -621,21 +588,14 @@
     .frame-geometry__metric dt {
         position: relative;
         inset-block-start: -0.19cqi;
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.2cqi, 1.8rem));
-        font-weight: var(--font-mono-weight-bold);
         line-height: calc(var(--font-heading-line-height) * 0.91);
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
     }
 
     .frame-geometry__metric dd {
         position: relative;
         inset-block-start: 0.3cqi;
         margin: 0;
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.14cqi, 1.8rem));
-        font-weight: var(--font-mono-weight-bold);
         line-height: calc(var(--font-heading-line-height) * 0.91);
-        letter-spacing: 0.02em;
     }
 
     .frame-geometry__info-btn {
@@ -644,6 +604,7 @@
         inset-block-start: 37.7358%;
         width: 1.6194cqi;
         height: 1.6194cqi;
+        text-transform: none;
         padding: 0;
         display: inline-flex;
         align-items: center;
@@ -652,9 +613,6 @@
         border-radius: 9999px;
         background-color: transparent;
         color: var(--fg-accent);
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * clamp(0.9rem, 0.85cqi, 1.4rem));
-        font-weight: var(--font-mono-weight-bold);
         line-height: calc(var(--font-heading-line-height) * 0.91);
         cursor: pointer;
     }
@@ -670,13 +628,27 @@
         background-color: rgb(var(--color-background));
         color: rgb(var(--color-foreground));
         box-shadow: var(--shadow-sm);
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * var(--type-step--1));
-        line-height: var(--font-body-line-height);
+    }
+
+    /* Keep the label and code inside each pill when the single line is too wide. */
+    @container frame-geometry (width < 112rem) {
+        .frame-geometry__fit {
+            flex-direction: column;
+            gap: 0;
+        }
+    }
+
+    @container frame-geometry (82rem <= width < 112rem) {
+        .frame-geometry__fit-heading {
+            inset-block-start: 50%;
+            transform: translateY(-50%);
+            max-width: 8%;
+            white-space: normal;
+        }
     }
 
     /* Tablet & mobile: follow home-mobile/02.png and D2 (below 820px container width) */
-    @container frame-geometry (max-width: 82rem) {
+    @container frame-geometry (width < 82rem) {
         .frame-geometry__frame .frame-geometry__mid,
         .frame-geometry__frame .frame-geometry__mid-tick,
         .frame-geometry__bar-divider {
@@ -711,22 +683,13 @@
             white-space: normal;
         }
 
-        .frame-geometry__number,
-        .frame-geometry__slash {
-            font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 3.8cqi, 2rem));
-        }
-
         .frame-geometry__title {
-            --font-preset-h3-size: calc(var(--font-heading-scale) * clamp(1.6rem, 4.4cqi, 2.4rem));
-            --font-preset-h3-tracking: 0.08em;
             line-height: var(--font-heading-line-height);
         }
 
         .frame-geometry__note {
             padding: var(--spacing-related) var(--spacing-group);
-            font-size: calc(var(--font-body-scale) * clamp(1.1rem, 2.6cqi, 1.3rem));
             line-height: var(--font-body-line-height);
-            letter-spacing: 0.05em;
         }
 
         .frame-geometry__diagram {
@@ -737,7 +700,7 @@
             padding: var(--spacing-group);
         }
 
-        .frame-geometry__stage {
+        .frame-geometry__diagram .frame-geometry__stage {
             display: block;
             position: relative;
             width: 100%;
@@ -784,7 +747,7 @@
         }
 
         .frame-geometry__dim-label--lens-height {
-            inset-inline-start: 86.5%;
+            inset-inline-start: 86%;
             inset-block-start: 33%;
         }
 
@@ -795,8 +758,9 @@
             height: 8%;
         }
 
+        /* Keep the two captions at least 8em apart around their midpoint. */
         .frame-geometry__dim-label--lens-width {
-            inset-inline-start: 22%;
+            inset-inline-start: min(22%, calc(34.5% - 4em));
             inset-block-start: 79%;
         }
 
@@ -808,7 +772,7 @@
         }
 
         .frame-geometry__dim-label--bridge-width {
-            inset-inline-start: 47%;
+            inset-inline-start: max(47%, calc(34.5% + 4em));
             inset-block-start: 79%;
         }
 
@@ -831,11 +795,6 @@
             inset-block-start: 84%;
         }
 
-        .frame-geometry__dim-label {
-            font-size: calc(var(--font-body-scale) * clamp(1rem, 2.5cqi, 1.3rem));
-            letter-spacing: 0.02em;
-        }
-
         .frame-geometry__bar {
             height: auto;
             display: flex;
@@ -847,7 +806,6 @@
         .frame-geometry__fit-heading {
             position: static;
             inset: auto;
-            font-size: calc(var(--font-body-scale) * clamp(1.2rem, 3cqi, 1.4rem));
         }
 
         .frame-geometry__fits {
@@ -859,11 +817,9 @@
         }
 
         .frame-geometry__fit {
-            flex-direction: column;
             gap: var(--spacing-step-2xs);
             min-height: 5.4rem;
             padding: var(--spacing-related) 0;
-            font-size: calc(var(--font-body-scale) * clamp(1.1rem, 2.8cqi, 1.3rem));
             line-height: var(--font-heading-line-height);
         }
 
@@ -890,7 +846,6 @@
             inset: auto;
             grid-column: 1;
             grid-row: 1;
-            font-size: calc(var(--font-body-scale) * clamp(1.1rem, 2.8cqi, 1.3rem));
         }
 
         .frame-geometry__info-btn {
@@ -900,7 +855,6 @@
             grid-row: 1;
             width: 2.4rem;
             height: 2.4rem;
-            font-size: calc(var(--font-body-scale) * var(--type-step--1));
         }
 
         .frame-geometry__info-btn::after {
@@ -926,7 +880,6 @@
         .frame-geometry__metric dt,
         .frame-geometry__metric dd {
             inset-block-start: auto;
-            font-size: calc(var(--font-body-scale) * clamp(1.2rem, 3cqi, 1.4rem));
         }
 
         .frame-geometry__info-panel {
@@ -935,8 +888,14 @@
         }
     }
 
-    /* Three 76.25px codes, at most 2px of borders per button, and 20px of bar insets. */
-    @container frame-geometry (width < 25.5rem) {
+    @container frame-geometry (width < 32rem) {
+        .frame-geometry__dim-label--lens-height strong {
+            white-space: normal;
+        }
+    }
+
+    /* Three note-s codes, button borders and the bar insets. */
+    @container frame-geometry (width < 27rem) {
         .frame-geometry__fits {
             grid-template-columns: minmax(0, 1fr);
             gap: var(--spacing-step-xs);

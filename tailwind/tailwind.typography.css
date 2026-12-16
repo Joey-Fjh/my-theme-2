@@ -152,6 +152,16 @@ font head
     );
 }
 
+/* Pair these modifiers with a title tier for its size and tracking. */
+@utility title-wordmark {
+    font-weight: var(--font-heading-weight-bold);
+    font-style: italic;
+}
+@utility title-descriptor {
+    font-weight: var(--font-heading-light-weight);
+    font-style: italic;
+}
+
 /* =========================================================
 font body
 ========================================================= */
@@ -179,6 +189,71 @@ font body
 @utility copy-xl {
     @apply body-base;
     font-size: calc(var(--font-body-scale) * var(--type-step-2));
+}
+
+/* Shared treatment for uppercase notes and control labels */
+@utility caps-base {
+    line-height: var(--font-body-line-height);
+    letter-spacing: var(--font-caps-letter-spacing);
+    text-transform: uppercase;
+}
+
+/* Technical captions, labels and ledes */
+@utility note-base {
+    @apply caps-base;
+    font-family: var(--font-mono-family);
+}
+@utility note-s {
+    @apply note-base;
+    font-size: max(var(--font-note-floor), calc(var(--font-body-scale) * var(--type-step--2)));
+    font-weight: var(--font-mono-weight);
+}
+@utility note-m {
+    @apply note-base;
+    font-size: calc(var(--font-body-scale) * var(--type-step--1));
+    font-weight: var(--font-mono-weight-bold);
+}
+@utility note-l {
+    @apply note-base;
+    font-size: calc(var(--font-body-scale) * var(--type-step-0));
+    font-weight: var(--font-mono-weight-bold);
+}
+
+/* Control labels */
+@utility label-base {
+    @apply caps-base;
+    font-family: var(--font-body-family);
+    font-weight: var(--font-body-weight-bold);
+}
+@utility label-s {
+    @apply label-base;
+    font-size: calc(var(--font-body-scale) * var(--type-step--1));
+}
+@utility label-m {
+    @apply label-base;
+    font-size: calc(var(--font-body-scale) * var(--type-step-0));
+}
+@utility label-mono {
+    font-family: var(--font-mono-family);
+    font-weight: var(--font-mono-weight-bold);
+}
+
+/* Prices and totals */
+@utility price-base {
+    font-family: var(--font-body-family);
+    font-weight: var(--font-body-weight-bold);
+    line-height: var(--font-body-line-height);
+    letter-spacing: var(--font-body-letter-spacing);
+    text-transform: none;
+    font-variant-numeric: tabular-nums;
+}
+@utility price-m {
+    @apply price-base;
+    font-size: calc(var(--font-body-scale) * var(--type-step-0));
+}
+@utility price-l {
+    @apply price-base;
+    font-size: calc(var(--font-body-scale) * var(--type-step-1));
 }
 
 /* =========================================================

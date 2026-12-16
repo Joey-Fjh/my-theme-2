@@ -511,6 +511,10 @@
         --font-preset-{{ preset_css_name }}-wrap: {{ p_wrap_val }};
         {%- endfor -%}
 
+        {% comment %} Typography role tokens (code-owned; read by the note-* and label-* recipes) {% endcomment %}
+        --font-caps-letter-spacing: 0.04em;
+        --font-note-floor: 1.1rem;
+
         {% comment %} Motion Variables {% endcomment %}
         --motion-duration: 500ms;
         --motion-duration-fast: 250ms;
