@@ -5,12 +5,14 @@
         },
         "stylesheet-font-size": {
             "enabled": true,
+            "scales": ["--type-step-*"],
             "namespaces": ["--type-step-*", "--font-heading-floor-*"],
             "cqiMultipliers": ["--font-heading-cap-*"],
             "multipliers": ["--*-scale", "--*-ratio"]
         },
         "stylesheet-spacing": {
             "enabled": true,
+            "scales": ["--spacing-step-*"],
             "namespaces": ["--spacing-*", "--page-*", "--section-padding-*"]
         },
         "mixed-element": {

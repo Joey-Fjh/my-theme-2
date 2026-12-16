@@ -6,7 +6,7 @@ Last updated: 2026-12-16.
 
 ## Topics
 
-None open. The harness parity topic left the board into the HP1 plan in docs/agent/context.md on 2026-12-16.
+None open. The design-step topic left the board into the DT1 plan in docs/agent/context.md on 2026-12-16.
 
 ## Pending migration
 

@@ -6,6 +6,34 @@ import crypto from 'node:crypto';
 export const DEFAULT_DIFF_THRESHOLD = 48;
 
 const BOX_KEYS = ['designBox'];
+const SPACING_PROPERTY =
+    /^(?:(?:row-|column-)?gap|(?:padding|margin)(?:-(?:top|right|bottom|left|(?:block|inline)(?:-start|-end)?))?)$/;
+
+function snapRole(property) {
+    if (property === 'font-size') return 'type';
+    if (property === 'letter-spacing') return 'no role';
+    if (typeof property === 'string' && SPACING_PROPERTY.test(property)) return 'spacing';
+    return null;
+}
+
+function validateSnap(snap, label, errors) {
+    if (!isPlainObject(snap)) {
+        errors.push(`${label} must be an object with property and designPx`);
+        return;
+    }
+    const unknown = Object.keys(snap).filter((key) => key !== 'property' && key !== 'designPx');
+    if (unknown.length) errors.push(`${label} has unknown key(s): ${unknown.join(', ')}`);
+    if (!snapRole(snap.property)) {
+        errors.push(
+            `${label}.property must be font-size, letter-spacing, gap, padding or margin (including longhands)`,
+        );
+        return;
+    }
+    if (!Number.isFinite(snap.designPx))
+        errors.push(`${label}.designPx must be a finite number in design pixels`);
+    else if (snap.designPx < 0 && !/^(margin|letter-spacing)/.test(snap.property))
+        errors.push(`${label}.designPx cannot be negative for this property`);
+}
 
 export const OPEN_ACTIONS = ['click', 'hover', 'focus', 'press'];
 const OPEN_ALLOWED_KEYS = new Set([...OPEN_ACTIONS, 'widths', 'waitFor']);
@@ -128,6 +156,8 @@ export function validateSpec(spec) {
                 errors.push(`${label} needs a selector and a designBox`);
             if (key === 'measure' && (typeof item.name !== 'string' || typeof item.selector !== 'string'))
                 errors.push(`${label} needs a name and a selector`);
+            if (key === 'measure' && item.snap !== undefined)
+                validateSnap(item.snap, `${label}.snap`, errors);
             for (const boxKey of BOX_KEYS) {
                 if (item[boxKey] !== undefined && !isBox(item[boxKey]))
                     errors.push(`${label}.${boxKey} must be [x0, y0, x1, y1]`);
@@ -186,6 +216,65 @@ export function validateSpec(spec) {
 /** Scale from design pixels to CSS pixels for a live frame of `liveWidth`. */
 export function designScale(designBox, liveWidth) {
     return liveWidth / (designBox[2] - designBox[0]);
+}
+
+/** Only the configured scales supply candidates. The lint allows additional CSS inputs. */
+export function snapCandidates(properties, checks) {
+    const names = Object.keys(properties)
+        .filter((name) => properties[name])
+        .sort();
+    function steps({ scales }) {
+        const patterns = scales.map((pattern) => pattern.split('*'));
+        return names
+            .filter((name) =>
+                patterns.some(
+                    ([prefix, suffix]) =>
+                        name.startsWith(prefix) &&
+                        name.endsWith(suffix) &&
+                        name.length > prefix.length + suffix.length,
+                ),
+            )
+            .map((name) => ({ name, value: properties[name] }));
+    }
+    return {
+        type: steps(checks['stylesheet-font-size']),
+        spacing: steps(checks['stylesheet-spacing']),
+    };
+}
+
+/** Keep coincident steps and both sides of a midpoint, each with its own signed residual. */
+export function nearestSteps(designCssPx, steps) {
+    if (!steps.length) return [];
+    const distance = ({ px }) => Math.abs(designCssPx - px);
+    const min = Math.min(...steps.map(distance));
+    const epsilon = Number.EPSILON * Math.max(1, Math.abs(designCssPx), min) * 4;
+    return steps
+        .filter((step) => distance(step) <= min + epsilon)
+        .map(({ name, px }) => {
+            const residualPx = designCssPx - px;
+            return {
+                name,
+                px,
+                residualPx,
+                residualPercent:
+                    designCssPx === 0 ? null : (residualPx / Math.abs(designCssPx)) * 100,
+            };
+        });
+}
+
+/** Snap the scaled design target independently of what the live element currently uses. */
+export function compareSnap(snap, scale, live, scales) {
+    const role = snapRole(snap.property);
+    const designCssPx = snap.designPx * scale;
+    const nearest = nearestSteps(designCssPx, scales[role] ?? []);
+    return {
+        property: snap.property,
+        designPx: snap.designPx,
+        designCssPx,
+        live,
+        ...(role === 'no role' ? { role } : {}),
+        nearest,
+    };
 }
 
 /**

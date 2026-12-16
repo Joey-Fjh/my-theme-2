@@ -28,6 +28,7 @@ import {
     DEFAULT_DIFF_THRESHOLD,
     captureRegions,
     compareMeasure,
+    compareSnap,
     designScale,
     designToLive,
     diffPixels,
@@ -39,6 +40,7 @@ import {
     reportIntegrity,
     sha256,
     shouldUnlockPassword,
+    snapCandidates,
     sourceHash,
     specLock,
     validateSpec,
@@ -319,13 +321,73 @@ async function openSection(browser, url, width, spec, imagePage, designUrl) {
     return { context, page, opened };
 }
 
-async function pageRect(page, selector) {
-    return page.evaluate((selector) => {
-        const node = document.querySelector(selector);
-        if (!node) return null;
-        const r = node.getBoundingClientRect();
-        return { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height };
+async function pageRect(page, selector, property) {
+    return page.evaluate(
+        ({ selector, property }) => {
+            const node = document.querySelector(selector);
+            if (!node) return null;
+            const r = node.getBoundingClientRect();
+            const rect = {
+                x: r.left + scrollX,
+                y: r.top + scrollY,
+                width: r.width,
+                height: r.height,
+            };
+            if (property) rect.computed = getComputedStyle(node).getPropertyValue(property);
+            return rect;
+        },
+        { selector, property },
+    );
+}
+
+async function readSnapScales(page, selector) {
+    const config = repoPath(
+        '.agents/skills/check-theme-architecture/scripts/theme-checks.config.json',
+    );
+    const { checks } = JSON.parse(fs.readFileSync(config, 'utf8'));
+    const properties = await page.evaluate((selector) => {
+        const style = getComputedStyle(document.querySelector(selector));
+        return Object.fromEntries(
+            [...style]
+                .filter((name) => name.startsWith('--'))
+                .map((name) => [name, style.getPropertyValue(name).trim()]),
+        );
     }, selector);
+    return page.evaluate(
+        ({ selector, candidates }) => {
+            const frame = document.querySelector(selector);
+            const probes = [];
+            const host = document.createElement('div');
+            host.style.cssText =
+                'position:fixed;inset:0;visibility:hidden;pointer-events:none;contain:strict';
+            for (const [role, steps] of Object.entries(candidates)) {
+                const property = role === 'type' ? 'font-size' : 'padding-left';
+                for (const { name, value } of steps) {
+                    const probe = document.createElement('span');
+                    // An invalid declaration would otherwise contribute the property's default.
+                    probe.style.setProperty(property, value, 'important');
+                    if (!probe.style.getPropertyValue(property)) continue;
+                    host.append(probe);
+                    probes.push({ probe, property, role, name });
+                }
+            }
+            const result = { type: [], spacing: [] };
+            frame.append(host);
+            try {
+                for (const { probe, property, role, name } of probes) {
+                    const computed = getComputedStyle(probe).getPropertyValue(property);
+                    if (!computed.endsWith('px')) continue;
+                    const px = Number(computed.slice(0, -2));
+                    if (!Number.isFinite(px)) continue;
+                    result[role].push({ name, px });
+                }
+                return result;
+            } finally {
+                host.remove();
+            }
+        },
+        { selector, candidates: snapCandidates(properties, checks) },
+    );
 }
 
 async function runCompare(browser, spec, width, outDir, imagePage, designUrl) {
@@ -375,14 +437,18 @@ async function runCompare(browser, spec, width, outDir, imagePage, designUrl) {
         writeDataUrl(`${prefix}-overlay.jpg`, composed.overlay);
         writeDataUrl(`${prefix}-diff.jpg`, composed.heat);
 
+        const scales = spec.measure?.some((item) => item.snap)
+            ? await readSnapScales(page, spec.frame.selector)
+            : null;
         const measures = [];
         for (const item of spec.measure || []) {
-            const rect = await pageRect(page, item.selector);
-            if (!rect) {
-                measures.push({ name: item.name, missing: true });
-                continue;
-            }
-            measures.push(compareMeasure(item, rect, frameRect, frameBox, scale));
+            const rect = await pageRect(page, item.selector, item.snap?.property);
+            const measure = rect
+                ? compareMeasure(item, rect, frameRect, frameBox, scale)
+                : { name: item.name, missing: true };
+            if (item.snap)
+                measure.snap = compareSnap(item.snap, scale, rect?.computed ?? null, scales);
+            measures.push(measure);
         }
         const overflow = await page.evaluate(
             () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
@@ -443,6 +509,34 @@ async function runCapture(browser, spec, width, outDir, imagePage, designUrl) {
     }
 }
 
+function snapTable({ width, measures }) {
+    const rows = measures.filter((measure) => measure.snap);
+    if (!rows.length) return [];
+    const lines = [
+        `## Token snaps at ${width}`,
+        '',
+        'Residual is the scaled design value minus the step, as CSS pixels and a percentage of the design magnitude.',
+        '',
+        '| Element | Property | Live | Design (px) | Design (CSS px) | Snap (CSS px) | Residual (px) | Residual (%) |',
+        '| --- | --- | --- | --- | --- | --- | --- | --- |',
+    ];
+    const display = (n) => (n == null ? '—' : +n.toFixed(4));
+    for (const { name, snap } of rows) {
+        const { property, live, designPx, designCssPx, nearest, role } = snap;
+        const row = `| ${name} | ${property} | ${live ?? 'missing'} | ${designPx} | ${display(designCssPx)} |`;
+        if (!nearest.length) {
+            const reason = role === 'no role' ? role : 'no steps resolved';
+            lines.push(`${row} ${reason} | — | — |`);
+        }
+        for (const step of nearest) {
+            lines.push(
+                `${row} ${step.name} (${display(step.px)}) | ${display(step.residualPx)} | ${display(step.residualPercent)} |`,
+            );
+        }
+    }
+    return [...lines, ''];
+}
+
 function writeMarkdown(file, report) {
     const lines = [
         `# Fidelity report — ${report.batch}`,
@@ -461,6 +555,7 @@ function writeMarkdown(file, report) {
     ];
     const compare = report.widths.filter((w) => w.mode === 'compare');
     for (const w of compare) {
+        lines.push(...snapTable(w));
         const rows = w.measures.filter((m) => m.delta);
         if (!rows.length) continue;
         lines.push(`## Measured against the design at ${w.width}`, '', '| Element | Δx | Δy | Δwidth | Δheight |', '| --- | --- | --- | --- | --- |');

@@ -8,17 +8,20 @@ import { fileURLToPath } from 'node:url';
 import {
     captureRegions,
     compareMeasure,
+    compareSnap,
     designScale,
     designToLive,
     diffPixels,
     firstErrorLine,
     focusTargetHoldsFocus,
+    nearestSteps,
     openStepAction,
     openStepErrorMessage,
     openStepLabel,
     openStepsForWidth,
     sha256,
     shouldUnlockPassword,
+    snapCandidates,
     sourceHash,
     staleSources,
     validateSpec,
@@ -81,6 +84,169 @@ test('validateSpec rejects missing and malformed fields', () => {
             `expected an error mentioning ${needle}`,
         );
     }
+});
+
+test('validateSpec accepts optional snaps with or without design boxes', () => {
+    const item = { name: 'item', selector: '.item' };
+    const measure = [
+        item,
+        { ...item, snap: { property: 'font-size', designPx: 16.5 }, designBox: [0, 0, 30, 40] },
+        ...[
+            'gap',
+            'row-gap',
+            'column-gap',
+            'padding-left',
+            'padding-block',
+            'padding-inline-end',
+        ].map((property) => ({ ...item, snap: { property, designPx: 0 } })),
+        { ...item, snap: { property: 'margin-block-start', designPx: -2 } },
+        { ...item, snap: { property: 'letter-spacing', designPx: -0.1 } },
+    ];
+    assert.deepEqual(validateSpec(validSpec({ measure })), []);
+});
+
+test('validateSpec identifies malformed snaps by measure index', () => {
+    const item = { name: 'item', selector: '.item' };
+    for (const snap of [
+        null,
+        [],
+        'gap',
+        {},
+        { designPx: 12 },
+        { property: 'font-size' },
+        { property: ['gap'], designPx: 1 },
+        { property: 'width', designPx: 12 },
+        { property: 'padding-start', designPx: 12 },
+        { property: 'margin-foo', designPx: 12 },
+        { property: 'padding', designPx: '12px' },
+        { property: 'gap', designPx: null },
+        { property: 'gap', designPx: Infinity },
+        { property: 'font-size', designPx: NaN },
+        { property: 'font-size', designPx: -1 },
+        { property: 'padding-top', designPx: -1 },
+        { property: 'gap', designPx: -1 },
+        { property: 'gap', designPx: 3, unit: 'em' },
+    ]) {
+        const errors = validateSpec(validSpec({ measure: [item, { ...item, snap }] }));
+        assert.ok(
+            errors.some((e) => e.startsWith('measure[1].snap')),
+            JSON.stringify(snap),
+        );
+    }
+});
+
+test('nearestSteps keeps all ties and signs the residual relative to the design', () => {
+    const steps = [
+        { name: 'far', px: 2 },
+        { name: 'low', px: 9 },
+        { name: 'high', px: 11 },
+        { name: 'also low', px: 9 },
+    ];
+    assert.deepEqual(nearestSteps(10, steps), [
+        { name: 'low', px: 9, residualPx: 1, residualPercent: 10 },
+        { name: 'high', px: 11, residualPx: -1, residualPercent: -10 },
+        { name: 'also low', px: 9, residualPx: 1, residualPercent: 10 },
+    ]);
+    assert.deepEqual(nearestSteps(0, steps), [
+        { name: 'far', px: 2, residualPx: -2, residualPercent: null },
+    ]);
+    assert.deepEqual(nearestSteps(10, []), []);
+    const fraction = [
+        { name: 'a', px: 0.1 },
+        { name: 'b', px: 0.3 },
+    ];
+    assert.equal(nearestSteps(0.2, fraction).length, 2);
+    assert.equal(nearestSteps(0.200001, fraction).length, 1);
+});
+
+test('snapCandidates excludes floors, page and section padding even for an exact match', () => {
+    const config = path.join(
+        REPO_ROOT,
+        '.agents/skills/check-theme-architecture/scripts/theme-checks.config.json',
+    );
+    const { checks } = JSON.parse(fs.readFileSync(config, 'utf8'));
+    const properties = {
+        '--type-step-2': '25px',
+        '--font-heading-floor-3': '27px',
+        '--page-margin': '27px',
+        '--section-padding-top': '27px',
+        '--spacing-step-xl': '30px',
+    };
+    const { type, spacing } = snapCandidates(properties, checks);
+    assert.deepEqual(type, [{ name: '--type-step-2', value: '25px' }]);
+    assert.deepEqual(spacing, [{ name: '--spacing-step-xl', value: '30px' }]);
+    for (const steps of [type, spacing]) {
+        const measured = steps.map(({ name, value }) => ({ name, px: Number.parseFloat(value) }));
+        assert.notEqual(nearestSteps(27, measured)[0].px, 27);
+    }
+});
+
+test('snapCandidates uses the supplied scales', () => {
+    const checks = {
+        'stylesheet-font-size': { scales: ['--size-*'] },
+        'stylesheet-spacing': { scales: ['--space-*'] },
+    };
+    const candidates = snapCandidates(
+        {
+            '--size-title': '3rem',
+            '--type-step-0': '16px',
+            '--space-a': '1.5rem',
+            '--spacing-step-s': '2vw',
+        },
+        checks,
+    );
+    assert.deepEqual(candidates, {
+        type: [{ name: '--size-title', value: '3rem' }],
+        spacing: [{ name: '--space-a', value: '1.5rem' }],
+    });
+});
+
+test('a spacing snap reports only the measurement, tied steps and residuals', () => {
+    const spacing = [
+        { name: 'small', px: 9, value: '0.9rem' },
+        { name: 'medium', px: 11, value: '1.1rem' },
+    ];
+    const row = compareSnap({ property: 'gap', designPx: 20 }, 0.5, '12px', { spacing });
+    assert.deepEqual(row, {
+        property: 'gap',
+        designPx: 20,
+        designCssPx: 10,
+        live: '12px',
+        nearest: [
+            { name: 'small', px: 9, residualPx: 1, residualPercent: 10 },
+            { name: 'medium', px: 11, residualPx: -1, residualPercent: -10 },
+        ],
+    });
+});
+
+test('compareSnap scales the design before selecting from the correct live scale', () => {
+    const scales = {
+        type: [
+            { name: 'small', px: 12 },
+            { name: 'large', px: 24 },
+        ],
+        spacing: [{ name: 'gap', px: 11 }],
+    };
+    const snap = { property: 'font-size', designPx: 22 };
+    const scale = designScale([100, 0, 1100, 200], 500);
+    const small = compareSnap(snap, scale, '24px', scales);
+    assert.equal(small.designPx, 22);
+    assert.equal(small.designCssPx, 11);
+    assert.equal(small.live, '24px');
+    assert.equal(small.nearest[0].name, 'small');
+    assert.equal(small.nearest[0].residualPx, -1);
+    assert.equal(compareSnap(snap, 1, '24px', scales).nearest[0].name, 'large');
+    const gap = compareSnap({ property: 'gap', designPx: 24 }, scale, '8px 16px', scales);
+    assert.equal(gap.live, '8px 16px');
+    assert.equal(gap.nearest[0].name, 'gap');
+    const tracking = compareSnap(
+        { property: 'letter-spacing', designPx: 1 },
+        scale,
+        'normal',
+        scales,
+    );
+    assert.equal(tracking.role, 'no role');
+    assert.deepEqual(tracking.nearest, []);
 });
 
 test('design boxes scale to live coordinates', () => {
