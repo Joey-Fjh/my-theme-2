@@ -9,6 +9,7 @@ const { parseLineAllows, pushFailure } = require('./lib/lint-allow');
 const {
     CHECK,
     collectSettingsChainLiquidFailures,
+    collectRawSpacingFailures,
     collectSettingsChainCssFailures,
     collectTypographyTierFailures,
     collectStylesheetPlacementFailures,
@@ -27,6 +28,7 @@ const { collectColourSettingFailures } = require('./lib/colour-setting-lint');
 const { collectMarkupFontWeightFailures, collectCssFontWeightFailures } = require('./lib/font-weight-lint');
 const { collectDeadSettingFailures } = require('./lib/dead-setting-lint');
 const { collectCssMethodFailures } = require('./lib/css-method-lint');
+const { parseCss } = require('./lib/css-syntax');
 
 function checkData(id) {
     const entry = checksConfig.checks?.[id];
@@ -578,6 +580,7 @@ async function runThemeLint(root) {
         collectTabFailures(ast, text, file, failures, allowsByLine);
         collectAlpineExpressionFailures(ast, text, file, failures, allowsByLine);
         collectSettingsChainLiquidFailures(ast, text, file, failures, allowsByLine);
+        collectRawSpacingFailures(text, file, failures);
         collectTypographyTierFailures(ast, text, file, failures, allowsByLine);
         if (fontWeight) collectMarkupFontWeightFailures(text, file, failures, allowsByLine, fontWeight);
         if (rawColour) collectMarkupRawColourFailures(text, file, failures, allowsByLine, rawColour);
@@ -587,7 +590,9 @@ async function runThemeLint(root) {
         collectStylesheetPlacementFailures(ast, text, file, failures, allowsByLine, { file });
 
         for (const block of extractBlocks(text, 'stylesheet')) {
-            cssDocuments.push({ code: block.code, offset: block.offset, text, file, allowsByLine });
+            const document = { code: block.code, offset: block.offset, text, file, allowsByLine };
+            document.sheet = await parseCss(block.code, document);
+            cssDocuments.push(document);
             collectInvalidRgbAlphaFailures(block.code, file, failures, allowsByLine, {
                 baseOffset: block.offset,
                 lineText: text,
@@ -595,6 +600,8 @@ async function runThemeLint(root) {
             collectSettingsChainCssFailures(block.code, file, failures, allowsByLine, {
                 baseOffset: block.offset,
                 lineText: text,
+                stylesheetBlock: document.sheet,
+                fontSizeCheck: checksConfig.checks['stylesheet-font-size'],
             });
             collectStylesheetDirectiveFailures(block.code, file, failures, allowsByLine, {
                 baseOffset: block.offset,
@@ -669,14 +676,94 @@ async function runThemeLint(root) {
         collectVendorNoticeFailures(root, failures);
     }
 
-    failures.metrics = await collectCssMethodFailures(liquidDocuments, cssDocuments, failures, checksConfig.checks);
-    failures.notes = notes;
-    return failures;
+    const metrics = await collectCssMethodFailures(
+        liquidDocuments,
+        cssDocuments,
+        failures,
+        checksConfig.checks,
+    );
+    const result = await applyBaseline(root, failures, notes);
+    result.metrics = metrics;
+    result.notes = notes;
+    return result;
+}
+
+const BASELINE_PATH =
+    '.agents/skills/check-theme-architecture/scripts/theme-architecture-baseline.json';
+const BASELINE_CHECKS = [
+    CHECK.STYLESHEET_FONT_SIZE,
+    'stylesheet-spacing',
+    CHECK.RAW_SPACING,
+    CHECK.JS_CUSTOM_EVENT,
+    CHECK.JS_SECTION_MUTATION,
+];
+
+async function readBaseline(root) {
+    try {
+        const source = await fs.readFile(path.join(root, BASELINE_PATH), 'utf8');
+        return JSON.parse(source);
+    } catch (error) {
+        // A theme or fixture without a baseline has no allowances.
+        if (error.code === 'ENOENT') return {};
+        throw error;
+    }
+}
+
+async function applyBaseline(root, failures, notes) {
+    const baseline = await readBaseline(root);
+    const result = [];
+    const counts = {};
+    const groups = new Map(BASELINE_CHECKS.map((id) => [id, new Map()]));
+    for (const failure of failures) {
+        const files = groups.get(failure.checkId);
+        if (!files) {
+            result.push(failure);
+            continue;
+        }
+        if (!files.has(failure.file)) files.set(failure.file, []);
+        files.get(failure.file).push(failure);
+    }
+
+    for (const [id, files] of groups) {
+        const known = baseline[id] ?? {};
+        counts[id] = {};
+        for (const [file, allowed] of Object.entries(known)) {
+            if (!Number.isSafeInteger(allowed) || allowed < 0) {
+                throw new Error(`${BASELINE_PATH} has an invalid count for [${id}] ${file}.`);
+            }
+            const count = files.get(file)?.length ?? 0;
+            if (count < allowed) {
+                notes.push(`[${id}] ${file} baseline can drop from ${allowed} to ${count}.`);
+            }
+        }
+        for (const [file, hits] of files) {
+            counts[id][file] = hits.length;
+            const allowed = known[file] ?? 0;
+            if (hits.length <= allowed) continue;
+            if (!allowed) {
+                result.push(...hits);
+                continue;
+            }
+            // A per-file count cannot identify which occurrence is new.
+            const lines = hits.map((hit) => hit.line).join(', ');
+            result.push({
+                ...hits[0],
+                message: `${hits.length} findings, baseline ${allowed}. Check lines ${lines}.`,
+            });
+        }
+    }
+    result.counts = counts;
+    return result;
 }
 
 async function main(argv = process.argv) {
     const root = parseRootArg(argv);
     const failures = await runThemeLint(root);
+    for (const [id, files] of Object.entries(failures.counts)) {
+        const total = Object.values(files).reduce((sum, count) => sum + count, 0);
+        console.log(`[${id}] ${total} before baseline`);
+    }
+    for (const note of failures.notes) console.log(note);
 
     if (failures.length === 0) {
         console.log('Theme architecture lint passed.');
@@ -685,7 +772,12 @@ async function main(argv = process.argv) {
 
     console.error(`Theme architecture lint found ${failures.length} issue(s):`);
     for (const failure of failures) {
-        console.error(`${failure.file}:${failure.line}: ${failure.message}`);
+        const { checkId, file, line, message } = failure;
+        const prefix =
+            Object.hasOwn(failures.counts, checkId) && !message.startsWith(checkId)
+                ? `[${checkId}] `
+                : '';
+        console.error(`${file}:${line}: ${prefix}${message}`);
     }
 
     process.exitCode = 1;

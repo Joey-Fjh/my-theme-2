@@ -1,16 +1,45 @@
 const fs = require('node:fs/promises');
 const { __unstable__loadDesignSystem } = require('tailwindcss');
-const { parseCss, compact, descendants, utilityName, selectorSubjects, allSubjectClasses, isZeroValue } = require('./css-syntax');
+const {
+    parseCss,
+    compact,
+    utilityName,
+    selectorSubjects,
+    allSubjectClasses,
+    isZeroValue,
+} = require('./css-syntax');
 const { collectMarkupSinks } = require('./markup-sinks');
 const { createFontAnalysis } = require('./cqi-font-lint');
+const { createValueCheck } = require('./controlled-values');
 const { collectViewportUnitFailures } = require('./viewport-unit-lint');
 const { lineAt } = require('./class-tokens');
 const { pushFailure, isAllowed } = require('./lint-allow');
 
 const SPACING = /^(?:(?:margin|padding)(?:-(?:top|right|bottom|left|block|inline|block-start|block-end|inline-start|inline-end))?|(?:row-|column-)?gap)$/;
 const MARGIN = /^margin(?:-|$)/;
-const ABSOLUTE_LENGTHS = new Set(['px', 'cm', 'mm', 'q', 'in', 'pc', 'pt']);
 let designSystemPromise;
+
+function maxSpacingParts(property) {
+    if (property === 'padding' || property === 'margin') return 4;
+    if (property === 'gap' || /^(?:padding|margin)-(?:block|inline)$/.test(property)) return 2;
+    return 1;
+}
+
+function collectSpacingFailures(sheet, config, report) {
+    const isControlled = createValueCheck(sheet.declarations, config, { spacing: true });
+    for (const { property, owner, start, value } of sheet.declarations) {
+        if (!SPACING.test(property) || isControlled(value, maxSpacingParts(property))) continue;
+        const found = owner.code
+            .slice(start, (value.at(-1)?.end ?? start) + 1)
+            .replace(/\s+/g, ' ');
+        report(
+            owner,
+            start,
+            'stylesheet-spacing',
+            `Use a controlled spacing value. Found "${found}".`,
+        );
+    }
+}
 
 function baseCandidate(candidate) {
     let depth = 0;
@@ -25,7 +54,9 @@ function baseCandidate(candidate) {
 }
 
 async function collectCssMethodFailures(documents, cssDocuments, failures, config) {
-    const sheets = await Promise.all(cssDocuments.map(async (document) => parseCss(document.code, document)));
+    const sheets = await Promise.all(
+        cssDocuments.map((document) => document.sheet ?? parseCss(document.code, document)),
+    );
     const declarations = sheets.flatMap((sheet) => sheet.declarations);
     const { sinks, dimensions, styleBlocks } = await collectMarkupSinks(documents, config['content-outer-margin']?.layoutPrimitives ?? [], config['forbidden-viewport-unit']?.enabled === true);
     const utilities = new Map();
@@ -49,10 +80,8 @@ async function collectCssMethodFailures(documents, cssDocuments, failures, confi
     }
 
     if (enabled('stylesheet-spacing')) {
-        for (const declaration of declarations) {
-            if (!SPACING.test(declaration.property)) continue;
-            const bad = descendants(declaration.value).filter((node) => node.type === 'dimension-token' && node.value !== 0 && ABSOLUTE_LENGTHS.has(node.unit.toLowerCase()));
-            if (bad.length) report(declaration.owner, declaration.start, 'stylesheet-spacing', `${declaration.property} uses nonzero absolute length ${bad.map((node) => node.raw).join(', ')}; use a token or relative unit.`);
+        for (const sheet of sheets) {
+            collectSpacingFailures(sheet, config['stylesheet-spacing'], report);
         }
     }
 

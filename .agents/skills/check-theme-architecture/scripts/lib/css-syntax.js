@@ -18,6 +18,7 @@ async function cssComponents(css) {
             const closing = { 'function-token': ')-token', '(-token': ')-token', '[-token': ']-token', '{-token': '}-token' }[type];
             if (closing) {
                 node.children = read(closing);
+                node.closed = tokens[index - 1]?.[0] === closing;
                 node.end = tokens[index - 1]?.[3] ?? end;
             }
             nodes.push(node);

@@ -211,6 +211,8 @@ Inspect the store module for configure/init APIs instead of copying historical e
 | `fetch(` / `XMLHttpRequest` | `https.js` |
 | `/cart/` paths and `routes.cart_` | `cart.contract.js` |
 | Global listeners: `document.addEventListener` / `window.addEventListener` | `base.js`, `events.js`, `https.js`, `utils.js`, `alpine.adapter.js` |
+| `new CustomEvent`, including the `window`, `globalThis` and `self` forms (`js-custom-event`) | `ThemeEvents` in `events.js` |
+| Assignments to `innerHTML` or `outerHTML` and calls to `replaceWith()` (`js-section-mutation`) | `SectionRefresher` in `https.js` |
 
 `gift-card.js` renders outside the module graph (`templates/gift_card.liquid`) and is excluded from these outlet checks. It uses classic `defer` scripts and may attach `document` listeners directly.
 

@@ -8,6 +8,7 @@ This file names no platform. This repository's bindings (which file, setting or 
 
 1. **Frame, not implementation.** The frame fixes the vocabulary and the rules; each product fills them with its own design. A solid frame is what makes products fast to build.
 2. **Token → semantic interface → application.** Raw values live only in tokens. Code and editors use semantic names (a gap step, a type tier, a height kind), never raw values.
+   Check where a length comes from. Token definitions can use the units the scale needs. At the point of use, take spacing and font sizes from a configured scale, use `em` or `%` for local detail, or inherit. Spacing also accepts `auto` and zero in any unit. Calculations may combine these lengths with numbers. When both bounds of a `clamp()` are controlled, its preferred value can use `cqi` alone or times a number, including inside `min()` or `max()` with other controlled values.
 3. **Deliberate controls.** Every option given to an editor or merchant is chosen on purpose: a short enumeration whose values are tokens. Capability can be complete while values stay constrained. Do not add options for flexibility's sake, and do not add load to the person configuring.
 4. **Compute before prose.** A rule that a script can check gets a check; prose covers only what cannot be computed.
 5. **Content is never clipped.** Heights are minimums; text always fits.
@@ -106,6 +107,8 @@ Never use a fixed `height` on a box that holds text.
 
 ## Units
 
+Use this table to choose units in the token layer. The source rules above govern how components consume spacing and type scales.
+
 | Unit | Use for | Why |
 | --- | --- | --- |
 | `clamp()` with `rem` | Fluid type and space scales | One scale across widths, still responsive to the user's font size |
@@ -129,7 +132,7 @@ Use one ratio vocabulary for the whole product: square, portrait, landscape, wid
 One type chain feeds every element: families, weights, sizes, line heights and letter spacing all come from it. Categories change which step is taken and by which rule, never the source.
 
 - **Plain text: body.** The viewport-fluid scale and a measure in `ch`.
-- **Plain text: display headings.** Their tier, capped by the container: `min(<tier>, <cqi cap>)` inside a `clamp()` with a `rem` floor. The cap is expressed in type steps, so a heading never overflows a narrow container.
+- **Display headings** follow the `title-*` recipe. Use the scaled `--font-heading-floor-*` token for the positive `rem` floor of `clamp()` and the scaled type step for the ceiling. Inside the clamp, `min()` chooses the smaller of the tier and the container cap. Use `--font-heading-cap-*` only as a multiplier of `1cqi`.
 - **Wrapped text** (buttons, links, labels, fields): fixed low steps, with padding in `em`. Two control sizes, standard and large, unless a design needs more. Wrapped text never scales with its container, so the same control looks the same everywhere.
 - **Fit text** (countdown digits, oversized wordmarks): fills its container in `cqi` between a floor and a cap expressed in type steps. It belongs to a signature component.
 - **Line height and letter spacing** tighten as size grows (the largest titles near 1.1, body near 1.5–1.6) and widen on small uppercase labels.
@@ -145,7 +148,9 @@ Generic containers cover the regular regions. A product's identity lives in layo
 
 ## Verification
 
-- Turn every rule a script can check into a check with zero tolerance on a clean code base: spacing values only from tokens or relative units, no outer margin on content, `cqi` font sizes only inside a `clamp()` with a `rem` floor, no forbidden viewport units.
+- Verify the source of spacing and font sizes. Follow local variables recursively through every definition in the same file or stylesheet block, including responsive overrides. Check each component of shorthands and fallbacks. An unresolved or uncontrolled definition fails at the use site.
+- For an approved signature component exception, place `lint-allow` and its reason immediately above the declaration. This exception applies only to `stylesheet-spacing` and `stylesheet-font-size`. The `raw-spacing` check always counts matching utilities in markup.
+- Check for outer margins on content and forbidden viewport units. Verify that each `cqi` font size has a containing `clamp()` whose floor resolves to a positive `rem` value in the token layer.
 - Check layout in a browser at 375, 768, 1024 and 1440, plus the widths at which a container stacks.
 - Judge visual changes in the browser, not only in review.
 

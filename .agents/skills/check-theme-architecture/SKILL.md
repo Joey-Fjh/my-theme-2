@@ -39,7 +39,7 @@ Liquid files under `layout/`, `sections/`, `snippets/`, `blocks/`, and `template
 | `invalid-rgb-alpha` | Scheme colors use `rgba(var(--color-*), alpha)`, never `rgb(var(--color-*) / alpha)`. |
 | `alpine-expression` | Alpine attributes hold one simple JS expression; no Liquid, functions, or statements (`AGENTS.md`, `javascript-runtime.md`). |
 | `settings-chain-liquid` | No default Tailwind typography/color utilities or arbitrary `text-[…]` / `bg-[…]` values in Liquid classes; use tier and scheme utilities. |
-| `settings-chain-css-typography` | `font-family`, `font-size`, `font-weight`, `line-height`, `letter-spacing` in first-party CSS derive from `var(--font-*)` (alone or in `calc`/`max`/`min`/`clamp`) or from the inherited value (`inherit`, `unset`, `bolder`, `lighter`, `em`, `%`). |
+| `settings-chain-css-typography` | `font-family`, `font-size`, `font-weight`, `line-height` and `letter-spacing` in first-party CSS derive from `var(--font-*)` or the inherited value. In Liquid stylesheet blocks the chain shares the `stylesheet-font-size` evaluator for sizes. |
 | `settings-chain-css-color` | Color properties use scheme tokens, not hex/rgb/hsl literals. |
 | `typography-tier-heading` | `title-*` and `heading-h1`–`heading-h6` only on `h1`–`h6`. |
 | `typography-tier-body-on-heading` | No `copy-*` or `body-*` tiers on headings. |
@@ -51,7 +51,9 @@ Liquid files under `layout/`, `sections/`, `snippets/`, `blocks/`, and `template
 | `forbidden-viewport-unit` | No vh/lvh dimensions in first-party CSS, static Liquid styles or compiled Tailwind class/apply candidates; every magnitude fails, including zero. |
 | `stylesheet-media-query` | `{% stylesheet %}` media queries use only the tokenized widths, the hover pair, and reduced motion. |
 | `stylesheet-layer` | No `@layer` inside `{% stylesheet %}`. |
-| `stylesheet-spacing` | Tokenized margin, padding and gap declarations reject nonzero absolute lengths, including nested values and fallbacks; zero, tokens and relative units pass. |
+| `stylesheet-font-size` | In Liquid stylesheet blocks, use the configured `--type-step-*` scale or local detail. Display headings follow `title-*` with a `--font-heading-floor-*` floor. |
+| `stylesheet-spacing` | For margin, padding and gaps in first-party CSS, use the configured `--spacing-*`, `--page-*` or `--section-padding-*` scales, local detail, `auto` or zero with any unit. |
+| `raw-spacing` | Use named spacing utilities in Liquid markup. Numeric and bracketed margin, padding, gap and space utilities count, except the zero step. This check ignores `lint-allow`. |
 | `mixed-element` | A per-element class sink owned by its file's stylesheet cannot also carry core Tailwind utilities; project `@utility` vocabulary is allowed. |
 | `content-outer-margin` | Reusable block/snippet roots have no nonzero margin from known utility classes, inline styles or matching stylesheet subjects. |
 | `cqi-font-floor` | Every statically reachable cqi font-size path has a containing clamp with a proven rem floor, including scoped aliases and fallback branches. |
@@ -64,13 +66,23 @@ Liquid files under `layout/`, `sections/`, `snippets/`, `blocks/`, and `template
 | `bare-img` | No bare `<img>` outside `snippets/image.liquid` (`templates/gift_card.liquid` excepted). |
 | `x-transition` | No `x-transition*` in Liquid; use CSS motion recipes. |
 | `js-alpine-outlet`, `js-fetch-outlet`, `js-cart-route-outlet`, `js-document-outlet` | One outlet per side effect (Alpine, HTTP, cart routes, global listeners); owners in `javascript-runtime.md` "One outlet per side effect". |
+| `js-custom-event` | Construct `CustomEvent` only in `assets/events.js` through `ThemeEvents`. |
+| `js-section-mutation` | Only `assets/https.js` may assign `innerHTML` or `outerHTML` or call `replaceWith()`. |
 | `js-user-visible-copy` | No user-visible string literals in `textContent` / `innerText` / `innerHTML`, `setAttribute` for `aria-label` / `title` / `placeholder` / `alt`, or `alert(`. |
 | `module-data-module-id`, `module-import-map`, `module-import-map-unused` | Module registration and import-map mapping; contract in `javascript-runtime.md` "Module graph contracts". |
 | `section-color-scheme` | Sections with a `color_scheme` setting apply `color-{{ section.settings.color_scheme }}` on the frame. |
 | `vendor-notices` | Every `assets/vendor-*` file has a `THIRD_PARTY_NOTICES.md` entry. |
 | `lint-allow-reason` | `lint-allow` comments must include a check id and reason. |
 
+## Spacing and font-size sources
+
+The `namespaces` lists in `scripts/theme-checks.config.json` define each check's scale. Font size also reads `multipliers` and `cqiMultipliers`. Choose units freely when defining the scale. At a use site, `em`, `%` and `inherit` are allowed. Combine controlled lengths and numbers with `calc()`, `min()` and `max()`. A `clamp()` needs controlled bounds. Its preference can combine controlled values and scaled `cqi` terms in `min()` or `max()`. Use `--font-heading-cap-*` only as a multiplier of `1cqi`. The independent `cqi-font-floor` check still applies.
+
+Follow every local definition in the same file or stylesheet block, including responsive overrides. Check every shorthand and fallback component. A missing, cyclic or uncontrolled definition or an uncontrolled fallback counts at the use site. For approved signature component exceptions, `lint-allow` applies only to `stylesheet-spacing` and `stylesheet-font-size`.
+
 ## Reporting
+
+`npm.cmd run lint:theme` prints the counts before applying `scripts/theme-architecture-baseline.json` for `stylesheet-font-size`, `stylesheet-spacing`, `raw-spacing`, `js-custom-event` and `js-section-mutation`. Each check has a separate allowance per file, with zero for missing entries. Increases fail. Decreases print the file, check and lower count. The lint leaves the baseline untouched. `runThemeLint` exposes the per-file counts on `counts` and the drop messages on `notes`.
 
 The five CSS-method checks use `@csstools/css-tokenizer` and the existing Liquid AST. Their scope and static limits are documented in `docs/references/style-system/css-architecture.md` under CSS method checker coverage. B4 adds isolated style-block and style-attribute projections for `forbidden-viewport-unit`; the B3 checks retain their previous input scope. Core utility recognition uses the installed Tailwind package's internal design-system candidate compiler with its bundled theme; B4 also supplies actual first-party theme, utility and custom-variant definitions and inspects full candidates. Fixture tests protect this version-coupled integration. B3 declares the project's Node floor as `>=22.12`; tokenizer 4.0.0 itself declares `>=20.19`. `runThemeLint` returns measurement counts on its failure array's `metrics` property; the normal command remains `npm.cmd run lint:theme`.
 

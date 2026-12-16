@@ -3,8 +3,15 @@
         "forbidden-viewport-unit": {
             "enabled": true
         },
+        "stylesheet-font-size": {
+            "enabled": true,
+            "namespaces": ["--type-step-*", "--font-heading-floor-*"],
+            "cqiMultipliers": ["--font-heading-cap-*"],
+            "multipliers": ["--*-scale", "--*-ratio"]
+        },
         "stylesheet-spacing": {
-            "enabled": true
+            "enabled": true,
+            "namespaces": ["--spacing-*", "--page-*", "--section-padding-*"]
         },
         "mixed-element": {
             "enabled": true

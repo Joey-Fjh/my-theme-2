@@ -7,6 +7,9 @@ const { test } = require('node:test');
 
 const { runThemeLint, maskNonExecutableLiquid } = require('./lint-theme.js');
 const { parseCss, selectorSubjects } = require('./lib/css-syntax');
+const { createValueCheck } = require('./lib/controlled-values');
+const { collectSettingsChainCssFailures } = require('./lib/theme-contracts');
+const { checks } = require('./theme-checks.config.json');
 const {
     getLiquidSyntaxFailures,
     isRubyCompatibilityFallback,
@@ -20,6 +23,8 @@ const {
 } = require('./lint-embedded-compat.cjs');
 
 const THEME_LINT_SCRIPT = path.join(__dirname, 'lint-theme.js');
+const BASELINE_PATH =
+    '.agents/skills/check-theme-architecture/scripts/theme-architecture-baseline.json';
 const LIQUID_SYNTAX_SCRIPT = path.join(__dirname, 'lint-liquid-syntax.js');
 const EMBEDDED_COMPAT_SCRIPT = path.join(__dirname, 'lint-embedded-compat.cjs');
 
@@ -310,10 +315,338 @@ test('spacing tokenizer finds absolute lengths through functions, escapes and sc
         assert.equal(failures.length, 1, `${property}: ${value}`);
     }
     const failures = await methodFailures({
-        'assets/base.css': '.x { padding: 0 -0px 1rem 2em; gap: var(--gap); margin-inline: 2%; content: "padding: 2px"; /* gap: 4px */ }',
+        'assets/base.css': '.x { padding: 0 -0px var(--spacing-step-m) 2em; gap: var(--spacing-group); margin-inline: 2%; content: "padding: 2px"; /* gap: 4px */ }',
         'snippets/example.liquid': '{% stylesheet %}.x { padding: calc(1em + 0px); }{% endstylesheet %}',
     }, 'stylesheet-spacing');
     assert.equal(failures.length, 0);
+});
+
+test('stylesheet-spacing checks sources, including both clamp bounds and variable fallbacks', async () => {
+    const good = [
+        'var(--spacing-step-m)',
+        'var(--page-margin)',
+        'var(--section-padding-top, 0)',
+        '0.5em',
+        '50%',
+        '0',
+        '0px',
+        '0rem',
+        'auto',
+        'inherit',
+        'calc(-1 * var(--spacing-group))',
+        'clamp(var(--spacing-step-m), 2.4cqi, var(--spacing-step-xl))',
+        'clamp(1em, calc(2 * 3cqi), 50%)',
+        'min(2em, max(1em, 5%))',
+    ];
+    const bad = [
+        '1rem',
+        '4px',
+        '1.2cqi',
+        '0.5vw',
+        'var(--gap)',
+        'var(--spacing-step-s, 2px)',
+        'clamp(var(--spacing-step-l), 3.8cqi, 5.1rem)',
+        'clamp(1rem, 2cqi, 2em)',
+        'clamp(1em, 4px, 2em)',
+        'clamp(1em, calc(2cqi + 1rem), 2em)',
+        'clamp(1em, calc((2cqi + 1rem) * 2), 2em)',
+    ];
+    const css = [...good, ...bad].map((value) => `.x { margin: ${value}; }`).join('\n');
+    const failures = await methodFailures({ 'assets/base.css': css }, 'stylesheet-spacing');
+    assert.deepEqual(
+        failures.map((f) => f.line),
+        bad.map((_, i) => good.length + i + 1),
+    );
+});
+
+test('stylesheet-spacing resolves every local definition recursively and reports the use line', async () => {
+    const chain = '.x { --a: var(--spacing-step-s); --b: calc(var(--a) * 2); \n gap: var(--b); }';
+    const file = 'sections/test.liquid';
+    for (const [override, expected] of [
+        ['', []],
+        ['0.5em', []],
+        ['1rem', [3]],
+    ]) {
+        const responsive = override ? `@media (width < 48rem) { .x { --a: ${override}; } }` : '';
+        const text = `{% stylesheet %}\n${chain}\n${responsive}\n{% endstylesheet %}`;
+        const failures = await methodFailures({ [file]: text }, 'stylesheet-spacing');
+        assert.deepEqual(
+            failures.map((f) => f.line),
+            expected,
+            override,
+        );
+    }
+});
+
+test('local variables cannot borrow definitions across files, use missing names or resolve cycles', async () => {
+    const files = {
+        'tailwind/other.css': '.x { --other: var(--spacing-tight); }',
+        'assets/base.css': [
+            '.x { gap: var(--other); }',
+            '.x { --a: var(--b); --b: var(--a); gap: var(--b); }',
+            '.x { gap: var(--missing, 1em); }',
+            '.x { --local: 4px; gap: var(--local); }',
+        ].join('\n'),
+    };
+    const failures = await methodFailures(files, 'stylesheet-spacing');
+    assert.deepEqual(
+        failures.map((f) => f.line),
+        [1, 2, 3, 4],
+    );
+});
+
+test('spacing expands local shorthands and fallback lists at the consuming property', async () => {
+    const css = [
+        '.a { --inset: var(--spacing-step-s) var(--spacing-step-m); padding: var(--inset); }',
+        '.b { --pair: 0 1em; --alias: var(--pair); margin-inline: var(--alias); }',
+        '.c { --one: 1em; padding: var(--one, 0 var(--pair)); }',
+        '.d { padding: var(--pair) var(--pair); }',
+        '.e { padding: var(--one, 0 1rem); }',
+        '.f { padding-top: var(--pair); }',
+        '.g { gap: 0 var(--pair); }',
+        '.h { padding: calc(var(--pair) * 2); }',
+        '.i { margin: var(--one, 0 var(--missing)); }',
+    ].join('\n');
+    const failures = await methodFailures({ 'assets/base.css': css }, 'stylesheet-spacing');
+    assert.deepEqual(
+        failures.map((f) => f.line),
+        [5, 6, 7, 8, 9],
+    );
+});
+
+test('a single literal in any shorthand definition fails at the use site', async () => {
+    const css = [
+        '.x { --inset: 0 1em; }',
+        '.x { padding: var(--inset); }',
+        '@media (width < 48rem) { .x { --inset: var(--spacing-step-s) 1rem; } }',
+    ].join('\n');
+    const failures = await methodFailures({ 'assets/base.css': css }, 'stylesheet-spacing');
+    assert.deepEqual(
+        failures.map((f) => f.line),
+        [2],
+    );
+});
+
+test('a signature gap suppression is local to the check and following line', async () => {
+    const css = [
+        '.x {',
+        '/* lint-allow stylesheet-spacing: signature gap in this fixture */',
+        'gap: 4px;',
+        'gap: 4px;',
+        '}',
+    ].join('\n');
+    const failures = await methodFailures({ 'assets/base.css': css }, 'stylesheet-spacing');
+    assert.deepEqual(
+        failures.map((f) => f.line),
+        [4],
+    );
+});
+
+test('the real title-xs recipe passes both stylesheet typography checks and cqi-font-floor', async () => {
+    await withTempThemeAsync(async (root) => {
+        const theme = path.resolve(__dirname, '../../../../');
+        const tokens = 'snippets/css-variables.liquid';
+        writeFile(root, tokens, fs.readFileSync(path.join(theme, tokens), 'utf8'));
+        const typography = fs.readFileSync(
+            path.join(theme, 'tailwind/tailwind.typography.css'),
+            'utf8',
+        );
+        const title = typography.match(
+            /@utility\s+title-xs\s*\{[^}]*?--font-heading-tier-size:\s*([^;]+);/,
+        )?.[1];
+        assert.match(title, /var\(--font-heading-floor-0\)/);
+        assert.match(title, /var\(--font-heading-cap-0\)\s*\*\s*1cqi/);
+        const values = [
+            title,
+            title.replace('min(', 'max('),
+            'var(--type-step-2)',
+            'calc(var(--font-heading-scale) * var(--type-step-2))',
+            'clamp(var(--font-heading-floor-0), 5cqi, var(--type-step-6))',
+            'calc(var(--type-step-2) * var(--display-ratio))',
+            'var(--local)',
+            'inherit',
+            '1.1em',
+            '90%',
+        ];
+        const css = values.map((v) => `.x { font-size: ${v}; }`).join('\n');
+        writeFile(
+            root,
+            'sections/test.liquid',
+            `{% stylesheet %}\n${css}\n.x { --local: var(--type-step-2); }\n{% endstylesheet %}`,
+        );
+        const failures = await runThemeLint(root);
+        assert.equal(failures.length, 0, failureMessages(failures));
+        assert.equal(failures.metrics.cqiFontUses, 3);
+    });
+});
+
+test('stylesheet-font-size rejects uncontrolled bounds, sizes, multipliers alone and mixed aliases', async () => {
+    const values = [
+        'calc(var(--font-body-scale) * 1.2rem)',
+        'clamp(1.2rem, 1.55cqi, 2.4rem)',
+        'var(--font-heading-scale)',
+        'calc(var(--display-ratio) * 2)',
+        'var(--local)',
+        'var(--type-step-2, 1rem)',
+        'max(16px, var(--type-step-2))',
+        'var(--font-heading-cap-0)',
+        'calc(var(--font-heading-cap-0) * var(--type-step-2))',
+        'calc(var(--font-heading-cap-0) * 1cqi)',
+        'clamp(1em, var(--font-heading-cap-0) * 2cqi, 2em)',
+        'clamp(1em, min(1rem, 2cqi), 2em)',
+        'clamp(1em, max(2em, var(--font-heading-cap-0, 1rem) * 1cqi), 3em)',
+        'clamp(1em, min(2em, 1cqi + 2cqi), 3em)',
+    ];
+    const css = values.map((v) => `.x { font-size: ${v}; }`).join('\n');
+    const files = {
+        'sections/test.liquid': `{% stylesheet %}\n${css}
+            .x { --local: var(--type-step-1); }
+            @container (width < 30rem) { .x { --local: 1rem; } }
+        {% endstylesheet %}`,
+    };
+    const failures = await methodFailures(files, 'stylesheet-font-size');
+    assert.deepEqual(
+        failures.map((f) => f.line),
+        values.map((_, i) => i + 2),
+    );
+});
+
+test('the stylesheet settings chain alone gives the same size verdicts', async () => {
+    const css = [
+        '.a { font-size: var(--type-step-1); }',
+        '.b { font-size: clamp(var(--font-heading-floor-0), 4cqi, var(--type-step-1)); }',
+        '.c { font-size: calc(var(--font-body-scale) * 1.2rem); }',
+        '.d { font-size: var(--font-heading-cap-0); }',
+        '.e { font-size: clamp(1.2rem, 1.55cqi, 2.4rem); }',
+    ].join('\n');
+    const failures = [];
+    collectSettingsChainCssFailures(css, 'sections/test.liquid', failures, new Map(), {
+        stylesheetBlock: await parseCss(css),
+        fontSizeCheck: { ...checks['stylesheet-font-size'], enabled: false },
+    });
+    assert.deepEqual(
+        failures.map((f) => [f.checkId, f.line]),
+        [3, 4, 5].map((line) => ['settings-chain-css-typography', line]),
+    );
+});
+
+test('type steps only extend the typography settings chain in stylesheet blocks', async () => {
+    const files = { 'tailwind/test.css': '.x { font-size: var(--type-step-2); }' };
+    const failures = await methodFailures(files, 'settings-chain-css-typography');
+    assert.equal(failures.length, 1);
+});
+
+test('both value checks take role namespaces from their own configuration', async () => {
+    const { declarations } = await parseCss(
+        '.x { --local: var(--role-example); gap: var(--local); }',
+    );
+    const value = declarations[1].value;
+    for (const id of ['stylesheet-font-size', 'stylesheet-spacing']) {
+        const config = checks[id];
+        const extended = { ...config, namespaces: [...config.namespaces, '--role-*'] };
+        const options = { spacing: id === 'stylesheet-spacing' };
+        assert.equal(createValueCheck(declarations, config, options)(value), false);
+        assert.equal(createValueCheck(declarations, extended, options)(value), true);
+    }
+});
+
+test('the cap namespace is configurable and restricted to a bounded 1cqi product', async () => {
+    const { declarations } = await parseCss(
+        '.x { font-size: clamp(1em, min(2em, var(--custom-cap-0) * 1cqi), 3em); }',
+    );
+    const config = checks['stylesheet-font-size'];
+    const extended = { ...config, cqiMultipliers: ['--custom-cap-*'] };
+    assert.equal(createValueCheck(declarations, config)(declarations[0].value), false);
+    assert.equal(createValueCheck(declarations, extended)(declarations[0].value), true);
+});
+
+test('raw-spacing catches numeric and bracket utilities, with variants, outside non-markup blocks', async () => {
+    const file = 'snippets/test.liquid';
+    const bad = '<div class="gap-2 tablet:-mt-1.5! p-[2rem]"></div>';
+    const good =
+        '<div class="gap-related mt-0 p-step-s"></div>{% comment %}<b class="gap-2">{% endcomment %}';
+    assert.equal((await methodFailures({ [file]: bad }, 'raw-spacing')).length, 3);
+    assert.equal((await methodFailures({ [file]: good }, 'raw-spacing')).length, 0);
+});
+
+test('raw-spacing still counts numeric utilities after a lint-allow comment', async () => {
+    const text = '{% # lint-allow raw-spacing: fixture exception %}\n<div class="p-4"></div>';
+    const failures = await methodFailures({ 'sections/test.liquid': text }, 'raw-spacing');
+    assert.deepEqual(
+        failures.map((f) => f.line),
+        [2],
+    );
+});
+
+test('js-custom-event accepts only the events outlet, including global-qualified constructors', async () => {
+    const code = ['', 'window.', 'globalThis.', 'self.']
+        .map((p) => `new ${p}CustomEvent('x');`)
+        .join('\n');
+    const failures = await methodFailures({ 'assets/item.js': code }, 'js-custom-event');
+    assert.deepEqual(
+        failures.map((f) => f.line),
+        [1, 2, 3, 4],
+    );
+    assert.equal((await methodFailures({ 'assets/events.js': code }, 'js-custom-event')).length, 0);
+});
+
+test('js-section-mutation accepts section replacement only in the HTTP outlet', async () => {
+    const code = 'el.innerHTML = html;\nel.outerHTML = html;\nel.replaceWith(next);';
+    const failures = await methodFailures({ 'assets/item.js': code }, 'js-section-mutation');
+    assert.deepEqual(
+        failures.map((f) => f.line),
+        [1, 2, 3],
+    );
+    const clean = await methodFailures({ 'assets/https.js': code }, 'js-section-mutation');
+    assert.equal(clean.length, 0);
+});
+
+test('all five baseline counts are independent by file and check, with drop hints down to zero', async () => {
+    await withTempThemeAsync(async (root) => {
+        const liquid = 'sections/item.liquid';
+        const js = 'assets/item.js';
+        const baseline = {
+            'stylesheet-font-size': { [liquid]: 1 },
+            'stylesheet-spacing': { [liquid]: 1 },
+            'raw-spacing': { [liquid]: 1 },
+            'js-custom-event': { [js]: 1 },
+            'js-section-mutation': { [js]: 1 },
+        };
+        writeFile(root, BASELINE_PATH, JSON.stringify(baseline));
+        const render = (n) => {
+            const markup = '<div class="gap-2"></div>\n'.repeat(n);
+            const css =
+                '.x { font-size: calc(var(--font-body-scale) * 1rem); gap: 1rem; }\n'.repeat(n);
+            writeFile(root, liquid, `${markup}{% stylesheet %}\n${css}{% endstylesheet %}`);
+            writeFile(root, js, "new CustomEvent('x');\nel.replaceWith(next);\n".repeat(n));
+        };
+        render(1);
+        const at = await runThemeLint(root);
+        assert.equal(at.length, 0, failureMessages(at));
+        assert.deepEqual(at.counts, baseline);
+        assert.equal(at.notes.length, 0);
+        render(2);
+        const above = await runThemeLint(root);
+        assert.deepEqual(above.map((f) => f.checkId).sort(), Object.keys(baseline).sort());
+        for (const failure of above) assert.match(failure.message, /2 findings, baseline 1/);
+        render(0);
+        const below = runScript(THEME_LINT_SCRIPT, root);
+        assert.equal(below.status, 0, below.stderr);
+        for (const id of Object.keys(baseline)) assert.ok(below.stdout.includes(`[${id}]`));
+        assert.equal(below.stdout.match(/baseline can drop from 1 to 0/g)?.length, 5);
+        writeFile(root, 'sections/new.liquid', '<div class="gap-2"></div>');
+        writeFile(
+            root,
+            liquid,
+            '{% stylesheet %}.x { font-size: 4px; gap: 1rem; }{% endstylesheet %}',
+        );
+        const other = await runThemeLint(root);
+        assert.deepEqual(other.map((f) => f.checkId).sort(), [
+            'raw-spacing',
+            'settings-chain-css-typography',
+        ]);
+        assert.equal(other.find((f) => f.checkId === 'raw-spacing').file, 'sections/new.liquid');
+    });
 });
 
 test('mixed element analysis keeps sink identity, dynamic alternatives and stylesheet subjects', async () => {

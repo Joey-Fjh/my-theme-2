@@ -3,12 +3,16 @@ const path = require('node:path');
 const fg = require('fast-glob');
 const { parseTree, getNodeValue } = require('jsonc-parser');
 const { walk } = require('./liquid-ast');
-const { parseLineAllows, pushFailure } = require('./lint-allow');
+const { isAllowed, parseLineAllows, pushFailure } = require('./lint-allow');
+const { classCandidateTokens, splitVariants } = require('./class-tokens');
+const { createValueCheck } = require('./controlled-values');
 
 const CHECK = {
     SETTINGS_CHAIN_LIQUID: 'settings-chain-liquid',
     SETTINGS_CHAIN_CSS_TYPOGRAPHY: 'settings-chain-css-typography',
     SETTINGS_CHAIN_CSS_COLOR: 'settings-chain-css-color',
+    STYLESHEET_FONT_SIZE: 'stylesheet-font-size',
+    RAW_SPACING: 'raw-spacing',
     TYPOGRAPHY_TIER_HEADING: 'typography-tier-heading',
     TYPOGRAPHY_TIER_BODY_ON_HEADING: 'typography-tier-body-on-heading',
     STYLESHEET_DIRECTIVE: 'stylesheet-directive',
@@ -21,6 +25,8 @@ const CHECK = {
     JS_FETCH_OUTLET: 'js-fetch-outlet',
     JS_CART_ROUTE_OUTLET: 'js-cart-route-outlet',
     JS_DOCUMENT_OUTLET: 'js-document-outlet',
+    JS_CUSTOM_EVENT: 'js-custom-event',
+    JS_SECTION_MUTATION: 'js-section-mutation',
     JS_USER_VISIBLE_COPY: 'js-user-visible-copy',
     MODULE_DATA_MODULE_ID: 'module-data-module-id',
     MODULE_IMPORT_MAP: 'module-import-map',
@@ -130,6 +136,8 @@ const JS_OUTLET_FILES = {
         'assets/utils.js',
         'assets/alpine.adapter.js',
     ]),
+    customEvent: new Set(['assets/events.js']),
+    sectionMutation: new Set(['assets/https.js']),
 };
 
 const JS_LINT_SKIP = new Set(['assets/gift-card.js']);
@@ -226,6 +234,22 @@ function collectSettingsChainLiquidFailures(ast, text, file, failures, allowsByL
     });
 }
 
+const SPACING_UTILITY_RE =
+    /^-?(gap|gap-x|gap-y|p|pt|pb|pl|pr|px|py|ps|pe|m|mt|mb|ml|mr|mx|my|ms|me|space-x|space-y)-((?!0$)\d+(?:\.\d+)?|\[[^\]]+\])$/;
+
+function collectRawSpacingFailures(text, file, failures) {
+    for (const { value, line } of classCandidateTokens(text)) {
+        if (!SPACING_UTILITY_RE.test(splitVariants(value).utility)) continue;
+        // The markup ratchet counts every use, even below a lint-allow comment.
+        failures.push({
+            file,
+            line,
+            checkId: CHECK.RAW_SPACING,
+            message: `Use a spacing token alias such as gap-related in place of "${value}".`,
+        });
+    }
+}
+
 function isTypographyProperty(property) {
     return ['font-family', 'font-size', 'font-weight', 'line-height', 'letter-spacing'].includes(
         property,
@@ -283,9 +307,49 @@ function isForbiddenColorValue(value) {
 }
 
 function collectSettingsChainCssFailures(cssText, file, failures, allowsByLine, options = {}) {
-    const { baseOffset = 0, lineText = cssText } = options;
+    const { baseOffset = 0, lineText = cssText, stylesheetBlock, fontSizeCheck } = options;
     const lines = cssText.split('\n');
     let offset = 0;
+
+    function reportTypography(property, value, lineNumber) {
+        pushFailure(
+            failures,
+            allowsByLine,
+            file,
+            lineNumber,
+            CHECK.SETTINGS_CHAIN_CSS_TYPOGRAPHY,
+            `Typography property "${property}" must derive from var(--font-*) or inherit; do not use literal "${value.trim()}".`,
+        );
+    }
+
+    // One verdict for stylesheet font sizes. The ratchet owns the shared diagnostic.
+    // Keep pre-existing hard settings-chain failures independent of its allowance.
+    if (stylesheetBlock) {
+        const isControlled = createValueCheck(stylesheetBlock.declarations, fontSizeCheck);
+        for (const { property, start, value } of stylesheetBlock.declarations) {
+            if (property !== 'font-size' || isControlled(value)) continue;
+            const lineNumber = lineAt(lineText, baseOffset + start);
+            if (
+                fontSizeCheck.enabled &&
+                isAllowed(allowsByLine, lineNumber, CHECK.STYLESHEET_FONT_SIZE)
+            ) {
+                continue;
+            }
+            const size = value.length
+                ? cssText.slice(value[0].start, value.at(-1).end + 1).replace(/\s+/g, ' ')
+                : '';
+            if (!fontSizeCheck.enabled || !isAllowedTypographyValue(size)) {
+                reportTypography(property, size, lineNumber);
+            }
+            if (!fontSizeCheck.enabled) continue;
+            failures.push({
+                file,
+                line: lineNumber,
+                checkId: CHECK.STYLESHEET_FONT_SIZE,
+                message: `Use a controlled stylesheet font-size. Found "${size}".`,
+            });
+        }
+    }
 
     for (const line of lines) {
         const lineNumber = lineAt(lineText, baseOffset + offset);
@@ -294,15 +358,12 @@ function collectSettingsChainCssFailures(cssText, file, failures, allowsByLine, 
             const property = declMatch[1].toLowerCase();
             const value = declMatch[2];
 
-            if (isTypographyProperty(property) && !isAllowedTypographyValue(value)) {
-                pushFailure(
-                    failures,
-                    allowsByLine,
-                    file,
-                    lineNumber,
-                    CHECK.SETTINGS_CHAIN_CSS_TYPOGRAPHY,
-                    `Typography property "${property}" must derive from var(--font-*) or inherit; do not use literal "${value.trim()}".`,
-                );
+            if (
+                isTypographyProperty(property) &&
+                !(stylesheetBlock && property === 'font-size') &&
+                !isAllowedTypographyValue(value)
+            ) {
+                reportTypography(property, value, lineNumber);
             }
 
             if (isColorProperty(property) && isForbiddenColorValue(value)) {
@@ -478,6 +539,7 @@ function collectJsOutletFailures(root, failures) {
         }
 
         const source = require('node:fs').readFileSync(path.join(root, file), 'utf8');
+        const allowsByLine = parseLineAllows(source);
         const lines = source.split(/\r\n|\r|\n/);
 
         lines.forEach((line, index) => {
@@ -526,6 +588,34 @@ function collectJsOutletFailures(root, failures) {
                             'Global document/window listeners belong in base.js, events.js, https.js, utils.js, or alpine.adapter.js.',
                     });
                 }
+            }
+
+            if (
+                !JS_OUTLET_FILES.customEvent.has(file) &&
+                /\bnew\s+(?:(?:window|globalThis|self)\s*\.\s*)?CustomEvent\b/.test(line)
+            ) {
+                pushFailure(
+                    failures,
+                    allowsByLine,
+                    file,
+                    lineNumber,
+                    CHECK.JS_CUSTOM_EVENT,
+                    'new CustomEvent belongs in events.js only (ThemeEvents).',
+                );
+            }
+
+            if (
+                !JS_OUTLET_FILES.sectionMutation.has(file) &&
+                (/\b(?:innerHTML|outerHTML)\s*=/.test(line) || /\.replaceWith\s*\(/.test(line))
+            ) {
+                pushFailure(
+                    failures,
+                    allowsByLine,
+                    file,
+                    lineNumber,
+                    CHECK.JS_SECTION_MUTATION,
+                    'Section HTML mutation (innerHTML, outerHTML, replaceWith) belongs in https.js only (SectionRefresher).',
+                );
             }
         });
     }
@@ -801,6 +891,7 @@ function collectLintAllowReasonFailures(text, file, failures) {
 module.exports = {
     CHECK,
     collectSettingsChainLiquidFailures,
+    collectRawSpacingFailures,
     collectSettingsChainCssFailures,
     collectTypographyTierFailures,
     collectStylesheetPlacementFailures,
