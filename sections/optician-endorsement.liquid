@@ -137,7 +137,7 @@
                     {%- if has_header -%}
                         <h2
                             id="EndorsementHeading-{{ section.id }}"
-                            class="endorsement__kicker"
+                            class="endorsement__kicker note-l @max-[76rem]/endorsement-frame:note-s"
                         >
                             {%- if has_section_number -%}
                                 <span class="endorsement__num">
@@ -154,7 +154,7 @@
                     {%- endif -%}
 
                     <figure class="endorsement__figure">
-                        <blockquote class="endorsement__quote">
+                        <blockquote class="endorsement__quote [&>p]:title-descriptor">
                             {%- assign formatted_quote = 'sections.optician-endorsement.quote_format'
                                 | t: quote: quote_text
                             -%}
@@ -162,21 +162,21 @@
                             {%- assign rest_quote = formatted_quote
                                 | slice: 1, formatted_quote.size
                             -%}
-                            <p class="endorsement__quote-lead">
+                            <p class="endorsement__quote-lead type-preset-custom">
                                 <span class="endorsement__quote-open">{{- open_quote -}}</span>
                                 {{- rest_quote | newline_to_br -}}
                             </p>
                         </blockquote>
 
                         {%- if has_body -%}
-                            <p class="endorsement__quote-body">
+                            <p class="endorsement__quote-body copy-l @max-[76rem]/endorsement-frame:copy-s">
                                 {{- body_text -}}
                             </p>
                         {%- endif -%}
 
                         {%- if has_author -%}
                             <figcaption class="endorsement__attribution">
-                                <span class="endorsement__author">
+                                <span class="endorsement__author note-l @max-[76rem]/endorsement-frame:note-m">
                                     {%- if has_real_author -%}
                                         {{-
                                             'sections.optician-endorsement.attribution_prefix'
@@ -190,7 +190,7 @@
                                     {%- endif -%}
                                 </span>
                                 {%- if has_author_role -%}
-                                    <span class="endorsement__role">
+                                    <span class="endorsement__role note-m @max-[76rem]/endorsement-frame:note-s">
                                         {{- author_role -}}
                                     </span>
                                 {%- endif -%}
@@ -319,11 +319,7 @@
         align-self: flex-start;
         gap: 0.55em;
         margin: 0 0 2.5cqi;
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.09cqi, 1.65rem));
-        font-weight: var(--font-mono-weight-bold);
         line-height: calc(var(--font-heading-line-height) * 0.9);
-        letter-spacing: 0.11em;
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
@@ -335,7 +331,6 @@
     }
 
     .endorsement__slash {
-        font-weight: var(--font-mono-weight-bold);
         color: rgb(var(--color-foreground));
         flex-shrink: 0;
     }
@@ -352,16 +347,20 @@
         min-width: 0;
     }
 
+    /* The quotation is a paragraph. Bind the preset to title-xl and
+       use title-l in the stacked panel. */
     .endorsement__quote-lead {
+        --font-preset-custom-family: var(--font-heading-family);
+        --font-preset-custom-scale: var(--font-heading-scale);
+        --font-preset-custom-step: var(--type-step-5);
+        --font-preset-custom-floor: var(--font-heading-floor-1);
+        --font-preset-custom-cap: var(--font-heading-cap-5);
+        --font-preset-custom-tracking: var(--font-heading-letter-spacing);
+        --font-preset-custom-tracking-factor: var(--font-heading-tracking-factor-5);
         position: relative;
         margin: 0;
         padding-inline-start: 1.95cqi;
-        font-family: var(--font-heading-family);
-        font-style: italic;
-        font-weight: var(--font-heading-weight-light);
-        font-size: calc(var(--font-heading-scale) * clamp(2.1rem, 3.22cqi, 4.8rem));
         line-height: var(--font-heading-line-height);
-        letter-spacing: calc(var(--font-heading-letter-spacing) * 0.45);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
         overflow-wrap: break-word;
@@ -376,9 +375,6 @@
     .endorsement__quote-body {
         margin: 1.44cqi 0 0 2.4cqi;
         max-width: 51.2cqi;
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.3rem, 1.3cqi, 1.95rem));
         line-height: calc(var(--font-body-line-height) * 0.96);
         color: rgb(var(--color-foreground));
         overflow-wrap: break-word;
@@ -389,17 +385,13 @@
         flex-direction: column;
         gap: 0.62cqi;
         margin: 2.55cqi 0 0 1.66cqi;
-        font-family: var(--font-mono-family);
         text-transform: uppercase;
         min-width: 0;
     }
 
     .endorsement__author {
         align-self: flex-start;
-        font-size: calc(var(--font-body-scale) * clamp(1.2rem, 1.34cqi, 2rem));
-        font-weight: var(--font-mono-weight-bold);
         line-height: calc(var(--font-heading-line-height) * 0.95);
-        letter-spacing: 0.09em;
         color: rgb(var(--color-foreground));
         overflow-wrap: break-word;
     }
@@ -407,10 +399,7 @@
     .endorsement__role {
         align-self: flex-start;
         margin-inline-start: 2.49cqi;
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.02cqi, 1.55rem));
-        font-weight: var(--font-mono-weight);
         line-height: calc(var(--font-heading-line-height) * 0.95);
-        letter-spacing: 0.09em;
         color: rgb(var(--color-foreground));
         overflow-wrap: break-word;
     }
@@ -471,12 +460,14 @@
 
         .endorsement__kicker {
             margin-block-end: 1.8rem;
-            font-size: calc(var(--font-body-scale) * 1.1rem);
         }
 
         .endorsement__quote-lead {
+            --font-preset-custom-step: var(--type-step-4);
+            --font-preset-custom-floor: var(--font-heading-floor-0);
+            --font-preset-custom-cap: var(--font-heading-cap-4);
+            --font-preset-custom-tracking-factor: var(--font-heading-tracking-factor-4);
             padding-inline-start: 1.4rem;
-            font-size: calc(var(--font-heading-scale) * clamp(2rem, 5.8cqi, 3rem));
         }
 
         .endorsement__quote-open {
@@ -486,7 +477,6 @@
         .endorsement__quote-body {
             margin: 1.6rem 0 0 1.4rem;
             max-width: none;
-            font-size: calc(var(--font-body-scale) * 1.4rem);
         }
 
         .endorsement__attribution {
@@ -494,13 +484,8 @@
             gap: 0.4rem;
         }
 
-        .endorsement__author {
-            font-size: calc(var(--font-body-scale) * 1.2rem);
-        }
-
         .endorsement__role {
             margin-inline-start: 1.8rem;
-            font-size: calc(var(--font-body-scale) * 1.1rem);
         }
     }
 {% endstylesheet %}

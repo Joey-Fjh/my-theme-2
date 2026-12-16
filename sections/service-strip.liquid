@@ -55,10 +55,12 @@
                 {%- endif -%}
             {%- endif -%}
             <div
-                class="service-strip__inner{% if lead_label != blank %} service-strip__inner--with-lead{% endif %}"
+                class="service-strip__inner{% if lead_label != blank %} service-strip__inner--with-lead{% endif %}{% if is_inline %} @max-[56rem]/service-strip-frame:[&_.service-strip\_\_title]:copy-s{% endif %}"
             >
                 {%- if lead_label != blank -%}
-                    <p class="service-strip__lead">{{- lead_label | escape -}}</p>
+                    <p class="service-strip__lead note-l @max-[90rem]/service-strip-frame:note-m">
+                        {{- lead_label | escape -}}
+                    </p>
                 {%- endif -%}
                 <ul class="service-strip__grid" data-count="{{ visible_item_count }}" role="list">
                     {%- for block in section.blocks -%}
@@ -114,12 +116,12 @@
                                         {%- endif -%}
                                         <span class="service-strip__copy">
                                             {%- if item_title != blank -%}
-                                                <span class="service-strip__title">
+                                                <span class="service-strip__title {% if is_compact %}note-l @max-[90rem]/service-strip-frame:note-s{% else %}type-preset-custom{% endif %}">
                                                     {{- item_title | escape -}}
                                                 </span>
                                             {%- endif -%}
                                             {%- if item_desc != blank and is_compact == false -%}
-                                                <span class="service-strip__desc">
+                                                <span class="service-strip__desc copy-s">
                                                     {{- item_desc | escape -}}
                                                 </span>
                                             {%- endif -%}
@@ -134,12 +136,12 @@
                                         {%- endif -%}
                                         <div class="service-strip__copy">
                                             {%- if item_title != blank -%}
-                                                <p class="service-strip__title">
+                                                <p class="service-strip__title {% if is_compact %}note-l @max-[90rem]/service-strip-frame:note-s{% else %}type-preset-custom{% endif %}">
                                                     {{- item_title | escape -}}
                                                 </p>
                                             {%- endif -%}
                                             {%- if item_desc != blank and is_compact == false -%}
-                                                <p class="service-strip__desc">
+                                                <p class="service-strip__desc copy-s">
                                                     {{- item_desc | escape -}}
                                                 </p>
                                             {%- endif -%}
@@ -280,14 +282,18 @@
         min-width: 0;
     }
 
+    /* The title-xs tier on both linked spans and plain paragraphs. */
     .service-strip__title {
+        --font-preset-custom-family: var(--font-heading-family);
+        --font-preset-custom-style: var(--font-heading-style);
+        --font-preset-custom-weight: var(--font-heading-weight);
+        --font-preset-custom-scale: var(--font-heading-scale);
+        --font-preset-custom-step: var(--type-step-0);
+        --font-preset-custom-tracking: var(--font-heading-letter-spacing);
+        --font-preset-custom-tracking-factor: var(--font-heading-tracking-factor-0);
         display: block;
         align-self: flex-start;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-size: calc(var(--font-heading-scale) * clamp(1.2rem, 1.12cqi, 1.7rem));
         line-height: calc(var(--font-heading-line-height) * 0.82);
-        letter-spacing: 0.03em;
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
         overflow-wrap: break-word;
@@ -296,9 +302,6 @@
 
     .service-strip__desc {
         display: block;
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.2rem, 1.02cqi, 1.5rem));
         line-height: calc(var(--font-body-line-height) * 0.72);
         color: rgb(var(--color-foreground));
         overflow-wrap: break-word;
@@ -320,11 +323,7 @@
 
     .service-strip__lead {
         margin: 0;
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.54cqi, 2.2rem));
         line-height: calc(var(--font-body-line-height) * 0.85);
-        letter-spacing: 0.04em;
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
         white-space: nowrap;
@@ -382,11 +381,7 @@
     .service-strip--compact .service-strip__title {
         align-self: center;
         max-width: 13ch;
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.15cqi, 1.65rem));
         line-height: calc(var(--font-body-line-height) * 0.88);
-        letter-spacing: 0.04em;
         text-align: center;
         text-wrap: balance;
     }
@@ -429,12 +424,10 @@
         }
 
         .service-strip__title {
-            font-size: calc(var(--font-heading-scale) * 1.3rem);
             line-height: calc(var(--font-heading-line-height) * 1.1);
         }
 
         .service-strip__desc {
-            font-size: calc(var(--font-body-scale) * 1.2rem);
             line-height: var(--font-body-line-height);
         }
     }
@@ -449,14 +442,6 @@
 
         .service-strip__icon {
             height: 2.8rem;
-        }
-
-        .service-strip__title {
-            font-size: calc(var(--font-heading-scale) * 1.2rem);
-        }
-
-        .service-strip__desc {
-            font-size: calc(var(--font-body-scale) * 1.2rem);
         }
     }
 
@@ -497,7 +482,6 @@
         }
 
         .service-strip--compact .service-strip__title {
-            font-size: calc(var(--font-body-scale) * clamp(0.95rem, 1.15cqi, 1.65rem));
             line-height: calc(var(--font-body-line-height) * 0.88);
         }
     }
@@ -516,7 +500,6 @@
         .service-strip--compact .service-strip__lead {
             margin-inline-start: 0;
             width: auto;
-            font-size: calc(var(--font-body-scale) * 1.35rem);
             white-space: normal;
         }
 
@@ -542,9 +525,7 @@
 
         .service-strip--compact .service-strip__title {
             max-width: none;
-            font-size: calc(var(--font-body-scale) * 0.9rem);
             line-height: calc(var(--font-body-line-height) * 0.88);
-            letter-spacing: 0.02em;
         }
     }
 
@@ -593,10 +574,10 @@
         }
     }
 
-    @container service-strip-frame (max-width: 76rem) {
+    /* Below 56rem the shared two-column grid and its row and column borders apply. */
+    @container service-strip-frame (56rem <= width <= 76rem) {
         .service-strip--inline .service-strip__grid {
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            min-height: 0;
         }
 
         .service-strip--inline .service-strip__item:nth-child(even) {
@@ -610,6 +591,12 @@
         .service-strip--inline .service-strip__item + .service-strip__item::before {
             content: '';
             height: 4rem;
+        }
+    }
+
+    @container service-strip-frame (max-width: 76rem) {
+        .service-strip--inline .service-strip__grid {
+            min-height: 0;
         }
 
         .service-strip--inline .service-strip__card {
@@ -632,17 +619,23 @@
 
         .service-strip--inline .service-strip__title {
             align-self: center;
-            font-family: var(--font-body-family);
-            font-weight: var(--font-body-weight);
-            font-size: calc(var(--font-body-scale) * 0.92rem);
-            line-height: calc(var(--font-body-line-height) * 0.9);
-            letter-spacing: var(--font-body-letter-spacing);
-            text-transform: none;
             text-align: center;
         }
 
         .service-strip--inline .service-strip__desc {
             display: none;
+        }
+    }
+
+    @container service-strip-frame (width < 56rem) {
+        .service-strip--inline .service-strip__title {
+            font-weight: inherit;
+            line-height: calc(var(--font-body-line-height) * 0.9);
+            text-transform: lowercase;
+        }
+
+        .service-strip--inline .service-strip__title::first-letter {
+            text-transform: uppercase;
         }
     }
 

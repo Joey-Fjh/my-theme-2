@@ -65,7 +65,7 @@
                                         assign index_title_val = block.settings.title | strip
                                     -%}
                                     {%- if index_title_val != blank -%}
-                                        <li class="material-detail__index-item">
+                                        <li class="material-detail__index-item note-m @max-[96rem]/material-detail:note-s">
                                             <span class="material-detail__index-num">
                                                 {{- item_index_label | escape -}}
                                             </span>
@@ -91,7 +91,10 @@
                     </div>
                 </div>
 
-                <div class="material-detail__mosaic" data-count="{{ block_count }}">
+                <div
+                    class="material-detail__mosaic [&_figcaption]:note-m @max-[96rem]/material-detail:[&_figcaption]:note-s"
+                    data-count="{{ block_count }}"
+                >
                     {%- for block in section.blocks -%}
                         {%- render 'material-tile', block: block, fallback_index: forloop.index -%}
                     {%- endfor -%}
@@ -185,21 +188,14 @@
         position: absolute;
         inset-inline-start: 0.0675cqi;
         inset-block-start: 4.7233cqi;
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-heading-scale) * clamp(1.2rem, 1.55cqi, 2.4rem));
-        font-weight: var(--font-heading-weight-regular);
         line-height: calc(var(--font-heading-line-height) * 0.91);
-        letter-spacing: 0.02em;
         color: rgb(var(--color-foreground));
     }
 
     .material-detail .section-header__slash {
         position: absolute;
-        inset-inline-start: 2.834cqi;
+        inset-inline-start: max(2.834cqi, 1.4em);
         inset-block-start: 4.8583cqi;
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-heading-scale) * clamp(1.2rem, 1.55cqi, 2.4rem));
-        font-weight: var(--font-heading-weight-regular);
         line-height: calc(var(--font-heading-line-height) * 0.91);
         color: var(--md-accent);
     }
@@ -209,7 +205,7 @@
         --font-preset-h3-tracking: 0.11em;
         --font-preset-h3-tracking-factor: 1;
         position: absolute;
-        inset-inline-start: 4.5209cqi;
+        inset-inline-start: max(4.5209cqi, 2.1em);
         inset-block-start: 4.386cqi;
         width: 11.4cqi;
         line-height: calc(var(--font-heading-line-height) * 1.05);
@@ -261,12 +257,7 @@
         grid-template-columns: 4.3185cqi minmax(0, 1fr);
         align-items: start;
         height: 4.5884cqi;
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * clamp(1.2rem, 0.94cqi, 1.6rem));
-        font-weight: var(--font-mono-weight-regular);
         line-height: calc(var(--font-heading-line-height) * 1.045);
-        letter-spacing: 0.045em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 
@@ -285,8 +276,6 @@
 
     .material-detail__index-label {
         min-width: 0;
-        font-size: calc(var(--font-body-scale) * clamp(1.2rem, 1.03cqi, 1.6rem));
-        letter-spacing: 0.042em;
         white-space: nowrap;
     }
 
@@ -388,12 +377,7 @@
         flex-direction: column;
         gap: 0.12cqi;
         margin: 0;
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * clamp(1.2rem, 0.935cqi, 1.5rem));
-        font-weight: var(--font-mono-weight-regular);
         line-height: calc(var(--font-heading-line-height) * 1.15);
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
         white-space: nowrap;
     }
@@ -451,11 +435,6 @@
             width: auto;
         }
 
-        .material-detail .section-header__number,
-        .material-detail .section-header__slash {
-            font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 3.4cqi, 2.2rem));
-        }
-
         .material-detail .section-header__title {
             --font-preset-h3-size: calc(var(--font-heading-scale) * clamp(1.6rem, 4cqi, 2.6rem));
             --font-preset-h3-tracking: 0.08em;
@@ -496,7 +475,6 @@
             align-items: baseline;
             height: auto;
             padding-block: var(--spacing-step-2xs);
-            font-size: calc(var(--font-body-scale) * clamp(1.2rem, 2.2cqi, 1.4rem));
         }
 
         .material-detail__index-item::after {
@@ -508,8 +486,6 @@
         }
 
         .material-detail__index-label {
-            font-size: inherit;
-            letter-spacing: 0.05em;
             white-space: normal;
             overflow-wrap: break-word;
         }
@@ -544,9 +520,7 @@
             max-width: calc(100% - 1.6rem);
             padding: 0.35rem 0.55rem;
             background-color: var(--color-veil);
-            font-size: calc(var(--font-body-scale) * clamp(1.2rem, 1.8cqi, 1.35rem));
             line-height: calc(var(--font-heading-line-height) * 1.15);
-            letter-spacing: 0.04em;
             white-space: normal;
             overflow-wrap: break-word;
         }
@@ -567,14 +541,11 @@
         }
     }
 
-    /* Mobile caption correction (user option A): below 480px container width, captions step to 11px
-       with tighter tracking and corner inset so default lines stay single-line without overflow. */
+    /* Give short technical captions more room on narrow tiles. */
     @container material-detail (width < 48rem) {
         .material-detail__caption {
             max-width: calc(100% - 0.6rem);
             padding: 0.2rem 0.35rem;
-            font-size: calc(var(--font-body-scale) * 1.1rem);
-            letter-spacing: 0.01em;
         }
 
         .material-detail__tile[data-caption-position='top_start'] .material-detail__caption {

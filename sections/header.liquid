@@ -471,7 +471,7 @@
                 {%- endif -%}
             </div>
 
-            <div class="header__nav">
+            <div class="header__nav [&_.mega-menu\_\_card-text]:copy-s [&_.mega-menu\_\_card-title]:heading-base [&_.mega-menu\_\_explore]:label-s [&_.mega-menu\_\_explore]:label-mono [&_.mega-menu\_\_heading]:heading-base [&_.mega-menu\_\_item]:label-m [&_.mega-menu\_\_label]:note-s [&_.mega-menu\_\_promo-button]:label-s [&_.mega-menu\_\_promo-button]:label-mono [&_.mega-menu\_\_promo-copy]:note-m [&_.mega-menu\_\_promo-heading]:heading-base [&_.mega-menu\_\_promo-heading]:title-wordmark [&_.mega-menu\_\_view-all]:label-s [&_.mega-menu\_\_view-all]:label-mono">
                 {%- if has_header_menu -%}
                     {%- render 'header-dropdown-menu' -%}
                 {%- endif -%}
@@ -729,11 +729,7 @@
     .mega-menu__label {
         margin: 2.29rem 0 0 2.9rem;
         width: fit-content;
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * 1.15rem);
-        font-weight: var(--font-mono-weight);
         line-height: calc(var(--font-heading-line-height) * 0.91);
-        letter-spacing: 0.14em;
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
@@ -760,19 +756,12 @@
         cursor: pointer;
         text-align: start;
         text-decoration: none;
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * 1.75rem);
-        font-weight: var(--font-body-weight);
         line-height: calc(var(--font-body-line-height) * 0.86);
         color: rgb(var(--color-foreground));
     }
 
     .mega-menu__item:focus-visible {
         outline-offset: -2px;
-    }
-
-    .mega-menu__item[aria-expanded='true'] {
-        font-weight: var(--font-heading-weight);
     }
 
     .mega-menu__item[aria-expanded='true']::before {
@@ -820,11 +809,7 @@
         width: 100%;
         text-decoration: none;
         color: rgb(var(--color-foreground));
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * 1.18rem);
-        font-weight: var(--font-mono-weight);
         line-height: var(--font-heading-line-height);
-        letter-spacing: 0.07em;
         text-transform: uppercase;
     }
 
@@ -847,7 +832,6 @@
     .mega-menu__slash {
         color: rgb(var(--color-accent-background));
         font-style: normal;
-        font-weight: var(--font-heading-weight-bold);
     }
 
     .mega-menu__arrow {
@@ -879,17 +863,24 @@
         margin-block-end: 3.45rem;
     }
 
+    /* The menu snippet uses paragraphs and spans. At desktop widths the
+       title-s and title-m tiers reach their full steps in header-frame. */
+    .mega-menu__heading,
+    .mega-menu__card-title {
+        font-size: calc(var(--font-heading-scale) * var(--type-step-1));
+        --font-heading-tier-tracking: calc(
+            var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-1)
+        );
+        letter-spacing: var(--font-heading-tier-tracking);
+    }
+
     .mega-menu__heading {
         display: inline-flex;
         align-items: baseline;
         gap: 1.2rem;
         margin: 0 0 0 0.3rem;
         width: fit-content;
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-heading-scale) * 1.9rem);
-        font-weight: var(--font-heading-weight-regular);
         line-height: calc(var(--font-heading-line-height) * 0.91);
-        letter-spacing: 0.1em;
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
@@ -903,11 +894,7 @@
         width: fit-content;
         text-decoration: none;
         color: rgb(var(--color-foreground));
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * 1.2rem);
-        font-weight: var(--font-mono-weight);
         line-height: calc(var(--font-heading-line-height) * 0.91);
-        letter-spacing: 0.12em;
         text-transform: uppercase;
         flex-shrink: 0;
     }
@@ -956,20 +943,13 @@
 
     .mega-menu__card-title {
         margin-block-start: 1.75rem;
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * 2rem);
-        font-weight: var(--font-heading-weight);
         line-height: calc(var(--font-heading-line-height) * 1.05);
         color: rgb(var(--color-foreground));
     }
 
     .mega-menu__card-text {
         margin-block-start: 0.85rem;
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * 1.3rem);
-        font-weight: var(--font-body-weight);
         line-height: calc(var(--font-body-line-height) * 0.93);
-        letter-spacing: 0.04em;
         color: var(--color-subtle);
         white-space: nowrap;
         overflow: hidden;
@@ -1022,23 +1002,19 @@
         align-items: baseline;
         gap: 0.9rem;
         margin: 0;
-        font-family: var(--font-heading-family);
-        font-style: italic;
-        font-weight: var(--font-heading-weight-bold);
-        font-size: calc(var(--font-heading-scale) * 2.28rem);
+        font-size: calc(var(--font-heading-scale) * var(--type-step-2));
+        --font-heading-tier-tracking: calc(
+            var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-2)
+        );
+        letter-spacing: var(--font-heading-tier-tracking);
         line-height: calc(var(--font-heading-line-height) * 0.85);
-        letter-spacing: 0.065em;
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 
     .mega-menu__promo-copy {
         margin: 2.1rem 0 0;
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * 1.2rem);
-        font-weight: var(--font-mono-weight);
         line-height: var(--font-body-line-height);
-        letter-spacing: 0.06em;
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
@@ -1055,11 +1031,7 @@
         border: 1px solid rgb(var(--color-foreground));
         background-color: transparent;
         color: rgb(var(--color-foreground));
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * 1.25rem);
-        font-weight: var(--font-mono-weight);
         line-height: calc(var(--font-heading-line-height) * 0.91);
-        letter-spacing: 0.1em;
         text-transform: uppercase;
         text-decoration: none;
     }

@@ -39,7 +39,7 @@
         -%}
 
         <div class="hero__grid">
-            <div class="hero__copy">
+            <div class="hero__copy [&_.block-button--outline]:label-m">
                 {% content_for 'blocks' %}
             </div>
 
@@ -108,7 +108,7 @@
                 </div>
 
                 {%- if has_specs -%}
-                    <div class="hero__specs">
+                    <div class="hero__specs [&>p]:note-m @max-[82rem]/hero-frame:[&>p]:note-s">
                         {%- if section.settings.model_specs != blank -%}
                             <p class="hero__note hero__model">
                                 {{- section.settings.model_specs | escape | newline_to_br -}}
@@ -295,11 +295,7 @@
         justify-content: space-between;
         padding: 0.75em 1.5em;
         gap: var(--spacing-group);
-        font-size: calc(var(--font-body-scale) * clamp(1.3rem, 1.2cqi, 1.6rem));
-        font-weight: var(--font-body-weight-bold);
         line-height: var(--font-heading-line-height);
-        letter-spacing: 0.02em;
-        text-transform: uppercase;
     }
 
     .hero__visual {
@@ -474,11 +470,7 @@
         position: absolute;
         z-index: 2;
         pointer-events: auto;
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-mono-weight-bold);
-        font-size: calc(var(--font-body-scale) * clamp(1.15rem, 1.05cqi, 1.4rem));
         line-height: var(--font-heading-line-height);
-        letter-spacing: 0.03em;
         color: rgb(var(--color-foreground));
     }
 
@@ -494,6 +486,12 @@
         height: 1px;
         margin-block-start: 0.7em;
         background-color: rgb(var(--color-foreground));
+    }
+
+    /* Preserve mixed-case measurements such as mm and f/2.8. */
+    .hero__focus,
+    .hero__diameter {
+        text-transform: none;
     }
 
     .hero__focus {

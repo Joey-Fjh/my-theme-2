@@ -31,7 +31,7 @@
     {% endif %}
 >
     <div class="featured-frames__frame">
-        <div class="featured-frames__head">
+        <div class="featured-frames__head [&_p]:note-s">
             {%- render 'section-header',
                 number: section_number,
                 title: heading_text,
@@ -55,7 +55,10 @@
             -%}
         </div>
 
-        <ul class="featured-frames__grid" role="list">
+        <ul
+            class="featured-frames__grid [&_.product-card\_\_badge]:note-m [&_.product-card\_\_link]:label-s [&_.product-card\_\_link]:label-mono [&_.product-card\_\_mobile-label]:note-s [&_.product-card\_\_price]:price-l @max-[96rem]/featured-frames:[&_.product-card\_\_price]:price-m [&_.product-card\_\_rating-text]:note-m [&_.product-card\_\_subtitle]:copy-m @max-[96rem]/featured-frames:[&_.product-card\_\_subtitle]:copy-s"
+            role="list"
+        >
             {%- if valid_product_count > 0 -%}
                 {%- assign rendered_index = 0 -%}
                 {%- for product_item in selected_products limit: 3 -%}
@@ -139,31 +142,21 @@
         position: absolute;
         inset-inline-start: 0.0675cqi;
         inset-block-start: 4.5884cqi;
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-heading-scale) * clamp(1.2rem, 1.55cqi, 2.4rem));
-        font-weight: var(--font-heading-weight-regular);
         line-height: calc(var(--font-heading-line-height) * 0.91);
-        letter-spacing: 0.02em;
         color: rgb(var(--color-foreground));
     }
 
     .featured-frames__slash {
         position: absolute;
-        inset-inline-start: 2.9015cqi;
+        inset-inline-start: max(2.9015cqi, 1.4em);
         inset-block-start: 4.6559cqi;
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-heading-scale) * clamp(1.2rem, 1.55cqi, 2.4rem));
-        font-weight: var(--font-heading-weight-regular);
         line-height: calc(var(--font-heading-line-height) * 0.91);
         color: var(--ff-accent);
     }
 
     .featured-frames__title {
-        --font-preset-h3-size: calc(var(--font-heading-scale) * clamp(1.6rem, 2.06cqi, 3.2rem));
-        --font-preset-h3-tracking: 0.136em;
-        --font-preset-h3-tracking-factor: 1;
         position: absolute;
-        inset-inline-start: 4.7233cqi;
+        inset-inline-start: max(4.7233cqi, 2.1em);
         inset-block-start: 4.251cqi;
         line-height: calc(var(--font-heading-line-height) * 0.67);
         white-space: nowrap;
@@ -196,12 +189,7 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 0.65cqi;
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 0.868cqi, 1.5rem));
-        font-weight: var(--font-mono-weight-bold);
         line-height: calc(var(--font-heading-line-height) * 0.78);
-        letter-spacing: 0.045em;
-        text-transform: uppercase;
         white-space: nowrap;
         color: rgb(var(--color-foreground));
     }
@@ -250,12 +238,7 @@
         display: inline-flex;
         align-items: center;
         gap: 0.94cqi;
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 1cqi, 1.5rem));
-        font-weight: var(--font-mono-weight-bold);
         line-height: calc(var(--font-heading-line-height) * 0.91);
-        letter-spacing: 0.068em;
-        text-transform: uppercase;
         white-space: nowrap;
         color: var(--ff-accent);
     }
@@ -321,11 +304,7 @@
         width: fit-content;
         max-width: 100%;
         margin: 0;
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 1.44cqi, 2.2rem));
-        font-weight: var(--font-heading-weight-bold);
         line-height: calc(var(--font-heading-line-height) * 0.85);
-        letter-spacing: 0.03em;
         text-transform: uppercase;
         overflow-wrap: break-word;
         color: rgb(var(--color-foreground));
@@ -358,9 +337,6 @@
         overflow: hidden;
         text-overflow: ellipsis;
         margin: 0;
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.15cqi, 1.7rem));
-        font-weight: var(--font-body-weight);
         line-height: calc(var(--font-body-line-height) * 0.82);
         color: var(--color-subtle);
         white-space: nowrap;
@@ -394,9 +370,6 @@
     }
 
     .featured-frames .product-card__rating-text {
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 0.96cqi, 1.5rem));
-        font-weight: var(--font-mono-weight-regular);
         line-height: calc(var(--font-heading-line-height) * 0.91);
         color: var(--color-subtle);
         white-space: nowrap;
@@ -408,9 +381,6 @@
         inset-inline-end: 2.0243cqi;
         inset-block-start: 23.6167cqi;
         margin: 0;
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 1.44cqi, 2.2rem));
-        font-weight: var(--font-heading-weight-bold);
         line-height: calc(var(--font-heading-line-height) * 0.91);
         color: rgb(var(--color-foreground));
         white-space: nowrap;
@@ -467,12 +437,7 @@
         display: inline-flex;
         align-items: center;
         gap: 0.5cqi;
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 0.95cqi, 1.5rem));
-        font-weight: var(--font-mono-weight-bold);
         line-height: calc(var(--font-heading-line-height) * 0.82);
-        letter-spacing: 0.055em;
-        text-transform: uppercase;
         text-decoration: none;
         white-space: nowrap;
         color: var(--ff-accent);
@@ -518,14 +483,7 @@
             white-space: normal;
         }
 
-        .featured-frames__number,
-        .featured-frames__slash {
-            font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 3.4cqi, 2.2rem));
-        }
-
         .featured-frames__title {
-            --font-preset-h3-size: calc(var(--font-heading-scale) * clamp(1.6rem, 4cqi, 2.6rem));
-            --font-preset-h3-tracking: 0.08em;
             line-height: var(--font-heading-line-height);
         }
 
@@ -537,10 +495,7 @@
             position: relative;
             display: block;
             padding: var(--spacing-related) var(--spacing-group) var(--spacing-group);
-            font-size: calc(var(--font-body-scale) * clamp(1.2rem, 2.4cqi, 1.4rem));
-            font-weight: var(--font-mono-weight-regular);
             line-height: var(--font-body-line-height);
-            letter-spacing: 0.05em;
             color: var(--color-subtle);
         }
 
@@ -594,12 +549,7 @@
             align-items: baseline;
             gap: 0.35em;
             margin: 0 0 var(--spacing-related);
-            font-family: var(--font-mono-family);
-            font-size: calc(var(--font-body-scale) * 1.2rem);
-            font-weight: var(--font-mono-weight-regular);
             line-height: var(--font-heading-line-height);
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
             color: var(--color-subtle);
         }
 
@@ -646,7 +596,6 @@
         }
 
         .featured-frames .product-card__title {
-            font-size: calc(var(--font-heading-scale) * clamp(1.5rem, 3.6cqi, 2rem));
             line-height: var(--font-heading-line-height);
         }
 
@@ -657,7 +606,6 @@
         }
 
         .featured-frames .product-card__subtitle {
-            font-size: calc(var(--font-body-scale) * clamp(1.2rem, 2.6cqi, 1.4rem));
             line-height: var(--font-body-line-height);
             overflow: visible;
             text-overflow: clip;
@@ -674,12 +622,7 @@
             height: 1.2rem;
         }
 
-        .featured-frames .product-card__rating-text {
-            font-size: calc(var(--font-body-scale) * 1.2rem);
-        }
-
         .featured-frames .product-card__price {
-            font-size: calc(var(--font-heading-scale) * clamp(1.6rem, 3.8cqi, 2rem));
             line-height: var(--font-heading-line-height);
         }
 
@@ -706,7 +649,6 @@
             gap: 0.6rem;
             min-height: 2.4rem;
             min-width: 2.4rem;
-            font-size: calc(var(--font-body-scale) * 1.2rem);
             line-height: var(--font-heading-line-height);
         }
 

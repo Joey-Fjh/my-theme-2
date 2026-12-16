@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "FF1",
-    "generatedAt": "2026-12-15T09:17:46.175Z",
+    "generatedAt": "2026-12-16T16:17:35.195Z",
     "spec": "docs/design/fidelity/FF1/spec.json",
     "design": "docs/design/inputs/home-desktop.png",
     "designHash": "186f8d3c712a715f7dd624f174ea165b57298a85145562c9de692ab93958145d",
@@ -10,29 +10,29 @@
     "diffThreshold": 48,
     "specHash": "073872803747d29ef4a744bbd6f900677ff9ffaca7bd762754b9a453eabdc64f",
     "sources": {
-        "sections/featured-frames.liquid": "a8126a8175f50b8a7ec3e2f4ef1e6d3c204e286a6822658e4cea72b97cc050b0",
+        "sections/featured-frames.liquid": "676dd149c37d8da8bbfeec993a42188fa8581ed8de3c8472dacaa3abd7ffdc72",
         "blocks/_product-card.liquid": "91eceaa0e6ee6b324a88057a4b6cbecfe58eb4e8bd633914cb82b16874c690e6",
         "snippets/product-card.liquid": "96db857a4958ac8151b2d26a460a1ff367e3e4f00f3476bf9510390d95d80c65",
         "snippets/section-header.liquid": "eb4842a68e8cad3bfe3f1aadb84ed3773d01fc8c5ff27a7349f1d3e66a7ae0e8",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
-        "snippets/css-variables.liquid": "23011aaa37527011680dd1f8e3414d8eadd67a21b5b19a79be86fda3ac8f264b",
+        "snippets/css-variables.liquid": "c3b4bae6d95ba02991ef6293b00cba64c44302c3075e5727a4df59c307287814",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "templates/index.json": "25710f379923a7fdf579fa2f20de3e84ccde2b84be95acac1f19eee932db9d55",
-        "tailwind/tailwind.typography.css": "463cf8c9921b06f0fd36144b9de620313e2b39f6f9c37f09168dc0059fa00217",
-        "assets/tailwind.output.css": "ca3cb08a54c77725ceaec4971e11d9c1556acb17a90551ff74aa025eaa4cb879",
-        "locales/en.default.json": "9f75f0c0087576a1188a64d488aa4c6bee89bbad55980f666855df3e0d9788d9",
-        "locales/en.default.schema.json": "52915b9384106b1c23771398bc5a4de38ac25923dd1e690adb9141a714dae070"
+        "tailwind/tailwind.typography.css": "dab007065eaf219a199528c5428df7b7b7236c97e1149401cd5d230e13405c28",
+        "assets/tailwind.output.css": "430a050c789ea980b130247da68627ac87579f200ea5482111acc25c875bc6a1",
+        "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7",
+        "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
     },
     "artifacts": {
-        "w1440-live.jpg": "6493f1a49ae616cf0d5d1ce7a9cc74015e8ac964010cf43cc9a71711b53ce177",
-        "w1440-design.jpg": "706ecf93dbaae9b6249676e44bb10e12e078cbc0e8a2947ea5f165b8c7c54831",
-        "w1440-side.jpg": "3fe471307e3417483c18365d87bcbd61c5834a72ad3d128b6c576112b9cd26d8",
-        "w1440-overlay.jpg": "ead165942fedc6068ae2ae4d4115da5de7afbb040996eac2dbbc90aaec99dd3a",
-        "w1440-diff.jpg": "4a2e94d46ebd962cf17e7deb6aba873e1f3473004b7bc758a94bb8b1c4f02b92",
-        "w1024-live.jpg": "4d70a8fbe055281affde270c0ae82f20654a5d9a23baf74c3d8639eb5da3ed36",
-        "w768-live.jpg": "1c8208fa4bec8bd3f172e1e2976fd6fe1ea691a4e7557b82c93bb4fbac7ee0c5",
-        "w375-live.jpg": "abde9748c30116a8a650d0954ef0c1ffa22c3f4c7213444e18090cbf3ec596cb"
+        "w1440-live.jpg": "72b841f183115a0fefc3e8b256aad8d1a0bbf33809060815196d82be0cd8a1d5",
+        "w1440-design.jpg": "995f3b07ed8a022ea44ae3d50ca47872ce9bee535cbdc99db9bcb68cd313d320",
+        "w1440-side.jpg": "36a50e5b6651b47c176562be8fee2b1672fd309580fa2d7846d71d1fe6274923",
+        "w1440-overlay.jpg": "60ba189908130a2245a67dccf379c364c4961135187402d0284f09bd745e00d6",
+        "w1440-diff.jpg": "e8af4541ad19424e63054e88f4fc7854fd2afebd369a7ab4bc6eb3abe9bc2f6f",
+        "w1024-live.jpg": "5a7a5ab3d6f9bb6fb2fb01dd507b40623fd63a23ac0455e498aa8b654190297e",
+        "w768-live.jpg": "1a630538c00af05951b8e1488a1ca2929a7fc6d5d264985357b6adc06045ef0f",
+        "w375-live.jpg": "bde9e6cd02c2cdef91f71904b60fa79a503e537507c0e4476d47cd7d397aa3a5"
     },
     "widths": [
         {
@@ -50,7 +50,7 @@
                 "height": 575
             },
             "masks": 0,
-            "diffRatio": 0.0392,
+            "diffRatio": 0.0403,
             "comparedPixels": 788325,
             "horizontalOverflow": false,
             "measures": [
@@ -59,8 +59,8 @@
                     "live": {
                         "x": 1.9,
                         "y": 61.1,
-                        "width": 26.8,
-                        "height": 20.6
+                        "width": 30.7,
+                        "height": 25
                     },
                     "design": {
                         "x": 0.9,
@@ -71,8 +71,8 @@
                     "delta": {
                         "x": 1,
                         "y": -0.1,
-                        "width": 0.7,
-                        "height": 4.4
+                        "width": 4.6,
+                        "height": 8.8
                     }
                 },
                 {
@@ -80,8 +80,8 @@
                     "live": {
                         "x": 63.9,
                         "y": 56.6,
-                        "width": 388.2,
-                        "height": 20.2
+                        "width": 324.3,
+                        "height": 18.4
                     },
                     "design": {
                         "x": 63,
@@ -92,17 +92,17 @@
                     "delta": {
                         "x": 0.9,
                         "y": -0.1,
-                        "width": 0.5,
-                        "height": -0.5
+                        "width": -63.4,
+                        "height": -2.3
                     }
                 },
                 {
                     "name": "note",
                     "live": {
-                        "x": 1121.5,
+                        "x": 1131.7,
                         "y": 56.6,
-                        "width": 186.3,
-                        "height": 28.5
+                        "width": 176,
+                        "height": 27.5
                     },
                     "design": {
                         "x": 1121.6,
@@ -111,10 +111,10 @@
                         "height": 28.8
                     },
                     "delta": {
-                        "x": -0.1,
+                        "x": 10.1,
                         "y": -0.1,
-                        "width": -0.8,
-                        "height": -0.3
+                        "width": -11.1,
+                        "height": -1.3
                     }
                 },
                 {
@@ -185,7 +185,7 @@
                     "live": {
                         "x": 35.2,
                         "y": 141.9,
-                        "width": 155,
+                        "width": 145.2,
                         "height": 18
                     },
                     "design": {
@@ -197,7 +197,7 @@
                     "delta": {
                         "x": 1,
                         "y": -0.2,
-                        "width": -0.6,
+                        "width": -10.4,
                         "height": 0
                     }
                 },
@@ -206,8 +206,8 @@
                     "live": {
                         "x": 35.2,
                         "y": 363.7,
-                        "width": 143.9,
-                        "height": 17.9
+                        "width": 140.2,
+                        "height": 18.7
                     },
                     "design": {
                         "x": 33.3,
@@ -218,8 +218,8 @@
                     "delta": {
                         "x": 1.9,
                         "y": -0.6,
-                        "width": -1.8,
-                        "height": 1.7
+                        "width": -5.5,
+                        "height": 2.5
                     }
                 },
                 {
@@ -246,10 +246,10 @@
                 {
                     "name": "card 1 link",
                     "live": {
-                        "x": 288.9,
+                        "x": 290,
                         "y": 492.2,
-                        "width": 126.6,
-                        "height": 11.4
+                        "width": 125.6,
+                        "height": 11.5
                     },
                     "design": {
                         "x": 290.5,
@@ -258,10 +258,10 @@
                         "height": 11.7
                     },
                     "delta": {
-                        "x": -1.6,
+                        "x": -0.5,
                         "y": -0.7,
-                        "width": 0.7,
-                        "height": -0.3
+                        "width": -0.3,
+                        "height": -0.2
                     }
                 }
             ]
@@ -271,7 +271,7 @@
             "mode": "capture",
             "frame": {
                 "width": 917,
-                "height": 1156.25
+                "height": 1147.0625
             },
             "horizontalOverflow": false,
             "measures": [
@@ -279,61 +279,61 @@
                     "name": "number",
                     "live": {
                         "x": 14.3,
-                        "y": 17.3,
-                        "width": 28.5,
-                        "height": 22
+                        "y": 14.3,
+                        "width": 30,
+                        "height": 24.5
                     }
                 },
                 {
                     "name": "title",
                     "live": {
-                        "x": 72.2,
+                        "x": 74.4,
                         "y": 13.3,
-                        "width": 340.5,
-                        "height": 28.6
+                        "width": 317.5,
+                        "height": 26.9
                     }
                 },
                 {
                     "name": "note",
                     "live": {
                         "x": 1,
-                        "y": 56.2,
+                        "y": 54.5,
                         "width": 915,
-                        "height": 41.8
+                        "height": 37.5
                     }
                 },
                 {
                     "name": "card 1",
                     "live": {
                         "x": 14.3,
-                        "y": 112.2,
+                        "y": 106.3,
                         "width": 888.4,
-                        "height": 334.4
+                        "height": 333.3
                     }
                 },
                 {
                     "name": "card 2",
                     "live": {
                         "x": 14.3,
-                        "y": 459.9,
+                        "y": 452.9,
                         "width": 888.4,
-                        "height": 334.4
+                        "height": 333.3
                     }
                 },
                 {
                     "name": "card 3",
                     "live": {
                         "x": 14.3,
-                        "y": 807.6,
+                        "y": 799.5,
                         "width": 888.4,
-                        "height": 334.4
+                        "height": 333.3
                     }
                 },
                 {
                     "name": "card 1 badge",
                     "live": {
                         "x": -76,
-                        "y": -2266.2,
+                        "y": -2252.4,
                         "width": 0,
                         "height": 0
                     }
@@ -342,16 +342,16 @@
                     "name": "card 1 title",
                     "live": {
                         "x": 420.2,
-                        "y": 212,
-                        "width": 149.9,
-                        "height": 22
+                        "y": 207.5,
+                        "width": 138.7,
+                        "height": 21.8
                     }
                 },
                 {
                     "name": "card 1 swatches",
                     "live": {
                         "x": 420.2,
-                        "y": 314.1,
+                        "y": 304.5,
                         "width": 468.2,
                         "height": 22
                     }
@@ -360,8 +360,8 @@
                     "name": "card 1 link",
                     "live": {
                         "x": 420.2,
-                        "y": 344.9,
-                        "width": 118.3,
+                        "y": 335.3,
+                        "width": 123.5,
                         "height": 24
                     }
                 }
@@ -372,7 +372,7 @@
             "mode": "capture",
             "frame": {
                 "width": 721,
-                "height": 942.296875
+                "height": 932.484375
             },
             "horizontalOverflow": false,
             "measures": [
@@ -380,61 +380,61 @@
                     "name": "number",
                     "live": {
                         "x": 12.6,
-                        "y": 15.6,
-                        "width": 28.5,
-                        "height": 22
+                        "y": 12.6,
+                        "width": 29.4,
+                        "height": 23.9
                     }
                 },
                 {
                     "name": "title",
                     "live": {
-                        "x": 70,
+                        "x": 71.4,
                         "y": 11.6,
-                        "width": 340.5,
-                        "height": 28.6
+                        "width": 310.8,
+                        "height": 26.3
                     }
                 },
                 {
                     "name": "note",
                     "live": {
                         "x": 1,
-                        "y": 52.8,
+                        "y": 50.5,
                         "width": 719,
-                        "height": 38.9
+                        "height": 34.7
                     }
                 },
                 {
                     "name": "card 1",
                     "live": {
                         "x": 12.6,
-                        "y": 104.3,
+                        "y": 97.8,
                         "width": 695.8,
-                        "height": 267.4
+                        "height": 266.3
                     }
                 },
                 {
                     "name": "card 2",
                     "live": {
                         "x": 12.6,
-                        "y": 383.3,
+                        "y": 375.7,
                         "width": 695.8,
-                        "height": 267.4
+                        "height": 266.3
                     }
                 },
                 {
                     "name": "card 3",
                     "live": {
                         "x": 12.6,
-                        "y": 662.3,
+                        "y": 653.6,
                         "width": 695.8,
-                        "height": 267.4
+                        "height": 266.3
                     }
                 },
                 {
                     "name": "card 1 badge",
                     "live": {
                         "x": -16,
-                        "y": -2565.4,
+                        "y": -2541.8,
                         "width": 0,
                         "height": 0
                     }
@@ -443,16 +443,16 @@
                     "name": "card 1 title",
                     "live": {
                         "x": 331.8,
-                        "y": 172.2,
-                        "width": 149.9,
-                        "height": 22
+                        "y": 167.1,
+                        "width": 137.1,
+                        "height": 21.5
                     }
                 },
                 {
                     "name": "card 1 swatches",
                     "live": {
                         "x": 331.8,
-                        "y": 271,
+                        "y": 260.8,
                         "width": 364,
                         "height": 22
                     }
@@ -461,8 +461,8 @@
                     "name": "card 1 link",
                     "live": {
                         "x": 331.8,
-                        "y": 300.7,
-                        "width": 118.3,
+                        "y": 290.5,
+                        "width": 124.6,
                         "height": 24
                     }
                 }
@@ -473,7 +473,7 @@
             "mode": "capture",
             "frame": {
                 "width": 328,
-                "height": 639.421875
+                "height": 631.3125
             },
             "horizontalOverflow": false,
             "measures": [
@@ -481,17 +481,17 @@
                     "name": "number",
                     "live": {
                         "x": 10,
-                        "y": 11,
-                        "width": 18.4,
-                        "height": 14
+                        "y": 9,
+                        "width": 20,
+                        "height": 16
                     }
                 },
                 {
                     "name": "title",
                     "live": {
-                        "x": 47.7,
+                        "x": 49.9,
                         "y": 9,
-                        "width": 215.4,
+                        "width": 212.8,
                         "height": 17.6
                     }
                 },
@@ -501,41 +501,41 @@
                         "x": 1,
                         "y": 36.6,
                         "width": 326,
-                        "height": 48.6
+                        "height": 30.5
                     }
                 },
                 {
                     "name": "card 1",
                     "live": {
                         "x": 10,
-                        "y": 95.2,
+                        "y": 77.1,
                         "width": 308,
-                        "height": 172.1
+                        "height": 175.4
                     }
                 },
                 {
                     "name": "card 2",
                     "live": {
                         "x": 10,
-                        "y": 276.3,
+                        "y": 261.5,
                         "width": 308,
-                        "height": 172.1
+                        "height": 175.4
                     }
                 },
                 {
                     "name": "card 3",
                     "live": {
                         "x": 10,
-                        "y": 457.3,
+                        "y": 445.9,
                         "width": 308,
-                        "height": 172.1
+                        "height": 175.4
                     }
                 },
                 {
                     "name": "card 1 badge",
                     "live": {
                         "x": -16,
-                        "y": -1947.9,
+                        "y": -1969.6,
                         "width": 0,
                         "height": 0
                     }
@@ -544,16 +544,16 @@
                     "name": "card 1 title",
                     "live": {
                         "x": 155.7,
-                        "y": 124.4,
-                        "width": 113.6,
-                        "height": 16.5
+                        "y": 105.4,
+                        "width": 113.2,
+                        "height": 17.6
                     }
                 },
                 {
                     "name": "card 1 swatches",
                     "live": {
                         "x": 155.7,
-                        "y": 205.3,
+                        "y": 190.5,
                         "width": 152.3,
                         "height": 22
                     }
@@ -562,13 +562,13 @@
                     "name": "card 1 link",
                     "live": {
                         "x": 155.7,
-                        "y": 233.3,
-                        "width": 118.3,
+                        "y": 218.5,
+                        "width": 126.4,
                         "height": 24
                     }
                 }
             ]
         }
     ],
-    "integrity": "d2d8da20995f0a83867da935f8a62f4181ba195b83a1421dae9e9aa9dd6690ff"
+    "integrity": "b5cb029861ccf975263a4820fce49aafb233bc37258efe4b45b5c2d9bdbe6b5a"
 }
