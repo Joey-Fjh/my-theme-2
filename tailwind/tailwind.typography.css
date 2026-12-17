@@ -194,6 +194,32 @@ font body
     @apply body-base;
     font-size: calc(var(--font-body-scale) * var(--type-step-5));
 }
+@utility display-m {
+    @apply heading-base;
+    --font-display-size: calc(
+        var(--font-heading-scale) *
+            clamp(
+                var(--font-display-m-floor),
+                var(--font-display-m-fluid),
+                var(--font-display-m-cap)
+            )
+    );
+    font-size: var(--font-display-size);
+    line-height: calc(var(--font-heading-line-height) * var(--font-display-m-line-factor));
+}
+@utility display-l {
+    @apply heading-base;
+    --font-display-size: calc(
+        var(--font-heading-scale) *
+            clamp(
+                var(--font-display-l-floor),
+                var(--font-display-l-fluid),
+                var(--font-display-l-cap)
+            )
+    );
+    font-size: var(--font-display-size);
+    line-height: calc(var(--font-heading-line-height) * var(--font-display-l-line-factor));
+}
 
 /* Shared treatment for uppercase notes and control labels */
 @utility caps-base {

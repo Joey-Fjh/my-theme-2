@@ -101,6 +101,7 @@ Page canvas inherits `scheme-1`. A second brand palette and dark/gradient scheme
 **Role variants (D1).** The role sets size, family and letter-spacing. Where the design's weight or case differs from the role, the section stylesheet sets only `font-weight` from the font setting variables (`var(--font-*-weight*)`) and `text-transform` on that element; core weight and case utilities are not used.
 
 **Display paragraph.** `copy-display` uses step 5 for a listing hero line at title size, such as the search results subtitle.
+**Display type above the step scale.** Use `display-m` for a hero subtitle line and `display-l` for an error numeral. Both scale with the container width between a floor and a cap, and set their own tight line-height as a factor of the heading line-height.
 
 Shopify font-library availability (and real italic/light/monospace faces via `font_modify`) is **deferred to mapping**. Observed treatments below are `approx.` on the `1642px` canvas.
 

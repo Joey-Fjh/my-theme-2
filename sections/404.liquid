@@ -43,7 +43,10 @@
             -%}
 
             <div class="not-found__content">
-                <p class="not-found__eyebrow" aria-hidden="true">
+                <p
+                    class="not-found__eyebrow @max-[64.01rem]/not-found-frame:note-m"
+                    aria-hidden="true"
+                >
                     <span class="not-found__eyebrow-crosshair">
                         {%- render 'crosshair',
                             x: '50%',
@@ -54,22 +57,24 @@
                     <span class="not-found__eyebrow-text">{{ '404.eyebrow' | t }}</span>
                 </p>
 
-                <h1 class="not-found__heading">
-                    <span class="not-found__numeral">{{ '404.title' | t }}</span>
+                <h1 class="not-found__heading title-4xl">
+                    <span class="not-found__numeral display-l title-descriptor">
+                        {{- '404.title' | t -}}
+                    </span>
                     <span class="not-found__slash" aria-hidden="true"></span>
-                    <span class="not-found__caption">
+                    <span class="not-found__caption copy-xl title-descriptor @max-[106rem]/not-found-frame:copy-l @max-[106rem]/not-found-frame:title-descriptor @max-[86rem]/not-found-frame:copy-m @max-[86rem]/not-found-frame:title-descriptor @max-[69rem]/not-found-frame:copy-s @max-[69rem]/not-found-frame:title-descriptor">
                         <span>{{ '404.caption_line_1' | t }}</span>
                         <span>{{ '404.heading_line_2' | t }}</span>
                     </span>
                 </h1>
 
-                <div class="not-found__copy rte">
+                <div class="not-found__copy rte copy-xl @max-[93rem]/not-found-frame:copy-l @max-[75rem]/not-found-frame:copy-m">
                     {{ '404.description_html' | t }}
                 </div>
 
                 <div class="not-found__actions">
                     <a
-                        class="not-found__cta not-found__cta--primary btn"
+                        class="not-found__cta not-found__cta--primary btn label-m @max-[96rem]/not-found-frame:label-s @max-[64.01rem]/not-found-frame:label-m"
                         href="{{ routes.root_url }}"
                     >
                         <span>{{- '404.back_to_shopping' | t -}}</span>
@@ -80,7 +85,7 @@
                         -%}
                     </a>
                     <a
-                        class="not-found__cta not-found__cta--secondary btn"
+                        class="not-found__cta not-found__cta--secondary btn label-m @max-[96rem]/not-found-frame:label-s @max-[64.01rem]/not-found-frame:label-m"
                         href="{{ routes.collections_url }}"
                     >
                         <span>{{- '404.browse_collections' | t -}}</span>
@@ -119,9 +124,9 @@
 
         {%- if explore_card_count > 0 -%}
             <div class="not-found__explore">
-                <h2 class="not-found__explore-title">
+                <h2 class="not-found__explore-title title-l @max-[137rem]/not-found-frame:title-m @max-[94rem]/not-found-frame:title-s @max-[64.01rem]/not-found-frame:note-l">
                     <span class="not-found__explore-slash" aria-hidden="true"></span>
-                    <span class="not-found__explore-heading type-preset-h3">
+                    <span class="not-found__explore-heading">
                         {{- '404.explore_title' | t -}}
                     </span>
                 </h2>
@@ -160,7 +165,7 @@
                                     {%- endif -%}
                                 </div>
                                 <div class="not-found__card-footer">
-                                    <span class="not-found__card-label">
+                                    <span class="not-found__card-label copy-xl @max-[122rem]/not-found-frame:copy-l @max-[98rem]/not-found-frame:copy-m">
                                         {{- card_label | escape -}}
                                     </span>
                                     {%- render 'icons',
@@ -245,20 +250,10 @@
         align-items: flex-end;
         flex-wrap: nowrap;
         margin: 0;
-        font-size: inherit;
-        line-height: inherit;
-        letter-spacing: inherit;
-        text-transform: none;
     }
 
     .not-found__numeral {
         display: inline-block;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-light);
-        font-style: italic;
-        font-size: calc(var(--font-heading-scale) * clamp(8rem, 16cqi, 23.2rem));
-        line-height: calc(var(--font-heading-line-height) * 0.67);
-        letter-spacing: calc(var(--font-heading-letter-spacing) - 0.025em);
         color: rgb(var(--color-foreground));
         white-space: nowrap;
     }
@@ -291,12 +286,7 @@
         flex-shrink: 0;
         margin-inline-start: 1.65cqi;
         margin-block-end: 0.5cqi;
-        font-family: var(--font-heading-family);
         font-weight: var(--font-heading-weight-regular);
-        font-style: italic;
-        font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 2.08cqi, 3rem));
-        line-height: calc(var(--font-heading-line-height) * 1.12);
-        letter-spacing: calc(var(--font-heading-letter-spacing) + 0.05em);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
         white-space: nowrap;
@@ -305,10 +295,6 @@
     .not-found__copy {
         margin-block-start: 5.8cqi;
         max-width: 38.5cqi;
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.5rem, 2.38cqi, 3.4rem));
-        line-height: calc(var(--font-body-line-height) * 0.914);
         color: rgb(var(--color-foreground));
     }
 
@@ -328,12 +314,8 @@
         border-radius: 0;
         min-height: max(4.4rem, 4.45cqi);
         padding-inline: 1.8cqi;
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * clamp(1.4rem, 1.5cqi, 2.2rem));
         /* The design's medium label weight is not loaded; bold matches its ink density. */
-        font-weight: var(--font-body-weight-bold);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: calc(var(--font-body-letter-spacing) + 0.01em);
+        text-transform: none;
         transition:
             background-color var(--motion-duration-fast) var(--motion-ease-default),
             color var(--motion-duration-fast) var(--motion-ease-default),
@@ -453,10 +435,6 @@
         gap: 1.71cqi;
         margin: 0;
         height: 3.16cqi;
-        font-size: inherit;
-        line-height: inherit;
-        letter-spacing: inherit;
-        text-transform: none;
     }
 
     .not-found__explore-slash {
@@ -480,11 +458,7 @@
     }
 
     .not-found__explore-heading {
-        font-family: var(--font-heading-family);
         font-weight: var(--font-heading-weight-regular);
-        font-size: calc(var(--font-heading-scale) * clamp(1.8rem, 2.32cqi, 3.3rem));
-        line-height: var(--font-heading-line-height);
-        letter-spacing: calc(var(--font-heading-letter-spacing) + 0.125em);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
         white-space: nowrap;
@@ -535,10 +509,6 @@
     }
 
     .not-found__card-label {
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.5rem, 1.83cqi, 2.55rem));
-        line-height: var(--font-heading-line-height);
         color: rgb(var(--color-foreground));
         white-space: nowrap;
     }
@@ -613,12 +583,7 @@
             gap: 1.2rem;
             margin-block-end: 2.2rem;
             padding-block-end: 1.2rem;
-            font-family: var(--font-mono-family);
             font-weight: var(--font-mono-weight);
-            font-size: calc(var(--font-body-scale) * var(--type-step--1));
-            line-height: var(--font-heading-line-height);
-            letter-spacing: calc(var(--font-body-letter-spacing) + 0.08em);
-            text-transform: uppercase;
             color: rgb(var(--color-foreground));
         }
 
@@ -644,11 +609,6 @@
             --crosshair-span: 2.4rem;
         }
 
-        .not-found__numeral {
-            font-size: calc(var(--font-heading-scale) * clamp(6.4rem, 21cqi, 9.6rem));
-            letter-spacing: calc(var(--font-heading-letter-spacing) - 0.02em);
-        }
-
         .not-found__slash {
             width: 2rem;
             height: 3.4rem;
@@ -663,14 +623,11 @@
         .not-found__caption {
             margin-inline-start: 0.8rem;
             margin-block-end: 0.3rem;
-            font-size: calc(var(--font-heading-scale) * clamp(1.3rem, 4cqi, 1.8rem));
         }
 
         .not-found__copy {
             margin-block-start: 2rem;
             max-width: 28ch;
-            font-size: calc(var(--font-body-scale) * var(--type-step-0));
-            line-height: calc(var(--font-body-line-height) * 0.92);
         }
 
         .not-found__actions {
@@ -686,7 +643,6 @@
             width: 100%;
             min-height: 4.4rem;
             padding-inline: 1.6rem;
-            font-size: calc(var(--font-body-scale) * var(--type-step-0));
             font-weight: var(--font-body-weight);
         }
 
@@ -728,10 +684,7 @@
         }
 
         .not-found__explore-heading {
-            font-family: var(--font-mono-family);
             font-weight: var(--font-mono-weight);
-            font-size: calc(var(--font-body-scale) * var(--type-step-1));
-            letter-spacing: calc(var(--font-body-letter-spacing) + 0.1em);
         }
 
         .not-found__cards {
@@ -784,7 +737,6 @@
 
         .not-found__card-label {
             font-weight: var(--font-body-weight-bold);
-            font-size: calc(var(--font-body-scale) * var(--type-step-0));
         }
 
         .not-found__card-arrow {

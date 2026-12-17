@@ -45,16 +45,16 @@
 
             <div class="newsletter-popup__intro">
                 {%- if section.settings.kicker != blank -%}
-                    <p class="newsletter-popup__kicker">{{ section.settings.kicker | escape }}</p>
+                    <p class="newsletter-popup__kicker note-l">{{ section.settings.kicker | escape }}</p>
                 {%- endif -%}
-                <h2 class="newsletter-popup__title" id="dialog-title-{{ popup_id }}">
+                <h2 class="newsletter-popup__title title-xl title-wordmark max-[83rem]:title-2xl max-[83rem]:title-wordmark max-tablet:title-l max-tablet:title-wordmark max-[36rem]:title-xl max-[36rem]:title-wordmark max-[30rem]:title-2xl max-[30rem]:title-wordmark max-[26rem]:title-3xl max-[26rem]:title-wordmark [&>span]:title-l [&>span]:title-descriptor max-[66rem]:[&>span]:title-xl max-[66rem]:[&>span]:title-descriptor max-tablet:[&>span]:title-l max-tablet:[&>span]:title-descriptor max-[29rem]:[&>span]:title-xl max-[29rem]:[&>span]:title-descriptor" id="dialog-title-{{ popup_id }}">
                     {{- section.settings.title | default: shop.name | escape -}}
                     {%- if section.settings.subtitle != blank -%}
                         <span>{{ section.settings.subtitle | escape }}</span>
                     {%- endif -%}
                 </h2>
                 {%- if section.settings.copy != blank -%}
-                    <p class="newsletter-popup__copy">{{ section.settings.copy | escape }}</p>
+                    <p class="newsletter-popup__copy copy-l max-tablet:copy-m">{{ section.settings.copy | escape }}</p>
                 {%- endif -%}
             </div>
 
@@ -64,6 +64,7 @@
                 <div class="newsletter-popup__field">
                     <input
                         id="{{ email_id }}"
+                        class="copy-l"
                         type="email"
                         name="contact[email]"
                         value="{{ form.email | escape }}"
@@ -95,7 +96,7 @@
                         {{ 'newsletter.success_message' | t }}
                     </p>
                 {%- endif -%}
-                <label class="newsletter-popup__consent">
+                <label class="newsletter-popup__consent copy-m max-tablet:copy-s">
                     <input type="checkbox" required>
                     <span>{{ 'newsletter.consent_html' | t: shop_name: shop_name }}</span>
                 </label>
@@ -107,7 +108,7 @@
                         {%- assign benefit_icon = 'icon-' | append: block.settings.icon -%}
                         <li class="newsletter-popup__benefit" {{ block.shopify_attributes }}>
                             {%- render 'icons', icon: benefit_icon -%}
-                            <span class="newsletter-popup__label">{{ block.settings.label | escape }}</span>
+                            <span class="newsletter-popup__label note-l">{{ block.settings.label | escape }}</span>
                         </li>
                     {%- endfor -%}
                 </ul>
@@ -200,11 +201,8 @@
         position: relative;
         width: fit-content;
         margin: 0 0 5.95rem;
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * 1.95rem);
         font-weight: var(--font-mono-weight);
-        line-height: calc(var(--font-body-line-height) * 0.55);
-        letter-spacing: 0.03em;
+        text-transform: none;
     }
 
     .newsletter-popup__kicker::after {
@@ -221,29 +219,19 @@
         width: fit-content;
         margin: 0;
         margin-inline-start: -0.35rem;
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-heading-scale) * 5.45rem);
-        font-weight: var(--font-heading-weight-bold);
-        font-style: italic;
-        line-height: calc(var(--font-heading-line-height) * 0.7);
-        letter-spacing: calc(var(--font-heading-letter-spacing) - 0.035em);
         text-transform: uppercase;
     }
 
     .newsletter-popup__title span {
         display: block;
         margin-block-start: 2.55rem;
-        font-size: 77%;
-        font-weight: var(--font-heading-light-weight);
-        letter-spacing: calc(var(--font-heading-letter-spacing) - 0.015em);
+        text-transform: uppercase;
     }
 
     .newsletter-popup__copy {
         width: fit-content;
         max-width: 28.5rem;
         margin: 1.85rem 0 0;
-        font-size: calc(var(--font-body-scale) * 2.1rem);
-        line-height: calc(var(--font-body-line-height) * 0.95);
     }
 
     .newsletter-popup__field {
@@ -258,7 +246,6 @@
         border: 1px solid var(--color-indicator-strong);
         border-inline-end: 0;
         border-radius: 0;
-        font-size: calc(var(--font-body-scale) * 2rem);
     }
 
     .newsletter-popup__field input::placeholder {
@@ -288,7 +275,6 @@
         width: fit-content;
         min-height: 4.4rem;
         margin-block-start: 0.65rem;
-        font-size: calc(var(--font-body-scale) * 1.7rem);
         cursor: pointer;
     }
 
@@ -359,10 +345,8 @@
 
     .newsletter-popup__label {
         max-width: min(100%, 10ch);
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * 1.75rem);
         font-weight: var(--font-mono-weight);
-        line-height: calc(var(--font-body-line-height) * 0.86);
+        text-transform: none;
     }
 
     @media (width < 64rem) {
@@ -396,16 +380,10 @@
         .newsletter-popup__kicker {
             max-width: calc(100% - 4rem);
             margin-block-end: 4.2rem;
-            font-size: calc(var(--font-body-scale) * 1.55rem);
         }
 
         .newsletter-popup__kicker::after {
             inset-block-start: calc(100% + 1.7rem);
-        }
-
-        .newsletter-popup__title {
-            font-size: calc(var(--font-heading-scale) * 4rem);
-            line-height: calc(var(--font-heading-line-height) * 0.9);
         }
 
         .newsletter-popup__title span {
@@ -415,12 +393,10 @@
         .newsletter-popup__copy {
             max-width: none;
             margin-block-start: 1.6rem;
-            font-size: calc(var(--font-body-scale) * 1.7rem);
         }
 
         .newsletter-popup__field input {
             padding-inline: 1.2rem;
-            font-size: calc(var(--font-body-scale) * 1.6rem);
         }
 
         .newsletter-popup__submit {
@@ -430,7 +406,6 @@
         .newsletter-popup__consent {
             gap: 1.2rem;
             margin-block-start: 1rem;
-            font-size: calc(var(--font-body-scale) * 1.45rem);
         }
 
         .newsletter-popup__benefits {
@@ -447,10 +422,6 @@
 
         .newsletter-popup__benefit:nth-child(even)::before {
             inset-inline-start: -0.9rem;
-        }
-
-        .newsletter-popup__label {
-            font-size: calc(var(--font-body-scale) * 1.5rem);
         }
     }
 {% endstylesheet %}
