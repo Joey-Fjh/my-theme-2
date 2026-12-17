@@ -193,7 +193,7 @@
                         type="search"
                         name="q"
                         value="{{ terms | escape }}"
-                        class="search-page__input copy-xl @max-[136rem]:copy-l @max-[108rem]:copy-m"
+                        class="search-page__input copy-xl @max-[136rem]:copy-l @max-[108rem]:copy-m @max-[48rem]/search-page:copy-l"
                         placeholder="{{ 'search.placeholder' | t }}"
                         autocomplete="off"
                     >
@@ -1136,10 +1136,6 @@
 
         .search-page__input {
             padding-inline: 0.4rem 0.8rem;
-            font-size: max(
-                var(--font-input-floor),
-                calc(var(--font-body-scale) * var(--type-step-0))
-            );
         }
 
         .search-page__clear {

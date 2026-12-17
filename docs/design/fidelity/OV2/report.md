@@ -1,12 +1,12 @@
 # Fidelity report — OV2
 
-Generated 2026-12-17T08:51:40.049Z from `docs/design/fidelity/OV2/spec.json` against `docs/design/inputs/overlay/search-overlay.png` at http://127.0.0.1:9292/search?q=shirt&type=product.
+Generated 2026-12-17T13:36:45.243Z from `docs/design/fidelity/OV2/spec.json` against `docs/design/inputs/overlay/search-overlay.png` at http://127.0.0.1:9292/search?q=shirt&type=product.
 
 Spec hash `a5010dc555a83170405eaf8a79c1f76fc86106b973448db00645abd8e2880082`. Design image hash `4431474b656b0778b137373bf439f2964d9a6252fba72cdac3e328d48328fdd0`.
 
 | Width | Mode | Diff ratio | Frame (CSS px) | Horizontal overflow |
 | --- | --- | --- | --- | --- |
-| 1440 | compare | 0.0595 | 591×1000 | no |
+| 1440 | compare | 0.0596 | 591×1000 | no |
 | 768 | capture | — | 753×1000 | no |
 | 375 | capture | — | 360×1000 | no |
 

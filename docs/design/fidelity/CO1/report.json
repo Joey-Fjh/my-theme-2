@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "CO1",
-    "generatedAt": "2026-12-17T08:34:45.682Z",
+    "generatedAt": "2026-12-17T13:35:34.755Z",
     "spec": "docs/design/fidelity/CO1/spec.json",
     "design": "docs/design/inputs/collection-desktop.png",
     "designHash": "e150ae745a8175b674b382999bec58754d25201f8daaff73400d40be31637664",
@@ -12,11 +12,11 @@
     "sources": {
         "templates/collection.json": "ba5559b8a72fedc4985bcfd6b2b268a6f11de104da73788ae9991e7b0dc6d8b2",
         "sections/collection.liquid": "783f66ad7829a36917753ecb21a1643c7f2886f97509beba88184eee0461dc23",
-        "snippets/listing-hero.liquid": "6ef768cc2351e3f20962759ff8e29f2af8291e4398727508178e86fde1e71e5d",
+        "snippets/listing-hero.liquid": "577c9f53099f8fc2fa1a8774cd882d0a132d37885bd470299cb673e36b37836c",
         "snippets/listing-tabs.liquid": "25c56adbe086e665044b27e52e43eb50b268b3daafb55525435c7e306a445727",
         "snippets/listing-sort.liquid": "c3f531d66463acb8d84c5fada6f03ffbf40dc581a05c779d01b311c50cb276a7",
         "snippets/listing-grid.liquid": "a84f899b75180e0ce91f6f2bd7515da966500fafef3a5043cd0d8433b3a95231",
-        "sections/search.liquid": "63bf3363f299fc1d24afce5f8d7cecb6a810f8db23143a08fbd9060e8e99b138",
+        "sections/search.liquid": "e9b0ccca9111c484b6b89e9133c4a7d91610e00930c7e343c31d040e27a291d3",
         "snippets/product-card.liquid": "96db857a4958ac8151b2d26a460a1ff367e3e4f00f3476bf9510390d95d80c65",
         "snippets/pagination.liquid": "0b6110ce83088a38127a8ff5b9c5b0236c3b8f01d2f004863c0c7cd98eb2125e",
         "sections/service-strip.liquid": "f73c032b9c02e2171625c4b93ff45c70c4c3d64a2ee89e6c19f023b129d377c9",
@@ -31,19 +31,19 @@
         "snippets/css-variables.liquid": "bc6ba96ddd6654c4e2af6c84a38c8a3beff7514f126ef3c690b2a7a82ab5f4db",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "03dbeb0d0d3c9ffb671a7ca6aaa5a9f2b60860549f79b9e772d8396b7bb8ba2b",
-        "assets/tailwind.output.css": "c1ad4a2872882248bf743dc715240217cf602faa719c26971b89f535ee759290",
+        "assets/tailwind.output.css": "5a2777b3e26c1c3eda6756ad2fbdb9f66917b5ebaecda8410d6ab81e86985e87",
         "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7",
         "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
     },
     "artifacts": {
-        "w1440-live.jpg": "d468b7073c590c2de47ff66e550980aa7ce8ae581aff4b1b2ca6492c0cde6fba",
-        "w1440-design.jpg": "201bbb5d0f3bd9bbeea79431f718009235892dd99adf1bc20e7ce5e6f4f19d56",
-        "w1440-side.jpg": "97ede17bbca9f8f754570785b0a3eece9e0532ba0b53323a44267ab5d8b571db",
-        "w1440-overlay.jpg": "39840c93c915c11844735407d9848832a0f8d62896480194e134f9fccd10c853",
-        "w1440-diff.jpg": "8c928d664053c9f45224f02477a6e6cfb7fcca9afba731d948bcd9d3167f0e8f",
-        "w1024-live.jpg": "de9cfa9d00cb263923adc18ffe16482c8a4cd1f37caced50234a49e0936cb1d8",
-        "w768-live.jpg": "3a32869286c590389a8097029414412b2079515b15da37afaf993e73791b0192",
-        "w375-live.jpg": "a5de73cc84df678e663b99ad3b8b6583ec6e7f22ea69f8dd8f3f6431a46c4b98"
+        "w1440-live.jpg": "cb62dda35e4579ee5d1ebfe029dba0611f568f0954f9d1ea76ee39d886bc9a53",
+        "w1440-design.jpg": "1cc8f84babd63646cd65a03b6b6078caaa52769267f1fe56338fc86905aad94a",
+        "w1440-side.jpg": "439bb560b4a275fa8834ea15ed9ce10790549c101d40c0bd7785780e8a6b6018",
+        "w1440-overlay.jpg": "80935cccc79454862b9ce94356da674ddd891a71dbdfd64f238e1b00e9753b18",
+        "w1440-diff.jpg": "08c6685b10b6de5f1286f5a1e964f23d6fc3e6ae292356d0523e8710d3093bc0",
+        "w1024-live.jpg": "9b1b096de52a0ba4153aef1be93deb63cbdf312ab49fae545619bd31bf5ab776",
+        "w768-live.jpg": "c4765083182afe18d09e58bf839be1eb72a1d730520cbf06affc8a5ffddb2bac",
+        "w375-live.jpg": "e1696520dde46f735d3a0b246e0a50a9590e4aafe820af619f524aae91ec7a54"
     },
     "widths": [
         {
@@ -597,5 +597,5 @@
             ]
         }
     ],
-    "integrity": "14c3954c43b2e4607eedadc83be395c89e69371b2cf014981e2ee54ddf2dbbee"
+    "integrity": "8c5ef65d19b73c39b8e2591c4231185c429861fb6b546618d00b47db9b507519"
 }

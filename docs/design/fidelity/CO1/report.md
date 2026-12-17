@@ -1,6 +1,6 @@
 # Fidelity report — CO1
 
-Generated 2026-12-17T08:34:45.682Z from `docs/design/fidelity/CO1/spec.json` against `docs/design/inputs/collection-desktop.png` at http://127.0.0.1:9292/collections/all.
+Generated 2026-12-17T13:35:34.755Z from `docs/design/fidelity/CO1/spec.json` against `docs/design/inputs/collection-desktop.png` at http://127.0.0.1:9292/collections/all.
 
 Spec hash `d1151718af279c450008fd2d5e4aadcfc0e77d7817a8599bf922386b78321b21`. Design image hash `e150ae745a8175b674b382999bec58754d25201f8daaff73400d40be31637664`.
 
