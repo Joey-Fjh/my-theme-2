@@ -108,7 +108,7 @@
                     <li class="listing-tabs__item{% if has_custom_prefix %} {{ resolved_prefix }}__tab-item{% endif %}">
                         <a
                             href="{{ item_url | escape }}"
-                            class="listing-tabs__tab{% if has_custom_prefix %} {{ resolved_prefix }}__tab{% endif %}{% if is_item_current %} listing-tabs__tab--current{% if has_custom_prefix %} {{ resolved_prefix }}__tab--current{% endif %}{% endif %}"
+                            class="listing-tabs__tab label-m label-mono @max-[125rem]:label-s @max-[125rem]:label-mono{% if has_custom_prefix %} {{ resolved_prefix }}__tab{% endif %}{% if is_item_current %} listing-tabs__tab--current{% if has_custom_prefix %} {{ resolved_prefix }}__tab--current{% endif %}{% endif %}"
                             {% if is_item_current %}
                                 aria-current="page"
                             {% endif %}
@@ -138,7 +138,7 @@
                     <li class="listing-tabs__item{% if has_custom_prefix %} {{ resolved_prefix }}__tab-item{% endif %}">
                         <a
                             href="{{ all_tab_url | escape }}"
-                            class="listing-tabs__tab{% if has_custom_prefix %} {{ resolved_prefix }}__tab{% endif %}{% if is_all_active %} listing-tabs__tab--current{% if has_custom_prefix %} {{ resolved_prefix }}__tab--current{% endif %}{% endif %}"
+                            class="listing-tabs__tab label-m label-mono @max-[125rem]:label-s @max-[125rem]:label-mono{% if has_custom_prefix %} {{ resolved_prefix }}__tab{% endif %}{% if is_all_active %} listing-tabs__tab--current{% if has_custom_prefix %} {{ resolved_prefix }}__tab--current{% endif %}{% endif %}"
                             {% if is_all_active %}
                                 aria-current="page"
                             {% endif %}
@@ -172,7 +172,7 @@
                     <li class="listing-tabs__item{% if has_custom_prefix %} {{ resolved_prefix }}__tab-item{% endif %}">
                         <a
                             href="{{ tab_url | escape }}"
-                            class="listing-tabs__tab{% if has_custom_prefix %} {{ resolved_prefix }}__tab{% endif %}{% if is_tab_current %} listing-tabs__tab--current{% if has_custom_prefix %} {{ resolved_prefix }}__tab--current{% endif %}{% endif %}"
+                            class="listing-tabs__tab label-m label-mono @max-[125rem]:label-s @max-[125rem]:label-mono{% if has_custom_prefix %} {{ resolved_prefix }}__tab{% endif %}{% if is_tab_current %} listing-tabs__tab--current{% if has_custom_prefix %} {{ resolved_prefix }}__tab--current{% endif %}{% endif %}"
                             {% if is_tab_current %}
                                 aria-current="page"
                             {% endif %}
@@ -226,12 +226,7 @@
         border: 1px solid var(--color-line-strong);
         border-radius: 0.3rem;
         background-color: rgb(var(--color-background));
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.15rem, 1.15cqi, 1.65rem));
-        line-height: calc(var(--font-body-line-height) * 0.72);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
         text-decoration: none;
         white-space: nowrap;
         color: rgb(var(--color-foreground));
@@ -261,7 +256,6 @@
             min-width: 4.4rem;
             min-height: 4.4rem;
             padding-inline: 1.4rem;
-            font-size: calc(var(--font-body-scale) * 1.15rem);
         }
     }
 {% endstylesheet %}

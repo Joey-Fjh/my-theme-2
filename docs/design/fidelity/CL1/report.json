@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "CL1",
-    "generatedAt": "2026-12-16T17:35:29.543Z",
+    "generatedAt": "2026-12-17T08:50:42.511Z",
     "spec": "docs/design/fidelity/CL1/spec.json",
     "design": "docs/design/inputs/collections-desktop.png",
     "designHash": "7bc92328a4da26b80882a2192ea56c50b040babeace5446ae046813f4c38f896",
@@ -10,9 +10,9 @@
     "diffThreshold": 48,
     "specHash": "85e265942c0cb99d744c9f46a6e677b9b9617578816def3626df0fc5c1140ede",
     "sources": {
-        "sections/collections.liquid": "0431d88f16147e2200b1e58565e4bb2bce69b57eda0506e1d268d84e85508296",
-        "snippets/listing-hero.liquid": "12c526607944e75fe3a750e49a3dbece219a55299f7d40d3f6cd8637a67503a0",
-        "snippets/pagination.liquid": "9d8e3e6042e7806ca2f8ef9dcdf0fb0b7ad95bcddd99beff4a3f61178455591e",
+        "sections/collections.liquid": "55611aa2b72c8f469b53d44e4b1af9b60fbc9141d0cd0f8db3b9bf41cdde8596",
+        "snippets/listing-hero.liquid": "577c9f53099f8fc2fa1a8774cd882d0a132d37885bd470299cb673e36b37836c",
+        "snippets/pagination.liquid": "0b6110ce83088a38127a8ff5b9c5b0236c3b8f01d2f004863c0c7cd98eb2125e",
         "sections/service-strip.liquid": "f73c032b9c02e2171625c4b93ff45c70c4c3d64a2ee89e6c19f023b129d377c9",
         "templates/list-collections.json": "606d0b4244fceb6778a7f72e22b29a306a501e99c0b29980efd091bdb586097a",
         "layout/theme.liquid": "7b03e164b8723c237f3950d039fa3da437a1269b13e2fb71f1fadd5dadc24bcf",
@@ -28,19 +28,19 @@
         "assets/icon-returns.svg": "53cdd2e7caefaf2282df198f15778e656be4cdcea3a9133f0d2627b6af355cc4",
         "snippets/css-variables.liquid": "bc6ba96ddd6654c4e2af6c84a38c8a3beff7514f126ef3c690b2a7a82ab5f4db",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
-        "tailwind/tailwind.typography.css": "05d504b867b4a47132c67b7fdb3cbe6948a9dc4b9caac8bba342a308fb691878",
-        "assets/tailwind.output.css": "ab75c9fed9e74341c565921850645a3ecd6a9fe4defd96ba6f2858612fb97b51",
+        "tailwind/tailwind.typography.css": "03dbeb0d0d3c9ffb671a7ca6aaa5a9f2b60860549f79b9e772d8396b7bb8ba2b",
+        "assets/tailwind.output.css": "45efff93c254e8bd74df089c9e3e0ca6dbd7f1152f67912b047701052d37f486",
         "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7"
     },
     "artifacts": {
-        "w1440-live.jpg": "7de2828bbfb5dae10abb18cc484ebec58d1f128a95cce7496abdae061abb5ee1",
-        "w1440-design.jpg": "37a0fe3ec6dc4aa178d4f624d90c6babfc4263f79965d573fbb64853720a280b",
-        "w1440-side.jpg": "3d066782aa9edbbb41131329d0e4bab1e80356095d34e902cb87eb1be17094f5",
-        "w1440-overlay.jpg": "e74ef6294793f91cb61411f943fd907567076d7dbd2b901fd4a75af3bf7fc582",
-        "w1440-diff.jpg": "37a7066a061440305dfa0981fb726dcf59c77bbc20aa981470d3e002584d0db1",
-        "w1024-live.jpg": "c1870064a1c9e27d5af6eac12c75b6d1262ee23fa9c8888669454cd428aa45a4",
-        "w768-live.jpg": "32382787626ef3a8cea679892d10347486e5001d9a5e2f1f789d2f798af402b7",
-        "w375-live.jpg": "b95f5bebee59c9e3420de7db87dbea2f701d12b9a7ce3d90a06a71fb99019797"
+        "w1440-live.jpg": "bf9bad1050583993cd3f17722209d5196d8318bc65032912c00477d536dc3836",
+        "w1440-design.jpg": "1ffc77ab8de1486f9ecb2d4ac342edf815265aeb824914eaa1be19dba6eb9004",
+        "w1440-side.jpg": "89be4a8bd5e1d600f274129e0ca6d1a1ceb24676e0fe028478fd8b5d00e7354e",
+        "w1440-overlay.jpg": "a2f8b62a65cc9163d8b2e86672d28d059109d4de9b2407750051978afc3dd3c3",
+        "w1440-diff.jpg": "84da18f890c7bd57e2a51b9c24dc34ce153d21b383d7e42fb5b6483a84ad04a9",
+        "w1024-live.jpg": "dc21dbdf71bced2281a392f791a46090be34d1d0327cef62e526ae3a03897627",
+        "w768-live.jpg": "3d81661825873f20aeedf3fa66a34413e2ddc3882f2be6e891ea56c2c2450e3a",
+        "w375-live.jpg": "cadca126f874d77f6257fb8d2dd809c7d5d53234178c3008d602c9f61fd8fbd8"
     },
     "widths": [
         {
@@ -58,8 +58,8 @@
                 "height": 1754
             },
             "masks": 27,
-            "diffRatio": 0.0366,
-            "comparedPixels": 1075566,
+            "diffRatio": 0.0384,
+            "comparedPixels": 1090031,
             "horizontalOverflow": false,
             "measures": [
                 {
@@ -88,8 +88,8 @@
                     "live": {
                         "x": 46,
                         "y": 43.9,
-                        "width": 252.8,
-                        "height": 44
+                        "width": 215.1,
+                        "height": 52.9
                     },
                     "design": {
                         "x": 46,
@@ -100,8 +100,8 @@
                     "delta": {
                         "x": 0,
                         "y": -0.1,
-                        "width": 5.8,
-                        "height": 3.2
+                        "width": -31.9,
+                        "height": 12.1
                     }
                 },
                 {
@@ -130,8 +130,8 @@
                     "live": {
                         "x": 44.9,
                         "y": 159.9,
-                        "width": 529.9,
-                        "height": 57.1
+                        "width": 536.7,
+                        "height": 63.1
                     },
                     "design": {
                         "x": 41.9,
@@ -142,8 +142,8 @@
                     "delta": {
                         "x": 3,
                         "y": -3.4,
-                        "width": -4.9,
-                        "height": 7.9
+                        "width": 1.9,
+                        "height": 13.9
                     }
                 },
                 {
@@ -152,7 +152,7 @@
                         "x": 44.5,
                         "y": 232.9,
                         "width": 534.9,
-                        "height": 103.9
+                        "height": 70
                     },
                     "design": {
                         "x": 44,
@@ -164,7 +164,7 @@
                         "x": 0.5,
                         "y": -7.8,
                         "width": 2.2,
-                        "height": 20.2
+                        "height": -13.7
                     }
                 },
                 {
@@ -191,10 +191,10 @@
                 {
                     "name": "banner annotation",
                     "live": {
-                        "x": 1252.8,
+                        "x": 1247.7,
                         "y": 39.7,
-                        "width": 112,
-                        "height": 59.5
+                        "width": 117.1,
+                        "height": 78.3
                     },
                     "design": {
                         "x": 1253.8,
@@ -203,10 +203,10 @@
                         "height": 54.4
                     },
                     "delta": {
-                        "x": -1,
+                        "x": -6.1,
                         "y": -1.1,
-                        "width": 0,
-                        "height": 5.1
+                        "width": 5.1,
+                        "height": 23.9
                     }
                 },
                 {
@@ -277,8 +277,8 @@
                     "live": {
                         "x": 43.9,
                         "y": 556.8,
-                        "width": 48.5,
-                        "height": 28.2
+                        "width": 41.5,
+                        "height": 35
                     },
                     "design": {
                         "x": 44,
@@ -289,15 +289,15 @@
                     "delta": {
                         "x": -0.1,
                         "y": 0,
-                        "width": 0.4,
-                        "height": 3.1
+                        "width": -6.6,
+                        "height": 9.9
                     }
                 },
                 {
                     "name": "first card dash",
                     "live": {
                         "x": 50.2,
-                        "y": 827.8,
+                        "y": 826.2,
                         "width": 29.3,
                         "height": 1.5
                     },
@@ -309,7 +309,7 @@
                     },
                     "delta": {
                         "x": 0,
-                        "y": -2.1,
+                        "y": -3.7,
                         "width": 0,
                         "height": 0.5
                     }
@@ -318,9 +318,9 @@
                     "name": "first card explore",
                     "live": {
                         "x": 50.2,
-                        "y": 853.3,
-                        "width": 155.8,
-                        "height": 20.8
+                        "y": 851.6,
+                        "width": 137,
+                        "height": 22.4
                     },
                     "design": {
                         "x": 52.3,
@@ -330,9 +330,9 @@
                     },
                     "delta": {
                         "x": -2.1,
-                        "y": -2.8,
-                        "width": 4,
-                        "height": 5.1
+                        "y": -4.5,
+                        "width": -14.8,
+                        "height": 6.7
                     }
                 },
                 {
@@ -402,8 +402,8 @@
                     "live": {
                         "x": 32.5,
                         "y": 30.8,
-                        "width": 177.2,
-                        "height": 30.8
+                        "width": 174.1,
+                        "height": 41.9
                     }
                 },
                 {
@@ -420,8 +420,8 @@
                     "live": {
                         "x": 31.8,
                         "y": 112.2,
-                        "width": 371.6,
-                        "height": 40.1
+                        "width": 329.3,
+                        "height": 39.5
                     }
                 },
                 {
@@ -430,7 +430,7 @@
                         "x": 31.5,
                         "y": 163.3,
                         "width": 375.2,
-                        "height": 72.8
+                        "height": 68.5
                     }
                 },
                 {
@@ -445,10 +445,10 @@
                 {
                     "name": "banner annotation",
                     "live": {
-                        "x": 878.4,
+                        "x": 876.2,
                         "y": 27.8,
-                        "width": 78.5,
-                        "height": 41.7
+                        "width": 80.7,
+                        "height": 54
                     }
                 },
                 {
@@ -483,15 +483,15 @@
                     "live": {
                         "x": 31.1,
                         "y": 390.8,
-                        "width": 35,
-                        "height": 19.8
+                        "width": 33.5,
+                        "height": 27.7
                     }
                 },
                 {
                     "name": "first card dash",
                     "live": {
                         "x": 35.5,
-                        "y": 579.9,
+                        "y": 576.3,
                         "width": 20.5,
                         "height": 1.5
                     }
@@ -500,9 +500,9 @@
                     "name": "first card explore",
                     "live": {
                         "x": 35.5,
-                        "y": 598.2,
-                        "width": 110,
-                        "height": 14.6
+                        "y": 594.6,
+                        "width": 104.5,
+                        "height": 18.1
                     }
                 },
                 {
@@ -548,8 +548,8 @@
                     "live": {
                         "x": 24.3,
                         "y": 22.7,
-                        "width": 141.8,
-                        "height": 24.3
+                        "width": 147.9,
+                        "height": 35
                     }
                 },
                 {
@@ -566,8 +566,8 @@
                     "live": {
                         "x": 23.7,
                         "y": 82.8,
-                        "width": 274.3,
-                        "height": 29.6
+                        "width": 213.5,
+                        "height": 25.8
                     }
                 },
                 {
@@ -576,7 +576,7 @@
                         "x": 23.5,
                         "y": 120.5,
                         "width": 276.9,
-                        "height": 53.8
+                        "height": 54.7
                     }
                 },
                 {
@@ -584,17 +584,17 @@
                     "live": {
                         "x": 22.7,
                         "y": 201.8,
-                        "width": 211.6,
+                        "width": 252.9,
                         "height": 28.7
                     }
                 },
                 {
                     "name": "banner annotation",
                     "live": {
-                        "x": 639.4,
+                        "x": 627.9,
                         "y": 20.5,
-                        "width": 66.5,
-                        "height": 36.8
+                        "width": 78,
+                        "height": 51.9
                     }
                 },
                 {
@@ -629,15 +629,15 @@
                     "live": {
                         "x": 23.2,
                         "y": 288.6,
-                        "width": 26.3,
-                        "height": 14.6
+                        "width": 27.5,
+                        "height": 22.4
                     }
                 },
                 {
                     "name": "first card dash",
                     "live": {
                         "x": 26.4,
-                        "y": 426.9,
+                        "y": 419.7,
                         "width": 15.2,
                         "height": 1.5
                     }
@@ -646,9 +646,9 @@
                     "name": "first card explore",
                     "live": {
                         "x": 26.4,
-                        "y": 440.8,
-                        "width": 82.8,
-                        "height": 11.1
+                        "y": 433.5,
+                        "width": 93.9,
+                        "height": 18.3
                     }
                 },
                 {
@@ -694,15 +694,15 @@
                     "live": {
                         "x": 4,
                         "y": 14,
-                        "width": 127.7,
-                        "height": 25.3
+                        "width": 149.3,
+                        "height": 34.6
                     }
                 },
                 {
                     "name": "banner dash",
                     "live": {
                         "x": 4,
-                        "y": 50.3,
+                        "y": 59.6,
                         "width": 20,
                         "height": 1.5
                     }
@@ -711,18 +711,18 @@
                     "name": "banner title",
                     "live": {
                         "x": 4,
-                        "y": 71.8,
-                        "width": 171.9,
-                        "height": 20.6
+                        "y": 81.1,
+                        "width": 144.7,
+                        "height": 17.2
                     }
                 },
                 {
                     "name": "banner subtitle",
                     "live": {
                         "x": 4,
-                        "y": 100.3,
+                        "y": 106.3,
                         "width": 178.2,
-                        "height": 33
+                        "height": 67.2
                     }
                 },
                 {
@@ -775,8 +775,8 @@
                     "live": {
                         "x": 13,
                         "y": 225,
-                        "width": 25.4,
-                        "height": 14
+                        "width": 23.1,
+                        "height": 18.7
                     }
                 },
                 {
@@ -793,7 +793,7 @@
                     "live": {
                         "x": 13,
                         "y": 381,
-                        "width": 81.4,
+                        "width": 91.3,
                         "height": 44
                     }
                 },
@@ -818,5 +818,5 @@
             ]
         }
     ],
-    "integrity": "680a0f58db5b925fe31e4ceafdb86172d052027b4e18a7943826a6c71a4481d7"
+    "integrity": "ff165f46787b99d5bace550689203df32d07d1f1790c76c5e31caf4961282a4d"
 }

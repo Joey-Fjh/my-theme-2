@@ -112,7 +112,7 @@
                 {%- if has_filters -%}
                     <aside class="collection-page__filters">
                         <div class="collection-page__filter-head">
-                            <h2 class="collection-page__filter-heading">
+                            <h2 class="collection-page__filter-heading label-m label-mono @max-[116rem]/collection-page:label-s @max-[116rem]/collection-page:label-mono">
                                 {%- render 'icons',
                                     icon: 'icon-sliders',
                                     size: 'xs',
@@ -135,7 +135,10 @@
                 <div class="collection-page__main">
                     {%- if has_page_products -%}
                         <div class="collection-page__toolbar">
-                            <p class="collection-page__summary" tabindex="-1">
+                            <p
+                                class="collection-page__summary note-l @max-[122rem]/collection-page:note-m @max-[102rem]/collection-page:note-s"
+                                tabindex="-1"
+                            >
                                 {%- if collection.products_count == 1 -%}
                                     {{-
                                         'collections.products_count.one'
@@ -172,7 +175,7 @@
                                 {%- if has_filters -%}
                                     <button
                                         type="button"
-                                        class="collection-page__filter-trigger"
+                                        class="collection-page__filter-trigger label-s label-mono"
                                         x-cloak
                                         data-dialog-target="{{ filters_drawer_id | escape }}"
                                         aria-label="{{ 'collections.filters.open_drawer' | t | escape }}"
@@ -192,7 +195,7 @@
                         {%- if has_filters -%}
                             <noscript>
                                 <details class="collection-page__nojs-filters" x-show="false">
-                                    <summary class="collection-page__nojs-summary">
+                                    <summary class="collection-page__nojs-summary label-s label-mono">
                                         {%- render 'icons',
                                             icon: 'icon-sliders',
                                             size: 'xs',
@@ -227,19 +230,22 @@
                     {%- elsif is_page_out_of_range -%}
                         <div class="collection-page__empty-wrap">
                             <p
-                                class="collection-page__summary collection-page__empty"
+                                class="collection-page__summary collection-page__empty copy-m"
                                 tabindex="-1"
                             >
                                 {{- 'collections.page_out_of_range' | t -}}
                             </p>
-                            <a href="{{ page_1_url }}" class="collection-page__empty-link">
+                            <a
+                                href="{{ page_1_url }}"
+                                class="collection-page__empty-link label-s label-mono"
+                            >
                                 {{- 'collections.back_to_first_page' | t -}}
                             </a>
                         </div>
                     {%- else -%}
                         <div class="collection-page__empty-wrap">
                             <p
-                                class="collection-page__summary collection-page__empty"
+                                class="collection-page__summary collection-page__empty copy-m"
                                 tabindex="-1"
                             >
                                 {{- 'collections.no_products' | t -}}
@@ -254,7 +260,7 @@
                     <div class="collection-page__drawer-head">
                         <h2
                             id="dialog-title-{{ filters_drawer_id | escape }}"
-                            class="collection-page__drawer-title"
+                            class="collection-page__drawer-title label-s label-mono"
                         >
                             {%- render 'icons',
                                 icon: 'icon-sliders',
@@ -321,13 +327,10 @@
         display: inline-flex;
         align-items: baseline;
         gap: 0.16em;
-        line-height: calc(var(--font-heading-line-height) * 0.8);
     }
 
     .collection-page .listing-hero--collection .listing-hero__title-slash {
         color: var(--cp-accent);
-        font-weight: var(--font-heading-weight-bold);
-        font-style: italic;
     }
 
     .collection-page .listing-hero--collection .listing-hero__subtitle {
@@ -335,9 +338,6 @@
         inset-block-start: 17.98cqi;
         max-width: 37.5cqi;
         text-transform: none;
-        font-size: calc(var(--font-heading-scale) * clamp(1.5rem, 2.35cqi, 3.3rem));
-        line-height: calc(var(--font-heading-line-height) * 1.15);
-        letter-spacing: calc(var(--font-heading-letter-spacing) + 0.005em);
     }
 
     .collection-page .listing-hero--collection .listing-hero__cta {
@@ -361,9 +361,6 @@
         inset-block-start: 24.5cqi;
         gap: 0.25cqi;
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(0.95rem, 1.05cqi, 1.45rem));
-        line-height: calc(var(--font-body-line-height) * 0.88);
-        letter-spacing: 0.04em;
         text-transform: none;
     }
 
@@ -429,12 +426,7 @@
         align-items: center;
         gap: 1.05rem;
         margin: 0;
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.25rem, 1.25cqi, 1.7rem));
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 
@@ -461,12 +453,7 @@
         border: 1px solid var(--cp-line-strong);
         border-radius: 0;
         background-color: rgb(var(--color-background));
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * 1.15rem);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
         cursor: pointer;
     }
@@ -494,12 +481,7 @@
         gap: 0.8rem;
         min-height: 4.4rem;
         padding-inline: 1.4rem;
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * 1.15rem);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
         cursor: pointer;
         list-style: none;
@@ -531,12 +513,7 @@
         align-items: center;
         gap: 1rem;
         margin: 0;
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * 1.35rem);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 
@@ -556,7 +533,7 @@
 
     @container collection-grid (min-width: 80.01rem) {
         .collection-page__body--with-filters .collection-page__grid {
-            grid-auto-rows: 29.5cqi;
+            grid-auto-rows: minmax(29.5cqi, auto);
         }
 
         .collection-page__body--with-filters .collection-page__grid .product-card {
@@ -588,13 +565,11 @@
 
     .collection-page__summary {
         margin: 0;
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.15rem, 1.18cqi, 1.65rem));
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
+    }
+
+    .collection-page__summary:not(.collection-page__empty) {
+        font-weight: var(--font-mono-weight);
     }
 
     .collection-page__summary:focus {
@@ -638,10 +613,6 @@
 
     .collection-page__empty {
         margin: 0;
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * var(--type-step-0));
-        letter-spacing: var(--font-body-letter-spacing);
-        text-transform: none;
         color: var(--color-subtle);
     }
 
@@ -655,12 +626,7 @@
         border: 1px solid rgb(var(--color-foreground));
         border-radius: 0;
         background-color: rgb(var(--color-background));
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * 1.2rem);
-        line-height: calc(var(--font-body-line-height) * 0.72);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
         text-decoration: none;
         color: rgb(var(--color-foreground));
     }
@@ -729,7 +695,6 @@
             inset-inline-start: 1.4rem;
             inset-block-start: auto;
             inset-block-end: 1.2rem;
-            font-size: calc(var(--font-body-scale) * 1rem);
         }
 
         .collection-page__tabs-wrap {
@@ -759,10 +724,6 @@
 
         .collection-page__toolbar-actions {
             flex-wrap: wrap;
-        }
-
-        .collection-page__summary {
-            font-size: calc(var(--font-body-scale) * 1.15rem);
         }
 
         .collection-page .collection-page__sort-form {

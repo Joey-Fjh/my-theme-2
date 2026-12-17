@@ -462,6 +462,31 @@
   .align-middle {
     vertical-align: middle;
   }
+  .title-2xl {
+    font-family: var(--font-heading-family);
+    font-style: var(--font-heading-style);
+    font-weight: var(--font-heading-weight);
+    line-height: var(--font-heading-line-height);
+    letter-spacing: var(--font-heading-letter-spacing);
+    text-transform: var(--font-heading-text-transform);
+    word-break: break-word;
+    text-wrap: balance;
+    color: rgb(var(--color-foreground));
+    --font-heading-tier-size: clamp(
+        calc(var(--font-heading-scale) * var(--font-heading-floor-2)),
+        min(
+            calc(var(--font-heading-scale) * var(--type-step-6)),
+            calc(var(--font-heading-scale) * var(--font-heading-cap-6) * 1cqi)
+        ),
+        calc(var(--font-heading-scale) * var(--type-step-6))
+    );
+    font-size: var(--font-heading-tier-size);
+    letter-spacing: var(--font-heading-tier-tracking);
+    line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-6)));
+    --font-heading-tier-tracking: calc(
+        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-6)
+    );
+  }
   .title-4xl {
     font-family: var(--font-heading-family);
     font-style: var(--font-heading-style);
@@ -949,6 +974,64 @@
       font-size: calc(var(--font-body-scale) * var(--type-step-0));
     }
   }
+  .max-tablet\:title-s {
+    @media (width < 48rem) {
+      font-family: var(--font-heading-family);
+      font-style: var(--font-heading-style);
+      font-weight: var(--font-heading-weight);
+      line-height: var(--font-heading-line-height);
+      letter-spacing: var(--font-heading-letter-spacing);
+      text-transform: var(--font-heading-text-transform);
+      word-break: break-word;
+      text-wrap: balance;
+      color: rgb(var(--color-foreground));
+      --font-heading-tier-size: clamp(
+        calc(var(--font-heading-scale) * var(--font-heading-floor-0)),
+        min(
+            calc(var(--font-heading-scale) * var(--type-step-1)),
+            calc(var(--font-heading-scale) * var(--font-heading-cap-1) * 1cqi)
+        ),
+        calc(var(--font-heading-scale) * var(--type-step-1))
+    );
+      font-size: var(--font-heading-tier-size);
+      letter-spacing: var(--font-heading-tier-tracking);
+      line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-1)));
+      --font-heading-tier-tracking: calc(
+        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-1)
+    );
+    }
+  }
+  .max-tablet\:price-m {
+    @media (width < 48rem) {
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: none;
+      font-variant-numeric: tabular-nums;
+      font-size: calc(var(--font-body-scale) * var(--type-step-0));
+    }
+  }
+  .max-tablet\:label-m {
+    @media (width < 48rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      font-size: calc(var(--font-body-scale) * var(--type-step-0));
+    }
+  }
+  .max-tablet\:label-s {
+    @media (width < 48rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+    }
+  }
   .max-tablet\:note-l {
     @media (width < 48rem) {
       line-height: var(--font-body-line-height);
@@ -956,6 +1039,125 @@
       text-transform: uppercase;
       font-family: var(--font-mono-family);
       font-size: calc(var(--font-body-scale) * var(--type-step-0));
+      font-weight: var(--font-mono-weight-bold);
+    }
+  }
+  .max-tablet\:note-m {
+    @media (width < 48rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+      font-weight: var(--font-mono-weight-bold);
+    }
+  }
+  .max-tablet\:copy-l {
+    @media (width < 48rem) {
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: var(--font-body-text-transform);
+      word-break: break-word;
+      font-size: calc(var(--font-body-scale) * var(--type-step-1));
+    }
+  }
+  .max-tablet\:copy-m {
+    @media (width < 48rem) {
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: var(--font-body-text-transform);
+      word-break: break-word;
+      font-size: calc(var(--font-body-scale) * var(--type-step-0));
+    }
+  }
+  .max-tablet\:copy-s {
+    @media (width < 48rem) {
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: var(--font-body-text-transform);
+      word-break: break-word;
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+    }
+  }
+  .max-tablet\:label-mono {
+    @media (width < 48rem) {
+      font-family: var(--font-mono-family);
+      font-weight: var(--font-mono-weight-bold);
+    }
+  }
+  .\@max-\[137\.7rem\]\/listing-hero\:title-xl {
+    @container listing-hero (width < 137.7rem) {
+      font-family: var(--font-heading-family);
+      font-style: var(--font-heading-style);
+      font-weight: var(--font-heading-weight);
+      line-height: var(--font-heading-line-height);
+      letter-spacing: var(--font-heading-letter-spacing);
+      text-transform: var(--font-heading-text-transform);
+      word-break: break-word;
+      text-wrap: balance;
+      color: rgb(var(--color-foreground));
+      --font-heading-tier-size: clamp(
+        calc(var(--font-heading-scale) * var(--font-heading-floor-1)),
+        min(
+            calc(var(--font-heading-scale) * var(--type-step-5)),
+            calc(var(--font-heading-scale) * var(--font-heading-cap-5) * 1cqi)
+        ),
+        calc(var(--font-heading-scale) * var(--type-step-5))
+    );
+      font-size: var(--font-heading-tier-size);
+      letter-spacing: var(--font-heading-tier-tracking);
+      line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-5)));
+      --font-heading-tier-tracking: calc(
+        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-5)
+    );
+    }
+  }
+  .\@max-\[137\.7rem\]\/listing-hero\:title-wordmark {
+    @container listing-hero (width < 137.7rem) {
+      font-weight: var(--font-heading-weight-bold);
+      font-style: italic;
+    }
+  }
+  .\@max-\[136rem\]\/listing-hero\:note-m {
+    @container listing-hero (width < 136rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+      font-weight: var(--font-mono-weight-bold);
+    }
+  }
+  .\@max-\[136rem\]\:copy-l {
+    @container (width < 136rem) {
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: var(--font-body-text-transform);
+      word-break: break-word;
+      font-size: calc(var(--font-body-scale) * var(--type-step-1));
+    }
+  }
+  .\@max-\[125rem\]\:label-s {
+    @container (width < 125rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+    }
+  }
+  .\@max-\[125rem\]\:label-mono {
+    @container (width < 125rem) {
+      font-family: var(--font-mono-family);
       font-weight: var(--font-mono-weight-bold);
     }
   }
@@ -986,6 +1188,70 @@
     );
     }
   }
+  .\@max-\[124rem\]\:copy-m {
+    @container (width < 124rem) {
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: var(--font-body-text-transform);
+      word-break: break-word;
+      font-size: calc(var(--font-body-scale) * var(--type-step-0));
+    }
+  }
+  .\@max-\[122rem\]\/listing-hero\:title-xl {
+    @container listing-hero (width < 122rem) {
+      font-family: var(--font-heading-family);
+      font-style: var(--font-heading-style);
+      font-weight: var(--font-heading-weight);
+      line-height: var(--font-heading-line-height);
+      letter-spacing: var(--font-heading-letter-spacing);
+      text-transform: var(--font-heading-text-transform);
+      word-break: break-word;
+      text-wrap: balance;
+      color: rgb(var(--color-foreground));
+      --font-heading-tier-size: clamp(
+        calc(var(--font-heading-scale) * var(--font-heading-floor-1)),
+        min(
+            calc(var(--font-heading-scale) * var(--type-step-5)),
+            calc(var(--font-heading-scale) * var(--font-heading-cap-5) * 1cqi)
+        ),
+        calc(var(--font-heading-scale) * var(--type-step-5))
+    );
+      font-size: var(--font-heading-tier-size);
+      letter-spacing: var(--font-heading-tier-tracking);
+      line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-5)));
+      --font-heading-tier-tracking: calc(
+        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-5)
+    );
+    }
+  }
+  .\@max-\[122rem\]\/collection-page\:note-m {
+    @container collection-page (width < 122rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+      font-weight: var(--font-mono-weight-bold);
+    }
+  }
+  .\@max-\[122rem\]\/listing-hero\:title-wordmark {
+    @container listing-hero (width < 122rem) {
+      font-weight: var(--font-heading-weight-bold);
+      font-style: italic;
+    }
+  }
+  .\@max-\[120rem\]\:note-m {
+    @container (width < 120rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+      font-weight: var(--font-mono-weight-bold);
+    }
+  }
   .\@max-\[120rem\]\/cart-frame\:copy-l {
     @container cart-frame (width < 120rem) {
       font-family: var(--font-body-family);
@@ -997,6 +1263,59 @@
       font-size: calc(var(--font-body-scale) * var(--type-step-1));
     }
   }
+  .\@max-\[120rem\]\:copy-s {
+    @container (width < 120rem) {
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: var(--font-body-text-transform);
+      word-break: break-word;
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+    }
+  }
+  .\@max-\[118rem\]\:label-s {
+    @container (width < 118rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+    }
+  }
+  .\@max-\[118rem\]\:label-mono {
+    @container (width < 118rem) {
+      font-family: var(--font-mono-family);
+      font-weight: var(--font-mono-weight-bold);
+    }
+  }
+  .\@max-\[116rem\]\/collection-page\:label-s {
+    @container collection-page (width < 116rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+    }
+  }
+  .\@max-\[116rem\]\/listing-hero\:label-s {
+    @container listing-hero (width < 116rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+    }
+  }
+  .\@max-\[116rem\]\/collection-page\:label-mono {
+    @container collection-page (width < 116rem) {
+      font-family: var(--font-mono-family);
+      font-weight: var(--font-mono-weight-bold);
+    }
+  }
   .\@max-\[112rem\]\/frame-geometry\:note-m {
     @container frame-geometry (width < 112rem) {
       line-height: var(--font-body-line-height);
@@ -1005,6 +1324,118 @@
       font-family: var(--font-mono-family);
       font-size: calc(var(--font-body-scale) * var(--type-step--1));
       font-weight: var(--font-mono-weight-bold);
+    }
+  }
+  .\@max-\[112rem\]\/listing-hero\:note-m {
+    @container listing-hero (width < 112rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+      font-weight: var(--font-mono-weight-bold);
+    }
+  }
+  .\@max-\[112rem\]\/listing-hero\:note-s {
+    @container listing-hero (width < 112rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: max(var(--font-note-floor), calc(var(--font-body-scale) * var(--type-step--2)));
+      font-weight: var(--font-mono-weight);
+    }
+  }
+  .\@max-\[110rem\]\:title-s {
+    @container (width < 110rem) {
+      font-family: var(--font-heading-family);
+      font-style: var(--font-heading-style);
+      font-weight: var(--font-heading-weight);
+      line-height: var(--font-heading-line-height);
+      letter-spacing: var(--font-heading-letter-spacing);
+      text-transform: var(--font-heading-text-transform);
+      word-break: break-word;
+      text-wrap: balance;
+      color: rgb(var(--color-foreground));
+      --font-heading-tier-size: clamp(
+        calc(var(--font-heading-scale) * var(--font-heading-floor-0)),
+        min(
+            calc(var(--font-heading-scale) * var(--type-step-1)),
+            calc(var(--font-heading-scale) * var(--font-heading-cap-1) * 1cqi)
+        ),
+        calc(var(--font-heading-scale) * var(--type-step-1))
+    );
+      font-size: var(--font-heading-tier-size);
+      letter-spacing: var(--font-heading-tier-tracking);
+      line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-1)));
+      --font-heading-tier-tracking: calc(
+        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-1)
+    );
+    }
+  }
+  .\@max-\[110rem\]\:copy-l {
+    @container (width < 110rem) {
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: var(--font-body-text-transform);
+      word-break: break-word;
+      font-size: calc(var(--font-body-scale) * var(--type-step-1));
+    }
+  }
+  .\@max-\[108rem\]\:copy-m {
+    @container (width < 108rem) {
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: var(--font-body-text-transform);
+      word-break: break-word;
+      font-size: calc(var(--font-body-scale) * var(--type-step-0));
+    }
+  }
+  .\@max-\[107rem\]\:note-m {
+    @container (width < 107rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+      font-weight: var(--font-mono-weight-bold);
+    }
+  }
+  .\@max-\[106\.2rem\]\/listing-hero\:title-l {
+    @container listing-hero (width < 106.2rem) {
+      font-family: var(--font-heading-family);
+      font-style: var(--font-heading-style);
+      font-weight: var(--font-heading-weight);
+      line-height: var(--font-heading-line-height);
+      letter-spacing: var(--font-heading-letter-spacing);
+      text-transform: var(--font-heading-text-transform);
+      word-break: break-word;
+      text-wrap: balance;
+      color: rgb(var(--color-foreground));
+      --font-heading-tier-size: clamp(
+        calc(var(--font-heading-scale) * var(--font-heading-floor-0)),
+        min(
+            calc(var(--font-heading-scale) * var(--type-step-4)),
+            calc(var(--font-heading-scale) * var(--font-heading-cap-4) * 1cqi)
+        ),
+        calc(var(--font-heading-scale) * var(--type-step-4))
+    );
+      font-size: var(--font-heading-tier-size);
+      letter-spacing: var(--font-heading-tier-tracking);
+      line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-4)));
+      --font-heading-tier-tracking: calc(
+        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-4)
+    );
+    }
+  }
+  .\@max-\[106\.2rem\]\/listing-hero\:title-wordmark {
+    @container listing-hero (width < 106.2rem) {
+      font-weight: var(--font-heading-weight-bold);
+      font-style: italic;
     }
   }
   .\@max-\[104rem\]\/cart-frame\:title-2xl {
@@ -1032,6 +1463,80 @@
       --font-heading-tier-tracking: calc(
         var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-6)
     );
+    }
+  }
+  .\@max-\[104rem\]\/listing-hero\:title-3xl {
+    @container listing-hero (width < 104rem) {
+      font-family: var(--font-heading-family);
+      font-style: var(--font-heading-style);
+      font-weight: var(--font-heading-weight);
+      line-height: var(--font-heading-line-height);
+      letter-spacing: var(--font-heading-letter-spacing);
+      text-transform: var(--font-heading-text-transform);
+      word-break: break-word;
+      text-wrap: balance;
+      color: rgb(var(--color-foreground));
+      --font-heading-tier-size: clamp(
+        calc(var(--font-heading-scale) * var(--font-heading-floor-3)),
+        min(
+            calc(var(--font-heading-scale) * var(--type-step-7)),
+            calc(var(--font-heading-scale) * var(--font-heading-cap-7) * 1cqi)
+        ),
+        calc(var(--font-heading-scale) * var(--type-step-7))
+    );
+      font-size: var(--font-heading-tier-size);
+      letter-spacing: var(--font-heading-tier-tracking);
+      line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-7)));
+      --font-heading-tier-tracking: calc(
+        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-7)
+    );
+    }
+  }
+  .\@max-\[104rem\]\/listing-hero\:title-wordmark {
+    @container listing-hero (width < 104rem) {
+      font-weight: var(--font-heading-weight-bold);
+      font-style: italic;
+    }
+  }
+  .\@max-\[102rem\]\/collection-page\:note-s {
+    @container collection-page (width < 102rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: max(var(--font-note-floor), calc(var(--font-body-scale) * var(--type-step--2)));
+      font-weight: var(--font-mono-weight);
+    }
+  }
+  .\@max-\[100rem\]\:note-s {
+    @container (width < 100rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: max(var(--font-note-floor), calc(var(--font-body-scale) * var(--type-step--2)));
+      font-weight: var(--font-mono-weight);
+    }
+  }
+  .\@max-\[100rem\]\:copy-s {
+    @container (width < 100rem) {
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: var(--font-body-text-transform);
+      word-break: break-word;
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+    }
+  }
+  .\@max-\[98rem\]\:label-s {
+    @container (width < 98rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
     }
   }
   .\@max-\[96rem\]\/cart-recs\:label-s {
@@ -1065,6 +1570,49 @@
       font-size: calc(var(--font-body-scale) * var(--type-step-0));
     }
   }
+  .\@max-\[94rem\]\/listing-hero\:title-l {
+    @container listing-hero (width < 94rem) {
+      font-family: var(--font-heading-family);
+      font-style: var(--font-heading-style);
+      font-weight: var(--font-heading-weight);
+      line-height: var(--font-heading-line-height);
+      letter-spacing: var(--font-heading-letter-spacing);
+      text-transform: var(--font-heading-text-transform);
+      word-break: break-word;
+      text-wrap: balance;
+      color: rgb(var(--color-foreground));
+      --font-heading-tier-size: clamp(
+        calc(var(--font-heading-scale) * var(--font-heading-floor-0)),
+        min(
+            calc(var(--font-heading-scale) * var(--type-step-4)),
+            calc(var(--font-heading-scale) * var(--font-heading-cap-4) * 1cqi)
+        ),
+        calc(var(--font-heading-scale) * var(--type-step-4))
+    );
+      font-size: var(--font-heading-tier-size);
+      letter-spacing: var(--font-heading-tier-tracking);
+      line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-4)));
+      --font-heading-tier-tracking: calc(
+        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-4)
+    );
+    }
+  }
+  .\@max-\[94rem\]\/listing-hero\:note-s {
+    @container listing-hero (width < 94rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: max(var(--font-note-floor), calc(var(--font-body-scale) * var(--type-step--2)));
+      font-weight: var(--font-mono-weight);
+    }
+  }
+  .\@max-\[94rem\]\/listing-hero\:title-wordmark {
+    @container listing-hero (width < 94rem) {
+      font-weight: var(--font-heading-weight-bold);
+      font-style: italic;
+    }
+  }
   .\@max-\[90rem\]\/service-strip-frame\:note-m {
     @container service-strip-frame (width < 90rem) {
       line-height: var(--font-body-line-height);
@@ -1083,6 +1631,71 @@
       font-family: var(--font-mono-family);
       font-size: max(var(--font-note-floor), calc(var(--font-body-scale) * var(--type-step--2)));
       font-weight: var(--font-mono-weight);
+    }
+  }
+  .\@max-\[89rem\]\:note-s {
+    @container (width < 89rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: max(var(--font-note-floor), calc(var(--font-body-scale) * var(--type-step--2)));
+      font-weight: var(--font-mono-weight);
+    }
+  }
+  .\@max-\[88rem\]\:title-xs {
+    @container (width < 88rem) {
+      font-family: var(--font-heading-family);
+      font-style: var(--font-heading-style);
+      font-weight: var(--font-heading-weight);
+      line-height: var(--font-heading-line-height);
+      letter-spacing: var(--font-heading-letter-spacing);
+      text-transform: var(--font-heading-text-transform);
+      word-break: break-word;
+      text-wrap: balance;
+      color: rgb(var(--color-foreground));
+      --font-heading-tier-size: clamp(
+        calc(var(--font-heading-scale) * var(--font-heading-floor-0)),
+        min(
+            calc(var(--font-heading-scale) * var(--type-step-0)),
+            calc(var(--font-heading-scale) * var(--font-heading-cap-0) * 1cqi)
+        ),
+        calc(var(--font-heading-scale) * var(--type-step-0))
+    );
+      font-size: var(--font-heading-tier-size);
+      letter-spacing: var(--font-heading-tier-tracking);
+      line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-0)));
+      --font-heading-tier-tracking: calc(
+        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-0)
+    );
+    }
+  }
+  .\@max-\[88rem\]\/listing-hero\:copy-l {
+    @container listing-hero (width < 88rem) {
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: var(--font-body-text-transform);
+      word-break: break-word;
+      font-size: calc(var(--font-body-scale) * var(--type-step-1));
+    }
+  }
+  .\@max-\[88rem\]\:copy-m {
+    @container (width < 88rem) {
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: var(--font-body-text-transform);
+      word-break: break-word;
+      font-size: calc(var(--font-body-scale) * var(--type-step-0));
+    }
+  }
+  .\@max-\[88rem\]\/listing-hero\:title-descriptor {
+    @container listing-hero (width < 88rem) {
+      font-weight: var(--font-heading-light-weight);
+      font-style: italic;
     }
   }
   .\@max-\[84rem\]\/cart-frame\:title-xl {
@@ -1109,6 +1722,60 @@
       line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-5)));
       --font-heading-tier-tracking: calc(
         var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-5)
+    );
+    }
+  }
+  .\@max-\[82\.1rem\]\/listing-hero\:title-m {
+    @container listing-hero (width < 82.1rem) {
+      font-family: var(--font-heading-family);
+      font-style: var(--font-heading-style);
+      font-weight: var(--font-heading-weight);
+      line-height: var(--font-heading-line-height);
+      letter-spacing: var(--font-heading-letter-spacing);
+      text-transform: var(--font-heading-text-transform);
+      word-break: break-word;
+      text-wrap: balance;
+      color: rgb(var(--color-foreground));
+      --font-heading-tier-size: clamp(
+        calc(var(--font-heading-scale) * var(--font-heading-floor-0)),
+        min(
+            calc(var(--font-heading-scale) * var(--type-step-2)),
+            calc(var(--font-heading-scale) * var(--font-heading-cap-2) * 1cqi)
+        ),
+        calc(var(--font-heading-scale) * var(--type-step-2))
+    );
+      font-size: var(--font-heading-tier-size);
+      letter-spacing: var(--font-heading-tier-tracking);
+      line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-2)));
+      --font-heading-tier-tracking: calc(
+        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-2)
+    );
+    }
+  }
+  .\@max-\[82rem\]\/listing-hero\:title-2xl {
+    @container listing-hero (width < 82rem) {
+      font-family: var(--font-heading-family);
+      font-style: var(--font-heading-style);
+      font-weight: var(--font-heading-weight);
+      line-height: var(--font-heading-line-height);
+      letter-spacing: var(--font-heading-letter-spacing);
+      text-transform: var(--font-heading-text-transform);
+      word-break: break-word;
+      text-wrap: balance;
+      color: rgb(var(--color-foreground));
+      --font-heading-tier-size: clamp(
+        calc(var(--font-heading-scale) * var(--font-heading-floor-2)),
+        min(
+            calc(var(--font-heading-scale) * var(--type-step-6)),
+            calc(var(--font-heading-scale) * var(--font-heading-cap-6) * 1cqi)
+        ),
+        calc(var(--font-heading-scale) * var(--type-step-6))
+    );
+      font-size: var(--font-heading-tier-size);
+      letter-spacing: var(--font-heading-tier-tracking);
+      line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-6)));
+      --font-heading-tier-tracking: calc(
+        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-6)
     );
     }
   }
@@ -1154,6 +1821,28 @@
       font-size: calc(var(--font-body-scale) * var(--type-step--1));
     }
   }
+  .\@max-\[82\.1rem\]\/listing-hero\:title-wordmark {
+    @container listing-hero (width < 82.1rem) {
+      font-weight: var(--font-heading-weight-bold);
+      font-style: italic;
+    }
+  }
+  .\@max-\[82rem\]\/listing-hero\:title-wordmark {
+    @container listing-hero (width < 82rem) {
+      font-weight: var(--font-heading-weight-bold);
+      font-style: italic;
+    }
+  }
+  .\@max-\[78rem\]\/listing-hero\:note-m {
+    @container listing-hero (width < 78rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+      font-weight: var(--font-mono-weight-bold);
+    }
+  }
   .\@max-\[76rem\]\/endorsement-frame\:note-m {
     @container endorsement-frame (width < 76rem) {
       line-height: var(--font-body-line-height);
@@ -1185,6 +1874,60 @@
       font-size: calc(var(--font-body-scale) * var(--type-step--1));
     }
   }
+  .\@max-\[72rem\]\:label-s {
+    @container (width < 72rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+    }
+  }
+  .\@max-\[72rem\]\:copy-s {
+    @container (width < 72rem) {
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: var(--font-body-text-transform);
+      word-break: break-word;
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+    }
+  }
+  .\@max-\[68rem\]\/listing-hero\:title-m {
+    @container listing-hero (width < 68rem) {
+      font-family: var(--font-heading-family);
+      font-style: var(--font-heading-style);
+      font-weight: var(--font-heading-weight);
+      line-height: var(--font-heading-line-height);
+      letter-spacing: var(--font-heading-letter-spacing);
+      text-transform: var(--font-heading-text-transform);
+      word-break: break-word;
+      text-wrap: balance;
+      color: rgb(var(--color-foreground));
+      --font-heading-tier-size: clamp(
+        calc(var(--font-heading-scale) * var(--font-heading-floor-0)),
+        min(
+            calc(var(--font-heading-scale) * var(--type-step-2)),
+            calc(var(--font-heading-scale) * var(--font-heading-cap-2) * 1cqi)
+        ),
+        calc(var(--font-heading-scale) * var(--type-step-2))
+    );
+      font-size: var(--font-heading-tier-size);
+      letter-spacing: var(--font-heading-tier-tracking);
+      line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-2)));
+      --font-heading-tier-tracking: calc(
+        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-2)
+    );
+    }
+  }
+  .\@max-\[68rem\]\/listing-hero\:title-wordmark {
+    @container listing-hero (width < 68rem) {
+      font-weight: var(--font-heading-weight-bold);
+      font-style: italic;
+    }
+  }
   .\@max-\[64rem\]\/product-main-frame\:note-s {
     @container product-main-frame (width < 64rem) {
       line-height: var(--font-body-line-height);
@@ -1204,6 +1947,23 @@
       text-transform: var(--font-body-text-transform);
       word-break: break-word;
       font-size: calc(var(--font-body-scale) * var(--type-step--1));
+    }
+  }
+  .\@max-\[58rem\]\/listing-hero\:copy-m {
+    @container listing-hero (width < 58rem) {
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: var(--font-body-text-transform);
+      word-break: break-word;
+      font-size: calc(var(--font-body-scale) * var(--type-step-0));
+    }
+  }
+  .\@max-\[58rem\]\/listing-hero\:title-descriptor {
+    @container listing-hero (width < 58rem) {
+      font-weight: var(--font-heading-light-weight);
+      font-style: italic;
     }
   }
   .\@max-\[56rem\]\/cart-frame\:price-m {
@@ -1254,6 +2014,60 @@
     );
     }
   }
+  .\@max-\[48rem\]\/listing-hero\:title-3xl {
+    @container listing-hero (width < 48rem) {
+      font-family: var(--font-heading-family);
+      font-style: var(--font-heading-style);
+      font-weight: var(--font-heading-weight);
+      line-height: var(--font-heading-line-height);
+      letter-spacing: var(--font-heading-letter-spacing);
+      text-transform: var(--font-heading-text-transform);
+      word-break: break-word;
+      text-wrap: balance;
+      color: rgb(var(--color-foreground));
+      --font-heading-tier-size: clamp(
+        calc(var(--font-heading-scale) * var(--font-heading-floor-3)),
+        min(
+            calc(var(--font-heading-scale) * var(--type-step-7)),
+            calc(var(--font-heading-scale) * var(--font-heading-cap-7) * 1cqi)
+        ),
+        calc(var(--font-heading-scale) * var(--type-step-7))
+    );
+      font-size: var(--font-heading-tier-size);
+      letter-spacing: var(--font-heading-tier-tracking);
+      line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-7)));
+      --font-heading-tier-tracking: calc(
+        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-7)
+    );
+    }
+  }
+  .\@max-\[48rem\]\/listing-hero\:title-l {
+    @container listing-hero (width < 48rem) {
+      font-family: var(--font-heading-family);
+      font-style: var(--font-heading-style);
+      font-weight: var(--font-heading-weight);
+      line-height: var(--font-heading-line-height);
+      letter-spacing: var(--font-heading-letter-spacing);
+      text-transform: var(--font-heading-text-transform);
+      word-break: break-word;
+      text-wrap: balance;
+      color: rgb(var(--color-foreground));
+      --font-heading-tier-size: clamp(
+        calc(var(--font-heading-scale) * var(--font-heading-floor-0)),
+        min(
+            calc(var(--font-heading-scale) * var(--type-step-4)),
+            calc(var(--font-heading-scale) * var(--font-heading-cap-4) * 1cqi)
+        ),
+        calc(var(--font-heading-scale) * var(--type-step-4))
+    );
+      font-size: var(--font-heading-tier-size);
+      letter-spacing: var(--font-heading-tier-tracking);
+      line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-4)));
+      --font-heading-tier-tracking: calc(
+        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-4)
+    );
+    }
+  }
   .\@max-\[48rem\]\/faq-frame\:label-s {
     @container faq-frame (width < 48rem) {
       line-height: var(--font-body-line-height);
@@ -1275,6 +2089,39 @@
       font-size: calc(var(--font-body-scale) * var(--type-step--1));
     }
   }
+  .\@max-\[48rem\]\/listing-hero\:title-wordmark {
+    @container listing-hero (width < 48rem) {
+      font-weight: var(--font-heading-weight-bold);
+      font-style: italic;
+    }
+  }
+  .\@max-\[37rem\]\/listing-hero\:title-m {
+    @container listing-hero (width < 37rem) {
+      font-family: var(--font-heading-family);
+      font-style: var(--font-heading-style);
+      font-weight: var(--font-heading-weight);
+      line-height: var(--font-heading-line-height);
+      letter-spacing: var(--font-heading-letter-spacing);
+      text-transform: var(--font-heading-text-transform);
+      word-break: break-word;
+      text-wrap: balance;
+      color: rgb(var(--color-foreground));
+      --font-heading-tier-size: clamp(
+        calc(var(--font-heading-scale) * var(--font-heading-floor-0)),
+        min(
+            calc(var(--font-heading-scale) * var(--type-step-2)),
+            calc(var(--font-heading-scale) * var(--font-heading-cap-2) * 1cqi)
+        ),
+        calc(var(--font-heading-scale) * var(--type-step-2))
+    );
+      font-size: var(--font-heading-tier-size);
+      letter-spacing: var(--font-heading-tier-tracking);
+      line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-2)));
+      --font-heading-tier-tracking: calc(
+        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-2)
+    );
+    }
+  }
   .\@min-\[56rem\]\/cart-frame\:title-descriptor {
     @container cart-frame (width >= 56rem) {
       font-weight: var(--font-heading-light-weight);
@@ -1289,6 +2136,119 @@
       font-family: var(--font-body-family);
       font-weight: var(--font-body-weight-bold);
       font-size: calc(var(--font-body-scale) * var(--type-step-0));
+    }
+  }
+  .\[\&_\.listing-hero\\_\\_meta\]\:copy-xl {
+    & .listing-hero__meta {
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: var(--font-body-text-transform);
+      word-break: break-word;
+      font-size: calc(var(--font-body-scale) * var(--type-step-2));
+    }
+  }
+  .\@max-\[136rem\]\/search-page\:\[\&_\.listing-hero\\_\\_meta\]\:copy-l {
+    @container search-page (width < 136rem) {
+      & .listing-hero__meta {
+        font-family: var(--font-body-family);
+        font-style: var(--font-body-style);
+        line-height: var(--font-body-line-height);
+        letter-spacing: var(--font-body-letter-spacing);
+        text-transform: var(--font-body-text-transform);
+        word-break: break-word;
+        font-size: calc(var(--font-body-scale) * var(--type-step-1));
+      }
+    }
+  }
+  .\@max-\[108rem\]\/search-page\:\[\&_\.listing-hero\\_\\_meta\]\:copy-m {
+    @container search-page (width < 108rem) {
+      & .listing-hero__meta {
+        font-family: var(--font-body-family);
+        font-style: var(--font-body-style);
+        line-height: var(--font-body-line-height);
+        letter-spacing: var(--font-body-letter-spacing);
+        text-transform: var(--font-body-text-transform);
+        word-break: break-word;
+        font-size: calc(var(--font-body-scale) * var(--type-step-0));
+      }
+    }
+  }
+  .\@max-\[88rem\]\/search-page\:\[\&_\.listing-hero\\_\\_meta\]\:copy-s {
+    @container search-page (width < 88rem) {
+      & .listing-hero__meta {
+        font-family: var(--font-body-family);
+        font-style: var(--font-body-style);
+        line-height: var(--font-body-line-height);
+        letter-spacing: var(--font-body-letter-spacing);
+        text-transform: var(--font-body-text-transform);
+        word-break: break-word;
+        font-size: calc(var(--font-body-scale) * var(--type-step--1));
+      }
+    }
+  }
+  .\@max-\[88rem\]\/search-page\:\[\&_\.listing-hero\\_\\_subtitle\]\:copy-xl {
+    @container search-page (width < 88rem) {
+      & .listing-hero__subtitle {
+        font-family: var(--font-body-family);
+        font-style: var(--font-body-style);
+        line-height: var(--font-body-line-height);
+        letter-spacing: var(--font-body-letter-spacing);
+        text-transform: var(--font-body-text-transform);
+        word-break: break-word;
+        font-size: calc(var(--font-body-scale) * var(--type-step-2));
+      }
+    }
+  }
+  .\@max-\[88rem\]\/search-page\:\[\&_\.listing-hero\\_\\_subtitle\]\:title-descriptor {
+    @container search-page (width < 88rem) {
+      & .listing-hero__subtitle {
+        font-weight: var(--font-heading-light-weight);
+        font-style: italic;
+      }
+    }
+  }
+  .\@max-\[65rem\]\/search-page\:\[\&_\.listing-hero\\_\\_subtitle\]\:copy-l {
+    @container search-page (width < 65rem) {
+      & .listing-hero__subtitle {
+        font-family: var(--font-body-family);
+        font-style: var(--font-body-style);
+        line-height: var(--font-body-line-height);
+        letter-spacing: var(--font-body-letter-spacing);
+        text-transform: var(--font-body-text-transform);
+        word-break: break-word;
+        font-size: calc(var(--font-body-scale) * var(--type-step-1));
+      }
+    }
+  }
+  .\@max-\[65rem\]\/search-page\:\[\&_\.listing-hero\\_\\_subtitle\]\:title-descriptor {
+    @container search-page (width < 65rem) {
+      & .listing-hero__subtitle {
+        font-weight: var(--font-heading-light-weight);
+        font-style: italic;
+      }
+    }
+  }
+  .\@min-\[131\.181rem\]\/search-page\:\[\&_\.listing-hero\\_\\_subtitle\]\:copy-display {
+    @container search-page (width >= 131.181rem) {
+      & .listing-hero__subtitle {
+        font-family: var(--font-body-family);
+        font-style: var(--font-body-style);
+        line-height: var(--font-body-line-height);
+        letter-spacing: var(--font-body-letter-spacing);
+        text-transform: var(--font-body-text-transform);
+        word-break: break-word;
+        font-size: calc(var(--font-body-scale) * var(--type-step-5));
+      }
+    }
+  }
+  .\@min-\[131\.181rem\]\/search-page\:\[\&_\.listing-hero\\_\\_subtitle\]\:title-descriptor {
+    @container search-page (width >= 131.181rem) {
+      & .listing-hero__subtitle {
+        font-weight: var(--font-heading-light-weight);
+        font-style: italic;
+      }
     }
   }
   .\[\&_\.mega-menu\\_\\_card-text\]\:copy-s {
@@ -1425,8 +2385,42 @@
       font-weight: var(--font-mono-weight-bold);
     }
   }
+  .\[\&_\.pagination\\_\\_link\]\:copy-xl {
+    & .pagination__link {
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: var(--font-body-text-transform);
+      word-break: break-word;
+      font-size: calc(var(--font-body-scale) * var(--type-step-2));
+    }
+  }
+  .max-tablet\:\[\&_\.pagination\\_\\_link\]\:copy-l {
+    @media (width < 48rem) {
+      & .pagination__link {
+        font-family: var(--font-body-family);
+        font-style: var(--font-body-style);
+        line-height: var(--font-body-line-height);
+        letter-spacing: var(--font-body-letter-spacing);
+        text-transform: var(--font-body-text-transform);
+        word-break: break-word;
+        font-size: calc(var(--font-body-scale) * var(--type-step-1));
+      }
+    }
+  }
   .\[\&_\.product-card\\_\\_badge\]\:note-m {
     & .product-card__badge {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+      font-weight: var(--font-mono-weight-bold);
+    }
+  }
+  .\[\&_\.product-card\\_\\_eyebrow\]\:note-m {
+    & .product-card__eyebrow {
       line-height: var(--font-body-line-height);
       letter-spacing: var(--font-caps-letter-spacing);
       text-transform: uppercase;
@@ -1498,6 +2492,19 @@
       }
     }
   }
+  .\@max-\[48rem\]\:\[\&_\.product-card\\_\\_price\]\:price-m {
+    @container (width < 48rem) {
+      & .product-card__price {
+        font-family: var(--font-body-family);
+        font-weight: var(--font-body-weight-bold);
+        line-height: var(--font-body-line-height);
+        letter-spacing: var(--font-body-letter-spacing);
+        text-transform: none;
+        font-variant-numeric: tabular-nums;
+        font-size: calc(var(--font-body-scale) * var(--type-step-0));
+      }
+    }
+  }
   .\[\&_\.product-card\\_\\_rating-text\]\:note-m {
     & .product-card__rating-text {
       line-height: var(--font-body-line-height);
@@ -1517,6 +2524,17 @@
       text-transform: var(--font-body-text-transform);
       word-break: break-word;
       font-size: calc(var(--font-body-scale) * var(--type-step-0));
+    }
+  }
+  .\[\&_\.product-card\\_\\_subtitle\]\:copy-s {
+    & .product-card__subtitle {
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: var(--font-body-text-transform);
+      word-break: break-word;
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
     }
   }
   .\@max-\[96rem\]\/cart-recs\:\[\&_\.product-card\\_\\_subtitle\]\:copy-s {
@@ -1541,6 +2559,28 @@
         letter-spacing: var(--font-body-letter-spacing);
         text-transform: var(--font-body-text-transform);
         word-break: break-word;
+        font-size: calc(var(--font-body-scale) * var(--type-step--1));
+      }
+    }
+  }
+  .\[\&_\.product-card\\_\\_title\]\:label-m {
+    & .product-card__title {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      font-size: calc(var(--font-body-scale) * var(--type-step-0));
+    }
+  }
+  .\@max-\[48rem\]\:\[\&_\.product-card\\_\\_title\]\:label-s {
+    @container (width < 48rem) {
+      & .product-card__title {
+        line-height: var(--font-body-line-height);
+        letter-spacing: var(--font-caps-letter-spacing);
+        text-transform: uppercase;
+        font-family: var(--font-body-family);
+        font-weight: var(--font-body-weight-bold);
         font-size: calc(var(--font-body-scale) * var(--type-step--1));
       }
     }

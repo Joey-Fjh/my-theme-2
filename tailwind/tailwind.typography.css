@@ -190,6 +190,10 @@ font body
     @apply body-base;
     font-size: calc(var(--font-body-scale) * var(--type-step-2));
 }
+@utility copy-display {
+    @apply body-base;
+    font-size: calc(var(--font-body-scale) * var(--type-step-5));
+}
 
 /* Shared treatment for uppercase notes and control labels */
 @utility caps-base {

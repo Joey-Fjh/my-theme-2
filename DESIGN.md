@@ -98,6 +98,10 @@ Page canvas inherits `scheme-1`. A second brand palette and dark/gradient scheme
 
 ### Typography roles
 
+**Role variants (D1).** The role sets size, family and letter-spacing. Where the design's weight or case differs from the role, the section stylesheet sets only `font-weight` from the font setting variables (`var(--font-*-weight*)`) and `text-transform` on that element; core weight and case utilities are not used.
+
+**Display paragraph.** `copy-display` uses step 5 for a listing hero line at title size, such as the search results subtitle.
+
 Shopify font-library availability (and real italic/light/monospace faces via `font_modify`) is **deferred to mapping**. Observed treatments below are `approx.` on the `1642px` canvas.
 
 | Role | Where seen | Observed treatment | Tier mapping | Block/style gap |

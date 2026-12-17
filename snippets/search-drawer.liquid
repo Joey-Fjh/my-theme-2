@@ -15,7 +15,7 @@
                     class="search-drawer__popular-link"
                     href="{{ routes.search_url }}?q={{ term | url_encode }}"
                 >
-                    <span class="search-drawer__popular-term">{{ term | escape }}</span>
+                    <span class="search-drawer__popular-term copy-l">{{ term | escape }}</span>
                     {%- render 'icons',
                         icon: 'icon-arrow-right',
                         size: 'sm',
@@ -37,7 +37,7 @@
     >
         <div class="search-drawer__body">
             <div class="search-drawer__header">
-                <h2 id="dialog-title-search-drawer" class="search-drawer__title">
+                <h2 id="dialog-title-search-drawer" class="search-drawer__title title-l">
                     <span>{{ 'search.search' | t }}</span>
                 </h2>
                 <button
@@ -50,8 +50,8 @@
                 </button>
             </div>
 
-            <p class="search-drawer__kicker">{{ 'search.drawer.kicker' | t }}</p>
-            <h3 class="search-drawer__heading">{{ 'search.drawer.heading' | t }}</h3>
+            <p class="search-drawer__kicker note-l max-tablet:note-m">{{ 'search.drawer.kicker' | t }}</p>
+            <h3 class="search-drawer__heading title-m max-tablet:title-s">{{ 'search.drawer.heading' | t }}</h3>
             <form action="{{ routes.search_url }}" method="get" role="search">
                 <div class="search-drawer__field">
                     <label class="sr-only" for="SearchDrawerInput">{{ 'search.search' | t }}</label>
@@ -67,7 +67,7 @@
                     </button>
                     <input
                         id="SearchDrawerInput"
-                        class="search-drawer__input"
+                        class="search-drawer__input copy-xl max-tablet:copy-l"
                         type="search"
                         name="q"
                         value="{{ search.terms | escape }}"
@@ -96,7 +96,7 @@
             </form>
 
             {%- if popular_links != blank -%}
-                <h3 class="search-drawer__popular-label">{{ 'search.drawer.popular' | t }}</h3>
+                <h3 class="search-drawer__popular-label note-l max-tablet:note-m">{{ 'search.drawer.popular' | t }}</h3>
                 <ul class="search-drawer__popular" role="list">
                     {{- popular_links -}}
                 </ul>
@@ -104,10 +104,10 @@
 
             <div class="search-drawer__products" x-show="term" x-cloak>
                 <div class="search-drawer__products-header">
-                    <h3 class="search-drawer__products-label">
+                    <h3 class="search-drawer__products-label note-l max-tablet:note-m">
                         {{- 'search.drawer.products' | t -}}
                     </h3>
-                    <a class="search-drawer__view-all" :href="resultsUrl">
+                    <a class="search-drawer__view-all label-m max-tablet:label-s" :href="resultsUrl">
                         {{- 'search.drawer.view_all' | t -}}
                         {%- render 'icons',
                             icon: 'icon-arrow-right',
@@ -126,8 +126,8 @@
             </div>
             <span class="sr-only" role="status" aria-live="polite" x-text="status"></span>
         </div>
-        <div class="search-drawer__tips">
-            <p class="search-drawer__tips-label">
+        <div class="search-drawer__tips copy-m max-tablet:copy-s">
+            <p class="search-drawer__tips-label note-l max-tablet:note-m">
                 {{- 'search.drawer.tips' | t: shop_name: shop.name -}}
             </p>
             <p>{{ 'search.drawer.tip_explore' | t }}</p>
@@ -193,11 +193,6 @@
         align-items: flex-start;
         gap: 1.7rem;
         margin: 0;
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-heading-scale) * 3.5rem);
-        font-weight: var(--font-heading-weight-bold);
-        line-height: calc(var(--font-heading-line-height) * 0.89);
-        letter-spacing: inherit;
         text-transform: uppercase;
     }
 
@@ -244,12 +239,7 @@
     .search-drawer__tips-label {
         width: fit-content;
         margin: 0;
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * 1.55rem);
         font-weight: var(--font-mono-weight);
-        line-height: calc(var(--font-body-line-height) * 0.5);
-        letter-spacing: inherit;
-        text-transform: uppercase;
     }
 
     .search-drawer__kicker {
@@ -259,11 +249,7 @@
     .search-drawer__heading {
         width: fit-content;
         margin: 3.1rem 0 3.8rem;
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-heading-scale) * 2.33rem);
         font-weight: var(--font-heading-weight-regular);
-        line-height: calc(var(--font-heading-line-height) * 0.69);
-        letter-spacing: inherit;
         text-transform: uppercase;
     }
 
@@ -299,7 +285,6 @@
         border: 0;
         background: transparent;
         color: inherit;
-        font-size: calc(var(--font-body-scale) * 2.4rem);
         font-weight: var(--font-body-weight-light);
     }
 
@@ -331,9 +316,7 @@
     }
 
     .search-drawer__popular-term {
-        font-size: calc(var(--font-body-scale) * 2.06rem);
         font-weight: var(--font-body-weight-light);
-        line-height: calc(var(--font-body-line-height) * 0.8);
     }
 
     /* Trim the outer leading while keeping a full line between wrapped terms. */
@@ -363,7 +346,6 @@
 
     .search-drawer__products-label {
         margin-block-start: 0.6rem;
-        font-size: calc(var(--font-body-scale) * 1.66rem);
     }
 
     .search-drawer__view-all,
@@ -380,8 +362,7 @@
         max-width: 45%;
         margin-inline-end: 4.4rem;
         margin-block-end: 0.3rem;
-        font-size: calc(var(--font-body-scale) * 1.45rem);
-        text-transform: uppercase;
+        font-weight: var(--font-body-weight);
     }
 
     .search-drawer__view-arrow {
@@ -398,15 +379,12 @@
         padding: 1.9rem var(--search-gutter) 1.25rem;
         border-top: 1px solid var(--color-line);
         background: var(--color-surface-muted);
-        font-size: calc(var(--font-body-scale) * 1.8rem);
         font-weight: var(--font-body-weight-light);
     }
 
     .search-drawer__tips-label {
         margin-block-end: 1rem;
         color: var(--search-accent);
-        letter-spacing: 0.04em;
-        line-height: var(--font-body-line-height);
     }
 
     .search-drawer__tips p:last-child {
@@ -437,7 +415,6 @@
         .search-drawer__title {
             align-items: center;
             gap: 1rem;
-            font-size: calc(var(--font-heading-scale) * 2.6rem);
         }
 
         .search-drawer__title::before {
@@ -455,8 +432,6 @@
         .search-drawer__tips-label,
         .search-drawer__view-all {
             margin-inline: 0;
-            font-size: calc(var(--font-body-scale) * 1.3rem);
-            line-height: var(--font-body-line-height);
         }
 
         .search-drawer__kicker,
@@ -467,8 +442,6 @@
 
         .search-drawer__heading {
             margin-block: 1rem 1.8rem;
-            font-size: calc(var(--font-heading-scale) * 1.9rem);
-            line-height: var(--font-heading-line-height);
         }
 
         .search-drawer__field {
@@ -479,12 +452,6 @@
         .search-drawer__search-icon {
             width: 4rem;
             height: 4rem;
-        }
-
-        .search-drawer__input,
-        .search-drawer__popular-term {
-            font-size: calc(var(--font-body-scale) * 1.8rem);
-            line-height: var(--font-body-line-height);
         }
 
         .search-drawer__popular-link {
@@ -506,7 +473,6 @@
 
         .search-drawer__tips {
             padding-block: 1.4rem;
-            font-size: calc(var(--font-body-scale) * 1.4rem);
         }
 
         .search-drawer__tips-label {

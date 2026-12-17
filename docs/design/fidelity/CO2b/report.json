@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "CO2b",
-    "generatedAt": "2026-12-16T17:36:24.773Z",
+    "generatedAt": "2026-12-17T08:14:00.072Z",
     "spec": "docs/design/fidelity/CO2b/spec.json",
     "design": "docs/design/inputs/collection-desktop.png",
     "designHash": "e150ae745a8175b674b382999bec58754d25201f8daaff73400d40be31637664",
@@ -11,20 +11,20 @@
     "specHash": "4835f4475e36da78900db9bbb0defc22ab617865279a0fbf9ed3e68a87167407",
     "sources": {
         "templates/collection.json": "ba5559b8a72fedc4985bcfd6b2b268a6f11de104da73788ae9991e7b0dc6d8b2",
-        "sections/collection.liquid": "d417b48a78dd8c4e6c73bbc50650456bc8328cfd5df897dd85095563808c7c7d",
+        "sections/collection.liquid": "783f66ad7829a36917753ecb21a1643c7f2886f97509beba88184eee0461dc23",
         "sections/search.liquid": "62f736e58b6aa6ee46413471f71c719a81ebe99d33436aac9afdc5498ecbe2a4",
-        "snippets/listing-hero.liquid": "12c526607944e75fe3a750e49a3dbece219a55299f7d40d3f6cd8637a67503a0",
-        "snippets/listing-tabs.liquid": "36ebb292903563708e7a25cd74b5baa1f0cf65e677b5a7f089e3f33dad006c41",
-        "snippets/listing-sort.liquid": "5fc31baf0c242c0731c1a787047a3bde36ec3680e012527b81f3a362e6f2edb7",
-        "snippets/listing-grid.liquid": "b4966cb4f3f036443c978507bd3b09f8aa3fcd1be042195e5b69bcd7737c57a4",
-        "snippets/listing-filters.liquid": "520fe3e2bd1c695f93ba12f1f99ad1cff2fe56f646c8ecf4648505cba61a5f6f",
+        "snippets/listing-hero.liquid": "6ef768cc2351e3f20962759ff8e29f2af8291e4398727508178e86fde1e71e5d",
+        "snippets/listing-tabs.liquid": "25c56adbe086e665044b27e52e43eb50b268b3daafb55525435c7e306a445727",
+        "snippets/listing-sort.liquid": "c3f531d66463acb8d84c5fada6f03ffbf40dc581a05c779d01b311c50cb276a7",
+        "snippets/listing-grid.liquid": "a84f899b75180e0ce91f6f2bd7515da966500fafef3a5043cd0d8433b3a95231",
+        "snippets/listing-filters.liquid": "a4956385f2b0ed2979ed85b062826a655efe9859c0038d54b6d3e2812d3a93c1",
         "assets/icon-sliders.svg": "aa5ebe36a573da95e685eb285b64af0a708d79d253149f4e384a0c298b3d286b",
         "assets/listing-filters.js": "41e7e3cf33c52de8a41eee0380416d52887e5d8c8dd4668bb724399e6b812b93",
         "assets/section-pagination.js": "8e08ce03859bc42f6d01018c26d075b64cab50ad820034b8eed4f99faea8fd82",
         "snippets/ui-dialog.liquid": "fe8541501e7122d2aa6a8ca616b37ee789238839df566fb25de4542bc5123e2e",
         "snippets/scripts.liquid": "2e0f3d222981f1a53192cc9421453dd5fdec5c435be8bc021c3551adc14a25a8",
         "snippets/product-card.liquid": "96db857a4958ac8151b2d26a460a1ff367e3e4f00f3476bf9510390d95d80c65",
-        "snippets/pagination.liquid": "9d8e3e6042e7806ca2f8ef9dcdf0fb0b7ad95bcddd99beff4a3f61178455591e",
+        "snippets/pagination.liquid": "0b6110ce83088a38127a8ff5b9c5b0236c3b8f01d2f004863c0c7cd98eb2125e",
         "sections/service-strip.liquid": "f73c032b9c02e2171625c4b93ff45c70c4c3d64a2ee89e6c19f023b129d377c9",
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
@@ -32,19 +32,19 @@
         "snippets/css-variables.liquid": "bc6ba96ddd6654c4e2af6c84a38c8a3beff7514f126ef3c690b2a7a82ab5f4db",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "05d504b867b4a47132c67b7fdb3cbe6948a9dc4b9caac8bba342a308fb691878",
-        "assets/tailwind.output.css": "ab75c9fed9e74341c565921850645a3ecd6a9fe4defd96ba6f2858612fb97b51",
+        "assets/tailwind.output.css": "2a71e0958c77475c0a1c1dd30a1ddecb2b1d0db966f627798f08c9c530ea208f",
         "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7",
         "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
     },
     "artifacts": {
-        "w1440-live.jpg": "10347f80af9f4ee559d06b6e1fb4223a968f9f3c0aeca81000cbc8029c600730",
-        "w1440-design.jpg": "1cc8f84babd63646cd65a03b6b6078caaa52769267f1fe56338fc86905aad94a",
-        "w1440-side.jpg": "aa53fd448e9360cc26b00c63b43f8465c352ca8735b826c890cd9eb96de2e787",
-        "w1440-overlay.jpg": "1f30f2cc31b2b3f7ea87c54fef18898e4466764c07923e6a6e461f79a99d4b68",
-        "w1440-diff.jpg": "d42099e12b76e56d4c047ea1a5c1045ce1d5a36cc39960c177601182a907e263",
-        "w1024-live.jpg": "c5d82b4382f24c52bb209fa7682e49cf905f470ddb76461f2854c299a123018c",
-        "w768-live.jpg": "7796eabb3171545923c22c7fdc6db0033e86edc0fbbab380dfd991a40f384278",
-        "w375-live.jpg": "ad1f8d31858e7df7e51f322d68aad10dbae3caee0b8e1e7609c93339b20fcb6d"
+        "w1440-live.jpg": "d468b7073c590c2de47ff66e550980aa7ce8ae581aff4b1b2ca6492c0cde6fba",
+        "w1440-design.jpg": "201bbb5d0f3bd9bbeea79431f718009235892dd99adf1bc20e7ce5e6f4f19d56",
+        "w1440-side.jpg": "97ede17bbca9f8f754570785b0a3eece9e0532ba0b53323a44267ab5d8b571db",
+        "w1440-overlay.jpg": "39840c93c915c11844735407d9848832a0f8d62896480194e134f9fccd10c853",
+        "w1440-diff.jpg": "22a08c79885bff2b9d45e5a4611bd684129f33514f89a0e72bec0ceffc387edb",
+        "w1024-live.jpg": "38d5f5623064ae42393da5acc09a54516b85cfdbbd9c3c71e058dd7f1c0094dc",
+        "w768-live.jpg": "abab563181e9824d2fe3bca58a68cc7497f79aaf7c43054cbdfa7decc995cd73",
+        "w375-live.jpg": "722f200de2988e78e3ea22b4ccfeebffb7ee6d81b5771ff2efaa2b1a3e0bb1c1"
     },
     "widths": [
         {
@@ -53,7 +53,7 @@
             "scale": 1.0478,
             "frame": {
                 "width": 1425,
-                "height": 1823.09375
+                "height": 1866.84375
             },
             "clip": {
                 "x": 0,
@@ -62,8 +62,8 @@
                 "height": 1883
             },
             "masks": 47,
-            "diffRatio": 0.0684,
-            "comparedPixels": 741714,
+            "diffRatio": 0.0648,
+            "comparedPixels": 741364,
             "horizontalOverflow": false,
             "measures": [
                 {
@@ -92,8 +92,8 @@
                     "live": {
                         "x": 56.5,
                         "y": 175,
-                        "width": 353.4,
-                        "height": 54.4
+                        "width": 357,
+                        "height": 63.1
                     },
                     "design": {
                         "x": 55.5,
@@ -104,16 +104,16 @@
                     "delta": {
                         "x": 1,
                         "y": 0,
-                        "width": -161.1,
-                        "height": -0.1
+                        "width": -157.5,
+                        "height": 8.6
                     }
                 },
                 {
                     "name": "sort",
                     "live": {
-                        "x": 1072.6,
+                        "x": 1084.2,
                         "y": 548.5,
-                        "width": 324.9,
+                        "width": 313.3,
                         "height": 41
                     },
                     "design": {
@@ -123,9 +123,9 @@
                         "height": 40.9
                     },
                     "delta": {
-                        "x": -114.6,
+                        "x": -103,
                         "y": -85.4,
-                        "width": 115.3,
+                        "width": 103.7,
                         "height": 0.1
                     }
                 },
@@ -156,7 +156,7 @@
                         "x": 16,
                         "y": 533.8,
                         "width": 256.2,
-                        "height": 1174
+                        "height": 1217.7
                     },
                     "design": {
                         "x": 17.8,
@@ -168,16 +168,16 @@
                         "x": -1.8,
                         "y": -86.5,
                         "width": 0.5,
-                        "height": 82.2
+                        "height": 125.9
                     }
                 },
                 {
                     "name": "filter heading",
                     "live": {
                         "x": 20.2,
-                        "y": 558.1,
-                        "width": 100.8,
-                        "height": 18.7
+                        "y": 556.2,
+                        "width": 95,
+                        "height": 22.4
                     },
                     "design": {
                         "x": 22,
@@ -187,16 +187,16 @@
                     },
                     "delta": {
                         "x": -1.8,
-                        "y": -86.3,
-                        "width": 0.2,
-                        "height": 0.9
+                        "y": -88.2,
+                        "width": -5.6,
+                        "height": 4.6
                     }
                 },
                 {
                     "name": "apply",
                     "live": {
                         "x": 18,
-                        "y": 1291.8,
+                        "y": 1307.4,
                         "width": 241.2,
                         "height": 45
                     },
@@ -208,7 +208,7 @@
                     },
                     "delta": {
                         "x": -0.9,
-                        "y": -330.2,
+                        "y": -314.6,
                         "width": -1.9,
                         "height": -2.2
                     }
@@ -217,8 +217,8 @@
                     "name": "clear all",
                     "live": {
                         "x": 55,
-                        "y": 1350.8,
-                        "width": 68.3,
+                        "y": 1366.4,
+                        "width": 73.8,
                         "height": 24
                     },
                     "design": {
@@ -229,8 +229,8 @@
                     },
                     "delta": {
                         "x": -0.5,
-                        "y": -338.2,
-                        "width": -12.4,
+                        "y": -322.6,
+                        "width": -6.9,
                         "height": 14.6
                     }
                 },
@@ -240,7 +240,7 @@
                         "x": 295.3,
                         "y": 603.1,
                         "width": 1113.7,
-                        "height": 986.6
+                        "height": 1030.4
                     },
                     "design": {
                         "x": 296.5,
@@ -252,14 +252,14 @@
                         "x": -1.2,
                         "y": -85.3,
                         "width": -0.1,
-                        "height": 0.6
+                        "height": 44.4
                     }
                 },
                 {
                     "name": "pagination current",
                     "live": {
                         "x": 719.6,
-                        "y": 1621.3,
+                        "y": 1665,
                         "width": 61,
                         "height": 51
                     },
@@ -271,7 +271,7 @@
                     },
                     "delta": {
                         "x": -28.5,
-                        "y": -81.4,
+                        "y": -37.7,
                         "width": 7.6,
                         "height": 8
                     }
@@ -280,7 +280,7 @@
                     "name": "service strip",
                     "live": {
                         "x": 0,
-                        "y": 1707.8,
+                        "y": 1751.5,
                         "width": 1425,
                         "height": 115.3
                     },
@@ -292,7 +292,7 @@
                     },
                     "delta": {
                         "x": -17.8,
-                        "y": -64,
+                        "y": -20.3,
                         "width": 34.6,
                         "height": 4.2
                     }
@@ -304,7 +304,7 @@
             "mode": "capture",
             "frame": {
                 "width": 1009,
-                "height": 2762.109375
+                "height": 2869.3125
             },
             "horizontalOverflow": false,
             "measures": [
@@ -322,16 +322,16 @@
                     "live": {
                         "x": 44.7,
                         "y": 122.7,
-                        "width": 247.8,
-                        "height": 38.2
+                        "width": 270.9,
+                        "height": 48.4
                     }
                 },
                 {
                     "name": "sort",
                     "live": {
-                        "x": 751.2,
+                        "x": 738.1,
                         "y": 385,
-                        "width": 233.7,
+                        "width": 246.8,
                         "height": 40
                     }
                 },
@@ -350,23 +350,23 @@
                         "x": 16,
                         "y": 374.7,
                         "width": 210,
-                        "height": 2306.5
+                        "height": 2413.8
                     }
                 },
                 {
                     "name": "filter heading",
                     "live": {
                         "x": 18.9,
-                        "y": 393.4,
-                        "width": 83,
-                        "height": 17.5
+                        "y": 393.1,
+                        "width": 83.3,
+                        "height": 18.1
                     }
                 },
                 {
                     "name": "apply",
                     "live": {
                         "x": 18,
-                        "y": 1120.5,
+                        "y": 1137,
                         "width": 195,
                         "height": 45
                     }
@@ -375,8 +375,8 @@
                     "name": "clear all",
                     "live": {
                         "x": 55,
-                        "y": 1179.5,
-                        "width": 68.3,
+                        "y": 1196,
+                        "width": 74.6,
                         "height": 24
                     }
                 },
@@ -386,14 +386,14 @@
                         "x": 242.2,
                         "y": 434.6,
                         "width": 750.8,
-                        "height": 2148.7
+                        "height": 2255.9
                     }
                 },
                 {
                     "name": "pagination current",
                     "live": {
                         "x": 485.1,
-                        "y": 2605.3,
+                        "y": 2712.5,
                         "width": 61,
                         "height": 51
                     }
@@ -402,7 +402,7 @@
                     "name": "service strip",
                     "live": {
                         "x": 0,
-                        "y": 2681.2,
+                        "y": 2788.4,
                         "width": 1009,
                         "height": 80.9
                     }
@@ -414,7 +414,7 @@
             "mode": "capture",
             "frame": {
                 "width": 753,
-                "height": 2629.9375
+                "height": 2737.90625
             },
             "horizontalOverflow": false,
             "measures": [
@@ -432,16 +432,16 @@
                     "live": {
                         "x": 37.5,
                         "y": 90.5,
-                        "width": 182.9,
-                        "height": 28.2
+                        "width": 209.3,
+                        "height": 37.7
                     }
                 },
                 {
                     "name": "sort",
                     "live": {
-                        "x": 418,
+                        "x": 383.6,
                         "y": 292.8,
-                        "width": 207.5,
+                        "width": 237.1,
                         "height": 40
                     }
                 },
@@ -496,14 +496,14 @@
                         "x": 16,
                         "y": 346.8,
                         "width": 721,
-                        "height": 2092.8
+                        "height": 2200.8
                     }
                 },
                 {
                     "name": "pagination current",
                     "live": {
                         "x": 244,
-                        "y": 2455.8,
+                        "y": 2563.8,
                         "width": 61,
                         "height": 51
                     }
@@ -512,7 +512,7 @@
                     "name": "service strip",
                     "live": {
                         "x": 0,
-                        "y": 2525.2,
+                        "y": 2633.2,
                         "width": 753,
                         "height": 104.7
                     }
@@ -524,7 +524,7 @@
             "mode": "capture",
             "frame": {
                 "width": 360,
-                "height": 1888.34375
+                "height": 1938.40625
             },
             "horizontalOverflow": false,
             "measures": [
@@ -541,16 +541,16 @@
                     "name": "hero title",
                     "live": {
                         "x": 20,
-                        "y": 71.8,
-                        "width": 114.7,
-                        "height": 17.3
+                        "y": 81.1,
+                        "width": 119.4,
+                        "height": 21.1
                     }
                 },
                 {
                     "name": "sort",
                     "live": {
                         "x": 16,
-                        "y": 253.6,
+                        "y": 256.5,
                         "width": 328,
                         "height": 44
                     }
@@ -604,16 +604,16 @@
                     "name": "grid",
                     "live": {
                         "x": 16,
-                        "y": 363.6,
+                        "y": 366.5,
                         "width": 328,
-                        "height": 1270.1
+                        "height": 1317.3
                     }
                 },
                 {
                     "name": "pagination current",
                     "live": {
                         "x": 89,
-                        "y": 1653.8,
+                        "y": 1703.8,
                         "width": 44,
                         "height": 44
                     }
@@ -622,7 +622,7 @@
                     "name": "service strip",
                     "live": {
                         "x": 0,
-                        "y": 1721.8,
+                        "y": 1771.8,
                         "width": 360,
                         "height": 166.6
                     }
@@ -630,5 +630,5 @@
             ]
         }
     ],
-    "integrity": "264cc411bc383e05b25ae5ea88d623268b30d84623e3bf49acee1bc2561adf60"
+    "integrity": "5146bbe2a22b081a94527f01165b000cf0290c216d9d931d148ba9c4d3ae82d8"
 }

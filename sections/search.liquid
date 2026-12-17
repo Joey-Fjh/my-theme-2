@@ -142,7 +142,7 @@
         data-module-lazy
     >
         <div class="search-page">
-            <div class="search-page__hero-region">
+            <div class="search-page__hero-region [&_.listing-hero\_\_meta]:copy-xl @max-[136rem]/search-page:[&_.listing-hero\_\_meta]:copy-l @max-[108rem]/search-page:[&_.listing-hero\_\_meta]:copy-m @max-[88rem]/search-page:[&_.listing-hero\_\_meta]:copy-s @max-[88rem]/search-page:[&_.listing-hero\_\_subtitle]:copy-xl @max-[88rem]/search-page:[&_.listing-hero\_\_subtitle]:title-descriptor @max-[65rem]/search-page:[&_.listing-hero\_\_subtitle]:copy-l @max-[65rem]/search-page:[&_.listing-hero\_\_subtitle]:title-descriptor @min-[131.181rem]/search-page:[&_.listing-hero\_\_subtitle]:copy-display @min-[131.181rem]/search-page:[&_.listing-hero\_\_subtitle]:title-descriptor">
                 {%- render 'listing-hero',
                     label_line_1: section.settings.hero_label_line_1,
                     label_line_2: section.settings.hero_label_line_2,
@@ -193,7 +193,7 @@
                         type="search"
                         name="q"
                         value="{{ terms | escape }}"
-                        class="search-page__input"
+                        class="search-page__input copy-xl @max-[136rem]:copy-l @max-[108rem]:copy-m"
                         placeholder="{{ 'search.placeholder' | t }}"
                         autocomplete="off"
                     >
@@ -217,7 +217,7 @@
                 {%- if has_any_results or product_type_filter != blank or has_filters -%}
                     <div class="search-page__controls">
                         {%- if has_filters -%}
-                            <span class="search-page__filter-label">
+                            <span class="search-page__filter-label label-m label-mono">
                                 {%- render 'icons',
                                     icon: 'icon-sliders',
                                     size: 'xs',
@@ -280,7 +280,7 @@
                             {%- if has_filters -%}
                                 <button
                                     type="button"
-                                    class="search-page__filter-trigger"
+                                    class="search-page__filter-trigger label-s label-mono"
                                     x-cloak
                                     data-dialog-target="{{ filters_drawer_id | escape }}"
                                     aria-label="{{ 'collections.filters.open_drawer' | t | escape }}"
@@ -327,7 +327,7 @@
                         {%- if has_filters -%}
                             <noscript>
                                 <details class="search-page__nojs-filters" x-show="false">
-                                    <summary class="search-page__nojs-summary">
+                                    <summary class="search-page__nojs-summary label-s label-mono">
                                         {%- render 'icons',
                                             icon: 'icon-sliders',
                                             size: 'xs',
@@ -349,7 +349,10 @@
                             </noscript>
                         {%- endif -%}
                         {%- if has_page_items -%}
-                            <p class="search-page__summary" tabindex="-1">
+                            <p
+                                class="search-page__summary note-l @max-[107rem]:note-m @max-[89rem]:note-s"
+                                tabindex="-1"
+                            >
                                 {%- if is_products_only -%}
                                     {%- if search.results_count == 1 -%}
                                         {{-
@@ -389,7 +392,7 @@
 
                             {%- if has_page_other -%}
                                 <div class="search-page__other">
-                                    <h2 class="search-page__other-heading">
+                                    <h2 class="search-page__other-heading note-l @max-[120rem]:note-m @max-[100rem]:note-s">
                                         {{- 'search.other_results_heading' | t -}}
                                     </h2>
                                     <ul class="search-page__other-list" role="list">
@@ -398,7 +401,7 @@
                                                 <li class="search-page__other-item">
                                                     <a
                                                         href="{{ item.url }}"
-                                                        class="search-page__other-link"
+                                                        class="search-page__other-link copy-l @max-[124rem]:copy-m @max-[100rem]:copy-s"
                                                     >
                                                         {{- item.title | escape -}}
                                                     </a>
@@ -416,16 +419,25 @@
                             {%- endif -%}
                         {%- elsif is_page_out_of_range -%}
                             <div class="search-page__empty-wrap">
-                                <p class="search-page__summary search-page__empty" tabindex="-1">
+                                <p
+                                    class="search-page__summary search-page__empty copy-m"
+                                    tabindex="-1"
+                                >
                                     {{- 'search.page_out_of_range' | t -}}
                                 </p>
-                                <a href="{{ page_1_url }}" class="search-page__empty-link">
+                                <a
+                                    href="{{ page_1_url }}"
+                                    class="search-page__empty-link label-s label-mono"
+                                >
                                     {{- 'search.back_to_first_page' | t -}}
                                 </a>
                             </div>
                         {%- else -%}
                             <div class="search-page__empty-wrap">
-                                <p class="search-page__summary search-page__empty" tabindex="-1">
+                                <p
+                                    class="search-page__summary search-page__empty copy-m"
+                                    tabindex="-1"
+                                >
                                     {%- if is_products_only -%}
                                         {{- 'search.no_results' | t: terms: terms -}}
                                     {%- else -%}
@@ -442,7 +454,7 @@
                         <div class="search-page__drawer-head">
                             <h2
                                 id="dialog-title-{{ filters_drawer_id | escape }}"
-                                class="search-page__drawer-title"
+                                class="search-page__drawer-title note-m"
                             >
                                 {%- render 'icons',
                                     icon: 'icon-sliders',
@@ -476,7 +488,7 @@
                 {%- endif -%}
             {%- else -%}
                 <div class="search-page__empty-wrap">
-                    <p class="search-page__empty">{{- 'search.empty_prompt' | t -}}</p>
+                    <p class="search-page__empty copy-m">{{- 'search.empty_prompt' | t -}}</p>
                 </div>
             {%- endif -%}
         </div>
@@ -537,7 +549,6 @@
         inset-inline-start: 3.09cqi;
         inset-block-start: 3.994cqi;
         gap: 0.45cqi;
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.268cqi, 1.75rem));
     }
 
     .search-page .listing-hero--search .listing-hero__dash {
@@ -554,16 +565,11 @@
         display: inline-flex;
         align-items: baseline;
         gap: 0.16em;
-        font-size: calc(var(--font-heading-scale) * clamp(2.4rem, 4.68cqi, 6.6rem));
-        line-height: calc(var(--font-heading-line-height) * 0.78);
-        letter-spacing: calc(var(--font-heading-letter-spacing) - 0.015em);
         white-space: nowrap;
     }
 
     .search-page .listing-hero--search .listing-hero__title-slash {
         color: var(--sp-accent);
-        font-weight: var(--font-heading-weight-bold);
-        font-style: italic;
     }
 
     .search-page .listing-hero--search .listing-hero__subtitle {
@@ -572,14 +578,10 @@
         margin-inline-start: 2.939cqi;
         max-width: 41cqi;
         overflow-wrap: break-word;
-        font-size: calc(var(--font-heading-scale) * clamp(1.6rem, 3.35cqi, 4.7rem));
-        line-height: calc(var(--font-heading-line-height) * 0.92);
-        letter-spacing: calc(var(--font-heading-letter-spacing) + 0.01em);
     }
 
     .search-page .listing-hero--search .listing-hero__subtitle-emphasis {
         font-weight: var(--font-heading-weight-bold);
-        font-style: italic;
     }
 
     .search-page .listing-hero--search .listing-hero__meta {
@@ -588,10 +590,6 @@
         margin: 2.6cqi 0 0 3.165cqi;
         max-width: 39cqi;
         overflow-wrap: break-word;
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.3rem, 1.65cqi, 2.3rem));
-        line-height: calc(var(--font-body-line-height) * 0.95);
         color: rgb(var(--color-foreground));
     }
 
@@ -673,10 +671,6 @@
         padding-inline: 0.84cqi 1.2cqi;
         border: 0;
         background: transparent;
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.5rem, 1.65cqi, 2.3rem));
-        line-height: var(--font-body-line-height);
         color: rgb(var(--color-foreground));
         appearance: none;
     }
@@ -740,12 +734,7 @@
         gap: 1.05rem;
         margin-inline-end: auto;
         padding-inline-start: 0.6cqi;
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.25rem, 1.3cqi, 1.8rem));
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 
@@ -778,12 +767,7 @@
         border: 1px solid var(--sp-line-strong);
         border-radius: 0;
         background-color: rgb(var(--color-background));
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * 1.15rem);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
         cursor: pointer;
     }
@@ -811,12 +795,7 @@
         gap: 0.8rem;
         min-height: 4.4rem;
         padding-inline: 1.4rem;
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * 1.15rem);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
         cursor: pointer;
         list-style: none;
@@ -848,12 +827,7 @@
         align-items: center;
         gap: 1rem;
         margin: 0;
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * 1.35rem);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 
@@ -920,12 +894,7 @@
     .search-page__summary {
         margin: 0;
         padding-block: 3.391cqi 1.959cqi;
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.2rem, 1.35cqi, 1.9rem));
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 
@@ -947,12 +916,7 @@
 
     .search-page__other-heading {
         margin: 0 0 1.4rem;
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.15rem, 1.2cqi, 1.65rem));
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
         color: var(--color-subtle);
     }
 
@@ -972,10 +936,7 @@
         align-items: center;
         min-height: 4.4rem;
         padding-block: 1rem;
-        font-family: var(--font-heading-family);
         font-weight: var(--font-heading-weight-bold);
-        font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 1.45cqi, 1.9rem));
-        line-height: var(--font-heading-line-height);
         text-decoration: none;
         color: rgb(var(--color-foreground));
     }
@@ -1003,9 +964,11 @@
 
     .search-page__empty {
         margin: 0;
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * var(--type-step-0));
         color: var(--color-subtle);
+    }
+
+    .search-page__summary.search-page__empty {
+        text-transform: uppercase;
     }
 
     .search-page__empty-link {
@@ -1018,12 +981,7 @@
         border: 1px solid rgb(var(--color-foreground));
         border-radius: 0;
         background-color: rgb(var(--color-background));
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * 1.2rem);
-        line-height: calc(var(--font-body-line-height) * 0.72);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
         text-decoration: none;
         color: rgb(var(--color-foreground));
     }
@@ -1115,9 +1073,6 @@
 
         .search-page .listing-hero--search .listing-hero__label {
             gap: 0.3rem;
-            font-size: calc(var(--font-body-scale) * 1rem);
-            line-height: calc(var(--font-body-line-height) * 0.82);
-            letter-spacing: 0.04em;
         }
 
         .search-page .listing-hero--search .listing-hero__dash {
@@ -1128,20 +1083,14 @@
 
         .search-page .listing-hero--search .listing-hero__title {
             margin-block-start: 1.4rem;
-            font-size: calc(var(--font-heading-scale) * 2.4rem);
-            line-height: calc(var(--font-heading-line-height) * 0.92);
         }
 
         .search-page .listing-hero--search .listing-hero__subtitle {
             margin-block-start: 0.8rem;
-            font-size: calc(var(--font-heading-scale) * 1.9rem);
-            line-height: calc(var(--font-heading-line-height) * 1.05);
         }
 
         .search-page .listing-hero--search .listing-hero__meta {
             margin-block-start: 1rem;
-            font-size: calc(var(--font-body-scale) * 1.3rem);
-            line-height: var(--font-body-line-height);
         }
 
         .search-page .listing-hero--search .listing-hero__cta {
@@ -1187,7 +1136,10 @@
 
         .search-page__input {
             padding-inline: 0.4rem 0.8rem;
-            font-size: calc(var(--font-body-scale) * 1.4rem);
+            font-size: max(
+                var(--font-input-floor),
+                calc(var(--font-body-scale) * var(--type-step-0))
+            );
         }
 
         .search-page__clear {
@@ -1226,7 +1178,6 @@
 
         .search-page__summary {
             padding-block: 1.6rem 1.2rem;
-            font-size: calc(var(--font-body-scale) * 1.15rem);
         }
 
         .search-page__pagination {

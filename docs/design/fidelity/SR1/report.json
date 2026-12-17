@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "SR1",
-    "generatedAt": "2026-12-16T17:40:54.970Z",
+    "generatedAt": "2026-12-17T08:51:16.077Z",
     "spec": "docs/design/fidelity/SR1/spec.json",
     "design": "docs/design/inputs/search-desktop.png",
     "designHash": "04fdce454919425ead0ccc72025035fa75a9a593fc2c673100c685f22968c359",
@@ -11,10 +11,10 @@
     "specHash": "1a9abbf6502e9098072036b4187185879ce0cdb71cc3ae5f991d1e737491b8de",
     "sources": {
         "templates/search.json": "9fbb0443c0f6e05287cf20bd727d0552909f7983c18d40cac70fc41dc74b6e11",
-        "sections/search.liquid": "62f736e58b6aa6ee46413471f71c719a81ebe99d33436aac9afdc5498ecbe2a4",
-        "snippets/listing-hero.liquid": "12c526607944e75fe3a750e49a3dbece219a55299f7d40d3f6cd8637a67503a0",
+        "sections/search.liquid": "63bf3363f299fc1d24afce5f8d7cecb6a810f8db23143a08fbd9060e8e99b138",
+        "snippets/listing-hero.liquid": "577c9f53099f8fc2fa1a8774cd882d0a132d37885bd470299cb673e36b37836c",
         "snippets/product-card.liquid": "96db857a4958ac8151b2d26a460a1ff367e3e4f00f3476bf9510390d95d80c65",
-        "snippets/pagination.liquid": "9d8e3e6042e7806ca2f8ef9dcdf0fb0b7ad95bcddd99beff4a3f61178455591e",
+        "snippets/pagination.liquid": "0b6110ce83088a38127a8ff5b9c5b0236c3b8f01d2f004863c0c7cd98eb2125e",
         "sections/service-strip.liquid": "f73c032b9c02e2171625c4b93ff45c70c4c3d64a2ee89e6c19f023b129d377c9",
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
@@ -28,20 +28,20 @@
         "assets/icon-star.svg": "1f2658b3dc1e7f30cf7be7681a037a410b4469743073117fe3ac975cd8a8f0a5",
         "snippets/css-variables.liquid": "bc6ba96ddd6654c4e2af6c84a38c8a3beff7514f126ef3c690b2a7a82ab5f4db",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
-        "tailwind/tailwind.typography.css": "05d504b867b4a47132c67b7fdb3cbe6948a9dc4b9caac8bba342a308fb691878",
-        "assets/tailwind.output.css": "ab75c9fed9e74341c565921850645a3ecd6a9fe4defd96ba6f2858612fb97b51",
+        "tailwind/tailwind.typography.css": "03dbeb0d0d3c9ffb671a7ca6aaa5a9f2b60860549f79b9e772d8396b7bb8ba2b",
+        "assets/tailwind.output.css": "45efff93c254e8bd74df089c9e3e0ca6dbd7f1152f67912b047701052d37f486",
         "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7",
         "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
     },
     "artifacts": {
-        "w1440-live.jpg": "876dafbb0f0694ae60614acfd1e686b058b94a2ae479ca329d1eb8d65508ea24",
-        "w1440-design.jpg": "74814a89ca049ea3b1748346ba77099ba049eff0b68b95cd9d1fedbbf96ba3ae",
-        "w1440-side.jpg": "18ff05ba0160cd73883dec1d248f995958e151c53259c18aa0705f13007c6cce",
-        "w1440-overlay.jpg": "eb07695156b7809f3c5a9b7caf68ebfae3543ec61c7d0e30b1472d1e6a4fc26d",
-        "w1440-diff.jpg": "44ca7c6e9adc46c41a3526a75438b0f9fc562d039b5ee0c4b6f4503718c81385",
-        "w1024-live.jpg": "eb0890f5b7c646f69db97d064c4a94b3e7b5221b04d4d81f0927bb79dace4b9f",
-        "w768-live.jpg": "fb07803cc27d4967f47fb82f81d12344bb7783d7d2e53650a7edbf911ad57275",
-        "w375-live.jpg": "d090a689b5ddbc53fb92e91f669fb0f2a0426a04e2e8b400ecd8a73ef82e424e"
+        "w1440-live.jpg": "9acfed29f041d238de2e373bce9fa52eb9be928977ac19bd539bb8ff026017b9",
+        "w1440-design.jpg": "b0a346a76b40b19b6a626e3bf8980269bb2d07f1737b6988f6176ec3cf21f31f",
+        "w1440-side.jpg": "5f0f30041efcebbd494dac4c968ca72ad0c6cf9f9380c126e5c15e0e68e79414",
+        "w1440-overlay.jpg": "79ff5eb085fef51e59744d891ccb732e887130b6019c6b37b14d8b7c127325a0",
+        "w1440-diff.jpg": "e9dc85bfd8f0028a3e422d52c9938438fb02634a4a6120bf166c4207ac77e955",
+        "w1024-live.jpg": "b0dc624c5427b7bb60a45f3f3f2a7f7d7493f205bb40fc37e2af67f1369426f5",
+        "w768-live.jpg": "b04b501204ec764a6554794ca6572ebd8422aa90d86567a999f22d8d372df77c",
+        "w375-live.jpg": "5136c8739796142f317d8bfcb0d0f69e3b5c18aa49e81e80d9d182dbd9fefcfd"
     },
     "widths": [
         {
@@ -50,7 +50,7 @@
             "scale": 1.0509,
             "frame": {
                 "width": 1425,
-                "height": 2925.796875
+                "height": 2927.5
             },
             "clip": {
                 "x": 0,
@@ -59,8 +59,8 @@
                 "height": 2267
             },
             "masks": 53,
-            "diffRatio": 0.0464,
-            "comparedPixels": 885764,
+            "diffRatio": 0.0509,
+            "comparedPixels": 882575,
             "horizontalOverflow": false,
             "measures": [
                 {
@@ -89,8 +89,8 @@
                     "live": {
                         "x": 60,
                         "y": 55.6,
-                        "width": 248.1,
-                        "height": 41.5
+                        "width": 215.1,
+                        "height": 51
                     },
                     "design": {
                         "x": 58.8,
@@ -101,8 +101,8 @@
                     "delta": {
                         "x": 1.2,
                         "y": -0.1,
-                        "width": -2,
-                        "height": 0.5
+                        "width": -35,
+                        "height": 10
                     }
                 },
                 {
@@ -131,8 +131,8 @@
                     "live": {
                         "x": 55.8,
                         "y": 187.9,
-                        "width": 573,
-                        "height": 55.9
+                        "width": 547.4,
+                        "height": 63.1
                     },
                     "design": {
                         "x": 54.6,
@@ -143,8 +143,8 @@
                     "delta": {
                         "x": 1.2,
                         "y": -0.2,
-                        "width": 1.3,
-                        "height": -0.8
+                        "width": -24.3,
+                        "height": 6.4
                     }
                 },
                 {
@@ -154,10 +154,10 @@
                 {
                     "name": "hero annotation",
                     "live": {
-                        "x": 1250.2,
+                        "x": 1239.3,
                         "y": 39.9,
-                        "width": 120.9,
-                        "height": 59.5
+                        "width": 131.8,
+                        "height": 78.3
                     },
                     "design": {
                         "x": 1249.5,
@@ -166,10 +166,10 @@
                         "height": 58.8
                     },
                     "delta": {
-                        "x": 0.7,
+                        "x": -10.2,
                         "y": 0,
-                        "width": 0,
-                        "height": 0.7
+                        "width": 10.9,
+                        "height": 19.5
                     }
                 },
                 {
@@ -239,7 +239,7 @@
                     "name": "grid",
                     "live": {
                         "x": 296.4,
-                        "y": 877.1,
+                        "y": 878.8,
                         "width": 1117.2,
                         "height": 1794.2
                     },
@@ -251,7 +251,7 @@
                     },
                     "delta": {
                         "x": 0.1,
-                        "y": 2.8,
+                        "y": 4.5,
                         "width": 0.1,
                         "height": 675
                     }
@@ -260,7 +260,7 @@
                     "name": "pagination current",
                     "live": {
                         "x": 754.2,
-                        "y": 2713.3,
+                        "y": 2715,
                         "width": 61,
                         "height": 51
                     },
@@ -272,7 +272,7 @@
                     },
                     "delta": {
                         "x": 56.4,
-                        "y": 677.7,
+                        "y": 679.4,
                         "width": 2.2,
                         "height": 2.7
                     }
@@ -281,7 +281,7 @@
                     "name": "service strip",
                     "live": {
                         "x": 0,
-                        "y": 2810.5,
+                        "y": 2812.2,
                         "width": 1425,
                         "height": 115.3
                     },
@@ -293,7 +293,7 @@
                     },
                     "delta": {
                         "x": -15.8,
-                        "y": 680.4,
+                        "y": 682.1,
                         "width": 30.5,
                         "height": -20.3
                     }
@@ -305,7 +305,7 @@
             "mode": "capture",
             "frame": {
                 "width": 1009,
-                "height": 3377.171875
+                "height": 3509.453125
             },
             "horizontalOverflow": false,
             "measures": [
@@ -323,8 +323,8 @@
                     "live": {
                         "x": 47.2,
                         "y": 39,
-                        "width": 175.5,
-                        "height": 29.4
+                        "width": 174.1,
+                        "height": 40.6
                     }
                 },
                 {
@@ -341,8 +341,8 @@
                     "live": {
                         "x": 44.2,
                         "y": 131.8,
-                        "width": 401.9,
-                        "height": 39.2
+                        "width": 405.5,
+                        "height": 48.4
                     }
                 },
                 {
@@ -352,10 +352,10 @@
                 {
                     "name": "hero annotation",
                     "live": {
-                        "x": 881.3,
+                        "x": 875.1,
                         "y": 28,
-                        "width": 84.8,
-                        "height": 41.7
+                        "width": 91,
+                        "height": 54
                     }
                 },
                 {
@@ -389,16 +389,16 @@
                     "name": "grid",
                     "live": {
                         "x": 251.3,
-                        "y": 629.7,
+                        "y": 633.3,
                         "width": 744.9,
-                        "height": 2553.7
+                        "height": 2682.4
                     }
                 },
                 {
                     "name": "pagination current",
                     "live": {
                         "x": 523.6,
-                        "y": 3212.9,
+                        "y": 3345.2,
                         "width": 61,
                         "height": 51
                     }
@@ -407,7 +407,7 @@
                     "name": "service strip",
                     "live": {
                         "x": 0,
-                        "y": 3296.3,
+                        "y": 3428.6,
                         "width": 1009,
                         "height": 80.9
                     }
@@ -419,7 +419,7 @@
             "mode": "capture",
             "frame": {
                 "width": 753,
-                "height": 3193.09375
+                "height": 3324.828125
             },
             "horizontalOverflow": false,
             "measures": [
@@ -437,8 +437,8 @@
                     "live": {
                         "x": 39.3,
                         "y": 28.8,
-                        "width": 141.8,
-                        "height": 23.4
+                        "width": 147.9,
+                        "height": 34
                     }
                 },
                 {
@@ -455,8 +455,8 @@
                     "live": {
                         "x": 37.1,
                         "y": 97.3,
-                        "width": 296.6,
-                        "height": 29
+                        "width": 299.2,
+                        "height": 37.7
                     }
                 },
                 {
@@ -466,10 +466,10 @@
                 {
                     "name": "hero annotation",
                     "live": {
-                        "x": 642.8,
+                        "x": 631.3,
                         "y": 20.6,
-                        "width": 74.1,
-                        "height": 36.8
+                        "width": 85.6,
+                        "height": 51.9
                     }
                 },
                 {
@@ -484,9 +484,9 @@
                 {
                     "name": "sort",
                     "live": {
-                        "x": 414.3,
+                        "x": 381.1,
                         "y": 373.4,
-                        "width": 203.6,
+                        "width": 232,
                         "height": 44
                     }
                 },
@@ -503,16 +503,16 @@
                     "name": "grid",
                     "live": {
                         "x": 16,
-                        "y": 491.8,
+                        "y": 494,
                         "width": 721,
-                        "height": 2499.9
+                        "height": 2629.5
                     }
                 },
                 {
                     "name": "pagination current",
                     "live": {
                         "x": 278,
-                        "y": 3013.5,
+                        "y": 3145.2,
                         "width": 61,
                         "height": 51
                     }
@@ -521,7 +521,7 @@
                     "name": "service strip",
                     "live": {
                         "x": 0,
-                        "y": 3088.4,
+                        "y": 3220.1,
                         "width": 753,
                         "height": 104.7
                     }
@@ -533,7 +533,7 @@
             "mode": "capture",
             "frame": {
                 "width": 360,
-                "height": 2338.765625
+                "height": 2387.546875
             },
             "horizontalOverflow": false,
             "measures": [
@@ -543,7 +543,7 @@
                         "x": 16,
                         "y": 0,
                         "width": 328,
-                        "height": 168.8
+                        "height": 179.3
                     }
                 },
                 {
@@ -551,15 +551,15 @@
                     "live": {
                         "x": 20,
                         "y": 16,
-                        "width": 134.4,
-                        "height": 25.9
+                        "width": 149.3,
+                        "height": 34.1
                     }
                 },
                 {
                     "name": "hero dash",
                     "live": {
                         "x": 20,
-                        "y": 51.9,
+                        "y": 60.1,
                         "width": 24,
                         "height": 1.5
                     }
@@ -568,9 +568,9 @@
                     "name": "hero title",
                     "live": {
                         "x": 20,
-                        "y": 67.4,
-                        "width": 213.2,
-                        "height": 24.3
+                        "y": 75.6,
+                        "width": 182.6,
+                        "height": 21.1
                     }
                 },
                 {
@@ -590,7 +590,7 @@
                     "name": "search field",
                     "live": {
                         "x": 16,
-                        "y": 184.8,
+                        "y": 195.3,
                         "width": 328,
                         "height": 48
                     }
@@ -599,7 +599,7 @@
                     "name": "sort",
                     "live": {
                         "x": 16,
-                        "y": 246.8,
+                        "y": 257.3,
                         "width": 328,
                         "height": 44
                     }
@@ -608,7 +608,7 @@
                     "name": "bar rule",
                     "live": {
                         "x": 16,
-                        "y": 358.8,
+                        "y": 369.3,
                         "width": 328,
                         "height": 1
                     }
@@ -617,16 +617,16 @@
                     "name": "grid",
                     "live": {
                         "x": 16,
-                        "y": 400.5,
+                        "y": 413.8,
                         "width": 328,
-                        "height": 1683.7
+                        "height": 1719.2
                     }
                 },
                 {
                     "name": "pagination current",
                     "live": {
                         "x": 112,
-                        "y": 2104.2,
+                        "y": 2153,
                         "width": 44,
                         "height": 44
                     }
@@ -635,7 +635,7 @@
                     "name": "service strip",
                     "live": {
                         "x": 0,
-                        "y": 2172.2,
+                        "y": 2221,
                         "width": 360,
                         "height": 166.6
                     }
@@ -643,5 +643,5 @@
             ]
         }
     ],
-    "integrity": "2db9373568a3a2d5474d7636f26c560b371efb5ec5067f909e1f7816d7839b3c"
+    "integrity": "b9cce9147efd8dd6b2fbf80087b7968ee684a515197cb380cce52b948214980b"
 }

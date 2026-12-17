@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "CO1",
-    "generatedAt": "2026-12-16T17:36:10.968Z",
+    "generatedAt": "2026-12-17T08:34:45.682Z",
     "spec": "docs/design/fidelity/CO1/spec.json",
     "design": "docs/design/inputs/collection-desktop.png",
     "designHash": "e150ae745a8175b674b382999bec58754d25201f8daaff73400d40be31637664",
@@ -11,14 +11,14 @@
     "specHash": "d1151718af279c450008fd2d5e4aadcfc0e77d7817a8599bf922386b78321b21",
     "sources": {
         "templates/collection.json": "ba5559b8a72fedc4985bcfd6b2b268a6f11de104da73788ae9991e7b0dc6d8b2",
-        "sections/collection.liquid": "d417b48a78dd8c4e6c73bbc50650456bc8328cfd5df897dd85095563808c7c7d",
-        "snippets/listing-hero.liquid": "12c526607944e75fe3a750e49a3dbece219a55299f7d40d3f6cd8637a67503a0",
-        "snippets/listing-tabs.liquid": "36ebb292903563708e7a25cd74b5baa1f0cf65e677b5a7f089e3f33dad006c41",
-        "snippets/listing-sort.liquid": "5fc31baf0c242c0731c1a787047a3bde36ec3680e012527b81f3a362e6f2edb7",
-        "snippets/listing-grid.liquid": "b4966cb4f3f036443c978507bd3b09f8aa3fcd1be042195e5b69bcd7737c57a4",
-        "sections/search.liquid": "62f736e58b6aa6ee46413471f71c719a81ebe99d33436aac9afdc5498ecbe2a4",
+        "sections/collection.liquid": "783f66ad7829a36917753ecb21a1643c7f2886f97509beba88184eee0461dc23",
+        "snippets/listing-hero.liquid": "6ef768cc2351e3f20962759ff8e29f2af8291e4398727508178e86fde1e71e5d",
+        "snippets/listing-tabs.liquid": "25c56adbe086e665044b27e52e43eb50b268b3daafb55525435c7e306a445727",
+        "snippets/listing-sort.liquid": "c3f531d66463acb8d84c5fada6f03ffbf40dc581a05c779d01b311c50cb276a7",
+        "snippets/listing-grid.liquid": "a84f899b75180e0ce91f6f2bd7515da966500fafef3a5043cd0d8433b3a95231",
+        "sections/search.liquid": "63bf3363f299fc1d24afce5f8d7cecb6a810f8db23143a08fbd9060e8e99b138",
         "snippets/product-card.liquid": "96db857a4958ac8151b2d26a460a1ff367e3e4f00f3476bf9510390d95d80c65",
-        "snippets/pagination.liquid": "9d8e3e6042e7806ca2f8ef9dcdf0fb0b7ad95bcddd99beff4a3f61178455591e",
+        "snippets/pagination.liquid": "0b6110ce83088a38127a8ff5b9c5b0236c3b8f01d2f004863c0c7cd98eb2125e",
         "sections/service-strip.liquid": "f73c032b9c02e2171625c4b93ff45c70c4c3d64a2ee89e6c19f023b129d377c9",
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
@@ -30,20 +30,20 @@
         "assets/icon-star.svg": "1f2658b3dc1e7f30cf7be7681a037a410b4469743073117fe3ac975cd8a8f0a5",
         "snippets/css-variables.liquid": "bc6ba96ddd6654c4e2af6c84a38c8a3beff7514f126ef3c690b2a7a82ab5f4db",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
-        "tailwind/tailwind.typography.css": "05d504b867b4a47132c67b7fdb3cbe6948a9dc4b9caac8bba342a308fb691878",
-        "assets/tailwind.output.css": "ab75c9fed9e74341c565921850645a3ecd6a9fe4defd96ba6f2858612fb97b51",
+        "tailwind/tailwind.typography.css": "03dbeb0d0d3c9ffb671a7ca6aaa5a9f2b60860549f79b9e772d8396b7bb8ba2b",
+        "assets/tailwind.output.css": "c1ad4a2872882248bf743dc715240217cf602faa719c26971b89f535ee759290",
         "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7",
         "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
     },
     "artifacts": {
-        "w1440-live.jpg": "10347f80af9f4ee559d06b6e1fb4223a968f9f3c0aeca81000cbc8029c600730",
-        "w1440-design.jpg": "1cc8f84babd63646cd65a03b6b6078caaa52769267f1fe56338fc86905aad94a",
-        "w1440-side.jpg": "aa53fd448e9360cc26b00c63b43f8465c352ca8735b826c890cd9eb96de2e787",
-        "w1440-overlay.jpg": "1f30f2cc31b2b3f7ea87c54fef18898e4466764c07923e6a6e461f79a99d4b68",
-        "w1440-diff.jpg": "0660f0060b362d2f57d93e14d0badd1564f7a399e9a39305f5e04c857497591a",
-        "w1024-live.jpg": "c5d82b4382f24c52bb209fa7682e49cf905f470ddb76461f2854c299a123018c",
-        "w768-live.jpg": "7796eabb3171545923c22c7fdc6db0033e86edc0fbbab380dfd991a40f384278",
-        "w375-live.jpg": "ad1f8d31858e7df7e51f322d68aad10dbae3caee0b8e1e7609c93339b20fcb6d"
+        "w1440-live.jpg": "d468b7073c590c2de47ff66e550980aa7ce8ae581aff4b1b2ca6492c0cde6fba",
+        "w1440-design.jpg": "201bbb5d0f3bd9bbeea79431f718009235892dd99adf1bc20e7ce5e6f4f19d56",
+        "w1440-side.jpg": "97ede17bbca9f8f754570785b0a3eece9e0532ba0b53323a44267ab5d8b571db",
+        "w1440-overlay.jpg": "39840c93c915c11844735407d9848832a0f8d62896480194e134f9fccd10c853",
+        "w1440-diff.jpg": "8c928d664053c9f45224f02477a6e6cfb7fcca9afba731d948bcd9d3167f0e8f",
+        "w1024-live.jpg": "de9cfa9d00cb263923adc18ffe16482c8a4cd1f37caced50234a49e0936cb1d8",
+        "w768-live.jpg": "3a32869286c590389a8097029414412b2079515b15da37afaf993e73791b0192",
+        "w375-live.jpg": "a5de73cc84df678e663b99ad3b8b6583ec6e7f22ea69f8dd8f3f6431a46c4b98"
     },
     "widths": [
         {
@@ -52,7 +52,7 @@
             "scale": 1.0478,
             "frame": {
                 "width": 1425,
-                "height": 1823.09375
+                "height": 1866.84375
             },
             "clip": {
                 "x": 0,
@@ -61,8 +61,8 @@
                 "height": 1883
             },
             "masks": 45,
-            "diffRatio": 0.0668,
-            "comparedPixels": 715728,
+            "diffRatio": 0.0631,
+            "comparedPixels": 715408,
             "horizontalOverflow": false,
             "measures": [
                 {
@@ -91,8 +91,8 @@
                     "live": {
                         "x": 59.6,
                         "y": 44,
-                        "width": 252.8,
-                        "height": 44
+                        "width": 215.1,
+                        "height": 52.9
                     },
                     "design": {
                         "x": 58.7,
@@ -103,8 +103,8 @@
                     "delta": {
                         "x": 0.9,
                         "y": 0,
-                        "width": 3.4,
-                        "height": 1
+                        "width": -34.3,
+                        "height": 9.9
                     }
                 },
                 {
@@ -133,8 +133,8 @@
                     "live": {
                         "x": 56.5,
                         "y": 175,
-                        "width": 353.4,
-                        "height": 54.4
+                        "width": 357,
+                        "height": 63.1
                     },
                     "design": {
                         "x": 55.5,
@@ -145,8 +145,8 @@
                     "delta": {
                         "x": 1,
                         "y": 0,
-                        "width": -161.1,
-                        "height": -0.1
+                        "width": -157.5,
+                        "height": 8.6
                     }
                 },
                 {
@@ -156,10 +156,10 @@
                 {
                     "name": "hero annotation",
                     "live": {
-                        "x": 1233.3,
+                        "x": 1220.2,
                         "y": 37.8,
-                        "width": 140.2,
-                        "height": 59.5
+                        "width": 153.3,
+                        "height": 78.3
                     },
                     "design": {
                         "x": 1233.3,
@@ -168,18 +168,18 @@
                         "height": 81.7
                     },
                     "delta": {
-                        "x": 0,
+                        "x": -13.1,
                         "y": 0.1,
-                        "width": -0.2,
-                        "height": -22.2
+                        "width": 12.9,
+                        "height": -3.4
                     }
                 },
                 {
                     "name": "sort",
                     "live": {
-                        "x": 1072.6,
+                        "x": 1084.2,
                         "y": 548.5,
-                        "width": 324.9,
+                        "width": 313.3,
                         "height": 41
                     },
                     "design": {
@@ -189,9 +189,9 @@
                         "height": 40.9
                     },
                     "delta": {
-                        "x": -114.6,
+                        "x": -103,
                         "y": -85.4,
-                        "width": 115.3,
+                        "width": 103.7,
                         "height": 0.1
                     }
                 },
@@ -222,7 +222,7 @@
                         "x": 295.3,
                         "y": 603.1,
                         "width": 1113.7,
-                        "height": 986.6
+                        "height": 1030.4
                     },
                     "design": {
                         "x": 296.5,
@@ -234,14 +234,14 @@
                         "x": -1.2,
                         "y": -85.3,
                         "width": -0.1,
-                        "height": 0.6
+                        "height": 44.4
                     }
                 },
                 {
                     "name": "pagination current",
                     "live": {
                         "x": 719.6,
-                        "y": 1621.3,
+                        "y": 1665,
                         "width": 61,
                         "height": 51
                     },
@@ -253,7 +253,7 @@
                     },
                     "delta": {
                         "x": -28.5,
-                        "y": -81.4,
+                        "y": -37.7,
                         "width": 7.6,
                         "height": 8
                     }
@@ -262,7 +262,7 @@
                     "name": "service strip",
                     "live": {
                         "x": 0,
-                        "y": 1707.8,
+                        "y": 1751.5,
                         "width": 1425,
                         "height": 115.3
                     },
@@ -274,7 +274,7 @@
                     },
                     "delta": {
                         "x": -17.8,
-                        "y": -64,
+                        "y": -20.3,
                         "width": 34.6,
                         "height": 4.2
                     }
@@ -286,7 +286,7 @@
             "mode": "capture",
             "frame": {
                 "width": 1009,
-                "height": 2762.109375
+                "height": 2869.3125
             },
             "horizontalOverflow": false,
             "measures": [
@@ -304,8 +304,8 @@
                     "live": {
                         "x": 46.9,
                         "y": 30.9,
-                        "width": 177.2,
-                        "height": 30.8
+                        "width": 174.1,
+                        "height": 41.9
                     }
                 },
                 {
@@ -322,8 +322,8 @@
                     "live": {
                         "x": 44.7,
                         "y": 122.7,
-                        "width": 247.8,
-                        "height": 38.2
+                        "width": 270.9,
+                        "height": 48.4
                     }
                 },
                 {
@@ -333,18 +333,18 @@
                 {
                     "name": "hero annotation",
                     "live": {
-                        "x": 869.5,
+                        "x": 862,
                         "y": 26.5,
-                        "width": 98.3,
-                        "height": 41.7
+                        "width": 105.8,
+                        "height": 54
                     }
                 },
                 {
                     "name": "sort",
                     "live": {
-                        "x": 751.2,
+                        "x": 738.1,
                         "y": 385,
-                        "width": 233.7,
+                        "width": 246.8,
                         "height": 40
                     }
                 },
@@ -363,14 +363,14 @@
                         "x": 242.2,
                         "y": 434.6,
                         "width": 750.8,
-                        "height": 2148.7
+                        "height": 2255.9
                     }
                 },
                 {
                     "name": "pagination current",
                     "live": {
                         "x": 485.1,
-                        "y": 2605.3,
+                        "y": 2712.5,
                         "width": 61,
                         "height": 51
                     }
@@ -379,7 +379,7 @@
                     "name": "service strip",
                     "live": {
                         "x": 0,
-                        "y": 2681.2,
+                        "y": 2788.4,
                         "width": 1009,
                         "height": 80.9
                     }
@@ -391,7 +391,7 @@
             "mode": "capture",
             "frame": {
                 "width": 753,
-                "height": 2629.9375
+                "height": 2737.90625
             },
             "horizontalOverflow": false,
             "measures": [
@@ -409,8 +409,8 @@
                     "live": {
                         "x": 39.1,
                         "y": 22.8,
-                        "width": 141.8,
-                        "height": 24.3
+                        "width": 147.9,
+                        "height": 35
                     }
                 },
                 {
@@ -427,8 +427,8 @@
                     "live": {
                         "x": 37.5,
                         "y": 90.5,
-                        "width": 182.9,
-                        "height": 28.2
+                        "width": 209.3,
+                        "height": 37.7
                     }
                 },
                 {
@@ -438,18 +438,18 @@
                 {
                     "name": "hero annotation",
                     "live": {
-                        "x": 631.7,
+                        "x": 617.9,
                         "y": 19.5,
-                        "width": 86.4,
-                        "height": 36.8
+                        "width": 100.2,
+                        "height": 51.9
                     }
                 },
                 {
                     "name": "sort",
                     "live": {
-                        "x": 418,
+                        "x": 383.6,
                         "y": 292.8,
-                        "width": 207.5,
+                        "width": 237.1,
                         "height": 40
                     }
                 },
@@ -468,14 +468,14 @@
                         "x": 16,
                         "y": 346.8,
                         "width": 721,
-                        "height": 2092.8
+                        "height": 2200.8
                     }
                 },
                 {
                     "name": "pagination current",
                     "live": {
                         "x": 244,
-                        "y": 2455.8,
+                        "y": 2563.8,
                         "width": 61,
                         "height": 51
                     }
@@ -484,7 +484,7 @@
                     "name": "service strip",
                     "live": {
                         "x": 0,
-                        "y": 2525.2,
+                        "y": 2633.2,
                         "width": 753,
                         "height": 104.7
                     }
@@ -496,7 +496,7 @@
             "mode": "capture",
             "frame": {
                 "width": 360,
-                "height": 1888.34375
+                "height": 1938.40625
             },
             "horizontalOverflow": false,
             "measures": [
@@ -514,15 +514,15 @@
                     "live": {
                         "x": 20,
                         "y": 14,
-                        "width": 127.7,
-                        "height": 25.3
+                        "width": 149.3,
+                        "height": 34.6
                     }
                 },
                 {
                     "name": "hero dash",
                     "live": {
                         "x": 20,
-                        "y": 50.3,
+                        "y": 59.6,
                         "width": 24,
                         "height": 1.5
                     }
@@ -531,9 +531,9 @@
                     "name": "hero title",
                     "live": {
                         "x": 20,
-                        "y": 71.8,
-                        "width": 114.7,
-                        "height": 17.3
+                        "y": 81.1,
+                        "width": 119.4,
+                        "height": 21.1
                     }
                 },
                 {
@@ -553,7 +553,7 @@
                     "name": "sort",
                     "live": {
                         "x": 16,
-                        "y": 253.6,
+                        "y": 256.5,
                         "width": 328,
                         "height": 44
                     }
@@ -571,16 +571,16 @@
                     "name": "grid",
                     "live": {
                         "x": 16,
-                        "y": 363.6,
+                        "y": 366.5,
                         "width": 328,
-                        "height": 1270.1
+                        "height": 1317.3
                     }
                 },
                 {
                     "name": "pagination current",
                     "live": {
                         "x": 89,
-                        "y": 1653.8,
+                        "y": 1703.8,
                         "width": 44,
                         "height": 44
                     }
@@ -589,7 +589,7 @@
                     "name": "service strip",
                     "live": {
                         "x": 0,
-                        "y": 1721.8,
+                        "y": 1771.8,
                         "width": 360,
                         "height": 166.6
                     }
@@ -597,5 +597,5 @@
             ]
         }
     ],
-    "integrity": "a88ef2bc60540fb157828529fc6c56a6f9214415da3836e8eb43de58a2c6409e"
+    "integrity": "14c3954c43b2e4607eedadc83be395c89e69371b2cf014981e2ee54ddf2dbbee"
 }

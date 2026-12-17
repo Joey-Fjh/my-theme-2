@@ -127,7 +127,7 @@
                     open
                 >
                     <summary class="listing-filters__summary">
-                        <span class="listing-filters__group-label">
+                        <span class="listing-filters__group-label label-s label-mono">
                             {{- filter.label | escape -}}
                         </span>
                         <span class="listing-filters__chevron" aria-hidden="true">
@@ -320,7 +320,7 @@
                                                                 disabled
                                                             {% endif %}
                                                         >
-                                                        <span class="listing-filters__option-text">
+                                                        <span class="listing-filters__option-text copy-s">
                                                             {{- value.label | escape }}
                                                             <span class="listing-filters__option-count">
                                                                 ({{ value.count }})
@@ -334,7 +334,7 @@
                                         {%- if list_has_more -%}
                                             <button
                                                 type="button"
-                                                class="listing-filters__more listing-filters__more--list"
+                                                class="listing-filters__more listing-filters__more--list label-s label-mono"
                                                 x-cloak
                                                 x-show="hasOverflow()"
                                                 :aria-expanded="isExpandedAttr()"
@@ -367,20 +367,20 @@
                                     <div class="listing-filters__price-field">
                                         <label
                                             for="{{ min_input_id | escape }}"
-                                            class="listing-filters__price-label"
+                                            class="listing-filters__price-label label-s label-mono"
                                         >
                                             {{- 'collections.filters.price_from' | t -}}
                                         </label>
                                         <div class="listing-filters__price-box">
                                             <span
-                                                class="listing-filters__price-currency"
+                                                class="listing-filters__price-currency note-m"
                                                 aria-hidden="true"
                                             >
                                                 {{- cart.currency.symbol -}}
                                             </span>
                                             <input
                                                 id="{{ min_input_id | escape }}"
-                                                class="listing-filters__price-input"
+                                                class="listing-filters__price-input label-s label-mono max-tablet:label-m max-tablet:label-mono"
                                                 type="number"
                                                 inputmode="decimal"
                                                 name="{{ filter.min_value.param_name | escape }}"
@@ -397,20 +397,20 @@
                                     <div class="listing-filters__price-field">
                                         <label
                                             for="{{ max_input_id | escape }}"
-                                            class="listing-filters__price-label"
+                                            class="listing-filters__price-label label-s label-mono"
                                         >
                                             {{- 'collections.filters.price_to' | t -}}
                                         </label>
                                         <div class="listing-filters__price-box">
                                             <span
-                                                class="listing-filters__price-currency"
+                                                class="listing-filters__price-currency note-m"
                                                 aria-hidden="true"
                                             >
                                                 {{- cart.currency.symbol -}}
                                             </span>
                                             <input
                                                 id="{{ max_input_id | escape }}"
-                                                class="listing-filters__price-input"
+                                                class="listing-filters__price-input label-s label-mono max-tablet:label-m max-tablet:label-mono"
                                                 type="number"
                                                 inputmode="decimal"
                                                 name="{{ filter.max_value.param_name | escape }}"
@@ -433,7 +433,7 @@
         <div class="listing-filters__actions">
             <button
                 type="submit"
-                class="listing-filters__apply{% if has_custom_prefix %} {{ resolved_prefix }}__filter-apply{% endif %}"
+                class="listing-filters__apply label-s label-mono{% if has_custom_prefix %} {{ resolved_prefix }}__filter-apply{% endif %}"
             >
                 <span class="listing-filters__apply-label">
                     {{- 'collections.filters.apply' | t -}}
@@ -445,7 +445,7 @@
 
             <a
                 href="{{ clear_url | escape }}"
-                class="listing-filters__clear{% if has_custom_prefix %} {{ resolved_prefix }}__filter-clear{% endif %}"
+                class="listing-filters__clear label-s label-mono{% if has_custom_prefix %} {{ resolved_prefix }}__filter-clear{% endif %}"
                 @click="onFilterClear($event)"
             >
                 {{- 'collections.filters.clear_all' | t -}}
@@ -495,12 +495,7 @@
     }
 
     .listing-filters__group-label {
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * 1.25rem);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 
@@ -586,9 +581,6 @@
     }
 
     .listing-filters__option-text {
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * 1.4rem);
-        line-height: var(--font-body-line-height);
         color: rgb(var(--color-foreground));
     }
 
@@ -685,12 +677,7 @@
     .listing-filters__more--list {
         margin-block-start: 0.8rem;
         min-height: 2.4rem;
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * 1.1rem);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
         color: var(--color-subtle);
     }
 
@@ -708,10 +695,7 @@
     }
 
     .listing-filters__price-label {
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * 1.1rem);
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
+        font-weight: var(--font-mono-weight);
         color: var(--color-subtle);
     }
 
@@ -729,9 +713,13 @@
         border-color: rgb(var(--color-foreground));
     }
 
+    .listing-filters__price-currency,
+    .listing-filters__price-input {
+        font-weight: var(--font-mono-weight);
+        text-transform: none;
+    }
+
     .listing-filters__price-currency {
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * 1.25rem);
         color: var(--color-subtle);
     }
 
@@ -741,8 +729,6 @@
         border: 0;
         padding: 0;
         background: transparent;
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * 1.25rem);
         color: rgb(var(--color-foreground));
     }
 
@@ -772,12 +758,7 @@
         border: 1px solid rgb(var(--color-foreground));
         border-radius: 0;
         background-color: rgb(var(--color-background));
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * 1.25rem);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
         cursor: pointer;
     }
@@ -802,12 +783,7 @@
         align-items: center;
         min-height: 2.4rem;
         margin-inline-start: 3.7rem;
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * 1.15rem);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
         text-decoration: none;
         color: rgb(var(--color-foreground));
     }

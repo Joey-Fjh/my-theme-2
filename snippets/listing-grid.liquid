@@ -72,7 +72,7 @@
 
 {%- if has_products -%}
     <ul
-        class="listing-grid{% if has_custom_prefix %} {{ resolved_prefix }}__grid{% endif %}"
+        class="listing-grid [&_.product-card\_\_eyebrow]:note-m [&_.product-card\_\_link]:label-s [&_.product-card\_\_link]:label-mono [&_.product-card\_\_price]:price-l @max-[48rem]:[&_.product-card\_\_price]:price-m [&_.product-card\_\_rating-text]:note-m [&_.product-card\_\_subtitle]:copy-s [&_.product-card\_\_title]:label-m @max-[48rem]:[&_.product-card\_\_title]:label-s{% if has_custom_prefix %} {{ resolved_prefix }}__grid{% endif %}"
         role="list"
     >
         {%- for item in products -%}
@@ -168,12 +168,7 @@
         align-items: baseline;
         gap: 0.45em;
         margin: 0;
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.15cqi, 1.5rem));
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
         white-space: nowrap;
         overflow: hidden;
@@ -225,12 +220,6 @@
         -webkit-line-clamp: 2;
         overflow: hidden;
         margin: 0;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-size: calc(var(--font-heading-scale) * clamp(1.4rem, 1.48cqi, 2.1rem));
-        line-height: calc(var(--font-heading-line-height) * 0.9);
-        letter-spacing: 0.03em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 
@@ -261,10 +250,6 @@
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.2rem, 1.18cqi, 1.65rem));
-        line-height: calc(var(--font-body-line-height) * 0.85);
         color: var(--color-subtle);
     }
 
@@ -300,19 +285,14 @@
     }
 
     .listing-grid .product-card__rating-text {
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * clamp(1.05rem, 1cqi, 1.45rem));
-        line-height: calc(var(--font-heading-line-height) * 0.91);
+        font-weight: var(--font-mono-weight);
+        text-transform: none;
         color: var(--color-subtle);
         white-space: nowrap;
     }
 
     .listing-grid .product-card__price {
         margin: 0;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-size: calc(var(--font-heading-scale) * clamp(1.5rem, 1.65cqi, 2.3rem));
-        line-height: calc(var(--font-heading-line-height) * 0.91);
         color: rgb(var(--color-foreground));
         white-space: nowrap;
     }
@@ -368,12 +348,6 @@
         display: inline-flex;
         align-items: center;
         gap: 0.75cqi;
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-mono-weight-bold);
-        font-size: calc(var(--font-body-scale) * clamp(1.05rem, 1.22cqi, 1.65rem));
-        line-height: calc(var(--font-heading-line-height) * 0.82);
-        letter-spacing: 0.055em;
-        text-transform: uppercase;
         white-space: nowrap;
         color: rgb(var(--color-accent-background));
     }
@@ -399,10 +373,6 @@
             padding: 2.2rem 2rem 2rem;
         }
 
-        .listing-grid .product-card__eyebrow {
-            font-size: calc(var(--font-body-scale) * 1.2rem);
-        }
-
         .listing-grid .product-card .product-card__media[data-image-mode] {
             height: auto;
             aspect-ratio: 4 / 3;
@@ -417,16 +387,6 @@
             gap: 0.4rem;
         }
 
-        .listing-grid .product-card__title {
-            font-size: calc(var(--font-heading-scale) * 1.6rem);
-            line-height: var(--font-heading-line-height);
-        }
-
-        .listing-grid .product-card__subtitle {
-            font-size: calc(var(--font-body-scale) * 1.3rem);
-            line-height: var(--font-body-line-height);
-        }
-
         .listing-grid .product-card__metrics {
             gap: 0.6rem;
             margin-block-start: 0.4rem;
@@ -435,15 +395,6 @@
         .listing-grid .product-card__star {
             width: 1.2rem;
             height: 1.2rem;
-        }
-
-        .listing-grid .product-card__rating-text {
-            font-size: calc(var(--font-body-scale) * 1.2rem);
-        }
-
-        .listing-grid .product-card__price {
-            font-size: calc(var(--font-heading-scale) * 1.8rem);
-            line-height: var(--font-heading-line-height);
         }
 
         .listing-grid .product-card__footer {
@@ -468,8 +419,6 @@
 
         .listing-grid .product-card__link {
             gap: 0.8rem;
-            font-size: calc(var(--font-body-scale) * 1.3rem);
-            line-height: var(--font-heading-line-height);
         }
 
         .listing-grid .product-card__link-arrow {
@@ -525,29 +474,13 @@
             gap: 0.3rem;
         }
 
-        .listing-grid .product-card__title {
-            font-size: calc(var(--font-heading-scale) * 1.45rem);
-            line-height: var(--font-heading-line-height);
-        }
-
         .listing-grid .product-card__subtitle {
-            font-size: calc(var(--font-body-scale) * 1.2rem);
-            line-height: var(--font-body-line-height);
             white-space: normal;
         }
 
         .listing-grid .product-card__metrics {
             gap: 0.4rem;
             margin-block-start: 0.2rem;
-        }
-
-        .listing-grid .product-card__rating-text {
-            font-size: calc(var(--font-body-scale) * 1.1rem);
-        }
-
-        .listing-grid .product-card__price {
-            font-size: calc(var(--font-heading-scale) * 1.6rem);
-            line-height: var(--font-heading-line-height);
         }
 
         .listing-grid .product-card__footer {
@@ -568,7 +501,6 @@
         .listing-grid .product-card__link {
             gap: 0.6rem;
             min-height: 2.4rem;
-            font-size: calc(var(--font-body-scale) * 1.15rem);
         }
 
         .listing-grid .product-card__link-arrow {

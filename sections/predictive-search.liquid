@@ -32,15 +32,15 @@
                                     alt: ''
                                 -%}
                                 <div class="search-drawer__details">
-                                    <span class="search-drawer__product-title">
+                                    <span class="search-drawer__product-title copy-xl max-tablet:copy-m">
                                         {{- suggestion.title | escape -}}
                                     </span>
                                     {%- if suggestion.type != blank -%}
-                                        <span class="search-drawer__product-type">
+                                        <span class="search-drawer__product-type copy-l max-tablet:copy-s">
                                             {{- suggestion.type | escape -}}
                                         </span>
                                     {%- endif -%}
-                                    <span class="search-drawer__price">
+                                    <span class="search-drawer__price price-l max-tablet:price-m">
                                         {{- suggestion.price | money -}}
                                     </span>
                                 </div>
@@ -92,13 +92,9 @@
         align-items: flex-start;
         padding-block-start: 1.4rem;
         padding-inline-end: 3.6rem;
-        font-size: calc(var(--font-body-scale) * 2.2rem);
     }
 
     .search-drawer__product-title {
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-heading-scale) * 2.3rem);
-        line-height: calc(var(--font-heading-line-height) * 1.04);
         text-transform: uppercase;
     }
 
@@ -111,13 +107,13 @@
 
     .search-drawer__product-type {
         margin-block-start: 1.8rem;
-        font-size: calc(var(--font-body-scale) * 1.8rem);
         font-weight: var(--font-body-weight-light);
         color: var(--color-subtle);
     }
 
     .search-drawer__price {
         margin-block-start: 0.8rem;
+        font-weight: var(--font-body-weight);
     }
 
     .search-drawer__product-arrow {
@@ -137,21 +133,11 @@
 
         .search-drawer__details {
             padding: 0 3rem 0 0;
-            font-size: calc(var(--font-body-scale) * 1.6rem);
-        }
-
-        .search-drawer__product-title {
-            font-size: calc(var(--font-heading-scale) * 1.6rem);
-            line-height: var(--font-heading-line-height);
         }
 
         .search-drawer__product-title::before,
         .search-drawer__product-title::after {
             display: none;
-        }
-
-        .search-drawer__product-type {
-            font-size: calc(var(--font-body-scale) * 1.4rem);
         }
 
         .search-drawer__product-type,

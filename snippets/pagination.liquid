@@ -27,7 +27,11 @@
         assign mobile_ellipsis_before_done = false
         assign mobile_ellipsis_after_done = false
     -%}
-    <nav class="pagination" aria-label="{{ 'pagination.label' | t }}" data-pagination-nav>
+    <nav
+        class="pagination [&_.pagination\_\_link]:copy-xl max-tablet:[&_.pagination\_\_link]:copy-l"
+        aria-label="{{ 'pagination.label' | t }}"
+        data-pagination-nav
+    >
         {%- if paginate_obj.previous -%}
             <a
                 href="{{ paginate_obj.previous.url }}"
@@ -167,10 +171,6 @@
         align-items: center;
         justify-content: center;
         padding-inline: 0.8rem;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-regular);
-        font-size: calc(var(--font-body-scale) * 2.2rem);
-        line-height: calc(var(--font-heading-line-height) * 0.91);
         color: rgb(var(--color-foreground));
         text-decoration: none;
         white-space: nowrap;
@@ -198,7 +198,7 @@
         border-radius: 0.6rem;
         background-color: rgb(var(--color-accent-background));
         color: rgb(var(--color-accent-foreground));
-        font-weight: var(--font-heading-weight-bold);
+        font-weight: var(--font-body-weight-bold);
     }
 
     .pagination__icon {
@@ -235,7 +235,6 @@
             min-width: 4.4rem;
             height: 4.4rem;
             padding-inline: 0.4rem;
-            font-size: calc(var(--font-body-scale) * 1.8rem);
         }
 
         .pagination__link--current {

@@ -69,6 +69,7 @@
         assign chevron_class = chevron_class | append: ' ' | append: resolved_prefix | append: '__sort-chevron'
     endif
 
+    assign sort_role = 'label-m label-mono @max-[118rem]:label-s @max-[118rem]:label-mono'
     assign is_auto_width = false
     if auto_width == true
         assign is_auto_width = true
@@ -128,7 +129,7 @@
         </label>
         <div class="listing-sort{% if is_auto_width %} listing-sort--auto{% endif %}{% if has_custom_prefix %} {{ resolved_prefix }}__sort{% endif %}">
             <span
-                class="listing-sort__prefix{% if has_custom_prefix %} {{ resolved_prefix }}__sort-prefix{% endif %}"
+                class="listing-sort__prefix {{ sort_role }}{% if has_custom_prefix %} {{ resolved_prefix }}__sort-prefix{% endif %}"
                 aria-hidden="true"
             >
                 {{- resolved_prefix_label | escape -}}
@@ -136,14 +137,14 @@
             {%- if is_auto_width -%}
                 <span class="listing-sort__field">
                     <span
-                        class="listing-sort__sizer{% if has_custom_prefix %} {{ resolved_prefix }}__sort-sizer{% endif %}"
+                        class="listing-sort__sizer {{ sort_role }}{% if has_custom_prefix %} {{ resolved_prefix }}__sort-sizer{% endif %}"
                         aria-hidden="true"
                         x-cloak
                     >
                         {{- current_sort_name | escape -}}
                     </span>
                     <span
-                        class="listing-sort__sizer listing-sort__sizer--all{% if has_custom_prefix %} {{ resolved_prefix }}__sort-sizer{% endif %}"
+                        class="listing-sort__sizer listing-sort__sizer--all {{ sort_role }}{% if has_custom_prefix %} {{ resolved_prefix }}__sort-sizer{% endif %}"
                         aria-hidden="true"
                         x-show="false"
                     >
@@ -154,7 +155,7 @@
                     <select
                         id="{{ resolved_select_id }}"
                         name="sort_by"
-                        class="listing-sort__select{% if has_custom_prefix %} {{ resolved_prefix }}__sort-select{% endif %}"
+                        class="listing-sort__select {{ sort_role }}{% if has_custom_prefix %} {{ resolved_prefix }}__sort-select{% endif %}"
                         @change="onFormChange($event)"
                     >
                         {%- for option in sort_options -%}
@@ -173,7 +174,7 @@
                 <select
                     id="{{ resolved_select_id }}"
                     name="sort_by"
-                    class="listing-sort__select{% if has_custom_prefix %} {{ resolved_prefix }}__sort-select{% endif %}"
+                    class="listing-sort__select {{ sort_role }}{% if has_custom_prefix %} {{ resolved_prefix }}__sort-select{% endif %}"
                     @change="onFormChange($event)"
                 >
                     {%- for option in sort_options -%}
@@ -193,7 +194,7 @@
         <noscript>
             <button
                 type="submit"
-                class="listing-sort__submit{% if has_custom_prefix %} {{ resolved_prefix }}__sort-submit{% endif %}"
+                class="listing-sort__submit label-s label-mono{% if has_custom_prefix %} {{ resolved_prefix }}__sort-submit{% endif %}"
             >
                 {{- resolved_apply_label | escape -}}
             </button>
@@ -226,12 +227,7 @@
 
     .listing-sort__prefix {
         flex-shrink: 0;
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.22cqi, 1.65rem));
-        line-height: calc(var(--font-body-line-height) * 0.72);
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
         pointer-events: none;
     }
 
@@ -242,12 +238,7 @@
         padding-inline: 0.5cqi 2.2cqi;
         border: 0;
         background: transparent;
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.22cqi, 1.65rem));
-        line-height: calc(var(--font-body-line-height) * 0.72);
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
         appearance: none;
         cursor: pointer;
@@ -276,12 +267,7 @@
         display: block;
         visibility: hidden;
         padding-inline: 0.5cqi 2.2cqi;
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.22cqi, 1.65rem));
-        line-height: calc(var(--font-body-line-height) * 0.72);
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
         white-space: nowrap;
         pointer-events: none;
     }
@@ -326,13 +312,11 @@
     }
 
     .listing-sort__submit {
+        font-weight: var(--font-mono-weight);
         min-height: 4.4rem;
         padding-inline: 1.4rem;
         border: 1px solid rgb(var(--color-foreground));
         background: rgb(var(--color-background));
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * 1.2rem);
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
         cursor: pointer;
     }
@@ -361,12 +345,6 @@
             min-width: 0;
             height: 4.4rem;
             padding-inline: 1.2rem 1rem;
-        }
-
-        .listing-sort__prefix,
-        .listing-sort__sizer,
-        .listing-sort__select {
-            font-size: calc(var(--font-body-scale) * 1.15rem);
         }
 
         .listing-sort__sizer,
