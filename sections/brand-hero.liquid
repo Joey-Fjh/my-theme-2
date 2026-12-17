@@ -45,14 +45,14 @@
     "
 >
     <div class="brand-hero__container">
-        <div class="brand-hero__frame">
+        <div class="brand-hero__frame [&_.brand-hero\_\_focus]:note-m @max-[117rem]/brand-hero-frame:[&_.brand-hero\_\_focus]:note-s [&_.brand-hero\_\_readout]:note-l @max-[129rem]/brand-hero-frame:[&_.brand-hero\_\_readout]:note-m @max-[106rem]/brand-hero-frame:[&_.brand-hero\_\_readout]:note-s [&_.brand-hero\_\_specs]:note-m @max-[117rem]/brand-hero-frame:[&_.brand-hero\_\_specs]:note-s">
             <span class="brand-hero__divider" aria-hidden="true"></span>
             <span class="brand-hero__rule" aria-hidden="true"></span>
 
             <div class="brand-hero__copy">
                 {%- if has_breadcrumb -%}
                     <div class="brand-hero__breadcrumb-group">
-                        <p class="brand-hero__breadcrumb">
+                        <p class="brand-hero__breadcrumb note-l @max-[109rem]/brand-hero-frame:note-m @max-[91rem]/brand-hero-frame:note-s">
                             {%- if crumb_parent != blank -%}
                                 <span class="brand-hero__breadcrumb-parent">
                                     {{- crumb_parent | escape -}}
@@ -72,7 +72,7 @@
                 {%- endif -%}
 
                 {%- if has_title -%}
-                    <h1 class="brand-hero__title">
+                    <h1 class="brand-hero__title title-2xl title-wordmark @max-[134rem]/brand-hero-frame:title-xl @max-[134rem]/brand-hero-frame:title-wordmark @max-[108rem]/brand-hero-frame:title-l @max-[108rem]/brand-hero-frame:title-wordmark @max-[83rem]/brand-hero-frame:title-m @max-[83rem]/brand-hero-frame:title-wordmark">
                         {%- if title_primary != blank -%}
                             <span class="brand-hero__title-primary">
                                 {{- title_primary | escape -}}
@@ -87,13 +87,16 @@
                 {%- endif -%}
 
                 {%- if lede_text != blank -%}
-                    <p class="brand-hero__lede">
+                    <p class="brand-hero__lede copy-l @max-[132rem]/brand-hero-frame:copy-m @max-[106rem]/brand-hero-frame:copy-s">
                         {{- lede_text | escape -}}
                     </p>
                 {%- endif -%}
 
                 {%- if has_spec_lines -%}
-                    <ul class="brand-hero__spec-list" role="list">
+                    <ul
+                        class="brand-hero__spec-list note-l @max-[122rem]/brand-hero-frame:note-m @max-[101rem]/brand-hero-frame:note-s"
+                        role="list"
+                    >
                         {%- if spec_line_1 != blank -%}
                             <li>{{- spec_line_1 | escape -}}</li>
                         {%- endif -%}
@@ -137,7 +140,7 @@
 
         {%- if intro_content != blank -%}
             <div class="brand-hero__intro-band">
-                <div class="brand-hero__intro rte">
+                <div class="brand-hero__intro rte copy-l @max-[113rem]/brand-hero-frame:copy-m">
                     {{- intro_content -}}
                 </div>
                 <span class="brand-hero__intro-rule" aria-hidden="true"></span>
@@ -215,12 +218,7 @@
         align-items: baseline;
         gap: 1.15cqi;
         margin: 0;
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.32cqi, 1.9rem));
-        line-height: calc(var(--font-heading-line-height) * 1.02);
-        letter-spacing: 0.048em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 
@@ -238,11 +236,6 @@
         gap: 0.25cqi;
         margin: 2.93cqi 0 0 -0.15cqi;
         max-width: 37.5cqi;
-        font-family: var(--font-heading-family);
-        font-style: italic;
-        font-size: calc(var(--font-heading-scale) * clamp(2.8rem, 4.5cqi, 6.3rem));
-        line-height: calc(var(--font-heading-line-height) * 1.07);
-        letter-spacing: calc(var(--font-heading-letter-spacing) - 0.015em);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
         overflow-wrap: normal;
@@ -251,23 +244,16 @@
 
     .brand-hero__title-primary {
         display: block;
-        font-weight: var(--font-heading-weight-bold);
     }
 
     .brand-hero__title-secondary {
         display: block;
         font-weight: var(--font-heading-weight-light);
-        line-height: calc(var(--font-heading-line-height) * 0.94);
-        letter-spacing: calc(var(--font-heading-letter-spacing) + 0.012em);
     }
 
     .brand-hero__lede {
         margin: 2.2cqi 0 0;
         max-width: 31cqi;
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.35rem, 1.36cqi, 1.95rem));
-        line-height: calc(var(--font-body-line-height) * 0.96);
         color: rgb(var(--color-foreground));
     }
 
@@ -278,11 +264,8 @@
         gap: 0.33cqi;
         margin: 2.05cqi 0 0 1.36cqi;
         padding: 0;
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.05rem, 1.18cqi, 1.65rem));
-        line-height: calc(var(--font-body-line-height) * 0.95);
-        letter-spacing: 0.085em;
+        text-transform: none;
         color: rgb(var(--color-foreground));
     }
 
@@ -376,12 +359,7 @@
         z-index: 3;
         inset-inline-start: 88.35cqi;
         inset-block-start: 3.05cqi;
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.02cqi, 1.45rem));
-        line-height: calc(var(--font-body-line-height) * 0.96);
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 
@@ -430,11 +408,8 @@
         display: flex;
         flex-direction: column;
         gap: 0.2cqi;
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.02cqi, 1.45rem));
-        line-height: calc(var(--font-body-line-height) * 0.96);
-        letter-spacing: 0.02em;
+        text-transform: none;
         color: rgb(var(--color-foreground));
         white-space: nowrap;
     }
@@ -445,11 +420,8 @@
         inset-inline-start: 88.5cqi;
         inset-block-start: 34.25cqi;
         margin: 0;
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1rem, 1.12cqi, 1.6rem));
-        line-height: calc(var(--font-heading-line-height) * 1.09);
-        letter-spacing: 0.02em;
+        text-transform: none;
         color: rgb(var(--color-foreground));
         white-space: nowrap;
     }
@@ -462,10 +434,6 @@
     }
 
     .brand-hero__intro {
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.5rem, 1.58cqi, 2.25rem));
-        line-height: calc(var(--font-body-line-height) * 0.98);
         color: rgb(var(--color-foreground));
         max-width: 93.5cqi;
     }
@@ -515,8 +483,6 @@
 
         .brand-hero__breadcrumb {
             gap: 0.8rem;
-            font-size: calc(var(--font-body-scale) * 1.1rem);
-            line-height: calc(var(--font-heading-line-height) * 1.14);
         }
 
         .brand-hero__breadcrumb-rule {
@@ -529,23 +495,16 @@
             gap: 0.2rem;
             margin: 1.8rem 0 0;
             max-width: 100%;
-            font-size: calc(var(--font-heading-scale) * clamp(1.65rem, 4.9cqi, 3rem));
-            line-height: calc(var(--font-heading-line-height) * 0.96);
-            letter-spacing: var(--font-heading-letter-spacing);
         }
 
         .brand-hero__lede {
             margin: 1.2rem 0 0;
             max-width: 100%;
-            font-size: calc(var(--font-body-scale) * 1.4rem);
-            line-height: var(--font-body-line-height);
         }
 
         .brand-hero__spec-list {
             gap: 0.2rem;
             margin: 1.4rem 0 0;
-            font-size: calc(var(--font-body-scale) * 1.1rem);
-            line-height: calc(var(--font-body-line-height) * 0.96);
         }
 
         .brand-hero__stage {
@@ -572,8 +531,6 @@
 
         .brand-hero__intro {
             max-width: 100%;
-            font-size: calc(var(--font-body-scale) * 1.5rem);
-            line-height: var(--font-body-line-height);
         }
 
         .brand-hero__intro-rule {

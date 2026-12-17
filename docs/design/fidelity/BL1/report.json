@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "BL1",
-    "generatedAt": "2026-12-17T13:37:10.867Z",
+    "generatedAt": "2026-12-17T14:35:48.849Z",
     "spec": "docs/design/fidelity/BL1/spec.json",
     "design": "docs/design/inputs/blog-desktop.png",
     "designHash": "ed144f16f627114d1e55b2260baff6928e9fca969fdefeb056e3dd07561353a9",
@@ -11,11 +11,11 @@
     "specHash": "4d9bfbf3a1ebd8e1bf54a9adcf3ece0f7cbc603671def56f449127ecfb012a46",
     "sources": {
         "templates/blog.json": "e21bd3d7a9c7383b39c789152d4b30cbf242f93e4bdc7e0aee19eff9c87c0900",
-        "sections/blog.liquid": "6095d14506d95aa0c3b918f3cf5baafc8c6128fa0a87ac12a1f3905d829e88c9",
-        "snippets/article-card.liquid": "1225ff85cd50fe71e0df1ab559795ffff2c904bf558dab834210b6fa21dae1b9",
+        "sections/blog.liquid": "4f082e190c9293bac76468a53effdfa54f59829f7d21a4ecfd1e994a9aaa7913",
+        "snippets/article-card.liquid": "948b17c13c879029b51af1d72e136b6b8f4609de57f601e2ea7e2382813bf496",
         "assets/blog-tabs.js": "7f6051fc4cb043b5ea4887c0766979dc4d3d751b8f5698aaf956c315a7e25f29",
         "snippets/scripts.liquid": "2e0f3d222981f1a53192cc9421453dd5fdec5c435be8bc021c3551adc14a25a8",
-        "sections/brand-hero.liquid": "b4764cd0d82585d0fd43fd280ff21bc8faebdd4ca595258dde8f43a4e8864ff6",
+        "sections/brand-hero.liquid": "1cec32200d1fa3caa52beaaa73e51aec3857fb86a5c287f97d3d94420aa4e339",
         "snippets/ring-stage.liquid": "dd901bbb9b09b3c93ec682cb91f282f2a8022a0c442f91595006a1ae7d797034",
         "snippets/pagination.liquid": "0b6110ce83088a38127a8ff5b9c5b0236c3b8f01d2f004863c0c7cd98eb2125e",
         "sections/service-strip.liquid": "f73c032b9c02e2171625c4b93ff45c70c4c3d64a2ee89e6c19f023b129d377c9",
@@ -33,19 +33,19 @@
         "snippets/css-variables.liquid": "bc6ba96ddd6654c4e2af6c84a38c8a3beff7514f126ef3c690b2a7a82ab5f4db",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "03dbeb0d0d3c9ffb671a7ca6aaa5a9f2b60860549f79b9e772d8396b7bb8ba2b",
-        "assets/tailwind.output.css": "5a2777b3e26c1c3eda6756ad2fbdb9f66917b5ebaecda8410d6ab81e86985e87",
+        "assets/tailwind.output.css": "3764d5b270e44c8ed942439ae69a29ef0a478a9e2d4912647b19c072c4f34fa1",
         "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7",
         "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
     },
     "artifacts": {
-        "w1440-live.jpg": "6037016b97f6de93ef81bd004293a19d8d30531b185b5d6381fcf9fd1f2e003e",
+        "w1440-live.jpg": "79013f4fad32e41aa4eadf094ade76bfb816c0ecacbec57689b1d5ba0421a108",
         "w1440-design.jpg": "4a36232e526955e033299d39fcb7e2d018389e87572c7fb66c4ddc90340b39bf",
-        "w1440-side.jpg": "63d90df98efc983c81e81604f4dec1fb348f9e28dd06f5037b5d7c5f8abb5bc2",
-        "w1440-overlay.jpg": "86d65391893de24e1a4d9ee511630e640a45f60d69fbfb87998f4bf4c81a538c",
-        "w1440-diff.jpg": "b46c5a6eebf19488fa5cff0196a0d72953ef7483ef5c89ae67ff79c5e397cfb7",
-        "w1024-live.jpg": "364a4dbdd4657279bb08caad85520ff4ff82a2a027b161f42533632b18980b54",
-        "w768-live.jpg": "41ee768a409ddf08e891276f113ea97b58061208003cc60f2ba77c4576e7fb28",
-        "w375-live.jpg": "de30e700236e9001879d3f5d6556390159fd5d2145a06cb2e944f2eac3dd3a61"
+        "w1440-side.jpg": "3f9a70cea82f66543554ca1900eec5602a673846eb2b38d43b67bc23e1bb74c7",
+        "w1440-overlay.jpg": "b62bc5b6aec85b3feb5dd462a35b44a513b7120630bb0f4dd03c72201487c744",
+        "w1440-diff.jpg": "b8d626c377d2cda772016e2657ebb90378f7303d2c6f82552c1ded5329bd3afc",
+        "w1024-live.jpg": "ca1b99988f5afebc2405253f85b5937c7e855eceb448ed179660ed75fd4add08",
+        "w768-live.jpg": "e21f27b9a7a266083f2ba2c6873da81ae04bc8bd714eab2c80ca2789788522ae",
+        "w375-live.jpg": "c5dc5da26f2905cf61ff0adc4625af709bcf267f739576302b6d0bc9c00173a5"
     },
     "widths": [
         {
@@ -54,7 +54,7 @@
             "scale": 1.0509,
             "frame": {
                 "width": 1425,
-                "height": 2278.734375
+                "height": 2299.859375
             },
             "clip": {
                 "x": 0,
@@ -63,8 +63,8 @@
                 "height": 1988
             },
             "masks": 21,
-            "diffRatio": 0.0876,
-            "comparedPixels": 1082326,
+            "diffRatio": 0.0864,
+            "comparedPixels": 1055047,
             "horizontalOverflow": false,
             "measures": [
                 {
@@ -113,7 +113,7 @@
                     "name": "breadcrumb rule",
                     "live": {
                         "x": 56.7,
-                        "y": 82.2,
+                        "y": 84,
                         "width": 57.8,
                         "height": 4.2
                     },
@@ -125,7 +125,7 @@
                     },
                     "delta": {
                         "x": 3.1,
-                        "y": -0.8,
+                        "y": 1,
                         "width": -1,
                         "height": 1
                     }
@@ -134,7 +134,7 @@
                     "name": "dash",
                     "live": {
                         "x": 75.6,
-                        "y": 568.9,
+                        "y": 558.2,
                         "width": 27.3,
                         "height": 1
                     },
@@ -146,7 +146,7 @@
                     },
                     "delta": {
                         "x": 25.2,
-                        "y": 96,
+                        "y": 85.3,
                         "width": -2.1,
                         "height": -1.1
                     }
@@ -199,7 +199,7 @@
                         "x": 16,
                         "y": 721.1,
                         "width": 670.2,
-                        "height": 438.4
+                        "height": 448.9
                     },
                     "design": {
                         "x": 15.8,
@@ -211,7 +211,7 @@
                         "x": 0.2,
                         "y": 90.6,
                         "width": -0.3,
-                        "height": -15.6
+                        "height": -5.1
                     }
                 },
                 {
@@ -220,7 +220,7 @@
                         "x": 709.3,
                         "y": 721.1,
                         "width": 699.7,
-                        "height": 438.4
+                        "height": 448.9
                     },
                     "design": {
                         "x": 709.3,
@@ -232,16 +232,16 @@
                         "x": 0,
                         "y": 90.6,
                         "width": -0.2,
-                        "height": -15.6
+                        "height": -5.1
                     }
                 },
                 {
                     "name": "cell 3",
                     "live": {
                         "x": 16,
-                        "y": 1180.5,
+                        "y": 1191.1,
                         "width": 670.2,
-                        "height": 438.4
+                        "height": 448.9
                     },
                     "design": {
                         "x": 15.8,
@@ -251,18 +251,18 @@
                     },
                     "delta": {
                         "x": 0.2,
-                        "y": 75,
+                        "y": 85.6,
                         "width": -0.3,
-                        "height": 31.7
+                        "height": 42.2
                     }
                 },
                 {
                     "name": "cell 4",
                     "live": {
                         "x": 709.3,
-                        "y": 1180.5,
+                        "y": 1191.1,
                         "width": 699.7,
-                        "height": 438.4
+                        "height": 448.9
                     },
                     "design": {
                         "x": 709.3,
@@ -272,9 +272,9 @@
                     },
                     "delta": {
                         "x": 0,
-                        "y": 75,
+                        "y": 85.6,
                         "width": -0.2,
-                        "height": 31.7
+                        "height": 42.2
                     }
                 },
                 {
@@ -302,7 +302,7 @@
                     "name": "pagination current",
                     "live": {
                         "x": 614,
-                        "y": 1644.1,
+                        "y": 1665.2,
                         "width": 61,
                         "height": 51
                     },
@@ -314,7 +314,7 @@
                     },
                     "delta": {
                         "x": 1.3,
-                        "y": 106.7,
+                        "y": 127.8,
                         "width": 17.9,
                         "height": 9
                     }
@@ -323,7 +323,7 @@
                     "name": "journal panel",
                     "live": {
                         "x": 16,
-                        "y": 1865.7,
+                        "y": 1886.8,
                         "width": 1393,
                         "height": 389
                     },
@@ -335,7 +335,7 @@
                     },
                     "delta": {
                         "x": 2.3,
-                        "y": 144.4,
+                        "y": 165.5,
                         "width": -2.6,
                         "height": 146.2
                     }
@@ -347,7 +347,7 @@
             "mode": "capture",
             "frame": {
                 "width": 1009,
-                "height": 1660.265625
+                "height": 1670.796875
             },
             "horizontalOverflow": false,
             "measures": [
@@ -373,7 +373,7 @@
                     "name": "breadcrumb rule",
                     "live": {
                         "x": 44.8,
-                        "y": 57.6,
+                        "y": 61.3,
                         "width": 40.5,
                         "height": 3
                     }
@@ -382,7 +382,7 @@
                     "name": "dash",
                     "live": {
                         "x": 58.1,
-                        "y": 399.6,
+                        "y": 367.1,
                         "width": 19.1,
                         "height": 1
                     }
@@ -411,7 +411,7 @@
                         "x": 16,
                         "y": 513.1,
                         "width": 470,
-                        "height": 315.2
+                        "height": 320.4
                     }
                 },
                 {
@@ -420,25 +420,25 @@
                         "x": 502.2,
                         "y": 513.1,
                         "width": 490.7,
-                        "height": 315.2
+                        "height": 320.4
                     }
                 },
                 {
                     "name": "cell 3",
                     "live": {
                         "x": 16,
-                        "y": 843.1,
+                        "y": 848.3,
                         "width": 470,
-                        "height": 315.2
+                        "height": 320.4
                     }
                 },
                 {
                     "name": "cell 4",
                     "live": {
                         "x": 502.2,
-                        "y": 843.1,
+                        "y": 848.3,
                         "width": 490.7,
-                        "height": 315.2
+                        "height": 320.4
                     }
                 },
                 {
@@ -454,7 +454,7 @@
                     "name": "pagination current",
                     "live": {
                         "x": 406,
-                        "y": 1175.9,
+                        "y": 1186.4,
                         "width": 61,
                         "height": 51
                     }
@@ -463,7 +463,7 @@
                     "name": "journal panel",
                     "live": {
                         "x": 16,
-                        "y": 1354.9,
+                        "y": 1365.5,
                         "width": 977,
                         "height": 281.3
                     }
@@ -475,7 +475,7 @@
             "mode": "capture",
             "frame": {
                 "width": 753,
-                "height": 3173.375
+                "height": 3178.84375
             },
             "horizontalOverflow": false,
             "measures": [
@@ -485,7 +485,7 @@
                         "x": 16,
                         "y": 0,
                         "width": 721,
-                        "height": 337.5
+                        "height": 325.4
                     }
                 },
                 {
@@ -494,14 +494,14 @@
                         "x": 303.7,
                         "y": -6.5,
                         "width": 1,
-                        "height": 350.6
+                        "height": 338.5
                     }
                 },
                 {
                     "name": "breadcrumb rule",
                     "live": {
                         "x": 37.5,
-                        "y": 44.2,
+                        "y": 47.3,
                         "width": 29.9,
                         "height": 3
                     }
@@ -510,7 +510,7 @@
                     "name": "dash",
                     "live": {
                         "x": 47.3,
-                        "y": 324.9,
+                        "y": 259.3,
                         "width": 14.1,
                         "height": 1
                     }
@@ -519,7 +519,7 @@
                     "name": "tab indicator",
                     "live": {
                         "x": 16,
-                        "y": 383.5,
+                        "y": 371.4,
                         "width": 44,
                         "height": 3
                     }
@@ -528,7 +528,7 @@
                     "name": "tab rule",
                     "live": {
                         "x": 16,
-                        "y": 385.5,
+                        "y": 373.4,
                         "width": 721,
                         "height": 1
                     }
@@ -537,43 +537,43 @@
                     "name": "cell 1",
                     "live": {
                         "x": 16,
-                        "y": 406.5,
+                        "y": 394.4,
                         "width": 721,
-                        "height": 559.6
+                        "height": 564
                     }
                 },
                 {
                     "name": "cell 2",
                     "live": {
                         "x": 16,
-                        "y": 986.1,
+                        "y": 978.4,
                         "width": 721,
-                        "height": 559.6
+                        "height": 564
                     }
                 },
                 {
                     "name": "cell 3",
                     "live": {
                         "x": 16,
-                        "y": 1565.7,
+                        "y": 1562.4,
                         "width": 721,
-                        "height": 559.6
+                        "height": 564
                     }
                 },
                 {
                     "name": "cell 4",
                     "live": {
                         "x": 16,
-                        "y": 2145.3,
+                        "y": 2146.4,
                         "width": 721,
-                        "height": 559.6
+                        "height": 564
                     }
                 },
                 {
                     "name": "card image 1",
                     "live": {
                         "x": 29,
-                        "y": 419.5,
+                        "y": 407.4,
                         "width": 695,
                         "height": 390.9
                     }
@@ -582,7 +582,7 @@
                     "name": "pagination current",
                     "live": {
                         "x": 278,
-                        "y": 2729,
+                        "y": 2734.4,
                         "width": 61,
                         "height": 51
                     }
@@ -591,7 +591,7 @@
                     "name": "journal panel",
                     "live": {
                         "x": 16,
-                        "y": 2936.7,
+                        "y": 2942.2,
                         "width": 721,
                         "height": 212.7
                     }
@@ -603,7 +603,7 @@
             "mode": "capture",
             "frame": {
                 "width": 360,
-                "height": 2271.328125
+                "height": 2289.96875
             },
             "horizontalOverflow": false,
             "measures": [
@@ -613,7 +613,7 @@
                         "x": 16,
                         "y": 0,
                         "width": 328,
-                        "height": 258.8
+                        "height": 257.3
                     }
                 },
                 {
@@ -629,7 +629,7 @@
                     "name": "breadcrumb rule",
                     "live": {
                         "x": 16,
-                        "y": 38.8,
+                        "y": 40.5,
                         "width": 32,
                         "height": 2
                     }
@@ -647,7 +647,7 @@
                     "name": "tab indicator",
                     "live": {
                         "x": 16,
-                        "y": 304.8,
+                        "y": 303.3,
                         "width": 44,
                         "height": 3
                     }
@@ -656,7 +656,7 @@
                     "name": "tab rule",
                     "live": {
                         "x": 16,
-                        "y": 306.8,
+                        "y": 305.3,
                         "width": 328,
                         "height": 1
                     }
@@ -665,43 +665,43 @@
                     "name": "cell 1",
                     "live": {
                         "x": 16,
-                        "y": 327.8,
+                        "y": 326.3,
                         "width": 328,
-                        "height": 338.6
+                        "height": 343.6
                     }
                 },
                 {
                     "name": "cell 2",
                     "live": {
                         "x": 16,
-                        "y": 686.3,
+                        "y": 689.9,
                         "width": 328,
-                        "height": 338.6
+                        "height": 343.6
                     }
                 },
                 {
                     "name": "cell 3",
                     "live": {
                         "x": 16,
-                        "y": 1044.9,
+                        "y": 1053.5,
                         "width": 328,
-                        "height": 338.6
+                        "height": 343.6
                     }
                 },
                 {
                     "name": "cell 4",
                     "live": {
                         "x": 16,
-                        "y": 1403.5,
+                        "y": 1417.1,
                         "width": 328,
-                        "height": 338.6
+                        "height": 343.6
                     }
                 },
                 {
                     "name": "card image 1",
                     "live": {
                         "x": 29,
-                        "y": 340.8,
+                        "y": 339.3,
                         "width": 302,
                         "height": 169.9
                     }
@@ -710,7 +710,7 @@
                     "name": "pagination current",
                     "live": {
                         "x": 112,
-                        "y": 1766,
+                        "y": 1784.7,
                         "width": 44,
                         "height": 44
                     }
@@ -719,7 +719,7 @@
                     "name": "journal panel",
                     "live": {
                         "x": 16,
-                        "y": 2028.6,
+                        "y": 2047.2,
                         "width": 328,
                         "height": 218.8
                     }
@@ -727,5 +727,5 @@
             ]
         }
     ],
-    "integrity": "3d4aaed1d70bcc5b4c575c3a9bd056b4b7f5eeb17be055249f77ec56266645bd"
+    "integrity": "4bb255e166bd571a9eec916508e7cca778ef460da09064206ce4eaf257f6d8a0"
 }

@@ -78,7 +78,7 @@
                         class="page-reading__breadcrumb-nav"
                         aria-label="{{ 'page.breadcrumb_label' | t }}"
                     >
-                        <ol class="page-reading__breadcrumb">
+                        <ol class="page-reading__breadcrumb note-m @max-[90rem]/page-reading-frame:note-s">
                             <li class="page-reading__breadcrumb-item">
                                 <a
                                     href="{{ routes.root_url }}"
@@ -102,13 +102,16 @@
                         <span class="page-reading__breadcrumb-rule" aria-hidden="true"></span>
                     </nav>
 
-                    <h1 class="page-reading__title">
+                    <h1 class="page-reading__title title-xl @max-[106rem]/page-reading-frame:title-l @max-[71rem]/page-reading-frame:title-m @max-[52rem]/page-reading-frame:title-l @max-[38rem]/page-reading-frame:title-xl">
                         <span class="sr-only">{{- title_raw | escape -}}</span>
-                        <span class="page-reading__title-lead" aria-hidden="true">
+                        <span class="page-reading__title-lead title-wordmark" aria-hidden="true">
                             {{- title_lead | escape -}}
                         </span>
                         {%- if has_colon -%}
-                            <span class="page-reading__title-sub" aria-hidden="true">
+                            <span
+                                class="page-reading__title-sub title-descriptor"
+                                aria-hidden="true"
+                            >
                                 {{- title_sub | escape -}}
                             </span>
                         {%- endif -%}
@@ -204,12 +207,7 @@
         gap: 0.9rem;
         margin: 0;
         padding: 0;
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * 1.2rem);
-        line-height: calc(var(--font-heading-line-height) * 1.1);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 
@@ -257,25 +255,17 @@
         flex-direction: column;
         gap: 0.25rem;
         margin: 2rem 0 0;
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-heading-scale) * clamp(2.6rem, 4.2cqi, 4.4rem));
-        line-height: calc(var(--font-heading-line-height) * 1.04);
-        letter-spacing: calc(var(--font-heading-letter-spacing) - 0.01em);
         color: rgb(var(--color-foreground));
         overflow-wrap: break-word;
     }
 
     .page-reading__title-lead {
         display: block;
-        font-weight: var(--font-heading-weight-bold);
-        font-style: italic;
         text-transform: uppercase;
     }
 
     .page-reading__title-sub {
         display: block;
-        font-weight: var(--font-heading-weight-light);
-        font-style: italic;
         text-transform: uppercase;
     }
 

@@ -55,12 +55,12 @@
                                     </span>
                                     <span class="link-cards__body">
                                         {%- if card_title != blank -%}
-                                            <span class="link-cards__title">
+                                            <span class="link-cards__title copy-xl @max-[124rem]/link-cards-frame:copy-l @max-[99rem]/link-cards-frame:copy-m">
                                                 {{- card_title | escape -}}
                                             </span>
                                         {%- endif -%}
                                         {%- if card_copy != blank -%}
-                                            <span class="link-cards__copy">
+                                            <span class="link-cards__copy copy-m @max-[112rem]/link-cards-frame:copy-s">
                                                 {{- card_copy | escape -}}
                                             </span>
                                         {%- endif -%}
@@ -89,12 +89,12 @@
                                     </span>
                                     <span class="link-cards__body">
                                         {%- if card_title != blank -%}
-                                            <span class="link-cards__title">
+                                            <span class="link-cards__title copy-xl @max-[124rem]/link-cards-frame:copy-l @max-[99rem]/link-cards-frame:copy-m">
                                                 {{- card_title | escape -}}
                                             </span>
                                         {%- endif -%}
                                         {%- if card_copy != blank -%}
-                                            <span class="link-cards__copy">
+                                            <span class="link-cards__copy copy-m @max-[112rem]/link-cards-frame:copy-s">
                                                 {{- card_copy | escape -}}
                                             </span>
                                         {%- endif -%}
@@ -104,7 +104,7 @@
                         {%- endfor -%}
                     </div>
                 {%- elsif request.design_mode -%}
-                    <p class="link-cards__empty">
+                    <p class="link-cards__empty copy-m">
                         {{- 'sections.link-cards.placeholders.empty' | t -}}
                     </p>
                 {%- endif -%}
@@ -213,11 +213,7 @@
 
     .link-cards__title {
         display: block;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-size: calc(var(--font-heading-scale) * clamp(1.5rem, 1.82cqi, 2.55rem));
-        line-height: calc(var(--font-heading-line-height) * 0.96);
-        letter-spacing: 0.015em;
+        font-weight: var(--font-body-weight-bold);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
@@ -225,10 +221,6 @@
     .link-cards__copy {
         display: block;
         max-width: 28.5cqi;
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.3rem, 1.28cqi, 1.82rem));
-        line-height: calc(var(--font-body-line-height) * 0.95);
         color: rgb(var(--color-foreground));
     }
 
@@ -270,8 +262,6 @@
         margin: 0;
         padding-block: var(--spacing-step-m);
         color: var(--color-subtle);
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * var(--type-step-0));
     }
 
     @container link-cards-frame (max-width: 76rem) {
@@ -304,14 +294,8 @@
             gap: 0.4rem;
         }
 
-        .link-cards__title {
-            font-size: calc(var(--font-heading-scale) * 1.6rem);
-        }
-
         .link-cards__copy {
             max-width: 100%;
-            font-size: calc(var(--font-body-scale) * 1.4rem);
-            line-height: var(--font-body-line-height);
         }
 
         .link-cards__arrow {

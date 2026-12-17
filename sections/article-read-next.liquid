@@ -28,7 +28,7 @@
                     <span class="article-read-next__rule" aria-hidden="true"></span>
                     <h2
                         id="ArticleReadNextHeading-{{ section.id }}"
-                        class="article-read-next__heading"
+                        class="article-read-next__heading note-m @max-[90rem]/article-read-next-frame:note-s"
                     >
                         {{- heading_text | escape -}}
                     </h2>
@@ -89,12 +89,7 @@
 
     .article-read-next__heading {
         margin: 0;
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * 1.2rem);
-        line-height: calc(var(--font-heading-line-height) * 1.1);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 

@@ -73,13 +73,13 @@
                 <span class="contact__bracket" aria-hidden="true"></span>
 
                 {%- if heading_text != blank -%}
-                    <h2 class="contact__heading">
+                    <h2 class="contact__heading title-xl title-wordmark @max-[133rem]/contact-frame:title-l @max-[133rem]/contact-frame:title-wordmark">
                         {{- heading_text | escape | newline_to_br -}}
                     </h2>
                 {%- endif -%}
 
                 {%- if copy_text != blank -%}
-                    <p class="contact__copy">
+                    <p class="contact__copy copy-l @max-[119rem]/contact-frame:copy-m">
                         {{- copy_text | escape -}}
                     </p>
                 {%- endif -%}
@@ -93,10 +93,10 @@
                     class: 'contact-form',
                     data-shopify-captcha: 'true'
                 -%}
-                    <div class="contact-form__fields">
+                    <div class="contact-form__fields @min-[76.1rem]/contact-frame:[&_.contact-form\_\_control]:copy-s @min-[110rem]/contact-frame:[&_.contact-form\_\_control]:copy-m @min-[136rem]/contact-frame:[&_.contact-form\_\_control]:copy-l">
                         {%- if form.posted_successfully? -%}
                             <div
-                                class="contact-form__success"
+                                class="contact-form__success copy-s"
                                 role="status"
                                 tabindex="-1"
                                 autofocus
@@ -108,7 +108,7 @@
                         {%- if form.errors -%}
                             <div
                                 id="{{ contact_errors_id }}"
-                                class="contact-form__errors"
+                                class="contact-form__errors copy-s"
                                 role="alert"
                                 aria-labelledby="{{ contact_errors_heading_id }}"
                                 tabindex="-1"
@@ -237,7 +237,7 @@
                         </div>
 
                         <button type="submit" class="contact-form__submit">
-                            <span class="contact-form__submit-label">
+                            <span class="contact-form__submit-label label-m label-mono @max-[110rem]/contact-frame:label-s @max-[110rem]/contact-frame:label-mono">
                                 {{- submit_label | escape -}}
                             </span>
                             <span class="contact-form__submit-arrow" aria-hidden="true">
@@ -256,7 +256,7 @@
 
             <div class="contact__channels-col">
                 {%- if channels_heading != blank -%}
-                    <h2 class="contact-channels__heading">
+                    <h2 class="contact-channels__heading title-m title-wordmark @max-[103rem]/contact-frame:title-s @max-[103rem]/contact-frame:title-wordmark @max-[76rem]/contact-frame:title-m @max-[76rem]/contact-frame:title-wordmark @max-[48rem]/contact-frame:title-l @max-[48rem]/contact-frame:title-wordmark">
                         {{- channels_heading | escape | newline_to_br -}}
                     </h2>
                 {%- endif -%}
@@ -351,12 +351,12 @@
                                                 </span>
                                                 <span class="contact-channels__body">
                                                     {%- if ch_title != blank -%}
-                                                        <span class="contact-channels__title">
+                                                        <span class="contact-channels__title label-m @max-[110rem]/contact-frame:label-s">
                                                             {{- ch_title | escape -}}
                                                         </span>
                                                     {%- endif -%}
                                                     {%- if ch_value != blank -%}
-                                                        <span class="contact-channels__value">
+                                                        <span class="contact-channels__value note-l @max-[133rem]/contact-frame:note-m @max-[110rem]/contact-frame:note-s @max-[76rem]/contact-frame:note-m">
                                                             {{- ch_value | escape -}}
                                                         </span>
                                                     {%- endif -%}
@@ -386,12 +386,12 @@
                                                 </span>
                                                 <span class="contact-channels__body">
                                                     {%- if ch_title != blank -%}
-                                                        <span class="contact-channels__title">
+                                                        <span class="contact-channels__title label-m @max-[110rem]/contact-frame:label-s">
                                                             {{- ch_title | escape -}}
                                                         </span>
                                                     {%- endif -%}
                                                     {%- if ch_value != blank -%}
-                                                        <span class="contact-channels__value">
+                                                        <span class="contact-channels__value note-l @max-[133rem]/contact-frame:note-m @max-[110rem]/contact-frame:note-s @max-[76rem]/contact-frame:note-m">
                                                             {{- ch_value | escape -}}
                                                         </span>
                                                     {%- endif -%}
@@ -446,12 +446,6 @@
 
     .contact__heading {
         margin: 1.78cqi 0 0;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-style: italic;
-        font-size: calc(var(--font-heading-scale) * clamp(2.4rem, 3.3cqi, 4.7rem));
-        line-height: calc(var(--font-heading-line-height) * 1.04);
-        letter-spacing: 0.015em;
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
@@ -459,10 +453,6 @@
     .contact__copy {
         margin: 1.72cqi 0 0;
         max-width: 21cqi;
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.35rem, 1.51cqi, 2.2rem));
-        line-height: calc(var(--font-body-line-height) * 0.93);
         color: rgb(var(--color-foreground));
     }
 
@@ -495,9 +485,6 @@
         border: 1px solid rgb(var(--color-success-foreground));
         background-color: rgb(var(--color-success-background));
         color: rgb(var(--color-success-foreground));
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * var(--type-step--1));
-        line-height: var(--font-body-line-height);
     }
 
     .contact-form__errors {
@@ -505,9 +492,6 @@
         border: 1px solid rgb(var(--color-error-foreground));
         background-color: rgb(var(--color-error-background));
         color: rgb(var(--color-error-foreground));
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * var(--type-step--1));
-        line-height: var(--font-body-line-height);
     }
 
     .contact-form__errors-heading {
@@ -538,10 +522,6 @@
         border-radius: 0;
         background-color: rgb(var(--color-background));
         color: rgb(var(--color-foreground));
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.4rem, 1.32cqi, 1.9rem));
-        line-height: var(--font-body-line-height);
     }
 
     .contact-form__control::placeholder {
@@ -618,12 +598,7 @@
     }
 
     .contact-form__submit-label {
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.3rem, 1.32cqi, 1.9rem));
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
     }
 
     .contact-form__submit-arrow {
@@ -663,12 +638,6 @@
 
     .contact-channels__heading {
         margin: -0.18cqi 0 0;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-style: italic;
-        font-size: calc(var(--font-heading-scale) * clamp(2rem, 2.16cqi, 3.1rem));
-        line-height: calc(var(--font-heading-line-height) * 1.13);
-        letter-spacing: 0.015em;
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
@@ -741,22 +710,13 @@
 
     .contact-channels__title {
         display: block;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-size: calc(var(--font-heading-scale) * clamp(1.3rem, 1.32cqi, 1.9rem));
-        line-height: calc(var(--font-heading-line-height) * 1.02);
-        letter-spacing: 0.02em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 
     .contact-channels__value {
         display: block;
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.08cqi, 1.55rem));
-        line-height: calc(var(--font-body-line-height) * 0.96);
-        letter-spacing: 0.02em;
+        text-transform: none;
         color: rgb(var(--color-foreground));
         overflow-wrap: anywhere;
     }
@@ -799,14 +759,11 @@
 
         .contact__heading {
             margin: 0;
-            font-size: calc(var(--font-heading-scale) * clamp(2.2rem, 6.4cqi, 3.2rem));
         }
 
         .contact__copy {
             margin-block-start: 1.2rem;
             max-width: 100%;
-            font-size: calc(var(--font-body-scale) * 1.5rem);
-            line-height: var(--font-body-line-height);
         }
 
         .contact__form-col {
@@ -819,7 +776,6 @@
 
         .contact-form__control {
             min-height: 4.8rem;
-            font-size: max(16px, calc(var(--font-body-scale) * 1.5rem));
         }
 
         .contact-form__control--message {
@@ -832,10 +788,6 @@
             padding-inline: 1.6rem;
         }
 
-        .contact-form__submit-label {
-            font-size: calc(var(--font-body-scale) * 1.35rem);
-        }
-
         .contact__channels-col {
             grid-column: 1;
             padding-block-start: 2.4rem;
@@ -845,7 +797,6 @@
 
         .contact-channels__heading {
             margin: 0;
-            font-size: calc(var(--font-heading-scale) * clamp(2rem, 5.8cqi, 2.8rem));
         }
 
         .contact-channels__list {
@@ -862,14 +813,6 @@
         .contact-channels__icon {
             width: 2.6rem;
             height: 2.6rem;
-        }
-
-        .contact-channels__title {
-            font-size: calc(var(--font-heading-scale) * 1.4rem);
-        }
-
-        .contact-channels__value {
-            font-size: calc(var(--font-body-scale) * 1.25rem);
         }
     }
 {% endstylesheet %}

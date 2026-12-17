@@ -53,12 +53,12 @@
         <div class="article-card__body article-card__body--row">
             <div class="article-card__row-copy">
                 {%- if first_tag != blank -%}
-                    <p class="article-card__tag article-card__tag--row">
+                    <p class="article-card__tag article-card__tag--row note-s">
                         {{- first_tag | escape -}}
                     </p>
                 {%- endif -%}
 
-                <{{ resolved_heading_tag }} class="article-card__title article-card__title--row">
+                <{{ resolved_heading_tag }} class="article-card__title article-card__title--row title-s title-wordmark @max-[94rem]/article-read-next-frame:title-xs @max-[94rem]/article-read-next-frame:title-wordmark">
                     <a class="article-card__link article-card__link--row" href="{{ article.url }}">
                         {{- article.title | escape -}}
                     </a>
@@ -104,22 +104,26 @@
 
         <div class="article-card__body">
             {%- if first_tag != blank -%}
-                <p class="article-card__tag">{{- first_tag | escape -}}</p>
+                <p class="article-card__tag copy-l @max-[124rem]/blog-listing-frame:copy-m @max-[100rem]/blog-listing-frame:copy-s">
+                    {{- first_tag | escape -}}
+                </p>
             {%- endif -%}
 
-            <{{ resolved_heading_tag }} class="article-card__title">
+            <{{ resolved_heading_tag }} class="article-card__title title-l title-wordmark @max-[134rem]/blog-listing-frame:title-m @max-[134rem]/blog-listing-frame:title-wordmark @max-[55rem]/blog-listing-frame:title-l @max-[55rem]/blog-listing-frame:title-wordmark">
                 <a class="article-card__link" href="{{ article.url }}">
                     {{- article.title | escape -}}
                 </a>
             </{{ resolved_heading_tag }}>
 
             {%- if article_excerpt != blank -%}
-                <p class="article-card__excerpt">{{- article_excerpt | escape_once -}}</p>
+                <p class="article-card__excerpt copy-m @max-[117rem]/blog-listing-frame:copy-s">
+                    {{- article_excerpt | escape_once -}}
+                </p>
             {%- endif -%}
 
             <div class="article-card__footer">
                 {%- if article.published_at != blank -%}
-                    <span class="article-card__date">
+                    <span class="article-card__date [&_time]:note-l @max-[102rem]/blog-listing-frame:[&_time]:note-m @max-[76.1rem]/blog-listing-frame:[&_time]:note-s">
                         {{- article.published_at | time_tag: format: 'abbreviated_date' -}}
                     </span>
                 {%- endif -%}
@@ -166,23 +170,12 @@
 
     .article-card__tag {
         margin: 0;
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.3rem, 1.45cqi, 2.05rem));
-        line-height: calc(var(--font-heading-line-height) * 1.05);
-        letter-spacing: 0.04em;
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 
     .article-card__title {
         margin: 0.55cqi 0 0;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-style: italic;
-        font-size: calc(var(--font-heading-scale) * clamp(1.9rem, 2.38cqi, 3.35rem));
-        line-height: calc(var(--font-heading-line-height) * 0.92);
-        letter-spacing: 0.01em;
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
         display: -webkit-box;
@@ -216,10 +209,6 @@
 
     .article-card__excerpt {
         margin: 0.75cqi 0 0;
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.3rem, 1.24cqi, 1.75rem));
-        line-height: calc(var(--font-body-line-height) * 0.96);
         color: rgb(var(--color-foreground));
         display: -webkit-box;
         -webkit-line-clamp: 2;
@@ -237,12 +226,7 @@
     }
 
     .article-card__date time {
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.25rem, 1.42cqi, 2.05rem));
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.02em;
-        text-transform: uppercase;
         color: var(--color-subtle);
     }
 
@@ -307,24 +291,12 @@
     }
 
     .article-card__tag--row {
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * 1.1rem);
-        line-height: calc(var(--font-heading-line-height) * 1.05);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 
     .article-card__title--row {
         margin: 0;
-        font-family: var(--font-heading-family);
         font-weight: var(--font-heading-weight-regular);
-        font-style: italic;
-        font-size: calc(var(--font-heading-scale) * clamp(1.5rem, 1.8vw, 2rem));
-        line-height: calc(var(--font-heading-line-height) * 1.12);
-        letter-spacing: 0.01em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
         -webkit-line-clamp: 3;
     }

@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "AB1",
-    "generatedAt": "2026-12-16T17:34:43.413Z",
+    "generatedAt": "2026-12-17T14:35:48.773Z",
     "spec": "docs/design/fidelity/AB1/spec.json",
     "design": "docs/design/inputs/page-about-desktop.png",
     "designHash": "0042dcd3ba47fba8db0effb632f20305eebf66707420957ce5cc63e314dd11a4",
@@ -11,9 +11,9 @@
     "specHash": "4b5ca5370efaa9e616b430cf0c0366b922d2174bfa6733f70a9c742d52bcaa15",
     "sources": {
         "templates/page.about.json": "a59b3dcf0dde527f395840028916c034f00f198f914b920d6d1a1b314ffab247",
-        "sections/brand-hero.liquid": "b4764cd0d82585d0fd43fd280ff21bc8faebdd4ca595258dde8f43a4e8864ff6",
-        "sections/link-cards.liquid": "54718b8910050e52ac23cb561c2a5f8b3b11f17012b3b8316f353338e733c951",
-        "sections/process-steps.liquid": "fd75af7f322e33bdb3c62aecfc8388b289b857ff557124e80b64dff6b1c7e5c8",
+        "sections/brand-hero.liquid": "1cec32200d1fa3caa52beaaa73e51aec3857fb86a5c287f97d3d94420aa4e339",
+        "sections/link-cards.liquid": "bbc1a9e2ea98ebd299809a2f4977e773256557163c99e368b0116d3c434d808f",
+        "sections/process-steps.liquid": "36e8d25563176887f819b14558a55ea9293b0ff40e1fd4ebc424ddfcdf85971b",
         "sections/optician-endorsement.liquid": "70ee6b9fbeb5cb36ec0da09f8ea97d998c7cfbc539cb67a289d9c200b3dad46b",
         "sections/password.liquid": "05fcc69986b83c16d21b08fe76b80b39dfa0db378254a76c5d5bc3c3caf8bebe",
         "snippets/ring-stage.liquid": "dd901bbb9b09b3c93ec682cb91f282f2a8022a0c442f91595006a1ae7d797034",
@@ -27,20 +27,20 @@
         "assets/icon-arrow-right.svg": "361e5c0ec58db30e3dcf397ee5953f24c52a7fdea03cef526098d0314be31a00",
         "snippets/css-variables.liquid": "bc6ba96ddd6654c4e2af6c84a38c8a3beff7514f126ef3c690b2a7a82ab5f4db",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
-        "tailwind/tailwind.typography.css": "05d504b867b4a47132c67b7fdb3cbe6948a9dc4b9caac8bba342a308fb691878",
-        "assets/tailwind.output.css": "ab75c9fed9e74341c565921850645a3ecd6a9fe4defd96ba6f2858612fb97b51",
+        "tailwind/tailwind.typography.css": "03dbeb0d0d3c9ffb671a7ca6aaa5a9f2b60860549f79b9e772d8396b7bb8ba2b",
+        "assets/tailwind.output.css": "3764d5b270e44c8ed942439ae69a29ef0a478a9e2d4912647b19c072c4f34fa1",
         "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7",
         "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
     },
     "artifacts": {
-        "w1440-live.jpg": "1aa8715ba5e0bc6ebbd40b973b7f924f171fa6c6287dafc257fb37187567f9b7",
+        "w1440-live.jpg": "6958218cb1d8bef0f7380bb9e2a679227b8db88c0dfd2528b6e63c5a4cde72fe",
         "w1440-design.jpg": "49c3764750ba7f58a9a5082aea50abff19cbe27f55ecd60d19e77726a598cc10",
-        "w1440-side.jpg": "0b2d586916c01abe1028c29a45e391ddb66e67956d713671124fdb3d82882416",
-        "w1440-overlay.jpg": "a69d8aeddfa9b4b322efd6858f26d2e0c48238d4d10b4bfd6a81bde9f14f0cf6",
-        "w1440-diff.jpg": "5ceefa970baf9daa69950d52712abdba9034fe83fa032c3ecb5368fb1d818de0",
-        "w1024-live.jpg": "2fc3eec93539207efadb1123acdcbd74a6e3af607ec65351012398111c8ce8cd",
-        "w768-live.jpg": "3826e73e3e2958b8ff9e159007c2aedc4ce3d446337509e3a4a77a9a26f0648f",
-        "w375-live.jpg": "a219fc7ac03d82ddf85ec3f4d6677204279bfc5ff46ae49d9ad8f93543f2b73b"
+        "w1440-side.jpg": "5d59fee246aa2936a8287b1a1a5c40c7ab242334ef3b48f43c8f4181402320e7",
+        "w1440-overlay.jpg": "4f604c82683afcc9ca651cbcab3d0554403bf7fa16dc2af955197fd6d6d35ce6",
+        "w1440-diff.jpg": "e7dba72dcdfeeef45a7eb161f056120029f191c532a3fa3f9f8cd8a06b9c1433",
+        "w1024-live.jpg": "bd812e085a612521920cc6e32cd15d1081491c24c93044557f35133d7fe0bc1e",
+        "w768-live.jpg": "31e8298a2e0054b58e25edad30d95ae3167cf4d77219e48ad76cf03dfed05040",
+        "w375-live.jpg": "dba61cf6c2a2da36e36e39998b19a052160989de40733612271f1645157a4a1a"
     },
     "widths": [
         {
@@ -49,7 +49,7 @@
             "scale": 1.0517,
             "frame": {
                 "width": 1425,
-                "height": 1961.4375
+                "height": 1959.28125
             },
             "clip": {
                 "x": 0,
@@ -58,7 +58,7 @@
                 "height": 1963
             },
             "masks": 3,
-            "diffRatio": 0.0759,
+            "diffRatio": 0.0849,
             "comparedPixels": 2174190,
             "horizontalOverflow": false,
             "measures": [
@@ -108,7 +108,7 @@
                     "name": "breadcrumb rule",
                     "live": {
                         "x": 56.7,
-                        "y": 82.2,
+                        "y": 84,
                         "width": 57.8,
                         "height": 4.2
                     },
@@ -120,7 +120,7 @@
                     },
                     "delta": {
                         "x": -0.1,
-                        "y": 0.2,
+                        "y": 2,
                         "width": 0,
                         "height": 0
                     }
@@ -129,7 +129,7 @@
                     "name": "dash",
                     "live": {
                         "x": 75.6,
-                        "y": 587.7,
+                        "y": 567.3,
                         "width": 27.3,
                         "height": 1
                     },
@@ -141,7 +141,7 @@
                     },
                     "delta": {
                         "x": -0.1,
-                        "y": -1.2,
+                        "y": -21.6,
                         "width": 0,
                         "height": -0.1
                     }
@@ -171,7 +171,7 @@
                     "name": "card 1",
                     "live": {
                         "x": 40,
-                        "y": 775,
+                        "y": 770.6,
                         "width": 667.8,
                         "height": 129.8
                     },
@@ -183,7 +183,7 @@
                     },
                     "delta": {
                         "x": 0,
-                        "y": -0.1,
+                        "y": -4.5,
                         "width": 0,
                         "height": -0.6
                     }
@@ -192,7 +192,7 @@
                     "name": "card 2",
                     "live": {
                         "x": 722.8,
-                        "y": 775,
+                        "y": 770.6,
                         "width": 667.8,
                         "height": 129.8
                     },
@@ -204,7 +204,7 @@
                     },
                     "delta": {
                         "x": -1.8,
-                        "y": -0.1,
+                        "y": -4.5,
                         "width": 1,
                         "height": -0.6
                     }
@@ -213,7 +213,7 @@
                     "name": "card 3",
                     "live": {
                         "x": 40,
-                        "y": 921.8,
+                        "y": 917.4,
                         "width": 667.8,
                         "height": 129.8
                     },
@@ -225,7 +225,7 @@
                     },
                     "delta": {
                         "x": 0,
-                        "y": -1.6,
+                        "y": -6,
                         "width": 0,
                         "height": 0.4
                     }
@@ -234,7 +234,7 @@
                     "name": "card 4",
                     "live": {
                         "x": 722.8,
-                        "y": 921.8,
+                        "y": 917.4,
                         "width": 667.8,
                         "height": 129.8
                     },
@@ -246,7 +246,7 @@
                     },
                     "delta": {
                         "x": -1.8,
-                        "y": -1.6,
+                        "y": -6,
                         "width": 1,
                         "height": 0.4
                     }
@@ -255,7 +255,7 @@
                     "name": "manifesto panel",
                     "live": {
                         "x": 16,
-                        "y": 1104.8,
+                        "y": 1100.4,
                         "width": 1393,
                         "height": 389
                     },
@@ -267,7 +267,7 @@
                     },
                     "delta": {
                         "x": -7.1,
-                        "y": 0.6,
+                        "y": -3.8,
                         "width": 6.9,
                         "height": 6.2
                     }
@@ -276,7 +276,7 @@
                     "name": "first dot",
                     "live": {
                         "x": 86.5,
-                        "y": 1645.1,
+                        "y": 1642.8,
                         "width": 27.9,
                         "height": 27.9
                     },
@@ -288,7 +288,7 @@
                     },
                     "delta": {
                         "x": 1.3,
-                        "y": 0.3,
+                        "y": -2,
                         "width": -0.5,
                         "height": 0.6
                     }
@@ -297,7 +297,7 @@
                     "name": "cta 1",
                     "live": {
                         "x": 40,
-                        "y": 1848.9,
+                        "y": 1846.7,
                         "width": 653.7,
                         "height": 58.9
                     },
@@ -309,7 +309,7 @@
                     },
                     "delta": {
                         "x": 0,
-                        "y": 0.1,
+                        "y": -2.1,
                         "width": 0.6,
                         "height": 0
                     }
@@ -318,7 +318,7 @@
                     "name": "cta 2",
                     "live": {
                         "x": 731.3,
-                        "y": 1848.9,
+                        "y": 1846.7,
                         "width": 653.7,
                         "height": 58.9
                     },
@@ -330,7 +330,7 @@
                     },
                     "delta": {
                         "x": -0.7,
-                        "y": 0.1,
+                        "y": -2.1,
                         "width": 0.6,
                         "height": 0
                     }
@@ -342,7 +342,7 @@
             "mode": "capture",
             "frame": {
                 "width": 1009,
-                "height": 1391.84375
+                "height": 1411.65625
             },
             "horizontalOverflow": false,
             "measures": [
@@ -368,7 +368,7 @@
                     "name": "breadcrumb rule",
                     "live": {
                         "x": 44.8,
-                        "y": 57.6,
+                        "y": 61.3,
                         "width": 40.5,
                         "height": 3
                     }
@@ -377,7 +377,7 @@
                     "name": "dash",
                     "live": {
                         "x": 58.1,
-                        "y": 412.2,
+                        "y": 379.7,
                         "width": 19.1,
                         "height": 1
                     }
@@ -395,43 +395,43 @@
                     "name": "card 1",
                     "live": {
                         "x": 33.1,
-                        "y": 543.5,
+                        "y": 545.9,
                         "width": 468.1,
-                        "height": 91
+                        "height": 91.9
                     }
                 },
                 {
                     "name": "card 2",
                     "live": {
                         "x": 511.7,
-                        "y": 543.5,
+                        "y": 545.9,
                         "width": 468.1,
-                        "height": 91
+                        "height": 91.9
                     }
                 },
                 {
                     "name": "card 3",
                     "live": {
                         "x": 33.1,
-                        "y": 646.5,
+                        "y": 649.7,
                         "width": 468.1,
-                        "height": 91
+                        "height": 91.9
                     }
                 },
                 {
                     "name": "card 4",
                     "live": {
                         "x": 511.7,
-                        "y": 646.5,
+                        "y": 649.7,
                         "width": 468.1,
-                        "height": 91
+                        "height": 91.9
                     }
                 },
                 {
                     "name": "manifesto panel",
                     "live": {
                         "x": 16,
-                        "y": 782,
+                        "y": 786.1,
                         "width": 977,
                         "height": 272.8
                     }
@@ -440,7 +440,7 @@
                     "name": "first dot",
                     "live": {
                         "x": 65.8,
-                        "y": 1165.7,
+                        "y": 1177.4,
                         "width": 19.5,
                         "height": 19.5
                     }
@@ -449,7 +449,7 @@
                     "name": "cta 1",
                     "live": {
                         "x": 33.1,
-                        "y": 1310.2,
+                        "y": 1330,
                         "width": 458.2,
                         "height": 44
                     }
@@ -458,7 +458,7 @@
                     "name": "cta 2",
                     "live": {
                         "x": 517.7,
-                        "y": 1310.2,
+                        "y": 1330,
                         "width": 458.2,
                         "height": 44
                     }
@@ -470,7 +470,7 @@
             "mode": "capture",
             "frame": {
                 "width": 753,
-                "height": 1467.84375
+                "height": 1476.734375
             },
             "horizontalOverflow": false,
             "measures": [
@@ -480,7 +480,7 @@
                         "x": 16,
                         "y": 0,
                         "width": 721,
-                        "height": 332.3
+                        "height": 325.4
                     }
                 },
                 {
@@ -489,14 +489,14 @@
                         "x": 303.7,
                         "y": -6.5,
                         "width": 1,
-                        "height": 345.4
+                        "height": 338.5
                     }
                 },
                 {
                     "name": "breadcrumb rule",
                     "live": {
                         "x": 37.5,
-                        "y": 44.2,
+                        "y": 47.3,
                         "width": 29.9,
                         "height": 3
                     }
@@ -505,7 +505,7 @@
                     "name": "dash",
                     "live": {
                         "x": 47.3,
-                        "y": 319.8,
+                        "y": 289.6,
                         "width": 14.1,
                         "height": 1
                     }
@@ -523,7 +523,7 @@
                     "name": "card 1",
                     "live": {
                         "x": 16,
-                        "y": 445.8,
+                        "y": 444.3,
                         "width": 721,
                         "height": 88
                     }
@@ -532,7 +532,7 @@
                     "name": "card 2",
                     "live": {
                         "x": 16,
-                        "y": 545.8,
+                        "y": 544.3,
                         "width": 721,
                         "height": 88
                     }
@@ -541,7 +541,7 @@
                     "name": "card 3",
                     "live": {
                         "x": 16,
-                        "y": 645.8,
+                        "y": 644.3,
                         "width": 721,
                         "height": 88
                     }
@@ -550,7 +550,7 @@
                     "name": "card 4",
                     "live": {
                         "x": 16,
-                        "y": 745.8,
+                        "y": 744.3,
                         "width": 721,
                         "height": 88
                     }
@@ -559,7 +559,7 @@
                     "name": "manifesto panel",
                     "live": {
                         "x": 16,
-                        "y": 877.8,
+                        "y": 876.3,
                         "width": 721,
                         "height": 161.5
                     }
@@ -568,7 +568,7 @@
                     "name": "first dot",
                     "live": {
                         "x": 16,
-                        "y": 1150.7,
+                        "y": 1156.9,
                         "width": 16,
                         "height": 16
                     }
@@ -577,7 +577,7 @@
                     "name": "cta 1",
                     "live": {
                         "x": 16,
-                        "y": 1327.8,
+                        "y": 1336.7,
                         "width": 721,
                         "height": 48
                     }
@@ -586,7 +586,7 @@
                     "name": "cta 2",
                     "live": {
                         "x": 16,
-                        "y": 1387.8,
+                        "y": 1396.7,
                         "width": 721,
                         "height": 48
                     }
@@ -598,7 +598,7 @@
             "mode": "capture",
             "frame": {
                 "width": 360,
-                "height": 1591.390625
+                "height": 1624.265625
             },
             "horizontalOverflow": false,
             "measures": [
@@ -608,7 +608,7 @@
                         "x": 16,
                         "y": 0,
                         "width": 328,
-                        "height": 247.6
+                        "height": 253.2
                     }
                 },
                 {
@@ -624,7 +624,7 @@
                     "name": "breadcrumb rule",
                     "live": {
                         "x": 16,
-                        "y": 38.8,
+                        "y": 40.5,
                         "width": 32,
                         "height": 2
                     }
@@ -651,43 +651,43 @@
                     "name": "card 1",
                     "live": {
                         "x": 16,
-                        "y": 429.6,
+                        "y": 466,
                         "width": 328,
-                        "height": 113.7
+                        "height": 116.4
                     }
                 },
                 {
                     "name": "card 2",
                     "live": {
                         "x": 16,
-                        "y": 555.3,
+                        "y": 594.3,
                         "width": 328,
-                        "height": 113.7
+                        "height": 97.7
                     }
                 },
                 {
                     "name": "card 3",
                     "live": {
                         "x": 16,
-                        "y": 681,
+                        "y": 704,
                         "width": 328,
-                        "height": 113.7
+                        "height": 116.4
                     }
                 },
                 {
                     "name": "card 4",
                     "live": {
                         "x": 16,
-                        "y": 806.6,
+                        "y": 832.4,
                         "width": 328,
-                        "height": 113.7
+                        "height": 116.4
                     }
                 },
                 {
                     "name": "manifesto panel",
                     "live": {
                         "x": 16,
-                        "y": 964.3,
+                        "y": 992.7,
                         "width": 328,
                         "height": 171
                     }
@@ -696,7 +696,7 @@
                     "name": "first dot",
                     "live": {
                         "x": 16,
-                        "y": 1236.4,
+                        "y": 1266.5,
                         "width": 16,
                         "height": 16
                     }
@@ -705,7 +705,7 @@
                     "name": "cta 1",
                     "live": {
                         "x": 16,
-                        "y": 1451.4,
+                        "y": 1484.3,
                         "width": 328,
                         "height": 48
                     }
@@ -714,7 +714,7 @@
                     "name": "cta 2",
                     "live": {
                         "x": 16,
-                        "y": 1511.4,
+                        "y": 1544.3,
                         "width": 328,
                         "height": 48
                     }
@@ -722,5 +722,5 @@
             ]
         }
     ],
-    "integrity": "86a4c9c377ab9c1057363ee173a13d9e8e7803f9cf4001d679c314504baaa26d"
+    "integrity": "499c0805165cb4e75f658215a5887ffe1cf6e3e68e8c976cfa41fa2f1ab06a7e"
 }

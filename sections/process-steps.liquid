@@ -54,14 +54,14 @@
                 {%- if has_header -%}
                     <div class="process-steps__header">
                         {%- if label_text != blank -%}
-                            <p class="process-steps__label">
+                            <p class="process-steps__label note-l @max-[109rem]/process-steps-frame:note-m @max-[91rem]/process-steps-frame:note-s">
                                 {{- label_text | escape -}}
                             </p>
                         {%- endif -%}
                         {%- if title_text != blank -%}
                             <h2
                                 id="ProcessStepsHeading-{{ section.id }}"
-                                class="process-steps__title"
+                                class="process-steps__title title-xl title-wordmark @max-[125rem]/process-steps-frame:title-l @max-[125rem]/process-steps-frame:title-wordmark"
                             >
                                 {{- title_text | escape -}}
                             </h2>
@@ -89,12 +89,12 @@
                                     ></span>
                                     <div class="process-steps__step-body">
                                         {%- if step_title != blank -%}
-                                            <h3 class="process-steps__step-title">
+                                            <h3 class="process-steps__step-title title-s @max-[136rem]/process-steps-frame:title-xs">
                                                 {{- step_title | escape -}}
                                             </h3>
                                         {%- endif -%}
                                         {%- if step_copy != blank -%}
-                                            <p class="process-steps__step-copy">
+                                            <p class="process-steps__step-copy copy-m @max-[116rem]/process-steps-frame:copy-s">
                                                 {{- step_copy | escape -}}
                                             </p>
                                         {%- endif -%}
@@ -104,7 +104,7 @@
                         {%- endfor -%}
                     </ol>
                 {%- elsif request.design_mode -%}
-                    <p class="process-steps__empty">
+                    <p class="process-steps__empty copy-m">
                         {{- 'sections.process-steps.placeholders.empty' | t -}}
                     </p>
                 {%- endif -%}
@@ -123,7 +123,7 @@
                                         href="{{ cta_url }}"
                                         {{ block.shopify_attributes }}
                                     >
-                                        <span class="process-steps__cta-label">
+                                        <span class="process-steps__cta-label label-m @max-[109rem]/process-steps-frame:label-s">
                                             {{- cta_label | escape -}}
                                         </span>
                                         <span class="process-steps__cta-arrow" aria-hidden="true">
@@ -182,23 +182,12 @@
 
     .process-steps__label {
         margin: 0;
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.1rem, 1.32cqi, 1.9rem));
-        line-height: calc(var(--font-heading-line-height) * 1.02);
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 
     .process-steps__title {
         margin: 0.4cqi 0 0;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-style: italic;
-        font-size: calc(var(--font-heading-scale) * clamp(2.4rem, 3.52cqi, 5rem));
-        line-height: calc(var(--font-heading-line-height) * 0.94);
-        letter-spacing: 0.015em;
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
@@ -292,11 +281,6 @@
 
     .process-steps__step-title {
         margin: 0;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-size: calc(var(--font-heading-scale) * clamp(1.3rem, 1.32cqi, 1.9rem));
-        line-height: calc(var(--font-heading-line-height) * 1.02);
-        letter-spacing: 0.02em;
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
@@ -304,10 +288,6 @@
     .process-steps__step-copy {
         margin: 0.55cqi 0 0;
         max-width: 12.2cqi;
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.25rem, 1.24cqi, 1.78rem));
-        line-height: calc(var(--font-body-line-height) * 0.94);
         color: rgb(var(--color-foreground));
     }
 
@@ -364,15 +344,6 @@
         }
     }
 
-    .process-steps__cta-label {
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-size: calc(var(--font-body-scale) * clamp(1.25rem, 1.32cqi, 1.9rem));
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-    }
-
     .process-steps__cta-arrow {
         display: inline-flex;
         align-items: center;
@@ -396,8 +367,6 @@
         margin: 0;
         padding: var(--spacing-step-m) 2.34cqi;
         color: var(--color-subtle);
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * var(--type-step-0));
     }
 
     @container process-steps-frame (max-width: 76rem) {
@@ -418,13 +387,8 @@
             padding-inline: 0;
         }
 
-        .process-steps__label {
-            font-size: calc(var(--font-body-scale) * 1.1rem);
-        }
-
         .process-steps__title {
             margin-block-start: 0.6rem;
-            font-size: calc(var(--font-heading-scale) * clamp(2.2rem, 6.4cqi, 3.2rem));
         }
 
         .process-steps__timeline {
@@ -455,16 +419,10 @@
             margin-block-start: 1rem;
         }
 
-        .process-steps__step-title {
-            font-size: calc(var(--font-heading-scale) * 1.4rem);
-        }
-
         .process-steps__step-copy,
         .process-steps__step:nth-child(n) .process-steps__step-copy {
             max-width: 100%;
             margin-block-start: 0.4rem;
-            font-size: calc(var(--font-body-scale) * 1.35rem);
-            line-height: var(--font-body-line-height);
         }
 
         .process-steps__ctas {
@@ -477,10 +435,6 @@
         .process-steps__cta {
             min-height: 4.8rem;
             padding-inline: 1.6rem;
-        }
-
-        .process-steps__cta-label {
-            font-size: calc(var(--font-body-scale) * 1.3rem);
         }
     }
 {% endstylesheet %}

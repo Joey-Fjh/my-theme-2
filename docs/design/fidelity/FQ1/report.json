@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "FQ1",
-    "generatedAt": "2026-12-16T17:37:50.069Z",
+    "generatedAt": "2026-12-17T14:35:48.702Z",
     "spec": "docs/design/fidelity/FQ1/spec.json",
     "design": "docs/design/inputs/faq-desktop.png",
     "designHash": "6e56559f5a8c0b46aa068b2fe37f301700786292c92e855f7c31ab5b65dff22d",
@@ -10,11 +10,11 @@
     "diffThreshold": 48,
     "specHash": "4ba160dc994295d7879fe5da895edf9488f0a130273477c6a91dd9b271d5c798",
     "sources": {
-        "sections/page.liquid": "ff0260637cf6e13c5a6a57e2ea04db36164e2bdd5006970ac401b4366c63efb9",
+        "sections/page.liquid": "a2bbf2475eaab10e0e6269d3d6b392c22444ed40fd5f9f861f50db3c7686479b",
         "sections/faq.liquid": "aa5f959057731cd2d96885f2cf621d997ae2534a7ca446b9213d9d896d15b86e",
-        "sections/help-banner.liquid": "c4a00c94964f03bbf98fc3ae2c8d0ddfcf4bed92c73b4800e48ef58bd37a9f48",
+        "sections/help-banner.liquid": "5c67ba483fa629797b0f52682d9db03b9e675a5ca6c4248b0e3097260025cc8f",
         "sections/service-strip.liquid": "f73c032b9c02e2171625c4b93ff45c70c4c3d64a2ee89e6c19f023b129d377c9",
-        "snippets/listing-hero.liquid": "12c526607944e75fe3a750e49a3dbece219a55299f7d40d3f6cd8637a67503a0",
+        "snippets/listing-hero.liquid": "577c9f53099f8fc2fa1a8774cd882d0a132d37885bd470299cb673e36b37836c",
         "snippets/accordion.liquid": "a3e84d5c35356447aaf413be6bbf854d77511b5aea25aa3055768790005b8509",
         "assets/accordion.js": "1c7795fc3e437eeb2079d0e8dcd77a250e3fb087323642e6a6df0db33c584151",
         "templates/page.faq.json": "e2169965caa351613d4fdc60b64b980f19c41e69ddd5621011497131f2c72f13",
@@ -31,19 +31,19 @@
         "assets/icon-returns.svg": "53cdd2e7caefaf2282df198f15778e656be4cdcea3a9133f0d2627b6af355cc4",
         "snippets/css-variables.liquid": "bc6ba96ddd6654c4e2af6c84a38c8a3beff7514f126ef3c690b2a7a82ab5f4db",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
-        "tailwind/tailwind.typography.css": "05d504b867b4a47132c67b7fdb3cbe6948a9dc4b9caac8bba342a308fb691878",
-        "assets/tailwind.output.css": "ab75c9fed9e74341c565921850645a3ecd6a9fe4defd96ba6f2858612fb97b51",
+        "tailwind/tailwind.typography.css": "03dbeb0d0d3c9ffb671a7ca6aaa5a9f2b60860549f79b9e772d8396b7bb8ba2b",
+        "assets/tailwind.output.css": "3764d5b270e44c8ed942439ae69a29ef0a478a9e2d4912647b19c072c4f34fa1",
         "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7"
     },
     "artifacts": {
-        "w1440-live.jpg": "b2c9b0b0deb31b9b0675956165182833a6988eb9f87abc903041c31490b68cbf",
+        "w1440-live.jpg": "141f7c30762c78d0cd71af29c6ef960f502cff813a02921d2e1b7ea27be12310",
         "w1440-design.jpg": "fd04f31dd49cf115ac825e7b5235d286b14a67e76d1af025150ae309a997c89b",
-        "w1440-side.jpg": "a6d7daaf50f4d776dfdc216b48c944c99859dea2bd142544a6fdb19e075a32e7",
-        "w1440-overlay.jpg": "21b33e820298dc9320cee6e4acb78428cc5313c64bd633383413bf259caa9e16",
-        "w1440-diff.jpg": "ee0a3b3b7cb679889a27e1bd96792b5932c8c9cddcf65c7fb862189a171a7445",
-        "w1024-live.jpg": "c6021c975ac30e5eefc6bc17937935f8afb43b85390c6847be27dfff75065a14",
-        "w768-live.jpg": "ef79cd3eca54d7c1cf9fafc748c6e26c81b560ec181d4a6f3ccb52fb18b651f9",
-        "w375-live.jpg": "cad11d70211584a39870c7525aebd730ca7a7f1ff401ec1c72cc1e48a07b35b0"
+        "w1440-side.jpg": "83ebfbf6ef9c503511340f17632182655f2d15cb7721aad7edd4ff881b445fb1",
+        "w1440-overlay.jpg": "6d7c48574bc15758806e483438d6c43a86aabb199fc676b37ff428af0f0bc8ba",
+        "w1440-diff.jpg": "948161011e72944fc2b6552e666b43172f2ac7402a1acda21b9a8ea2fcbc9bba",
+        "w1024-live.jpg": "7d41c418aa783965dc20b738d6a9afd1deb9dcbcc301f7d32a5bec367506e2cb",
+        "w768-live.jpg": "823af4e7e2cb98e426e4e3f22113b38a1caf12ed2ed6a4d254812a56a9613508",
+        "w375-live.jpg": "b509b08f6528ed964b7636871138b1978e821da30cad6f730390e5864d2731af"
     },
     "widths": [
         {
@@ -61,7 +61,7 @@
                 "height": 2300
             },
             "masks": 21,
-            "diffRatio": 0.0683,
+            "diffRatio": 0.0687,
             "comparedPixels": 1643613,
             "horizontalOverflow": false,
             "measures": [
@@ -91,8 +91,8 @@
                     "live": {
                         "x": 48.8,
                         "y": 60.3,
-                        "width": 210.1,
-                        "height": 27.4
+                        "width": 150.3,
+                        "height": 22.4
                     },
                     "design": {
                         "x": 50.5,
@@ -103,8 +103,8 @@
                     "delta": {
                         "x": -1.7,
                         "y": -4.2,
-                        "width": 3.8,
-                        "height": 3.8
+                        "width": -56,
+                        "height": -1.2
                     }
                 },
                 {
@@ -112,8 +112,8 @@
                     "live": {
                         "x": 46.5,
                         "y": 169.2,
-                        "width": 207.6,
-                        "height": 99.9
+                        "width": 178.4,
+                        "height": 96.5
                     },
                     "design": {
                         "x": 48.4,
@@ -124,8 +124,8 @@
                     "delta": {
                         "x": -1.9,
                         "y": -6,
-                        "width": -2,
-                        "height": 8.6
+                        "width": -31.2,
+                        "height": 5.2
                     }
                 },
                 {
@@ -134,7 +134,7 @@
                         "x": 47.1,
                         "y": 297.5,
                         "width": 573.9,
-                        "height": 141.6
+                        "height": 70
                     },
                     "design": {
                         "x": 46.2,
@@ -146,7 +146,7 @@
                         "x": 0.9,
                         "y": -5.6,
                         "width": 39.8,
-                        "height": 14.8
+                        "height": -56.8
                     }
                 },
                 {
@@ -154,8 +154,8 @@
                     "live": {
                         "x": 557.8,
                         "y": 412,
-                        "width": 144.2,
-                        "height": 75.2
+                        "width": 133.1,
+                        "height": 78.9
                     },
                     "design": {
                         "x": 558.8,
@@ -166,8 +166,8 @@
                     "delta": {
                         "x": -1,
                         "y": -3.9,
-                        "width": 0.2,
-                        "height": 5.3
+                        "width": -10.9,
+                        "height": 9
                     }
                 },
                 {
@@ -259,8 +259,8 @@
                     "live": {
                         "x": 81.5,
                         "y": 1838.2,
-                        "width": 570.7,
-                        "height": 59.8
+                        "width": 523.7,
+                        "height": 63.1
                     },
                     "design": {
                         "x": 80.6,
@@ -271,15 +271,15 @@
                     "delta": {
                         "x": 0.9,
                         "y": -113.4,
-                        "width": 1.1,
-                        "height": 12.5
+                        "width": -45.9,
+                        "height": 15.8
                     }
                 },
                 {
                     "name": "help cta",
                     "live": {
                         "x": 81.5,
-                        "y": 2000.2,
+                        "y": 2003.8,
                         "width": 382.6,
                         "height": 67.7
                     },
@@ -291,7 +291,7 @@
                     },
                     "delta": {
                         "x": 0.9,
-                        "y": -134.1,
+                        "y": -130.5,
                         "width": 0,
                         "height": 0
                     }
@@ -321,8 +321,8 @@
                     "live": {
                         "x": 39.3,
                         "y": 42.3,
-                        "width": 152.2,
-                        "height": 20
+                        "width": 139.1,
+                        "height": 22.4
                     }
                 },
                 {
@@ -330,8 +330,8 @@
                     "live": {
                         "x": 37.7,
                         "y": 118.7,
-                        "width": 145.6,
-                        "height": 70.1
+                        "width": 132.8,
+                        "height": 72.6
                     }
                 },
                 {
@@ -340,7 +340,7 @@
                         "x": 38.1,
                         "y": 208.7,
                         "width": 402.5,
-                        "height": 99.3
+                        "height": 68.5
                     }
                 },
                 {
@@ -348,8 +348,8 @@
                     "live": {
                         "x": 396.3,
                         "y": 289,
-                        "width": 101.1,
-                        "height": 52.7
+                        "width": 91.5,
+                        "height": 54.4
                     }
                 },
                 {
@@ -393,15 +393,15 @@
                     "live": {
                         "x": 62.2,
                         "y": 1491.2,
-                        "width": 400.7,
-                        "height": 42
+                        "width": 397.4,
+                        "height": 48.4
                     }
                 },
                 {
                     "name": "help cta",
                     "live": {
                         "x": 62.2,
-                        "y": 1604.9,
+                        "y": 1614.6,
                         "width": 268.4,
                         "height": 47.5
                     }
@@ -431,8 +431,8 @@
                     "live": {
                         "x": 33.4,
                         "y": 31.2,
-                        "width": 112.3,
-                        "height": 14.8
+                        "width": 111.7,
+                        "height": 18.3
                     }
                 },
                 {
@@ -440,8 +440,8 @@
                     "live": {
                         "x": 32.3,
                         "y": 87.6,
-                        "width": 107.5,
-                        "height": 51.7
+                        "width": 100.3,
+                        "height": 55.3
                     }
                 },
                 {
@@ -450,7 +450,7 @@
                         "x": 32.6,
                         "y": 154,
                         "width": 297,
-                        "height": 73.3
+                        "height": 82.1
                     }
                 },
                 {
@@ -458,8 +458,8 @@
                     "live": {
                         "x": 288.1,
                         "y": 216.3,
-                        "width": 79,
-                        "height": 40.8
+                        "width": 91.5,
+                        "height": 52.2
                     }
                 },
                 {
@@ -503,15 +503,15 @@
                     "live": {
                         "x": 50.4,
                         "y": 1415.4,
-                        "width": 295.7,
-                        "height": 31
+                        "width": 307.2,
+                        "height": 37.7
                     }
                 },
                 {
                     "name": "help cta",
                     "live": {
                         "x": 50.4,
-                        "y": 1500.2,
+                        "y": 1506.4,
                         "width": 198,
                         "height": 35
                     }
@@ -523,7 +523,7 @@
             "mode": "capture",
             "frame": {
                 "width": 360,
-                "height": 1432.5
+                "height": 1441.71875
             },
             "horizontalOverflow": false,
             "measures": [
@@ -533,7 +533,7 @@
                         "x": 16,
                         "y": 0,
                         "width": 328,
-                        "height": 384.2
+                        "height": 393.4
                     }
                 },
                 {
@@ -541,42 +541,42 @@
                     "live": {
                         "x": 20,
                         "y": 16,
-                        "width": 100.5,
-                        "height": 13.4
+                        "width": 109.9,
+                        "height": 18.7
                     }
                 },
                 {
                     "name": "title",
                     "live": {
                         "x": 20,
-                        "y": 57.4,
-                        "width": 69.5,
-                        "height": 37.6
+                        "y": 62.7,
+                        "width": 73.2,
+                        "height": 40
                     }
                 },
                 {
                     "name": "subtitle",
                     "live": {
                         "x": 20,
-                        "y": 103,
+                        "y": 110.6,
                         "width": 320,
-                        "height": 43.2
+                        "height": 44.8
                     }
                 },
                 {
                     "name": "annotation lower left",
                     "live": {
                         "x": 28,
-                        "y": 328.8,
-                        "width": 87.8,
-                        "height": 41.4
+                        "y": 330,
+                        "width": 92.5,
+                        "height": 49.4
                     }
                 },
                 {
                     "name": "first question row",
                     "live": {
                         "x": 16,
-                        "y": 397.2,
+                        "y": 406.4,
                         "width": 328,
                         "height": 162.1
                     }
@@ -585,7 +585,7 @@
                     "name": "second question row",
                     "live": {
                         "x": 16,
-                        "y": 571.3,
+                        "y": 580.5,
                         "width": 328,
                         "height": 50
                     }
@@ -594,7 +594,7 @@
                     "name": "last question row",
                     "live": {
                         "x": 16,
-                        "y": 1028.8,
+                        "y": 1038,
                         "width": 328,
                         "height": 64.7
                     }
@@ -603,7 +603,7 @@
                     "name": "help panel",
                     "live": {
                         "x": 16,
-                        "y": 1242.1,
+                        "y": 1251.3,
                         "width": 328,
                         "height": 180
                     }
@@ -612,22 +612,22 @@
                     "name": "help heading",
                     "live": {
                         "x": 33,
-                        "y": 1263.1,
-                        "width": 190.5,
-                        "height": 19.6
+                        "y": 1272.3,
+                        "width": 175.4,
+                        "height": 21.1
                     }
                 },
                 {
                     "name": "help cta",
                     "live": {
                         "x": 33,
-                        "y": 1338.3,
-                        "width": 145,
+                        "y": 1352.8,
+                        "width": 153.1,
                         "height": 44
                     }
                 }
             ]
         }
     ],
-    "integrity": "38a6617de2f9898fd1e636497a863aa08e490c491c25560ab088180dabbc5dea"
+    "integrity": "4c0cb04a8cae6adbccd21102703785c1d8d08390e9cfdbdb4cb135c2c3d98dd1"
 }

@@ -73,7 +73,7 @@
                         class="article-page__breadcrumb-nav"
                         aria-label="{{ 'blog.breadcrumb_label' | t }}"
                     >
-                        <div class="article-page__breadcrumb">
+                        <div class="article-page__breadcrumb note-m @max-[90rem]/article-frame:note-s">
                             {%- if crumb_parent != blank -%}
                                 {%- if blog.url != blank -%}
                                     <a
@@ -103,20 +103,20 @@
                     </nav>
                 {%- endif -%}
 
-                <h1 class="article-page__title">
+                <h1 class="article-page__title title-xl @max-[106rem]/article-frame:title-l @max-[71rem]/article-frame:title-m @max-[52rem]/article-frame:title-l @max-[38rem]/article-frame:title-xl">
                     <span class="sr-only">{{- title_raw | escape -}}</span>
                     <span class="article-page__title-lead" aria-hidden="true">
                         {{- title_lead | escape -}}
                     </span>
                     {%- if has_colon -%}
-                        <span class="article-page__title-sub" aria-hidden="true">
+                        <span class="article-page__title-sub title-descriptor" aria-hidden="true">
                             {{- title_sub | escape -}}
                         </span>
                     {%- endif -%}
                 </h1>
 
                 {%- if has_meta -%}
-                    <p class="article-page__meta">
+                    <p class="article-page__meta note-s">
                         {%- assign meta_printed = false -%}
                         {%- if first_tag != blank -%}
                             <span class="article-page__meta-group">
@@ -184,7 +184,7 @@
                 >
                     <h2
                         id="ArticleCommentsHeading-{{ section.id }}"
-                        class="article-comments__heading"
+                        class="article-comments__heading title-s title-wordmark @max-[90rem]/article-frame:title-m @max-[90rem]/article-frame:title-wordmark @max-[44rem]/article-frame:title-l @max-[44rem]/article-frame:title-wordmark"
                     >
                         {{- 'blog.comments_count_heading' | t: count: article.comments_count -}}
                     </h2>
@@ -198,10 +198,10 @@
                                             id="comment-{{ comment.id }}"
                                             class="article-comments__card"
                                         >
-                                            <div class="article-comments__body rte">
+                                            <div class="article-comments__body rte copy-m">
                                                 {{- comment.content -}}
                                             </div>
-                                            <p class="article-comments__meta">
+                                            <p class="article-comments__meta note-s">
                                                 {%- liquid
                                                     assign comment_author = comment.author | escape
                                                     assign comment_date = comment.created_at | time_tag: format: 'date'
@@ -221,7 +221,7 @@
                         {%- endif -%}
                     {% endpaginate %}
 
-                    <h3 class="article-comments__form-title">
+                    <h3 class="article-comments__form-title title-xs">
                         {{- 'blog.comment_form_title' | t -}}
                     </h3>
 
@@ -229,7 +229,7 @@
                         <div class="article-comments__fields">
                             {%- if form.posted_successfully? -%}
                                 <div
-                                    class="article-comments__status"
+                                    class="article-comments__status copy-s"
                                     role="status"
                                     aria-live="polite"
                                     tabindex="-1"
@@ -246,7 +246,7 @@
                             {%- if form.errors -%}
                                 <div
                                     id="{{ comment_errors_id }}"
-                                    class="article-comments__errors"
+                                    class="article-comments__errors copy-s"
                                     role="alert"
                                     aria-labelledby="{{ comment_errors_heading_id }}"
                                     tabindex="-1"
@@ -295,7 +295,7 @@
 
                             <div class="article-comments__field">
                                 <label
-                                    class="article-comments__label"
+                                    class="article-comments__label label-s label-mono"
                                     for="CommentFormAuthor-{{ section.id }}"
                                 >
                                     {{- 'blog.comment_form_name' | t -}}
@@ -316,7 +316,7 @@
                                 {%- if form.errors contains 'author' -%}
                                     <p
                                         id="CommentFormAuthor-error-{{ section.id }}"
-                                        class="article-comments__field-error"
+                                        class="article-comments__field-error copy-s"
                                     >
                                         {{- form.errors.messages.author -}}
                                     </p>
@@ -325,7 +325,7 @@
 
                             <div class="article-comments__field">
                                 <label
-                                    class="article-comments__label"
+                                    class="article-comments__label label-s label-mono"
                                     for="CommentFormEmail-{{ section.id }}"
                                 >
                                     {{- 'blog.comment_form_email' | t -}}
@@ -346,7 +346,7 @@
                                 {%- if form.errors contains 'email' -%}
                                     <p
                                         id="CommentFormEmail-error-{{ section.id }}"
-                                        class="article-comments__field-error"
+                                        class="article-comments__field-error copy-s"
                                     >
                                         {{- form.errors.messages.email -}}
                                     </p>
@@ -355,7 +355,7 @@
 
                             <div class="article-comments__field">
                                 <label
-                                    class="article-comments__label"
+                                    class="article-comments__label label-s label-mono"
                                     for="CommentFormBody-{{ section.id }}"
                                 >
                                     {{- 'blog.comment_form_body' | t -}}
@@ -374,14 +374,17 @@
                                 {%- if form.errors contains 'body' -%}
                                     <p
                                         id="CommentFormBody-error-{{ section.id }}"
-                                        class="article-comments__field-error"
+                                        class="article-comments__field-error copy-s"
                                     >
                                         {{- form.errors.messages.body -}}
                                     </p>
                                 {%- endif -%}
                             </div>
 
-                            <button type="submit" class="article-comments__submit">
+                            <button
+                                type="submit"
+                                class="article-comments__submit label-s label-mono"
+                            >
                                 {{- 'blog.comment_form_submit' | t -}}
                             </button>
                         </div>
@@ -435,12 +438,7 @@
         display: flex;
         align-items: center;
         gap: 0.9rem;
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * 1.2rem);
-        line-height: calc(var(--font-heading-line-height) * 1.1);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 
@@ -480,25 +478,17 @@
         flex-direction: column;
         gap: 0.25rem;
         margin: 2rem 0 0;
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--font-heading-scale) * clamp(2.6rem, 4.2cqi, 4.4rem));
-        line-height: calc(var(--font-heading-line-height) * 1.04);
-        letter-spacing: calc(var(--font-heading-letter-spacing) - 0.01em);
         color: rgb(var(--color-foreground));
         overflow-wrap: break-word;
     }
 
     .article-page__title-lead {
         display: block;
-        font-weight: var(--font-heading-weight-bold);
-        font-style: normal;
         text-transform: uppercase;
     }
 
     .article-page__title-sub {
         display: block;
-        font-weight: var(--font-heading-weight-light);
-        font-style: italic;
         text-transform: uppercase;
     }
 
@@ -509,12 +499,6 @@
         column-gap: 0.8rem;
         row-gap: 0.4rem;
         margin: 1.6rem 0 0;
-        font-family: var(--font-mono-family);
-        font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * 1.15rem);
-        line-height: calc(var(--font-heading-line-height) * 1.1);
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 
@@ -551,11 +535,6 @@
 
     .article-comments__heading {
         margin: 0 0 2.4rem;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-style: italic;
-        font-size: calc(var(--font-heading-scale) * 2.2rem);
-        line-height: calc(var(--font-heading-line-height) * 1.06);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
@@ -576,18 +555,11 @@
     }
 
     .article-comments__body {
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * 1.5rem);
-        line-height: var(--font-body-line-height);
         color: rgb(var(--color-foreground));
     }
 
     .article-comments__meta {
         margin: 1rem 0 0;
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * 1.15rem);
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
         color: var(--color-subtle);
     }
 
@@ -597,10 +569,6 @@
 
     .article-comments__form-title {
         margin: 0 0 1.6rem;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-size: calc(var(--font-heading-scale) * 1.7rem);
-        line-height: calc(var(--font-heading-line-height) * 1.1);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
@@ -616,9 +584,6 @@
         border: 1px solid rgb(var(--color-success-foreground));
         background-color: rgb(var(--color-success-background));
         color: rgb(var(--color-success-foreground));
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * var(--type-step--1));
-        line-height: var(--font-body-line-height);
     }
 
     .article-comments__errors {
@@ -626,9 +591,6 @@
         border: 1px solid rgb(var(--color-error-foreground));
         background-color: rgb(var(--color-error-background));
         color: rgb(var(--color-error-foreground));
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * var(--type-step--1));
-        line-height: var(--font-body-line-height);
     }
 
     .article-comments__status:focus-visible,
@@ -659,11 +621,7 @@
     }
 
     .article-comments__label {
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * 1.2rem);
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 
@@ -676,10 +634,6 @@
         border-radius: 0;
         background-color: rgb(var(--color-background));
         color: rgb(var(--color-foreground));
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: max(16px, calc(var(--font-body-scale) * 1.5rem));
-        line-height: var(--font-body-line-height);
     }
 
     .article-comments__control:focus-visible {
@@ -695,8 +649,6 @@
 
     .article-comments__field-error {
         margin: 0;
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * var(--type-step--1));
         color: rgb(var(--color-error-foreground));
     }
 
@@ -711,11 +663,7 @@
         border-radius: 0;
         background-color: rgb(var(--color-accent-background));
         color: rgb(var(--color-accent-foreground));
-        font-family: var(--font-mono-family);
         font-weight: var(--font-mono-weight);
-        font-size: calc(var(--font-body-scale) * 1.35rem);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
         cursor: pointer;
     }
 

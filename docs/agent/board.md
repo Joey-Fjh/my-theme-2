@@ -2,11 +2,11 @@
 
 The board is where work is discussed, researched and planned before it becomes a plan. Each topic carries its evidence, options and current leaning, and a status line (`discussing` or `awaiting user`, with the dates it was opened and last updated). When the user decides, the topic leaves the board in that change: into a plan in `docs/agent/context.md`, one line in `docs/agent/backlog.md`, a line under Pending migration, or deletion. Recording a plan does not authorize implementation. Project identity, scope, and overall status belong in `docs/project.md`; completed execution history belongs in Git.
 
-Last updated: 2026-12-16.
+Last updated: 2026-12-17.
 
 ## Topics
 
-None open. The design-step topic left the board into the DT1 plan in docs/agent/context.md on 2026-12-16.
+None open. The topic "Remaining font sizes" left the board into the ST5 plan in docs/agent/context.md and one backlog line on 2026-12-17.
 
 ## Pending migration
 

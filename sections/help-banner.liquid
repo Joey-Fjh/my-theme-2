@@ -53,17 +53,25 @@
 
                 <div class="help-banner__content">
                     {%- if heading_text != blank -%}
-                        <h2 id="{{ heading_id }}" class="help-banner__heading">
+                        <h2
+                            id="{{ heading_id }}"
+                            class="help-banner__heading title-2xl title-wordmark @max-[119rem]/help-banner-frame:title-xl @max-[119rem]/help-banner-frame:title-wordmark @max-[88rem]/help-banner-frame:title-l @max-[88rem]/help-banner-frame:title-wordmark"
+                        >
                             {{- heading_text | escape -}}
                         </h2>
                     {%- endif -%}
 
                     {%- if copy_text != blank -%}
-                        <p class="help-banner__copy">{{- copy_text | escape -}}</p>
+                        <p class="help-banner__copy copy-xl @max-[122rem]/help-banner-frame:copy-l @max-[97rem]/help-banner-frame:copy-m @max-[78rem]/help-banner-frame:copy-s">
+                            {{- copy_text | escape -}}
+                        </p>
                     {%- endif -%}
 
                     {%- if cta_url != blank and cta_label != blank -%}
-                        <a href="{{ cta_url }}" class="help-banner__cta">
+                        <a
+                            href="{{ cta_url }}"
+                            class="help-banner__cta label-m @max-[98rem]/help-banner-frame:label-s"
+                        >
                             <span>{{- cta_label | escape -}}</span>
                             {%- render 'icons',
                                 icon: 'icon-arrow-right',
@@ -195,12 +203,6 @@
 
     .help-banner__heading {
         margin: 0;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-style: italic;
-        font-size: calc(var(--font-heading-scale) * clamp(2.4rem, 4.6cqi, 6.4rem));
-        line-height: calc(var(--font-heading-line-height) * 0.85);
-        letter-spacing: calc(var(--font-heading-letter-spacing) + 0.018em);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
@@ -209,10 +211,6 @@
         margin: 0;
         margin-block-start: 2.1cqi;
         max-width: 31.5cqi;
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight);
-        font-size: calc(var(--font-body-scale) * clamp(1.4rem, 1.85cqi, 2.6rem));
-        line-height: calc(var(--font-body-line-height) * 0.96);
         color: rgb(var(--color-foreground));
     }
 
@@ -232,12 +230,6 @@
         border: 1px solid rgb(var(--color-foreground));
         border-radius: 0;
         background-color: rgb(var(--color-background));
-        font-family: var(--font-body-family);
-        font-weight: var(--font-body-weight-bold);
-        font-size: calc(var(--font-body-scale) * clamp(1.2rem, 1.48cqi, 2.1rem));
-        line-height: calc(var(--font-body-line-height) * 0.72);
-        letter-spacing: calc(var(--font-body-letter-spacing) + 0.05em);
-        text-transform: uppercase;
         text-decoration: none;
         color: rgb(var(--color-foreground));
         white-space: nowrap;
@@ -329,15 +321,10 @@
             padding-inline: 1.6rem 1rem;
         }
 
-        .help-banner__heading {
-            font-size: calc(var(--font-heading-scale) * 2.1rem);
-        }
-
         .help-banner__copy,
         .help-banner__panel--text-only .help-banner__copy {
             max-width: none;
             margin-block-start: 0.8rem;
-            font-size: calc(var(--font-body-scale) * 1.25rem);
         }
 
         .help-banner__cta {
@@ -346,7 +333,6 @@
             margin-block-start: 1.4rem;
             padding-inline: 1.4rem;
             gap: 1.2rem;
-            font-size: calc(var(--font-body-scale) * 1.2rem);
         }
 
         .help-banner__cta-arrow {

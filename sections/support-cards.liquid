@@ -27,7 +27,7 @@
                     {%- if heading_text != blank -%}
                         <h2
                             id="SupportCardsHeading-{{ section.id }}"
-                            class="support-cards__heading"
+                            class="support-cards__heading title-l title-wordmark @max-[124rem]/support-cards-frame:title-m @max-[124rem]/support-cards-frame:title-wordmark @max-[48rem]/support-cards-frame:title-l @max-[48rem]/support-cards-frame:title-wordmark"
                         >
                             {{- heading_text | escape | newline_to_br -}}
                         </h2>
@@ -73,7 +73,7 @@
                                         {%- endif -%}
                                     </span>
                                     <span class="support-cards__footer">
-                                        <span class="support-cards__title">
+                                        <span class="support-cards__title label-m @max-[116rem]/support-cards-frame:label-s @max-[76rem]/support-cards-frame:copy-m">
                                             {{- card_title | escape -}}
                                         </span>
                                         <span class="support-cards__arrow" aria-hidden="true">
@@ -106,7 +106,7 @@
                                     </div>
                                     <div class="support-cards__footer">
                                         {%- if card_title != blank -%}
-                                            <span class="support-cards__title">
+                                            <span class="support-cards__title label-m @max-[116rem]/support-cards-frame:label-s @max-[76rem]/support-cards-frame:copy-m">
                                                 {{- card_title | escape -}}
                                             </span>
                                         {%- endif -%}
@@ -116,7 +116,7 @@
                         {%- endfor -%}
                     </div>
                 {%- elsif request.design_mode -%}
-                    <p class="support-cards__empty">
+                    <p class="support-cards__empty copy-m">
                         {{- 'sections.support-cards.placeholders.empty' | t -}}
                     </p>
                 {%- endif -%}
@@ -162,12 +162,6 @@
 
     .support-cards__heading {
         margin: -0.05cqi 0 0;
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-style: italic;
-        font-size: calc(var(--font-heading-scale) * clamp(2.2rem, 2.58cqi, 3.8rem));
-        line-height: calc(var(--font-heading-line-height) * 1.12);
-        letter-spacing: 0.015em;
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
@@ -236,12 +230,6 @@
     }
 
     .support-cards__title {
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight-bold);
-        font-size: calc(var(--font-heading-scale) * clamp(1.25rem, 1.24cqi, 1.78rem));
-        line-height: calc(var(--font-heading-line-height) * 1.02);
-        letter-spacing: 0.02em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 
@@ -269,8 +257,6 @@
         margin: 0;
         padding-block: var(--spacing-step-m);
         color: var(--color-subtle);
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * var(--type-step-0));
     }
 
     @container support-cards-frame (max-width: 76rem) {
@@ -292,7 +278,6 @@
 
         .support-cards__heading {
             margin: 0;
-            font-size: calc(var(--font-heading-scale) * clamp(2rem, 5.8cqi, 2.8rem));
         }
 
         .support-cards__grid {
@@ -313,10 +298,7 @@
         }
 
         .support-cards__title {
-            font-family: var(--font-body-family);
             font-weight: var(--font-body-weight);
-            font-size: calc(var(--font-body-scale) * 1.5rem);
-            letter-spacing: var(--font-body-letter-spacing);
             text-transform: none;
         }
     }
