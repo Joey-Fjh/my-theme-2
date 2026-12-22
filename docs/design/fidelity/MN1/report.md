@@ -1,12 +1,12 @@
 # Fidelity report — MN1
 
-Generated 2026-12-16T17:38:36.061Z from `docs/design/fidelity/MN1/spec.json` against `docs/design/inputs/menu-desktop.png` at http://127.0.0.1:9292/.
+Generated 2026-12-22T09:22:38.800Z from `docs/design/fidelity/MN1/spec.json` against `docs/design/inputs/menu-desktop.png` at http://127.0.0.1:9292/.
 
 Spec hash `08186c3fdbd142e13dcab04615cb5838d06c68509c04bdab9d04bd43e3baba03`. Design image hash `081e35b3d137fa7e5b2025f55da551d2d956c39640709ef218a9b741904a9a6a`.
 
 | Width | Mode | Diff ratio | Frame (CSS px) | Horizontal overflow |
 | --- | --- | --- | --- | --- |
-| 1440 | compare | 0.0627 | 1333×821 | no |
+| 1440 | compare | 0.0628 | 1333×821 | no |
 | 1280 | capture | — | 1173×746 | no |
 | 1024 | capture | — | 917×787 | no |
 

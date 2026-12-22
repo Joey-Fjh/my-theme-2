@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "OV1",
-    "generatedAt": "2026-12-16T17:39:09.529Z",
+    "generatedAt": "2026-12-22T09:22:52.939Z",
     "spec": "docs/design/fidelity/OV1/spec.json",
     "design": "docs/design/inputs/overlay/cart-overlay.png",
     "designHash": "72faf1a7d226c4132cbc342023d087935cd9ab1d6cc82b608130c4e744a3b62a",
@@ -10,7 +10,7 @@
     "diffThreshold": 48,
     "specHash": "5a3d8981186baaa0cc7432f949c2dd2766ad3dc9b5ea05edc8cb177dd68bb389",
     "sources": {
-        "sections/header.liquid": "5547527d7c397554f22a8996b3420ba72f8111fbc9fb052ec114cc319b7b8ec2",
+        "sections/header.liquid": "05ab4606b6d0a2c77f0a9373c47593823df5e20db1632e718d78ffaba9272360",
         "snippets/cart-drawer.liquid": "afbb7bdde1948dbaeab042af2b0cf38163950463b3cf70219d1011f6209d9852",
         "assets/cart-drawer.js": "0d6c63482517282640ad8338fe80e3f8ffb975303b0fcfbcd3953fa2dec7f8ab",
         "snippets/ui-dialog.liquid": "fe8541501e7122d2aa6a8ca616b37ee789238839df566fb25de4542bc5123e2e",
@@ -20,21 +20,21 @@
         "snippets/scripts.liquid": "2e0f3d222981f1a53192cc9421453dd5fdec5c435be8bc021c3551adc14a25a8",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
-        "snippets/css-variables.liquid": "bc6ba96ddd6654c4e2af6c84a38c8a3beff7514f126ef3c690b2a7a82ab5f4db",
+        "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
-        "tailwind/tailwind.typography.css": "05d504b867b4a47132c67b7fdb3cbe6948a9dc4b9caac8bba342a308fb691878",
-        "assets/tailwind.output.css": "ab75c9fed9e74341c565921850645a3ecd6a9fe4defd96ba6f2858612fb97b51",
+        "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
+        "assets/tailwind.output.css": "97a0dae4a293ae6de250c9219fc328e87a8316cab1718b9f6e862eb1f19f68c9",
         "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7",
         "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
     },
     "artifacts": {
-        "w1440-live.jpg": "66c569e1efc6c3024fe9f1fd7731d591c2224d9c2c87bbab3c2c638f7144d8a4",
-        "w1440-design.jpg": "7474372df727d39a94ea62da10f4bb04684a7cca29a680c908b55f6bd1a02f5f",
-        "w1440-side.jpg": "0db7de1e93d2ca51e34465dd3e3e714ec66d3336175c429e69397243628525bf",
-        "w1440-overlay.jpg": "10dee8ee0610906cd3bf638e1673098ccd36a30d8e1159dad175b8ac11588855",
-        "w1440-diff.jpg": "1c6d1a7b915577413afb62a20f538ffd643f8877fb272b0b12faa779b7d2a359",
-        "w768-live.jpg": "23339cd782bf4fd3d5dd6b68053719cf343f5b73b2e8790bf07ce6b6a2b12e66",
-        "w375-live.jpg": "8d456654c40de54e9eb0da2808431872fedb627ab46bc3e5151408b666ae2afd"
+        "w1440-live.jpg": "9e453bba15f8cd1cf6b668a0d2c4356e16e0f8da6d132d2cdefaa08a4ccf2b1f",
+        "w1440-design.jpg": "547bf41fcd168bc808b82057ef5a65c96c156570bd0409071fdb452994da36a4",
+        "w1440-side.jpg": "c122a15031048c0d9adb926bf8211ae1db8888ddb0253f44a5645f26b5394746",
+        "w1440-overlay.jpg": "01761139e7d117d864cee6a1f2ecb6ed4995aa2f7ffd4a4ff14df37cd517ce00",
+        "w1440-diff.jpg": "555098957209ef56d59e098334f78e9e1265b8d3ae48db887b18bcb51adabe1f",
+        "w768-live.jpg": "5f5380063582178473bd4fd35e6d2c95f88638f6ffb08ba5db1743d8b58d04dd",
+        "w375-live.jpg": "ee2f37e654cd0ebf60007cde833aa111665bbad7e91395577c7a3aa7144b0f2b"
     },
     "widths": [
         {
@@ -52,7 +52,7 @@
                 "height": 1025
             },
             "masks": 13,
-            "diffRatio": 0.0486,
+            "diffRatio": 0.0487,
             "comparedPixels": 226877,
             "horizontalOverflow": false,
             "open": [
@@ -531,5 +531,5 @@
             ]
         }
     ],
-    "integrity": "1cc50e66a1d1fbb3971f665b7d311665389d9a3dac3257164123e8062dc00554"
+    "integrity": "87488537a79f683f3e73a0540a4b50eeb19a16a50abcfd9b577eb99c4b3c251e"
 }

@@ -94,7 +94,7 @@
 
                                                     <button
                                                         type="button"
-                                                        class="header__drawer-trigger"
+                                                        class="header__drawer-trigger label-m"
                                                         data-index="{{ drawer_accordion_index }}"
                                                         @click="toggle($el.dataset.index)"
                                                         aria-expanded="true"
@@ -173,7 +173,7 @@
                                                             >
                                                                 <li class="header__drawer-subitem">
                                                                     <a
-                                                                        class="header__drawer-sublink"
+                                                                        class="header__drawer-sublink copy-s"
                                                                         href="{{ link.url }}"
                                                                         {% if link.current %}
                                                                             aria-current="page"
@@ -208,7 +208,7 @@
                                                                             -%}
                                                                             <button
                                                                                 type="button"
-                                                                                class="header__drawer-subtrigger"
+                                                                                class="header__drawer-subtrigger copy-s"
                                                                                 data-index="{{ nested_accordion_index }}"
                                                                                 @click="toggle($el.dataset.index)"
                                                                                 aria-expanded="true"
@@ -252,7 +252,7 @@
                                                                                 >
                                                                                     <li class="header__drawer-granditem">
                                                                                         <a
-                                                                                            class="header__drawer-grandlink"
+                                                                                            class="header__drawer-grandlink copy-s"
                                                                                             href="{{ childlink.url }}"
                                                                                             {% if childlink.current %}
                                                                                                 aria-current="page"
@@ -274,7 +274,7 @@
                                                                                     {%- for grandchildlink in childlink.links -%}
                                                                                         <li class="header__drawer-granditem">
                                                                                             <a
-                                                                                                class="header__drawer-grandlink"
+                                                                                                class="header__drawer-grandlink copy-s"
                                                                                                 href="{{ grandchildlink.url }}"
                                                                                                 {% if grandchildlink.current %}
                                                                                                     aria-current="page"
@@ -301,7 +301,7 @@
                                                                             -%}
                                                                         {%- else -%}
                                                                             <a
-                                                                                class="header__drawer-sublink"
+                                                                                class="header__drawer-sublink copy-s"
                                                                                 href="{{ childlink.url }}"
                                                                                 {% if childlink.current %}
                                                                                     aria-current="page"
@@ -330,7 +330,7 @@
                                                     -%}
                                                 {%- else -%}
                                                     <a
-                                                        class="header__drawer-link"
+                                                        class="header__drawer-link label-m"
                                                         href="{{ link.url }}"
                                                         {% if link.current %}
                                                             aria-current="page"
@@ -366,7 +366,7 @@
                                     {% render 'crosshair', x: '100%', y: '100%', size: 'sm' %}
 
                                     <div class="header__drawer-promo-body">
-                                        <p class="header__drawer-promo-heading">
+                                        <p class="header__drawer-promo-heading heading-base title-wordmark">
                                             <span class="header__drawer-slash" aria-hidden="true">
                                                 /
                                             </span>
@@ -376,7 +376,7 @@
                                         </p>
 
                                         {%- if section.settings.promo_copy != blank -%}
-                                            <p class="header__drawer-promo-copy">
+                                            <p class="header__drawer-promo-copy note-s">
                                                 {{- section.settings.promo_copy | escape -}}
                                             </p>
                                         {%- endif -%}
@@ -385,7 +385,7 @@
                                             and section.settings.promo_button_link != blank
                                         -%}
                                             <a
-                                                class="header__drawer-promo-button"
+                                                class="header__drawer-promo-button note-s"
                                                 href="{{ section.settings.promo_button_link }}"
                                             >
                                                 <span>
@@ -471,7 +471,7 @@
                 {%- endif -%}
             </div>
 
-            <div class="header__nav [&_.mega-menu\_\_card-text]:copy-s [&_.mega-menu\_\_card-title]:heading-base [&_.mega-menu\_\_explore]:label-s [&_.mega-menu\_\_explore]:label-mono [&_.mega-menu\_\_heading]:heading-base [&_.mega-menu\_\_item]:label-m [&_.mega-menu\_\_label]:note-s [&_.mega-menu\_\_promo-button]:label-s [&_.mega-menu\_\_promo-button]:label-mono [&_.mega-menu\_\_promo-copy]:note-m [&_.mega-menu\_\_promo-heading]:heading-base [&_.mega-menu\_\_promo-heading]:title-wordmark [&_.mega-menu\_\_view-all]:label-s [&_.mega-menu\_\_view-all]:label-mono">
+            <div class="header__nav [&_.header-dropdown-menu>ul>li>a]:label-s [&_.header-dropdown-menu>ul>li>details>.dropdown-trigger]:label-s [&_.mega-menu\_\_card-text]:copy-s [&_.mega-menu\_\_card-title]:heading-base [&_.mega-menu\_\_explore]:label-s [&_.mega-menu\_\_explore]:label-mono [&_.mega-menu\_\_heading]:heading-base [&_.mega-menu\_\_item]:label-m [&_.mega-menu\_\_label]:note-s [&_.mega-menu\_\_promo-button]:label-s [&_.mega-menu\_\_promo-button]:label-mono [&_.mega-menu\_\_promo-copy]:note-m [&_.mega-menu\_\_promo-heading]:heading-base [&_.mega-menu\_\_promo-heading]:title-wordmark [&_.mega-menu\_\_view-all]:label-s [&_.mega-menu\_\_view-all]:label-mono">
                 {%- if has_header_menu -%}
                     {%- render 'header-dropdown-menu' -%}
                 {%- endif -%}
@@ -629,9 +629,9 @@
         font-family: var(--font-heading-family);
         font-style: var(--font-heading-style);
         font-weight: var(--font-heading-weight-regular);
-        font-size: calc(var(--type-step-2) * var(--font-heading-scale) * 1.08);
+        font-size: calc(var(--type-step-2) * var(--font-heading-scale));
         line-height: var(--font-heading-line-height);
-        letter-spacing: 0.14em;
+        letter-spacing: var(--font-wordmark-letter-spacing);
         text-transform: uppercase;
         text-decoration: none;
         color: rgb(var(--color-foreground));
@@ -661,11 +661,6 @@
         gap: var(--spacing-step-3xs);
         min-height: 4.4rem;
         max-width: 100%;
-        font-size: calc(var(--type-step--1) * var(--font-body-scale) * 1.12);
-        font-weight: var(--font-heading-weight);
-        line-height: var(--font-heading-line-height);
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
         text-decoration: none;
         color: rgb(var(--color-foreground));
         transition: color var(--motion-duration-fast) var(--motion-ease-default);
@@ -1258,12 +1253,6 @@
         cursor: pointer;
         text-align: start;
         text-decoration: none;
-        font-family: var(--font-heading-family);
-        font-size: calc(var(--type-step-0) * var(--font-heading-scale) * 0.94);
-        font-weight: var(--font-heading-weight-bold);
-        line-height: var(--font-heading-line-height);
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
         color: rgb(var(--color-foreground));
         transition: color var(--motion-duration-fast) var(--motion-ease-default);
     }
@@ -1350,10 +1339,6 @@
         cursor: pointer;
         text-align: start;
         text-decoration: none;
-        font-family: var(--font-body-family);
-        font-size: calc(var(--type-step--1) * var(--font-body-scale) * 1.06);
-        font-weight: var(--font-body-weight);
-        line-height: calc(var(--font-body-line-height) * 0.9);
         color: rgb(var(--color-foreground));
         transition: color var(--motion-duration-fast) var(--motion-ease-default);
     }
@@ -1377,10 +1362,6 @@
         min-height: 4.4rem;
         padding-block: var(--spacing-step-2xs);
         text-decoration: none;
-        font-family: var(--font-body-family);
-        font-size: calc(var(--type-step--1) * var(--font-body-scale));
-        font-weight: var(--font-body-weight);
-        line-height: calc(var(--font-body-line-height) * 0.9);
         color: var(--color-muted);
         transition: color var(--motion-duration-fast) var(--motion-ease-default);
     }
@@ -1415,24 +1396,17 @@
         align-items: baseline;
         gap: var(--spacing-step-xs);
         margin: 0;
-        font-family: var(--font-heading-family);
-        font-style: italic;
-        font-weight: var(--font-heading-weight-bold);
-        font-size: calc(var(--type-step-2) * var(--font-heading-scale) * 0.95);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.04em;
+        font-size: calc(var(--font-heading-scale) * var(--type-step-2));
+        --font-heading-tier-tracking: calc(
+            var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-2)
+        );
+        letter-spacing: var(--font-heading-tier-tracking);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 
     .header__drawer-promo-copy {
         margin: var(--spacing-step-s) 0 0;
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--type-step--2) * var(--font-body-scale) * 1.05);
-        font-weight: var(--font-mono-weight);
-        line-height: var(--font-body-line-height);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 
@@ -1447,12 +1421,6 @@
         border: 1px solid rgb(var(--color-foreground));
         background-color: transparent;
         color: rgb(var(--color-foreground));
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--type-step--2) * var(--font-body-scale) * 1.05);
-        font-weight: var(--font-mono-weight);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
         text-decoration: none;
     }
 
@@ -1573,8 +1541,8 @@
 
         .header__wordmark {
             justify-content: center;
-            font-size: calc(var(--type-step-0) * var(--font-heading-scale) * 0.98);
-            letter-spacing: 0.06em;
+            font-size: calc(var(--type-step-0) * var(--font-heading-scale));
+            letter-spacing: var(--font-wordmark-letter-spacing-narrow);
             text-align: center;
         }
 

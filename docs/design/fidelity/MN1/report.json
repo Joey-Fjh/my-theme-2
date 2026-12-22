@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "MN1",
-    "generatedAt": "2026-12-16T17:38:36.061Z",
+    "generatedAt": "2026-12-22T09:22:38.800Z",
     "spec": "docs/design/fidelity/MN1/spec.json",
     "design": "docs/design/inputs/menu-desktop.png",
     "designHash": "081e35b3d137fa7e5b2025f55da551d2d956c39640709ef218a9b741904a9a6a",
@@ -10,27 +10,27 @@
     "diffThreshold": 48,
     "specHash": "08186c3fdbd142e13dcab04615cb5838d06c68509c04bdab9d04bd43e3baba03",
     "sources": {
-        "sections/header.liquid": "5547527d7c397554f22a8996b3420ba72f8111fbc9fb052ec114cc319b7b8ec2",
+        "sections/header.liquid": "05ab4606b6d0a2c77f0a9373c47593823df5e20db1632e718d78ffaba9272360",
         "snippets/header-dropdown-menu.liquid": "4b9a4664d05006730a7b5485b88828dcc77e326b705b44a9317d1c22ff02a748",
         "assets/dropdown.js": "8e48bfa27642e042518853972d2efdd01c806461adc98ff6d9858e87062bd5d2",
         "snippets/scripts.liquid": "2e0f3d222981f1a53192cc9421453dd5fdec5c435be8bc021c3551adc14a25a8",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
-        "snippets/css-variables.liquid": "bc6ba96ddd6654c4e2af6c84a38c8a3beff7514f126ef3c690b2a7a82ab5f4db",
+        "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
-        "tailwind/tailwind.typography.css": "05d504b867b4a47132c67b7fdb3cbe6948a9dc4b9caac8bba342a308fb691878",
-        "assets/tailwind.output.css": "ab75c9fed9e74341c565921850645a3ecd6a9fe4defd96ba6f2858612fb97b51",
+        "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
+        "assets/tailwind.output.css": "97a0dae4a293ae6de250c9219fc328e87a8316cab1718b9f6e862eb1f19f68c9",
         "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7",
         "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
     },
     "artifacts": {
-        "w1440-live.jpg": "44bf58cdfe94da6421a3ac5de29397daa295d44324f1661e822766b71611b773",
-        "w1440-design.jpg": "d3853fcec3c2d8caedd480333b1c365e606b6aa5cd9d1cd8f44a0c8445a84146",
-        "w1440-side.jpg": "26fe299c73597cf947a8f08b744f7d09624a533b0fbbcdf0140f6d64cb346eb4",
-        "w1440-overlay.jpg": "d63d6c133d19754d7408a2e8b2ff7f996c9a5b204976edf2eb15623f29983d96",
-        "w1440-diff.jpg": "e6d6b73d77a2a33e439ecf89115a7b0a6e65526249dd0533fc529bd7e7ca1aca",
-        "w1280-live.jpg": "ed6f633b64f5640d2761f2888c28381e5f0fa8deb4ae735785dc1a25b75b6876",
-        "w1024-live.jpg": "615dd93a5adb5c3a24f67f8de05578bbb4536a0dda97228ab4f0d064effae1da"
+        "w1440-live.jpg": "18d982ea9c87271e7aedd003c12e7876c4e69686320c001409222673185710f7",
+        "w1440-design.jpg": "2ae207efb4040e1d25bcc33f26dcc75d99571618de17f107abcf2c504907ca97",
+        "w1440-side.jpg": "465332025e81a58c8afa280989c2ce112b33dd3502d16673720935b511613bb4",
+        "w1440-overlay.jpg": "2809bec774a721b52fe3204f60cc2dd5c573990839a4a9206782cedfa8482faf",
+        "w1440-diff.jpg": "9ec2b2528ce30665a42180f8b4f91d6fed9cfa8ee46262c7317208aab33b5bcf",
+        "w1280-live.jpg": "1ea81ab7920f3cfe550c1be32caca084205a90cacced945600f0c81286f8cadb",
+        "w1024-live.jpg": "2044ece49e738d225bb87642da509fb7f07ad4c474637cb4299fb7cf46071205"
     },
     "widths": [
         {
@@ -48,7 +48,7 @@
                 "height": 521
             },
             "masks": 47,
-            "diffRatio": 0.0627,
+            "diffRatio": 0.0628,
             "comparedPixels": 301200,
             "horizontalOverflow": false,
             "open": [
@@ -488,5 +488,5 @@
             ]
         }
     ],
-    "integrity": "d79405b6911de69daa22323bcb8b9ad5bfdf5b708b65047ba3a7853bd6cf124c"
+    "integrity": "5b86745538e63050ba3052a09acaef29f8ec285e7d2454392b6aa6231ed7cdfb"
 }

@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "FQ1",
-    "generatedAt": "2026-12-17T14:35:48.702Z",
+    "generatedAt": "2026-12-22T09:21:56.807Z",
     "spec": "docs/design/fidelity/FQ1/spec.json",
     "design": "docs/design/inputs/faq-desktop.png",
     "designHash": "6e56559f5a8c0b46aa068b2fe37f301700786292c92e855f7c31ab5b65dff22d",
@@ -11,7 +11,7 @@
     "specHash": "4ba160dc994295d7879fe5da895edf9488f0a130273477c6a91dd9b271d5c798",
     "sources": {
         "sections/page.liquid": "a2bbf2475eaab10e0e6269d3d6b392c22444ed40fd5f9f861f50db3c7686479b",
-        "sections/faq.liquid": "aa5f959057731cd2d96885f2cf621d997ae2534a7ca446b9213d9d896d15b86e",
+        "sections/faq.liquid": "6394521aa1a58b099b82734350addc29f4b7c8169c4af40fc066ea08eeda34c2",
         "sections/help-banner.liquid": "5c67ba483fa629797b0f52682d9db03b9e675a5ca6c4248b0e3097260025cc8f",
         "sections/service-strip.liquid": "f73c032b9c02e2171625c4b93ff45c70c4c3d64a2ee89e6c19f023b129d377c9",
         "snippets/listing-hero.liquid": "577c9f53099f8fc2fa1a8774cd882d0a132d37885bd470299cb673e36b37836c",
@@ -29,21 +29,21 @@
         "assets/icon-prescription.svg": "f3b2923d3f9e74607b3a023a7c9849f201b6d695e48d01802a224dc0d4cf90b8",
         "assets/icon-3d-model.svg": "77787a983e0057b78e71019bb71df4db75ec84e4f757933bd09731dbc9202be6",
         "assets/icon-returns.svg": "53cdd2e7caefaf2282df198f15778e656be4cdcea3a9133f0d2627b6af355cc4",
-        "snippets/css-variables.liquid": "bc6ba96ddd6654c4e2af6c84a38c8a3beff7514f126ef3c690b2a7a82ab5f4db",
+        "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
-        "tailwind/tailwind.typography.css": "03dbeb0d0d3c9ffb671a7ca6aaa5a9f2b60860549f79b9e772d8396b7bb8ba2b",
-        "assets/tailwind.output.css": "3764d5b270e44c8ed942439ae69a29ef0a478a9e2d4912647b19c072c4f34fa1",
+        "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
+        "assets/tailwind.output.css": "97a0dae4a293ae6de250c9219fc328e87a8316cab1718b9f6e862eb1f19f68c9",
         "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7"
     },
     "artifacts": {
-        "w1440-live.jpg": "141f7c30762c78d0cd71af29c6ef960f502cff813a02921d2e1b7ea27be12310",
-        "w1440-design.jpg": "fd04f31dd49cf115ac825e7b5235d286b14a67e76d1af025150ae309a997c89b",
-        "w1440-side.jpg": "83ebfbf6ef9c503511340f17632182655f2d15cb7721aad7edd4ff881b445fb1",
-        "w1440-overlay.jpg": "6d7c48574bc15758806e483438d6c43a86aabb199fc676b37ff428af0f0bc8ba",
-        "w1440-diff.jpg": "948161011e72944fc2b6552e666b43172f2ac7402a1acda21b9a8ea2fcbc9bba",
-        "w1024-live.jpg": "7d41c418aa783965dc20b738d6a9afd1deb9dcbcc301f7d32a5bec367506e2cb",
-        "w768-live.jpg": "823af4e7e2cb98e426e4e3f22113b38a1caf12ed2ed6a4d254812a56a9613508",
-        "w375-live.jpg": "b509b08f6528ed964b7636871138b1978e821da30cad6f730390e5864d2731af"
+        "w1440-live.jpg": "6a0b2e89b310c14fa6f136c6544f74201bb39066a77a6439da6e2890fc907d01",
+        "w1440-design.jpg": "364d69aeef4ab69331743398b4b07b536c389a3104ed20c1e6f371a4fafdfeee",
+        "w1440-side.jpg": "5d16a2c74aea06821ec206ea346d0f8169335aa0350b5baf62cfbc7e03084043",
+        "w1440-overlay.jpg": "0b4f3a2aabbb7c75d39c7addd96d8fd810fb781431462f44d514770fa2daed70",
+        "w1440-diff.jpg": "a55024865d4de2dd2e792a9b128ce5e6c2c1104a018d007f5b38d688c0559ffa",
+        "w1024-live.jpg": "1911775d3b8585298c4efa231bcb8b57cc50f3536eb7ed0f263caf14b7ae2723",
+        "w768-live.jpg": "8a6053672a765492ff93c485e18ae608dbaf79ab1256e8b1ae2004361c11c161",
+        "w375-live.jpg": "bf56ef7404c56a98a481ebd89027f0dfb3e3e0ac6c8742a5154ca3936d8846b5"
     },
     "widths": [
         {
@@ -629,5 +629,5 @@
             ]
         }
     ],
-    "integrity": "4c0cb04a8cae6adbccd21102703785c1d8d08390e9cfdbdb4cb135c2c3d98dd1"
+    "integrity": "461c4ba13bc76cee3c6d9d32e0ef9da2fe82a820a13abbec7f548233dca1dc33"
 }

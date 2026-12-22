@@ -202,7 +202,7 @@ Rich text (RTE) — shared merchant HTML output
         font-weight: var(--font-heading-weight-bold);
         font-size: calc(var(--font-heading-scale) * clamp(1.85rem, 2.2cqi, 2.3rem));
         line-height: calc(var(--font-heading-line-height) * 1.06);
-        letter-spacing: 0.02em;
+        letter-spacing: var(--font-caps-letter-spacing);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
@@ -298,7 +298,7 @@ Rich text (RTE) — shared merchant HTML output
         font-weight: var(--font-mono-weight);
         font-size: calc(var(--font-body-scale) * 1.15rem);
         line-height: calc(var(--font-heading-line-height) * 1.1);
-        letter-spacing: 0.05em;
+        letter-spacing: var(--font-caps-letter-spacing);
         text-transform: uppercase;
         text-align: start;
         color: rgb(var(--color-foreground));

@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "CT2",
-    "generatedAt": "2026-12-16T17:37:03.245Z",
+    "generatedAt": "2026-12-22T09:21:42.281Z",
     "spec": "docs/design/fidelity/CT2/spec.json",
     "design": "docs/design/inputs/cart-desktop.png",
     "designHash": "0f79988bcc4e805a425c5400659eba0c7ecf23111d8bf2fb4cfe7aaf1f29f98e",
@@ -10,7 +10,7 @@
     "diffThreshold": 48,
     "specHash": "8302e09dfcdcc966b86de4d97e752664840f6bf1dc0ce30410471e9e9eb4bd24",
     "sources": {
-        "sections/cart-recommendations.liquid": "96aebca931ba68bc9c0695a869576c70f495abf0c66b1c249a26bc91d59366ab",
+        "sections/cart-recommendations.liquid": "94cdfff8c76d30b0b703b2081bb5ad76a47de9baf85e7263de6c6ebb53c7fae2",
         "assets/cart-recommendations.js": "606a9f90bbe374e76a386111292d32499928a0ba5fc5af0dfae09de428aa8a0b",
         "snippets/product-card.liquid": "96db857a4958ac8151b2d26a460a1ff367e3e4f00f3476bf9510390d95d80c65",
         "sections/featured-frames.liquid": "676dd149c37d8da8bbfeec993a42188fa8581ed8de3c8472dacaa3abd7ffdc72",
@@ -21,21 +21,21 @@
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
         "assets/icon-arrow-right.svg": "361e5c0ec58db30e3dcf397ee5953f24c52a7fdea03cef526098d0314be31a00",
-        "snippets/css-variables.liquid": "bc6ba96ddd6654c4e2af6c84a38c8a3beff7514f126ef3c690b2a7a82ab5f4db",
+        "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
-        "tailwind/tailwind.typography.css": "05d504b867b4a47132c67b7fdb3cbe6948a9dc4b9caac8bba342a308fb691878",
-        "assets/tailwind.output.css": "ab75c9fed9e74341c565921850645a3ecd6a9fe4defd96ba6f2858612fb97b51",
+        "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
+        "assets/tailwind.output.css": "97a0dae4a293ae6de250c9219fc328e87a8316cab1718b9f6e862eb1f19f68c9",
         "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7"
     },
     "artifacts": {
-        "w1440-live.jpg": "f877bcbc3e8d9f7d3ce3aaa58cf50f8f0c3b35ba636ee14841a695fae6a75cee",
-        "w1440-design.jpg": "24d3da08715aa0eb3e8c538592a0ddf53e09b321ce7f37772173bdcc6f02a285",
-        "w1440-side.jpg": "c3816f785bd6cfebd6807c20efee3da53b7c2fff5286a37cccc612413c9e308c",
-        "w1440-overlay.jpg": "14e0af2fa926e7f3f08644abd8af44a67cd7a9878c03361e029e3e15b7d700a2",
-        "w1440-diff.jpg": "a83d80f32e94e6b3a8d9adc581b7591e5f994465e04e49d7667fc19cec61ae39",
-        "w1024-live.jpg": "d7c27c5cf07c5630840a3dcbf7960d233f2811549f2b27f056a12704c96b1a78",
-        "w768-live.jpg": "e3cbcd87e157770465e2c6742d6c3d48a4a551e8e7ba884dd936c6871cced395",
-        "w375-live.jpg": "c808acdf2585b63d0bea1de3a09d28d9cff43196f33e8bf043620fe6ec8f2186"
+        "w1440-live.jpg": "0251c7c1b8be4925ad4519885b618469fea2524c980f3def89e14e6aaad0ce78",
+        "w1440-design.jpg": "a53bd1505530e0797eca4d50f79530f1a6c4a58f90e950475d51d702e6848990",
+        "w1440-side.jpg": "667d67aac43fd4f9027852f1e3af64bacde74169e375bbbaac5494dffebeb09a",
+        "w1440-overlay.jpg": "7cffbf76366d07eb222dd2dee97603b7646684b50da857fc767de4c24400fa7b",
+        "w1440-diff.jpg": "465859a15c04e0d0c07a366afe0b8629861e744f36b474bcb7bf9b0c555edfb6",
+        "w1024-live.jpg": "7f273c5e4222712d48118df66c4d8f2a118feb8adc50e1ce13689e4634707519",
+        "w768-live.jpg": "7935e3f3878273d1914358f073c68ad018a6c4935a09ee12cac56d419a85bd5d",
+        "w375-live.jpg": "acc469bbd95a4c632af358c082d75ba90c77c3159e91ace263b6db8b580b6e38"
     },
     "widths": [
         {
@@ -53,7 +53,7 @@
                 "height": 582
             },
             "masks": 28,
-            "diffRatio": 0.0109,
+            "diffRatio": 0.0111,
             "comparedPixels": 430544,
             "horizontalOverflow": false,
             "measures": [
@@ -62,7 +62,7 @@
                     "live": {
                         "x": 33.3,
                         "y": 27.1,
-                        "width": 19.2,
+                        "width": 18.1,
                         "height": 25
                     },
                     "design": {
@@ -74,14 +74,14 @@
                     "delta": {
                         "x": -0.1,
                         "y": -2.1,
-                        "width": 0.4,
+                        "width": -0.7,
                         "height": 5.2
                     }
                 },
                 {
                     "name": "heading",
                     "live": {
-                        "x": 69.2,
+                        "x": 68.1,
                         "y": 27.1,
                         "width": 230.3,
                         "height": 25
@@ -93,7 +93,7 @@
                         "height": 18.8
                     },
                     "delta": {
-                        "x": 0.3,
+                        "x": -0.8,
                         "y": -3.2,
                         "width": -37,
                         "height": 6.2
@@ -199,14 +199,14 @@
                     "live": {
                         "x": 23.7,
                         "y": 15.8,
-                        "width": 18.8,
+                        "width": 17.8,
                         "height": 24.5
                     }
                 },
                 {
                     "name": "heading",
                     "live": {
-                        "x": 54.1,
+                        "x": 53.1,
                         "y": 15.8,
                         "width": 225.7,
                         "height": 24.5
@@ -264,14 +264,14 @@
                     "live": {
                         "x": 12.6,
                         "y": 12.6,
-                        "width": 18.4,
+                        "width": 17.4,
                         "height": 23.9
                     }
                 },
                 {
                     "name": "heading",
                     "live": {
-                        "x": 39.6,
+                        "x": 38.6,
                         "y": 12.6,
                         "width": 221.1,
                         "height": 23.9
@@ -329,14 +329,14 @@
                     "live": {
                         "x": 10,
                         "y": 10,
-                        "width": 12.7,
+                        "width": 12,
                         "height": 16
                     }
                 },
                 {
                     "name": "heading",
                     "live": {
-                        "x": 26.6,
+                        "x": 25.9,
                         "y": 10,
                         "width": 153.1,
                         "height": 16
@@ -381,5 +381,5 @@
             ]
         }
     ],
-    "integrity": "5e708edb4f930d7a056f8fe0670ae2d997655dd0b336ce81ccedc75b7a274487"
+    "integrity": "b5460112ccbd4bdcc56408bfe6c0d778f1182fb3900fa9e4695e34b718c5a9a2"
 }

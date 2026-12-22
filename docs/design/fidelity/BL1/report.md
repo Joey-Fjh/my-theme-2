@@ -1,6 +1,6 @@
 # Fidelity report — BL1
 
-Generated 2026-12-17T14:35:48.849Z from `docs/design/fidelity/BL1/spec.json` against `docs/design/inputs/blog-desktop.png` at http://127.0.0.1:9292/blogs/news.
+Generated 2026-12-22T09:22:12.177Z from `docs/design/fidelity/BL1/spec.json` against `docs/design/inputs/blog-desktop.png` at http://127.0.0.1:9292/blogs/news.
 
 Spec hash `4d9bfbf3a1ebd8e1bf54a9adcf3ece0f7cbc603671def56f449127ecfb012a46`. Design image hash `ed144f16f627114d1e55b2260baff6928e9fca969fdefeb056e3dd07561353a9`.
 

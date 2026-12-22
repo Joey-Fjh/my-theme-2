@@ -38,7 +38,7 @@
     font-weight: var(--font-heading-weight);
     font-size: calc(var(--font-heading-scale) * clamp(1.8rem, 1.6rem + 0.6vw, 2.4rem));
     line-height: var(--font-heading-line-height);
-    letter-spacing: 0.06em;
+    letter-spacing: var(--font-wordmark-letter-spacing-narrow);
     text-transform: uppercase;
 }
 
@@ -109,7 +109,7 @@
     font-weight: var(--font-mono-weight);
     font-size: calc(var(--font-body-scale) * 1.2rem);
     line-height: calc(var(--font-body-line-height) * 0.96);
-    letter-spacing: 0.04em;
+    letter-spacing: var(--font-caps-letter-spacing);
     text-transform: uppercase;
 }
 
@@ -128,7 +128,7 @@
     font-style: italic;
     font-size: calc(var(--font-heading-scale) * clamp(3.2rem, 2.4rem + 2.4vw, 5.6rem));
     line-height: calc(var(--font-heading-line-height) * 0.9);
-    letter-spacing: calc(var(--font-heading-letter-spacing) - 0.02em);
+    letter-spacing: var(--font-heading-letter-spacing);
     text-transform: none;
 }
 
@@ -147,7 +147,7 @@
     font-style: italic;
     font-size: calc(var(--font-heading-scale) * clamp(4.4rem, 3rem + 4.4vw, 8.8rem));
     line-height: calc(var(--font-heading-line-height) * 0.9);
-    letter-spacing: calc(var(--font-heading-letter-spacing) - 0.03em);
+    letter-spacing: var(--font-heading-letter-spacing);
     overflow-wrap: anywhere;
 }
 
@@ -189,7 +189,7 @@
     font-weight: var(--font-mono-weight);
     font-size: calc(var(--font-body-scale) * 1.2rem);
     line-height: calc(var(--font-body-line-height) * 0.96);
-    letter-spacing: 0.04em;
+    letter-spacing: var(--font-caps-letter-spacing);
     text-transform: uppercase;
     overflow: hidden;
 }
@@ -218,7 +218,7 @@
 .gift-card__card-code {
     grid-area: code;
     align-self: end;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--font-caps-letter-spacing);
 }
 
 .gift-card__card-value {
@@ -257,7 +257,7 @@
     font-weight: var(--font-mono-weight-bold);
     font-size: calc(var(--font-body-scale) * clamp(1.8rem, 1.6rem + 0.5vw, 2.4rem));
     line-height: var(--font-body-line-height);
-    letter-spacing: 0.08em;
+    letter-spacing: var(--font-caps-letter-spacing);
     overflow-wrap: anywhere;
 }
 

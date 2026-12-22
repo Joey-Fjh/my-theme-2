@@ -807,6 +807,17 @@
     word-break: break-word;
     font-size: calc(var(--font-body-scale) * var(--type-step-2));
   }
+  .heading-base {
+    font-family: var(--font-heading-family);
+    font-style: var(--font-heading-style);
+    font-weight: var(--font-heading-weight);
+    line-height: var(--font-heading-line-height);
+    letter-spacing: var(--font-heading-letter-spacing);
+    text-transform: var(--font-heading-text-transform);
+    word-break: break-word;
+    text-wrap: balance;
+    color: rgb(var(--color-foreground));
+  }
   .label-mono {
     font-family: var(--font-mono-family);
     font-weight: var(--font-mono-weight-bold);
@@ -3698,6 +3709,33 @@
     );
     }
   }
+  .\@max-\[48rem\]\:title-s {
+    @container (width < 48rem) {
+      font-family: var(--font-heading-family);
+      font-style: var(--font-heading-style);
+      font-weight: var(--font-heading-weight);
+      line-height: var(--font-heading-line-height);
+      letter-spacing: var(--font-heading-letter-spacing);
+      text-transform: var(--font-heading-text-transform);
+      word-break: break-word;
+      text-wrap: balance;
+      color: rgb(var(--color-foreground));
+      --font-heading-tier-size: clamp(
+        calc(var(--font-heading-scale) * var(--font-heading-floor-0)),
+        min(
+            calc(var(--font-heading-scale) * var(--type-step-1)),
+            calc(var(--font-heading-scale) * var(--font-heading-cap-1) * 1cqi)
+        ),
+        calc(var(--font-heading-scale) * var(--type-step-1))
+    );
+      font-size: var(--font-heading-tier-size);
+      letter-spacing: var(--font-heading-tier-tracking);
+      line-height: max(1, calc(var(--font-heading-line-height) * var(--font-heading-line-factor-1)));
+      --font-heading-tier-tracking: calc(
+        var(--font-heading-letter-spacing) * var(--font-heading-tracking-factor-1)
+    );
+    }
+  }
   .\@max-\[48rem\]\/faq-frame\:label-s {
     @container faq-frame (width < 48rem) {
       line-height: var(--font-body-line-height);
@@ -3706,6 +3744,16 @@
       font-family: var(--font-body-family);
       font-weight: var(--font-body-weight-bold);
       font-size: calc(var(--font-body-scale) * var(--type-step--1));
+    }
+  }
+  .\@max-\[48rem\]\:note-s {
+    @container (width < 48rem) {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: max(var(--font-note-floor), calc(var(--font-body-scale) * var(--type-step--2)));
+      font-weight: var(--font-mono-weight);
     }
   }
   .\@max-\[48rem\]\/faq-frame\:copy-s {
@@ -4039,6 +4087,26 @@
       }
     }
   }
+  .\[\&_\.header-dropdown-menu\>ul\>li\>a\]\:label-s {
+    & .header-dropdown-menu>ul>li>a {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+    }
+  }
+  .\[\&_\.header-dropdown-menu\>ul\>li\>details\>\.dropdown-trigger\]\:label-s {
+    & .header-dropdown-menu>ul>li>details>.dropdown-trigger {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-body-family);
+      font-weight: var(--font-body-weight-bold);
+      font-size: calc(var(--font-body-scale) * var(--type-step--1));
+    }
+  }
   .\[\&_\.listing-hero\\_\\_meta\]\:copy-xl {
     & .listing-hero__meta {
       font-family: var(--font-body-family);
@@ -4150,6 +4218,16 @@
         font-weight: var(--font-heading-light-weight);
         font-style: italic;
       }
+    }
+  }
+  .\[\&_\.localization-switcher_button\]\:note-s {
+    & .localization-switcher button {
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-caps-letter-spacing);
+      text-transform: uppercase;
+      font-family: var(--font-mono-family);
+      font-size: max(var(--font-note-floor), calc(var(--font-body-scale) * var(--type-step--2)));
+      font-weight: var(--font-mono-weight);
     }
   }
   .\[\&_\.mega-menu\\_\\_card-text\]\:copy-s {
@@ -4812,6 +4890,17 @@
     & .variant-picker__pill {
       font-family: var(--font-mono-family);
       font-weight: var(--font-mono-weight-bold);
+    }
+  }
+  .\[\&_button\]\:copy-m {
+    & button {
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      line-height: var(--font-body-line-height);
+      letter-spacing: var(--font-body-letter-spacing);
+      text-transform: var(--font-body-text-transform);
+      word-break: break-word;
+      font-size: calc(var(--font-body-scale) * var(--type-step-0));
     }
   }
   .\[\&_figcaption\]\:note-m {
@@ -5674,7 +5763,7 @@
     font-weight: var(--font-heading-weight-bold);
     font-size: calc(var(--font-heading-scale) * clamp(1.85rem, 2.2cqi, 2.3rem));
     line-height: calc(var(--font-heading-line-height) * 1.06);
-    letter-spacing: 0.02em;
+    letter-spacing: var(--font-caps-letter-spacing);
     text-transform: uppercase;
     color: rgb(var(--color-foreground));
   }
@@ -5756,7 +5845,7 @@
     font-weight: var(--font-mono-weight);
     font-size: calc(var(--font-body-scale) * 1.15rem);
     line-height: calc(var(--font-heading-line-height) * 1.1);
-    letter-spacing: 0.05em;
+    letter-spacing: var(--font-caps-letter-spacing);
     text-transform: uppercase;
     text-align: start;
     color: rgb(var(--color-foreground));

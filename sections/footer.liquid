@@ -87,7 +87,7 @@
             <div class="footer__brand">
                 <p class="footer__wordmark">{{ brand_heading_val | escape }}</p>
                 {%- if brand_tagline_val != blank -%}
-                    <p class="footer__tagline">
+                    <p class="footer__tagline note-l @max-[48rem]:note-s">
                         {{- brand_tagline_val -}}
                     </p>
                     <span class="footer__dash" aria-hidden="true"></span>
@@ -110,7 +110,7 @@
                                     :data-accordion-ready="true"
                                     {{ block.shopify_attributes }}
                                 >
-                                    <h2 class="footer__heading">
+                                    <h2 class="footer__heading title-xs">
                                         <span class="footer__heading-text">
                                             {%- if col_heading_raw != blank -%}
                                                 {{- block.settings.heading -}}
@@ -158,7 +158,7 @@
                                                 {%- for link in links_menu.links -%}
                                                     <li class="footer__item">
                                                         <a
-                                                            class="footer__link"
+                                                            class="footer__link copy-m"
                                                             href="{{ link.url }}"
                                                         >
                                                             {{- link.title | escape -}}
@@ -175,7 +175,7 @@
                                     class="footer__column footer__column--preview"
                                     {{ block.shopify_attributes }}
                                 >
-                                    <h2 class="footer__heading">
+                                    <h2 class="footer__heading title-xs">
                                         <span class="footer__heading-text">
                                             {%- if col_heading_raw != blank -%}
                                                 {{- block.settings.heading -}}
@@ -203,12 +203,12 @@
                     {%- if has_newsletter_block -%}
                         <div class="footer__newsletter">
                             {%- if newsletter_heading_val != blank -%}
-                                <h2 class="footer__newsletter-heading">
+                                <h2 class="footer__newsletter-heading title-xs @max-[48rem]:title-s">
                                     {{- newsletter_heading_val | escape -}}
                                 </h2>
                             {%- endif -%}
                             {%- if newsletter_desc_val != blank -%}
-                                <p class="footer__newsletter-desc">
+                                <p class="footer__newsletter-desc copy-m">
                                     {{- newsletter_desc_val | escape -}}
                                 </p>
                             {%- endif -%}
@@ -237,7 +237,7 @@
                                 <div class="footer__newsletter-field">
                                     <input
                                         id="{{ newsletter_email_id }}"
-                                        class="footer__email"
+                                        class="footer__email copy-s"
                                         type="email"
                                         name="contact[email]"
                                         value="{{ form.email | escape }}"
@@ -263,7 +263,7 @@
 
                                 {%- if form.posted_successfully? -%}
                                     <p
-                                        class="footer__newsletter-status footer__newsletter-status--success"
+                                        class="footer__newsletter-status footer__newsletter-status--success copy-s"
                                         role="status"
                                     >
                                         {{ 'newsletter.success_message' | t }}
@@ -271,7 +271,7 @@
                                 {%- elsif form.errors -%}
                                     <div
                                         id="{{ newsletter_error_id }}"
-                                        class="footer__newsletter-status footer__newsletter-status--error"
+                                        class="footer__newsletter-status footer__newsletter-status--error copy-s"
                                         role="alert"
                                     >
                                         {{ form.errors | default_errors }}
@@ -283,7 +283,9 @@
 
                     {%- if has_follow_on_shop -%}
                         <div class="footer__follow">
-                            <p class="footer__follow-label">{{ 'footer.follow_on_shop' | t }}</p>
+                            <p class="footer__follow-label note-s">
+                                {{ 'footer.follow_on_shop' | t }}
+                            </p>
                             {{ shop | login_button: action: 'follow' }}
                         </div>
                     {%- endif -%}
@@ -295,7 +297,7 @@
 
         <div class="footer__bottom">
             <div class="footer__bottom-left">
-                <p class="footer__copyright">
+                <p class="footer__copyright note-s">
                     {{ 'sections.footer.copyright_symbol' | t }}
                     {{ 'now' | date: '%Y' }}
                     {{ shop.name | escape }}.
@@ -303,7 +305,7 @@
                 </p>
 
                 {%- if has_localization -%}
-                    <div class="footer__localization">
+                    <div class="footer__localization [&_.localization-switcher_button]:note-s">
                         {%- if has_country_selector -%}
                             {%- render 'country-localization', localPosition: 'FooterCountry' -%}
                         {%- endif -%}
@@ -323,7 +325,7 @@
                         <ul class="footer__legal-list" role="list">
                             {%- for link in legal_menu.links -%}
                                 <li class="footer__legal-item">
-                                    <a class="footer__legal-link" href="{{ link.url }}">
+                                    <a class="footer__legal-link note-s" href="{{ link.url }}">
                                         {{- link.title | escape -}}
                                     </a>
                                 </li>
@@ -339,7 +341,10 @@
                             {%- for policy in shop.policies -%}
                                 {%- if policy != blank -%}
                                     <li class="footer__legal-item">
-                                        <a class="footer__legal-link" href="{{ policy.url }}">
+                                        <a
+                                            class="footer__legal-link note-s"
+                                            href="{{ policy.url }}"
+                                        >
                                             {{- policy.title | escape -}}
                                         </a>
                                     </li>
@@ -362,7 +367,7 @@
                         {%- if settings.social_instagram_link != blank -%}
                             <li>
                                 <a
-                                    class="footer__social-link footer__social-link--icon"
+                                    class="footer__social-link footer__social-link--icon note-s"
                                     href="{{ settings.social_instagram_link }}"
                                     rel="noopener noreferrer"
                                     aria-label="{{ 'sections.footer.social.instagram' | t }}"
@@ -374,7 +379,7 @@
                         {%- if settings.social_youtube_link != blank -%}
                             <li>
                                 <a
-                                    class="footer__social-link footer__social-link--icon"
+                                    class="footer__social-link footer__social-link--icon note-s"
                                     href="{{ settings.social_youtube_link }}"
                                     rel="noopener noreferrer"
                                     aria-label="{{ 'sections.footer.social.youtube' | t }}"
@@ -386,7 +391,7 @@
                         {%- if settings.social_twitter_link != blank -%}
                             <li>
                                 <a
-                                    class="footer__social-link"
+                                    class="footer__social-link note-s"
                                     href="{{ settings.social_twitter_link }}"
                                     rel="noopener noreferrer"
                                     aria-label="{{ 'sections.footer.social.x_twitter' | t }}"
@@ -398,7 +403,7 @@
                         {%- if settings.social_facebook_link != blank -%}
                             <li>
                                 <a
-                                    class="footer__social-link"
+                                    class="footer__social-link note-s"
                                     href="{{ settings.social_facebook_link }}"
                                     rel="noopener noreferrer"
                                     aria-label="{{ 'sections.footer.social.facebook' | t }}"
@@ -410,7 +415,7 @@
                         {%- if settings.social_tiktok_link != blank -%}
                             <li>
                                 <a
-                                    class="footer__social-link"
+                                    class="footer__social-link note-s"
                                     href="{{ settings.social_tiktok_link }}"
                                     rel="noopener noreferrer"
                                     aria-label="{{ 'sections.footer.social.tiktok' | t }}"
@@ -422,7 +427,7 @@
                         {%- if settings.social_pinterest_link != blank -%}
                             <li>
                                 <a
-                                    class="footer__social-link"
+                                    class="footer__social-link note-s"
                                     href="{{ settings.social_pinterest_link }}"
                                     rel="noopener noreferrer"
                                     aria-label="{{ 'sections.footer.social.pinterest' | t }}"
@@ -512,9 +517,9 @@
     .footer__wordmark {
         font-family: var(--font-heading-family);
         font-weight: var(--font-heading-weight-regular);
-        font-size: calc(var(--type-step-3) * var(--font-heading-scale) * 0.99);
+        font-size: calc(var(--type-step-3) * var(--font-heading-scale));
         line-height: var(--font-heading-line-height);
-        letter-spacing: 0.145em;
+        letter-spacing: var(--font-wordmark-letter-spacing);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
         overflow-wrap: break-word;
@@ -522,12 +527,7 @@
 
     .footer__tagline {
         margin-block-start: 2.3rem;
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--type-step-0) * var(--font-body-scale) * 0.94);
         font-weight: var(--font-mono-weight);
-        line-height: var(--font-body-line-height);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 
@@ -557,18 +557,11 @@
 
     .footer__heading,
     .footer__newsletter-heading {
-        font-family: var(--font-heading-family);
-        font-weight: var(--font-heading-weight);
-        font-size: calc(var(--type-step-0) * var(--font-body-scale) * 0.95);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.015em;
         text-transform: uppercase;
-        color: rgb(var(--color-foreground));
     }
 
     .footer__newsletter-heading {
         align-self: flex-start;
-        letter-spacing: 0.04em;
     }
 
     .footer__heading-text {
@@ -629,9 +622,6 @@
         display: inline-flex;
         align-items: center;
         max-width: 100%;
-        font-family: var(--font-body-family);
-        font-size: calc(var(--type-step-0) * var(--font-body-scale) * 0.95);
-        line-height: var(--font-body-line-height);
         color: rgb(var(--color-foreground));
         text-decoration: none;
         overflow-wrap: break-word;
@@ -669,9 +659,6 @@
     .footer__newsletter-desc {
         margin-block-start: 0.9rem;
         max-width: 32.5rem;
-        font-family: var(--font-body-family);
-        font-size: calc(var(--type-step-0) * var(--font-body-scale) * 0.94);
-        line-height: var(--font-body-line-height);
         color: rgb(var(--color-foreground));
     }
 
@@ -698,9 +685,25 @@
         border-inline-end: 0;
         border-radius: 0;
         background-color: rgb(var(--color-background));
-        font-family: var(--font-body-family);
-        font-size: calc(var(--type-step--1) * var(--font-body-scale) * 1.04);
         color: rgb(var(--color-foreground));
+    }
+
+    @media (width < 48rem) {
+        .footer__email {
+            font-size: max(
+                var(--font-input-floor),
+                calc(var(--font-body-scale) * var(--type-step--1))
+            );
+        }
+    }
+
+    @media not ((hover: hover) and (pointer: fine)) {
+        .footer__email {
+            font-size: max(
+                var(--font-input-floor),
+                calc(var(--font-body-scale) * var(--type-step--1))
+            );
+        }
     }
 
     .footer__email::placeholder {
@@ -741,9 +744,6 @@
 
     .footer__newsletter-status {
         padding: var(--spacing-step-2xs) var(--spacing-step-xs);
-        font-family: var(--font-body-family);
-        font-size: calc(var(--type-step--1) * var(--font-body-scale));
-        line-height: var(--font-body-line-height);
     }
 
     .footer__newsletter-status--success {
@@ -765,11 +765,7 @@
     }
 
     .footer__follow-label {
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--type-step--2) * var(--font-body-scale));
-        font-weight: var(--font-heading-weight);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
+        font-weight: var(--font-mono-weight-bold);
         color: var(--color-subtle);
     }
 
@@ -794,12 +790,6 @@
     }
 
     .footer__copyright {
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--type-step--1) * var(--font-body-scale) * 0.92);
-        font-weight: var(--font-mono-weight);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: calc(var(--font-body-letter-spacing) - 0.02em);
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
 
@@ -826,12 +816,6 @@
     .footer__legal-link {
         display: inline-flex;
         align-items: center;
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--type-step--1) * var(--font-body-scale) * 0.92);
-        font-weight: var(--font-mono-weight);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.01em;
-        text-transform: uppercase;
         text-decoration: none;
         color: rgb(var(--color-foreground));
         transition: color var(--motion-duration-fast) var(--motion-ease-default);
@@ -865,12 +849,7 @@
         justify-content: center;
         width: 2.7rem;
         height: 2.3rem;
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--type-step--2) * var(--font-body-scale));
-        font-weight: var(--font-heading-weight);
-        line-height: var(--font-heading-line-height);
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
+        font-weight: var(--font-mono-weight-bold);
         text-decoration: none;
         color: rgb(var(--color-foreground));
         transition: color var(--motion-duration-fast) var(--motion-ease-default);
@@ -891,9 +870,6 @@
 
     .footer__localization .localization-switcher :where(button) {
         min-height: 2.8rem;
-        font-size: calc(var(--type-step--2) * var(--font-body-scale));
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
         color: rgb(var(--color-foreground));
         transition: color var(--motion-duration-fast) var(--motion-ease-default);
     }
@@ -978,7 +954,7 @@
     }
 
     /* Mobile (375px): Brand left + Accordion right, full-width newsletter, socials row, rule, centred legal & copyright */
-    @container footer-frame (max-width: 48rem) {
+    @container footer-frame (width < 48rem) {
         .footer__main,
         .footer__main--no-aside,
         .footer__main--no-columns {
@@ -995,14 +971,12 @@
         }
 
         .footer__wordmark {
-            font-size: calc(var(--type-step-2) * var(--font-heading-scale) * 0.92);
-            letter-spacing: 0.04em;
+            font-size: calc(var(--type-step-2) * var(--font-heading-scale));
+            letter-spacing: var(--font-wordmark-letter-spacing-narrow);
         }
 
         .footer__tagline {
             margin-block-start: var(--spacing-step-s);
-            font-size: calc(var(--type-step--2) * var(--font-body-scale) * 0.92);
-            letter-spacing: 0.02em;
         }
 
         .footer__dash {
@@ -1054,10 +1028,6 @@
         .footer__aside {
             grid-column: 1 / -1;
             grid-row: 2;
-        }
-
-        .footer__newsletter-heading {
-            font-size: calc(var(--type-step-1) * var(--font-heading-scale));
         }
 
         .footer__newsletter-form {

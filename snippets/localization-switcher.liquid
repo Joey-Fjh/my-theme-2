@@ -19,7 +19,7 @@
     data-module-id="localization-switcher"
     @click.away="close()"
     @keydown.escape.window="onEscape()"
-    class="localization-switcher"
+    class="localization-switcher [&_button]:copy-m"
 >
     {% form 'localization', id: localPosition %}
         {{ content }}
@@ -32,12 +32,6 @@
     }
 
     .localization-switcher :where(button) {
-        font-family: var(--font-body-family);
-        font-size: calc(var(--font-body-scale) * var(--type-step-0));
-        font-style: var(--font-body-style);
-        line-height: var(--font-body-line-height);
-        letter-spacing: var(--font-body-letter-spacing);
-        text-transform: var(--font-body-text-transform);
         min-height: 2.4rem;
         max-width: 100%;
         padding: 0.15625em 0.25em;
