@@ -1,3 +1,6 @@
+{%- capture hero_annotation_blocks -%}
+    {%- content_for 'blocks' -%}
+{%- endcapture -%}
 {%- assign products_per_page = section.settings.products_per_page | default: 12 -%}
 {%- paginate search.results by products_per_page -%}
     {%- liquid
@@ -137,6 +140,8 @@
         data-pagination-section-id="{{ section.id }}"
         data-pagination-selectors='[".search-page__hero-region",".search-page__controls",".search-page__results-region",".search-page__drawer-body"]'
         data-pagination-focus-selector=".search-page__summary"
+        data-pagination-default-sort="{{ search.default_sort_by | escape }}"
+        data-pagination-default-type="article,page,product"
         x-data="sectionPagination()"
         data-module-id="section-pagination"
         data-module-lazy
@@ -144,8 +149,7 @@
         <div class="search-page">
             <div class="search-page__hero-region [&_.listing-hero\_\_meta]:copy-xl @max-[136rem]/search-page:[&_.listing-hero\_\_meta]:copy-l @max-[108rem]/search-page:[&_.listing-hero\_\_meta]:copy-m @max-[88rem]/search-page:[&_.listing-hero\_\_meta]:copy-s @max-[88rem]/search-page:[&_.listing-hero\_\_subtitle]:copy-xl @max-[88rem]/search-page:[&_.listing-hero\_\_subtitle]:title-descriptor @max-[65rem]/search-page:[&_.listing-hero\_\_subtitle]:copy-l @max-[65rem]/search-page:[&_.listing-hero\_\_subtitle]:title-descriptor @min-[131.181rem]/search-page:[&_.listing-hero\_\_subtitle]:copy-display @min-[131.181rem]/search-page:[&_.listing-hero\_\_subtitle]:title-descriptor">
                 {%- render 'listing-hero',
-                    label_line_1: section.settings.hero_label_line_1,
-                    label_line_2: section.settings.hero_label_line_2,
+                    label: section.settings.hero_label,
                     title: hero_title,
                     title_slash: true,
                     subtitle: hero_subtitle,
@@ -154,12 +158,7 @@
                     cta_label: section.settings.hero_cta_label,
                     cta_url: section.settings.hero_cta_url,
                     image: section.settings.hero_image,
-                    annotation_1_label: section.settings.annotation_1_label,
-                    annotation_1_value: section.settings.annotation_1_value,
-                    annotation_2_label: section.settings.annotation_2_label,
-                    annotation_2_value: section.settings.annotation_2_value,
-                    annotation_3_label: section.settings.annotation_3_label,
-                    annotation_3_value: section.settings.annotation_3_value,
+                    annotation_blocks: hero_annotation_blocks,
                     heading_level: '1',
                     class: 'listing-hero--search'
                 -%}
@@ -1201,6 +1200,12 @@
     "enabled_on": {
         "templates": ["search"]
     },
+    "max_blocks": 6,
+    "blocks": [
+        {
+            "type": "_hero-annotation"
+        }
+    ],
     "settings": [
         {
             "type": "color_scheme",
@@ -1213,14 +1218,10 @@
             "content": "t:sections.search.content.banner"
         },
         {
-            "type": "text",
-            "id": "hero_label_line_1",
-            "label": "t:sections.search.settings.hero_label_line_1"
-        },
-        {
-            "type": "text",
-            "id": "hero_label_line_2",
-            "label": "t:sections.search.settings.hero_label_line_2"
+            "type": "textarea",
+            "id": "hero_label",
+            "label": "t:sections.search.settings.hero_label",
+            "info": "t:sections.search.settings.hero_label_info"
         },
         {
             "type": "text",
@@ -1242,40 +1243,6 @@
             "type": "image_picker",
             "id": "hero_image",
             "label": "t:sections.search.settings.hero_image"
-        },
-        {
-            "type": "header",
-            "content": "t:sections.search.content.annotation"
-        },
-        {
-            "type": "text",
-            "id": "annotation_1_label",
-            "label": "t:sections.search.settings.annotation_1_label"
-        },
-        {
-            "type": "text",
-            "id": "annotation_1_value",
-            "label": "t:sections.search.settings.annotation_1_value"
-        },
-        {
-            "type": "text",
-            "id": "annotation_2_label",
-            "label": "t:sections.search.settings.annotation_2_label"
-        },
-        {
-            "type": "text",
-            "id": "annotation_2_value",
-            "label": "t:sections.search.settings.annotation_2_value"
-        },
-        {
-            "type": "text",
-            "id": "annotation_3_label",
-            "label": "t:sections.search.settings.annotation_3_label"
-        },
-        {
-            "type": "text",
-            "id": "annotation_3_value",
-            "label": "t:sections.search.settings.annotation_3_value"
         },
         {
             "type": "header",

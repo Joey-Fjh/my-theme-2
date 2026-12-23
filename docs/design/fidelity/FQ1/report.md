@@ -1,6 +1,6 @@
 # Fidelity report — FQ1
 
-Generated 2026-12-23T12:55:43.094Z from `docs/design/fidelity/FQ1/spec.json` against `docs/design/inputs/faq-desktop.png` at http://127.0.0.1:9292/pages/faq?view=faq.
+Generated 2026-12-23T15:46:18.954Z from `docs/design/fidelity/FQ1/spec.json` against `docs/design/inputs/faq-desktop.png` at http://127.0.0.1:9292/pages/faq?view=faq.
 
 Spec hash `4ba160dc994295d7879fe5da895edf9488f0a130273477c6a91dd9b271d5c798`. Design image hash `6e56559f5a8c0b46aa068b2fe37f301700786292c92e855f7c31ab5b65dff22d`.
 

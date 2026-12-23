@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "AB1",
-    "generatedAt": "2026-12-23T10:54:52.925Z",
+    "generatedAt": "2026-12-23T15:46:58.976Z",
     "spec": "docs/design/fidelity/AB1/spec.json",
     "design": "docs/design/inputs/page-about-desktop.png",
     "designHash": "0042dcd3ba47fba8db0effb632f20305eebf66707420957ce5cc63e314dd11a4",
@@ -10,13 +10,13 @@
     "diffThreshold": 48,
     "specHash": "4b5ca5370efaa9e616b430cf0c0366b922d2174bfa6733f70a9c742d52bcaa15",
     "sources": {
-        "templates/page.about.json": "a59b3dcf0dde527f395840028916c034f00f198f914b920d6d1a1b314ffab247",
-        "sections/brand-hero.liquid": "362270da551ea318ce9fab087a547c4aa1765154b21a9bc0b471041976629f69",
+        "templates/page.about.json": "9678e24a8b777396302269b3320fc56e1a6c729bb528cb70403d1ce65283c214",
+        "sections/brand-hero.liquid": "e82bbd2da70dacaba68557d0ac1d39f26ce782820458f4b68e37a77eaa8eb9ad",
         "sections/link-cards.liquid": "668ed6dc67c5eb1ac706e91c3c07ba0f6c1339e57b16a321ad2d55ffd32946da",
         "sections/process-steps.liquid": "36e8d25563176887f819b14558a55ea9293b0ff40e1fd4ebc424ddfcdf85971b",
         "sections/optician-endorsement.liquid": "70ee6b9fbeb5cb36ec0da09f8ea97d998c7cfbc539cb67a289d9c200b3dad46b",
         "sections/password.liquid": "6c1d9270aa8028967f5eda989099efd275ff3cad070f8459751d3346c1140a4d",
-        "snippets/ring-stage.liquid": "dd901bbb9b09b3c93ec682cb91f282f2a8022a0c442f91595006a1ae7d797034",
+        "snippets/ring-stage.liquid": "664bb5ac314f401a07fabacd49d0c082a5f58f8e29bb30c84c5b2dac8bbf2738",
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
@@ -29,17 +29,17 @@
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
         "assets/tailwind.output.css": "7e28e26eee8655b01bfde9ab31ddbe45f2369716d2f823cc67bb08446baa8391",
-        "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7",
-        "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
+        "locales/en.default.json": "5d8c3b121dbbe1cda64b9faaa04b35f9a4b55f61fbdf61ecfe87ec1f9b284720",
+        "locales/en.default.schema.json": "a41e27ce0688dbb3721bfa957bcbeb5d9bff4ca30881bfa74d33d94a1b60ff25"
     },
     "artifacts": {
-        "w1440-live.jpg": "6cc5d85ccf9ac26df58737a3de6a522f131eaf63f6a6d5d7b8dd3590584b1f73",
+        "w1440-live.jpg": "7d70d05eefe6ba58522c83f6df2ac3e20e3f5ccd8f9599cbd27fa04269fe3082",
         "w1440-design.jpg": "49c3764750ba7f58a9a5082aea50abff19cbe27f55ecd60d19e77726a598cc10",
-        "w1440-side.jpg": "83b39a4a84eb068f287b08e5763e423e364741fa6288d6df27b386e3abd61ca4",
-        "w1440-overlay.jpg": "c14cef4cc4d415a795954e5d22d6008cbeae50f0a052014a0c8b98ccef0d3805",
-        "w1440-diff.jpg": "5ac38d1bda26ad82bb3b151572f762fecea10484c1f6db125572ee86b331d8ff",
-        "w1024-live.jpg": "0d81f3f375d3431075b83b4b2a69f6a108397611b4e30fc63ff9f55e8ae7ff7b",
-        "w768-live.jpg": "73224a17b6e71aae654328893707fc9d0fefa30852e3cca88520669427babced",
+        "w1440-side.jpg": "f629528de92e1093e565d62a5b1b41f140e89252869999688c106ec65406a86c",
+        "w1440-overlay.jpg": "14cd5e6bba8e57cb3c3fd61f5a8e6e3d847efe3c2ea97b02983cd530f2c64484",
+        "w1440-diff.jpg": "9013953fd1e479de7a5a7c04a9c143ea4fd9aa3bd26babfd9757ce43a9415a0b",
+        "w1024-live.jpg": "1be0cb877d1c8a48c9a27794ebac17a5dfa4d8d3b04f5904be00cee58388f619",
+        "w768-live.jpg": "49c1802c96a9ed119fcd5e75196d4dc3c0a9a5becc58a45324b3b6a243710acf",
         "w375-live.jpg": "9b3e806a69e024ff34276529873cb9ee0cabf7582e2a93b962d2d65cb6a55bce"
     },
     "widths": [
@@ -58,7 +58,7 @@
                 "height": 1963
             },
             "masks": 3,
-            "diffRatio": 0.0939,
+            "diffRatio": 0.0938,
             "comparedPixels": 2174190,
             "horizontalOverflow": false,
             "measures": [
@@ -722,5 +722,5 @@
             ]
         }
     ],
-    "integrity": "729f6e3d2dbe664889e6a7adfb58fa10bb715afccf4867f2cd83f8ec2bdc31f1"
+    "integrity": "45992d8e928687301140cf2f71b96990ee09c1802593872cf2a413ec7da0e767"
 }

@@ -11,6 +11,30 @@
     "sections": {
         "brand_hero": {
             "type": "brand-hero",
+            "blocks": {
+                "annotation_1": {
+                    "type": "_hero-annotation",
+                    "settings": {
+                        "label": "OPTICAL",
+                        "value": ""
+                    }
+                },
+                "annotation_2": {
+                    "type": "_hero-annotation",
+                    "settings": {
+                        "label": "PERSPECTIVE",
+                        "value": ""
+                    }
+                },
+                "annotation_3": {
+                    "type": "_hero-annotation",
+                    "settings": {
+                        "label": "FOR A BETTER FIT.",
+                        "value": ""
+                    }
+                }
+            },
+            "block_order": ["annotation_1", "annotation_2", "annotation_3"],
             "settings": {
                 "color_scheme": "scheme-1",
                 "breadcrumb_parent": "JOURNAL",
@@ -18,21 +42,7 @@
                 "title_primary": "JOURNAL",
                 "title_secondary": "INSIGHTS ON DESIGN, TECHNOLOGY AND VISION.",
                 "lede": "In-depth stories, ideas, and perspectives from across the world of eyewear.",
-                "spec_line_1": "",
-                "spec_line_2": "",
-                "spec_line_3": "",
-                "spec_line_4": "",
-                "spec_line_5": "",
-                "stage_spec_1_label": "OPTICAL",
-                "stage_spec_1_value": "",
-                "stage_spec_2_label": "PERSPECTIVE",
-                "stage_spec_2_value": "",
-                "stage_spec_3_label": "FOR A BETTER FIT.",
-                "stage_spec_3_value": "",
-                "focus_line_1": "[ FOCUS ]",
-                "focus_line_2": "f 50.0 mm",
-                "focus_line_3": "Δ f/2.8",
-                "focus_line_4": "ISO 100",
+                "focus_lines": "[ FOCUS ]\nf 50.0 mm\nΔ f/2.8\nISO 100",
                 "readout": "ø 142.0 mm",
                 "intro": "",
                 "padding_top": 0,

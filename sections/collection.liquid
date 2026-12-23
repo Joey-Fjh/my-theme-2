@@ -1,3 +1,6 @@
+{%- capture hero_annotation_blocks -%}
+    {%- content_for 'blocks' -%}
+{%- endcapture -%}
 {%- assign products_per_page = section.settings.products_per_page | default: 12 -%}
 {%- paginate collection.products by products_per_page -%}
     {%- liquid
@@ -71,24 +74,15 @@
         <div class="collection-page">
             <div class="collection-page__hero-region">
                 {%- render 'listing-hero',
-                    label_line_1: section.settings.hero_label_line_1,
-                    label_line_2: section.settings.hero_label_line_2,
+                    label: section.settings.hero_label,
                     title: hero_title,
                     title_slash: true,
                     subtitle: hero_subtitle,
                     cta_label: section.settings.hero_cta_label,
                     cta_url: section.settings.hero_cta_url,
                     image: hero_image,
-                    annotation_1_label: section.settings.annotation_1_label,
-                    annotation_1_value: section.settings.annotation_1_value,
-                    annotation_2_label: section.settings.annotation_2_label,
-                    annotation_2_value: section.settings.annotation_2_value,
-                    annotation_3_label: section.settings.annotation_3_label,
-                    annotation_3_value: section.settings.annotation_3_value,
-                    secondary_annotation_1: section.settings.secondary_annotation_1,
-                    secondary_annotation_2: section.settings.secondary_annotation_2,
-                    secondary_annotation_3: section.settings.secondary_annotation_3,
-                    secondary_annotation_4: section.settings.secondary_annotation_4,
+                    annotation_blocks: hero_annotation_blocks,
+                    notes: section.settings.hero_notes,
                     heading_level: '1',
                     class: 'listing-hero--collection'
                 -%}
@@ -763,6 +757,12 @@
     "enabled_on": {
         "templates": ["collection"]
     },
+    "max_blocks": 6,
+    "blocks": [
+        {
+            "type": "_hero-annotation"
+        }
+    ],
     "settings": [
         {
             "type": "color_scheme",
@@ -775,14 +775,10 @@
             "content": "t:sections.collection.content.banner"
         },
         {
-            "type": "text",
-            "id": "hero_label_line_1",
-            "label": "t:sections.collection.settings.hero_label_line_1"
-        },
-        {
-            "type": "text",
-            "id": "hero_label_line_2",
-            "label": "t:sections.collection.settings.hero_label_line_2"
+            "type": "textarea",
+            "id": "hero_label",
+            "label": "t:sections.collection.settings.hero_label",
+            "info": "t:sections.collection.settings.hero_label_info"
         },
         {
             "type": "text",
@@ -813,62 +809,10 @@
             "info": "t:sections.collection.settings.hero_image_info"
         },
         {
-            "type": "header",
-            "content": "t:sections.collection.content.annotation"
-        },
-        {
-            "type": "text",
-            "id": "annotation_1_label",
-            "label": "t:sections.collection.settings.annotation_1_label"
-        },
-        {
-            "type": "text",
-            "id": "annotation_1_value",
-            "label": "t:sections.collection.settings.annotation_1_value"
-        },
-        {
-            "type": "text",
-            "id": "annotation_2_label",
-            "label": "t:sections.collection.settings.annotation_2_label"
-        },
-        {
-            "type": "text",
-            "id": "annotation_2_value",
-            "label": "t:sections.collection.settings.annotation_2_value"
-        },
-        {
-            "type": "text",
-            "id": "annotation_3_label",
-            "label": "t:sections.collection.settings.annotation_3_label"
-        },
-        {
-            "type": "text",
-            "id": "annotation_3_value",
-            "label": "t:sections.collection.settings.annotation_3_value"
-        },
-        {
-            "type": "header",
-            "content": "t:sections.collection.content.secondary_annotation"
-        },
-        {
-            "type": "text",
-            "id": "secondary_annotation_1",
-            "label": "t:sections.collection.settings.secondary_annotation_1"
-        },
-        {
-            "type": "text",
-            "id": "secondary_annotation_2",
-            "label": "t:sections.collection.settings.secondary_annotation_2"
-        },
-        {
-            "type": "text",
-            "id": "secondary_annotation_3",
-            "label": "t:sections.collection.settings.secondary_annotation_3"
-        },
-        {
-            "type": "text",
-            "id": "secondary_annotation_4",
-            "label": "t:sections.collection.settings.secondary_annotation_4"
+            "type": "textarea",
+            "id": "hero_notes",
+            "label": "t:sections.collection.settings.hero_notes",
+            "info": "t:sections.collection.settings.hero_notes_info"
         },
         {
             "type": "header",

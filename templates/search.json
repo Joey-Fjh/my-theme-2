@@ -12,19 +12,36 @@
     "sections": {
         "main": {
             "type": "search",
+            "blocks": {
+                "annotation_1": {
+                    "type": "_hero-annotation",
+                    "settings": {
+                        "label": "MODEL",
+                        "value": "AL-01"
+                    }
+                },
+                "annotation_2": {
+                    "type": "_hero-annotation",
+                    "settings": {
+                        "label": "FRAME",
+                        "value": "CLEAR"
+                    }
+                },
+                "annotation_3": {
+                    "type": "_hero-annotation",
+                    "settings": {
+                        "label": "LENS",
+                        "value": "GREY"
+                    }
+                }
+            },
+            "block_order": ["annotation_1", "annotation_2", "annotation_3"],
             "settings": {
                 "color_scheme": "scheme-1",
-                "hero_label_line_1": "EXPERIMENTAL EYEWEAR",
-                "hero_label_line_2": "ARCHITECTURAL ACETATE",
+                "hero_label": "EXPERIMENTAL EYEWEAR\nARCHITECTURAL ACETATE",
                 "hero_title": "",
                 "hero_cta_label": "",
                 "hero_cta_url": "",
-                "annotation_1_label": "MODEL",
-                "annotation_1_value": "AL-01",
-                "annotation_2_label": "FRAME",
-                "annotation_2_value": "CLEAR",
-                "annotation_3_label": "LENS",
-                "annotation_3_value": "GREY",
                 "products_per_page": 12,
                 "padding_top": 0,
                 "padding_bottom": 0

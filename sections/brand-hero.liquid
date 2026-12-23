@@ -1,3 +1,7 @@
+{%- capture stage_spec_blocks -%}
+    {%- content_for 'blocks' -%}
+{%- endcapture -%}
+
 {%- liquid
     assign crumb_parent = section.settings.breadcrumb_parent | strip
     assign crumb_current = section.settings.breadcrumb_current | strip
@@ -20,14 +24,17 @@
 
     assign lede_text = section.settings.lede | strip
 
-    assign spec_line_1 = section.settings.spec_line_1 | strip
-    assign spec_line_2 = section.settings.spec_line_2 | strip
-    assign spec_line_3 = section.settings.spec_line_3 | strip
-    assign spec_line_4 = section.settings.spec_line_4 | strip
-    assign spec_line_5 = section.settings.spec_line_5 | strip
     assign has_spec_lines = false
-    if spec_line_1 != blank or spec_line_2 != blank or spec_line_3 != blank or spec_line_4 != blank or spec_line_5 != blank
-        assign has_spec_lines = true
+    assign spec_line_parts = '' | split: ''
+    if section.settings.spec_lines != blank
+        assign spec_line_parts = section.settings.spec_lines | newline_to_br | split: '<br />'
+        for raw_spec_line in spec_line_parts
+            assign clean_spec_line = raw_spec_line | strip
+            if clean_spec_line != blank
+                assign has_spec_lines = true
+                break
+            endif
+        endfor
     endif
 
     assign portrait_image = section.settings.image
@@ -97,21 +104,12 @@
                         class="brand-hero__spec-list note-l @max-[122rem]/brand-hero-frame:note-m @max-[101rem]/brand-hero-frame:note-s"
                         role="list"
                     >
-                        {%- if spec_line_1 != blank -%}
-                            <li>{{- spec_line_1 | escape -}}</li>
-                        {%- endif -%}
-                        {%- if spec_line_2 != blank -%}
-                            <li>{{- spec_line_2 | escape -}}</li>
-                        {%- endif -%}
-                        {%- if spec_line_3 != blank -%}
-                            <li>{{- spec_line_3 | escape -}}</li>
-                        {%- endif -%}
-                        {%- if spec_line_4 != blank -%}
-                            <li>{{- spec_line_4 | escape -}}</li>
-                        {%- endif -%}
-                        {%- if spec_line_5 != blank -%}
-                            <li>{{- spec_line_5 | escape -}}</li>
-                        {%- endif -%}
+                        {%- for raw_spec_line in spec_line_parts -%}
+                            {%- assign clean_spec_line = raw_spec_line | strip -%}
+                            {%- if clean_spec_line != blank -%}
+                                <li>{{- clean_spec_line | escape -}}</li>
+                            {%- endif -%}
+                        {%- endfor -%}
                     </ul>
                 {%- endif -%}
 
@@ -124,16 +122,8 @@
                 image_alt: portrait_alt,
                 image_sizes: '(min-width: 1440px) 620px, (min-width: 768px) 46vw, 220px',
                 show_bottom_tick: true,
-                spec_1_label: section.settings.stage_spec_1_label,
-                spec_1_value: section.settings.stage_spec_1_value,
-                spec_2_label: section.settings.stage_spec_2_label,
-                spec_2_value: section.settings.stage_spec_2_value,
-                spec_3_label: section.settings.stage_spec_3_label,
-                spec_3_value: section.settings.stage_spec_3_value,
-                focus_line_1: section.settings.focus_line_1,
-                focus_line_2: section.settings.focus_line_2,
-                focus_line_3: section.settings.focus_line_3,
-                focus_line_4: section.settings.focus_line_4,
+                spec_blocks: stage_spec_blocks,
+                focus_lines: section.settings.focus_lines,
                 readout: section.settings.readout
             -%}
         </div>
@@ -364,32 +354,49 @@
     }
 
     .brand-hero__specs-list {
-        display: flex;
-        flex-direction: column;
-        gap: var(--spacing-step-3xs);
-        margin: 0;
-    }
-
-    .brand-hero__specs-row {
         display: grid;
         grid-template-columns: minmax(3.9cqi, auto) auto;
         column-gap: var(--spacing-step-m);
+        row-gap: var(--spacing-step-3xs);
+        margin: 0;
     }
 
-    .brand-hero__specs-row--solo {
+    .brand-hero__specs-list:not(:has(.hero-annotation__value)) {
         grid-template-columns: auto;
         column-gap: 0;
     }
 
-    .brand-hero__specs:has(.brand-hero__specs-row--solo) {
+    .brand-hero__specs-list .hero-annotation {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
+        pointer-events: auto;
+    }
+
+    .brand-hero__specs-list .hero-annotation--solo {
+        grid-template-columns: auto;
+        column-gap: 0;
+    }
+
+    .brand-hero__specs-list .hero-annotation--placeholder {
+        display: block;
+        grid-column: 1 / -1;
+        color: var(--color-subtle);
+    }
+
+    .brand-hero__specs:has(.hero-annotation--solo) {
         inset-inline-start: auto;
         inset-inline-end: 3.15cqi;
     }
 
-    .brand-hero__specs-term,
-    .brand-hero__specs-val {
+    .brand-hero__specs-list .hero-annotation__term,
+    .brand-hero__specs-list .hero-annotation__value {
         margin: 0;
         white-space: nowrap;
+    }
+
+    .brand-hero__specs-list .hero-annotation__value {
+        grid-column: 2;
     }
 
     .brand-hero__specs-dash {
@@ -551,6 +558,12 @@
     "enabled_on": {
         "templates": ["page", "blog"]
     },
+    "max_blocks": 6,
+    "blocks": [
+        {
+            "type": "_hero-annotation"
+        }
+    ],
     "settings": [
         {
             "type": "color_scheme",
@@ -597,29 +610,10 @@
             "content": "t:sections.brand-hero.content.specs"
         },
         {
-            "type": "text",
-            "id": "spec_line_1",
-            "label": "t:sections.brand-hero.settings.spec_line_1"
-        },
-        {
-            "type": "text",
-            "id": "spec_line_2",
-            "label": "t:sections.brand-hero.settings.spec_line_2"
-        },
-        {
-            "type": "text",
-            "id": "spec_line_3",
-            "label": "t:sections.brand-hero.settings.spec_line_3"
-        },
-        {
-            "type": "text",
-            "id": "spec_line_4",
-            "label": "t:sections.brand-hero.settings.spec_line_4"
-        },
-        {
-            "type": "text",
-            "id": "spec_line_5",
-            "label": "t:sections.brand-hero.settings.spec_line_5"
+            "type": "textarea",
+            "id": "spec_lines",
+            "label": "t:sections.brand-hero.settings.spec_lines",
+            "info": "t:sections.brand-hero.settings.spec_lines_info"
         },
         {
             "type": "header",
@@ -632,61 +626,13 @@
         },
         {
             "type": "header",
-            "content": "t:sections.brand-hero.content.stage_specs"
-        },
-        {
-            "type": "text",
-            "id": "stage_spec_1_label",
-            "label": "t:sections.brand-hero.settings.stage_spec_1_label"
-        },
-        {
-            "type": "text",
-            "id": "stage_spec_1_value",
-            "label": "t:sections.brand-hero.settings.stage_spec_1_value"
-        },
-        {
-            "type": "text",
-            "id": "stage_spec_2_label",
-            "label": "t:sections.brand-hero.settings.stage_spec_2_label"
-        },
-        {
-            "type": "text",
-            "id": "stage_spec_2_value",
-            "label": "t:sections.brand-hero.settings.stage_spec_2_value"
-        },
-        {
-            "type": "text",
-            "id": "stage_spec_3_label",
-            "label": "t:sections.brand-hero.settings.stage_spec_3_label"
-        },
-        {
-            "type": "text",
-            "id": "stage_spec_3_value",
-            "label": "t:sections.brand-hero.settings.stage_spec_3_value"
-        },
-        {
-            "type": "header",
             "content": "t:sections.brand-hero.content.focus"
         },
         {
-            "type": "text",
-            "id": "focus_line_1",
-            "label": "t:sections.brand-hero.settings.focus_line_1"
-        },
-        {
-            "type": "text",
-            "id": "focus_line_2",
-            "label": "t:sections.brand-hero.settings.focus_line_2"
-        },
-        {
-            "type": "text",
-            "id": "focus_line_3",
-            "label": "t:sections.brand-hero.settings.focus_line_3"
-        },
-        {
-            "type": "text",
-            "id": "focus_line_4",
-            "label": "t:sections.brand-hero.settings.focus_line_4"
+            "type": "textarea",
+            "id": "focus_lines",
+            "label": "t:sections.brand-hero.settings.focus_lines",
+            "info": "t:sections.brand-hero.settings.focus_lines_info"
         },
         {
             "type": "text",

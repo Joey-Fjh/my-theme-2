@@ -1,0 +1,49 @@
+{%- liquid
+    assign ann_label = block.settings.label | strip
+    assign ann_value = block.settings.value | strip
+-%}
+
+{%- if ann_label != blank or ann_value != blank -%}
+    <div
+        class="hero-annotation{% if ann_value == blank %} hero-annotation--solo{% endif %}"
+        {{ block.shopify_attributes }}
+    >
+        {%- if ann_label != blank -%}
+            <dt class="hero-annotation__term">{{- ann_label | escape -}}</dt>
+        {%- endif -%}
+        {%- if ann_value != blank -%}
+            <dd class="hero-annotation__value">{{- ann_value | escape -}}</dd>
+        {%- endif -%}
+    </div>
+{%- elsif request.design_mode -%}
+    <div
+        class="hero-annotation hero-annotation--placeholder"
+        {{ block.shopify_attributes }}
+    >
+        {{- 'blocks._hero-annotation.placeholders.empty' | t -}}
+    </div>
+{%- endif -%}
+
+{% schema %}
+{
+    "name": "t:blocks._hero-annotation.name",
+    "tag": null,
+    "settings": [
+        {
+            "type": "text",
+            "id": "label",
+            "label": "t:blocks._hero-annotation.settings.label"
+        },
+        {
+            "type": "text",
+            "id": "value",
+            "label": "t:blocks._hero-annotation.settings.value"
+        }
+    ],
+    "presets": [
+        {
+            "name": "t:blocks._hero-annotation.presets.hero_annotation"
+        }
+    ]
+}
+{% endschema %}

@@ -1,12 +1,15 @@
-{%- liquid
-    assign hero_label_line_1 = section.settings.hero_label_line_1 | strip
-    if hero_label_line_1 == blank
-        assign hero_label_line_1 = 'collections.hero_label_line_1' | t
-    endif
+{%- capture hero_annotation_blocks -%}
+    {%- content_for 'blocks' -%}
+{%- endcapture -%}
+{%- capture default_hero_label -%}
+    {{- 'collections.hero_label_line_1' | t }}
+    {{ 'collections.hero_label_line_2' | t -}}
+{%- endcapture -%}
 
-    assign hero_label_line_2 = section.settings.hero_label_line_2 | strip
-    if hero_label_line_2 == blank
-        assign hero_label_line_2 = 'collections.hero_label_line_2' | t
+{%- liquid
+    assign hero_label = section.settings.hero_label | strip
+    if hero_label == blank
+        assign hero_label = default_hero_label
     endif
 
     assign hero_title = section.settings.hero_title | strip
@@ -37,19 +40,13 @@
 >
     <div class="collections-page">
         {%- render 'listing-hero',
-            label_line_1: hero_label_line_1,
-            label_line_2: hero_label_line_2,
+            label: hero_label,
             title: hero_title,
             subtitle: hero_subtitle,
             cta_label: hero_cta_label,
             cta_url: section.settings.hero_cta_url,
             image: section.settings.hero_image,
-            annotation_1_label: section.settings.annotation_1_label,
-            annotation_1_value: section.settings.annotation_1_value,
-            annotation_2_label: section.settings.annotation_2_label,
-            annotation_2_value: section.settings.annotation_2_value,
-            annotation_3_label: section.settings.annotation_3_label,
-            annotation_3_value: section.settings.annotation_3_value,
+            annotation_blocks: hero_annotation_blocks,
             heading_level: '1'
         -%}
 
@@ -428,6 +425,12 @@
     "enabled_on": {
         "templates": ["list-collections"]
     },
+    "max_blocks": 6,
+    "blocks": [
+        {
+            "type": "_hero-annotation"
+        }
+    ],
     "settings": [
         {
             "type": "color_scheme",
@@ -440,16 +443,11 @@
             "content": "t:sections.collections.content.banner"
         },
         {
-            "type": "text",
-            "id": "hero_label_line_1",
-            "label": "t:sections.collections.settings.hero_label_line_1",
-            "default": "t:sections.collections.defaults.hero_label_line_1"
-        },
-        {
-            "type": "text",
-            "id": "hero_label_line_2",
-            "label": "t:sections.collections.settings.hero_label_line_2",
-            "default": "t:sections.collections.defaults.hero_label_line_2"
+            "type": "textarea",
+            "id": "hero_label",
+            "label": "t:sections.collections.settings.hero_label",
+            "info": "t:sections.collections.settings.hero_label_info",
+            "default": "t:sections.collections.defaults.hero_label"
         },
         {
             "type": "text",
@@ -478,46 +476,6 @@
             "type": "image_picker",
             "id": "hero_image",
             "label": "t:sections.collections.settings.hero_image"
-        },
-        {
-            "type": "header",
-            "content": "t:sections.collections.content.annotation"
-        },
-        {
-            "type": "text",
-            "id": "annotation_1_label",
-            "label": "t:sections.collections.settings.annotation_1_label",
-            "default": "t:sections.collections.defaults.annotation_1_label"
-        },
-        {
-            "type": "text",
-            "id": "annotation_1_value",
-            "label": "t:sections.collections.settings.annotation_1_value",
-            "default": "t:sections.collections.defaults.annotation_1_value"
-        },
-        {
-            "type": "text",
-            "id": "annotation_2_label",
-            "label": "t:sections.collections.settings.annotation_2_label",
-            "default": "t:sections.collections.defaults.annotation_2_label"
-        },
-        {
-            "type": "text",
-            "id": "annotation_2_value",
-            "label": "t:sections.collections.settings.annotation_2_value",
-            "default": "t:sections.collections.defaults.annotation_2_value"
-        },
-        {
-            "type": "text",
-            "id": "annotation_3_label",
-            "label": "t:sections.collections.settings.annotation_3_label",
-            "default": "t:sections.collections.defaults.annotation_3_label"
-        },
-        {
-            "type": "text",
-            "id": "annotation_3_value",
-            "label": "t:sections.collections.settings.annotation_3_value",
-            "default": "t:sections.collections.defaults.annotation_3_value"
         },
         {
             "type": "header",

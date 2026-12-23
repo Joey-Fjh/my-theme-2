@@ -11,23 +11,37 @@
     "sections": {
         "brand_hero": {
             "type": "brand-hero",
+            "blocks": {
+                "annotation_1": {
+                    "type": "_hero-annotation",
+                    "settings": {
+                        "label": "MODEL",
+                        "value": "AL-03"
+                    }
+                },
+                "annotation_2": {
+                    "type": "_hero-annotation",
+                    "settings": {
+                        "label": "FRAME",
+                        "value": "CLEAR"
+                    }
+                },
+                "annotation_3": {
+                    "type": "_hero-annotation",
+                    "settings": {
+                        "label": "LENS",
+                        "value": "GREY"
+                    }
+                }
+            },
+            "block_order": ["annotation_1", "annotation_2", "annotation_3"],
             "settings": {
                 "color_scheme": "scheme-1",
                 "breadcrumb_parent": "ABOUT",
                 "breadcrumb_current": "BRAND STORY",
                 "title_primary": "ARCHITECTURAL EYEWEAR",
                 "title_secondary": "FOR A MODERN WORLD.",
-                "spec_line_1": "[ BRAND STORY ]",
-                "spec_line_2": "F 50.0 mm",
-                "spec_line_3": "Δ f/2.8",
-                "spec_line_4": "ISO 100",
-                "spec_line_5": "1/250 s",
-                "stage_spec_1_label": "MODEL",
-                "stage_spec_1_value": "AL-03",
-                "stage_spec_2_label": "FRAME",
-                "stage_spec_2_value": "CLEAR",
-                "stage_spec_3_label": "LENS",
-                "stage_spec_3_value": "GREY",
+                "spec_lines": "[ BRAND STORY ]\nF 50.0 mm\nΔ f/2.8\nISO 100\n1/250 s",
                 "readout": "ø 142.0 mm",
                 "intro": "<p>AXIS / LAYR is an eyewear brand at the intersection of architecture and vision. We combine precise design, exceptional materials, and optical clarity to create frames that are both functional and considered — enduring pieces for modern life.</p>",
                 "padding_top": 0,

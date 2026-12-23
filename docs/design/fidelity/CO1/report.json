@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "CO1",
-    "generatedAt": "2026-12-23T13:13:20.363Z",
+    "generatedAt": "2026-12-23T15:43:43.634Z",
     "spec": "docs/design/fidelity/CO1/spec.json",
     "design": "docs/design/inputs/collection-desktop.png",
     "designHash": "e150ae745a8175b674b382999bec58754d25201f8daaff73400d40be31637664",
@@ -10,13 +10,13 @@
     "diffThreshold": 48,
     "specHash": "d1151718af279c450008fd2d5e4aadcfc0e77d7817a8599bf922386b78321b21",
     "sources": {
-        "templates/collection.json": "ba5559b8a72fedc4985bcfd6b2b268a6f11de104da73788ae9991e7b0dc6d8b2",
-        "sections/collection.liquid": "0c85b3370b47d0f23a1eb753cc321b1d26208003cbbd074de6170bff06e520b4",
-        "snippets/listing-hero.liquid": "58d2a4e87f34a58ef7292bbac1f5bc79cd5fbe850685aa3b45e0574940858452",
+        "templates/collection.json": "755378aae419f2d2dc17c926f46e26dc98378af51e697eadb5de71e7d591f131",
+        "sections/collection.liquid": "5671b4c8afe6d7acc714afa99ba68dc8e8e76e54cc8284204d531606d38b81a5",
+        "snippets/listing-hero.liquid": "2d1482956efc13ab1244241dbc4323f33ba16643b23e3162862274527cda602e",
         "snippets/listing-tabs.liquid": "c4c43fc0e9321752438788038b50bbf6c657fb8ba504f7124a584e8422ff5116",
         "snippets/listing-sort.liquid": "2113ba420162cc5a42863720c530adc3993a8c650ec32ef6302553d2dd21a6dc",
         "snippets/listing-grid.liquid": "cac3480643ccdf9165d5a8c70e5efd4813b75e900cb92e4d46856e2f306e61de",
-        "sections/search.liquid": "f2252b842280172523cfe55bb9a2deb0bffc633c4a6a4b9406ad539d137ce074",
+        "sections/search.liquid": "c8dfbd396788467a6de6046f0ed8a64f88d8e81a4a571a5c50468b06e4d0e499",
         "snippets/product-card.liquid": "96db857a4958ac8151b2d26a460a1ff367e3e4f00f3476bf9510390d95d80c65",
         "snippets/pagination.liquid": "6b3bb6e4334cda2565743eb138380611729872ebdc6e5080d3fa59a333f444b2",
         "sections/service-strip.liquid": "f73c032b9c02e2171625c4b93ff45c70c4c3d64a2ee89e6c19f023b129d377c9",
@@ -32,18 +32,18 @@
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
         "assets/tailwind.output.css": "7e28e26eee8655b01bfde9ab31ddbe45f2369716d2f823cc67bb08446baa8391",
-        "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7",
-        "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
+        "locales/en.default.json": "5d8c3b121dbbe1cda64b9faaa04b35f9a4b55f61fbdf61ecfe87ec1f9b284720",
+        "locales/en.default.schema.json": "a41e27ce0688dbb3721bfa957bcbeb5d9bff4ca30881bfa74d33d94a1b60ff25"
     },
     "artifacts": {
-        "w1440-live.jpg": "0800659b13234bf886d22d679a0aa11edd9d6331793ec7835ca7b3b831845986",
+        "w1440-live.jpg": "740b79faa6c0ef34a658dced09d9dcf3fa568be75ee0963bedb299133086f3f4",
         "w1440-design.jpg": "1cc8f84babd63646cd65a03b6b6078caaa52769267f1fe56338fc86905aad94a",
-        "w1440-side.jpg": "e3fbab079638e697d6c92b7451683c624cd066b877f3b714cf73d3f6bab45637",
-        "w1440-overlay.jpg": "fee9b367de55596ea0862d5e86fc3d69e89470188149a4ad2d0e01f85526556c",
+        "w1440-side.jpg": "f84c5a1058c8fe427f02f6c4cb171b936ceec4db4481f3a630fa25ad52d04ace",
+        "w1440-overlay.jpg": "91477f1b504ac62e850063def07efaf9c4eb9ff91cfa82a47d5fbca3bd813118",
         "w1440-diff.jpg": "e1045b2372fe165dee027a889bdfe6788379d6cd45cf0bc700614f8476f8c57a",
         "w1024-live.jpg": "73cce278977397204e0414a90b6634270bf250e73b5ab67720e958a01e768f29",
-        "w768-live.jpg": "d1f097cc643d0e29eb9047742b3923a247cca322a7161e7033a4ab509a9c01b5",
-        "w375-live.jpg": "bfacd1f044f9936578046aea353a56f06d30fd47c5f76fd5fbfc57cf61d95de8"
+        "w768-live.jpg": "53ce3b10570330af934f038dfc8cee8f1575cd56c7b8c4ae6a7a7a9f72e4d5f1",
+        "w375-live.jpg": "82d5e4c7e9c4eed70b638b9693f9d03dba6a6efbc0b64ed92735d866c48a903e"
     },
     "widths": [
         {
@@ -597,5 +597,5 @@
             ]
         }
     ],
-    "integrity": "6c8bf772aa4cd6dc87435fb31341c22dc6a9d0587f521e8d1c0fa9240d46a834"
+    "integrity": "9bac41022e9ec8851d00afacef37be26c269485456bacc28e154501daba34584"
 }

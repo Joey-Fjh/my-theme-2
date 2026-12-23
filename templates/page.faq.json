@@ -12,6 +12,30 @@
   "sections": {
     "main": {
       "type": "page",
+      "blocks": {
+        "annotation_1": {
+          "type": "_hero-annotation",
+          "settings": {
+            "label": "MODEL",
+            "value": "AL-01"
+          }
+        },
+        "annotation_2": {
+          "type": "_hero-annotation",
+          "settings": {
+            "label": "FRAME",
+            "value": "CRYSTAL"
+          }
+        },
+        "annotation_3": {
+          "type": "_hero-annotation",
+          "settings": {
+            "label": "LENS",
+            "value": "CLEAR"
+          }
+        }
+      },
+      "block_order": ["annotation_1", "annotation_2", "annotation_3"],
       "settings": {
         "color_scheme": "scheme-1",
         "show_banner": true,
@@ -19,15 +43,7 @@
         "breadcrumb_current": "FAQ",
         "banner_title": "FAQ",
         "banner_subtitle": "Answers on fit, shipping, returns, and optical support.",
-        "annotation_1_label": "MODEL",
-        "annotation_1_value": "AL-01",
-        "annotation_2_label": "FRAME",
-        "annotation_2_value": "CRYSTAL",
-        "annotation_3_label": "LENS",
-        "annotation_3_value": "CLEAR",
-        "secondary_annotation_1": "[ AL-01 ]",
-        "secondary_annotation_2": "CRYSTAL CLEAR",
-        "secondary_annotation_3": "52 □ 20 – 145",
+        "hero_notes": "[ AL-01 ]\nCRYSTAL CLEAR\n52 □ 20 – 145",
         "padding_top": 0,
         "padding_bottom": 0
       }

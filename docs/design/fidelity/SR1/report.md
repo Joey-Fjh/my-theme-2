@@ -1,6 +1,6 @@
 # Fidelity report — SR1
 
-Generated 2026-12-23T13:13:35.305Z from `docs/design/fidelity/SR1/spec.json` against `docs/design/inputs/search-desktop.png` at http://127.0.0.1:9292/search?q=shirt&type=product.
+Generated 2026-12-23T15:45:35.244Z from `docs/design/fidelity/SR1/spec.json` against `docs/design/inputs/search-desktop.png` at http://127.0.0.1:9292/search?q=shirt&type=product.
 
 Spec hash `1a9abbf6502e9098072036b4187185879ce0cdb71cc3ae5f991d1e737491b8de`. Design image hash `04fdce454919425ead0ccc72025035fa75a9a593fc2c673100c685f22968c359`.
 

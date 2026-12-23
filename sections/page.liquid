@@ -1,3 +1,7 @@
+{%- capture hero_annotation_blocks -%}
+    {%- content_for 'blocks' -%}
+{%- endcapture -%}
+
 {%- liquid
     assign show_banner = section.settings.show_banner | default: false
     assign banner_title = section.settings.banner_title | strip
@@ -44,15 +48,8 @@
             title: banner_title,
             subtitle: section.settings.banner_subtitle,
             image: section.settings.banner_image,
-            annotation_1_label: section.settings.annotation_1_label,
-            annotation_1_value: section.settings.annotation_1_value,
-            annotation_2_label: section.settings.annotation_2_label,
-            annotation_2_value: section.settings.annotation_2_value,
-            annotation_3_label: section.settings.annotation_3_label,
-            annotation_3_value: section.settings.annotation_3_value,
-            secondary_annotation_1: section.settings.secondary_annotation_1,
-            secondary_annotation_2: section.settings.secondary_annotation_2,
-            secondary_annotation_3: section.settings.secondary_annotation_3,
+            annotation_blocks: hero_annotation_blocks,
+            notes: section.settings.hero_notes,
             heading_level: '1'
         -%}
         {%- if page_content_stripped != blank -%}
@@ -281,6 +278,12 @@
     "enabled_on": {
         "templates": ["page"]
     },
+    "max_blocks": 6,
+    "blocks": [
+        {
+            "type": "_hero-annotation"
+        }
+    ],
     "settings": [
         {
             "type": "color_scheme",
@@ -324,57 +327,10 @@
             "label": "t:sections.page.settings.banner_image"
         },
         {
-            "type": "header",
-            "content": "t:sections.page.content.annotation"
-        },
-        {
-            "type": "text",
-            "id": "annotation_1_label",
-            "label": "t:sections.page.settings.annotation_1_label"
-        },
-        {
-            "type": "text",
-            "id": "annotation_1_value",
-            "label": "t:sections.page.settings.annotation_1_value"
-        },
-        {
-            "type": "text",
-            "id": "annotation_2_label",
-            "label": "t:sections.page.settings.annotation_2_label"
-        },
-        {
-            "type": "text",
-            "id": "annotation_2_value",
-            "label": "t:sections.page.settings.annotation_2_value"
-        },
-        {
-            "type": "text",
-            "id": "annotation_3_label",
-            "label": "t:sections.page.settings.annotation_3_label"
-        },
-        {
-            "type": "text",
-            "id": "annotation_3_value",
-            "label": "t:sections.page.settings.annotation_3_value"
-        },
-        {
-            "type": "header",
-            "content": "t:sections.page.content.secondary_annotation"
-        },
-        {
-            "type": "text",
-            "id": "secondary_annotation_1",
-            "label": "t:sections.page.settings.secondary_annotation_1"
-        },
-        {
-            "type": "text",
-            "id": "secondary_annotation_2",
-            "label": "t:sections.page.settings.secondary_annotation_2"
-        },
-        {
-            "type": "text",
-            "id": "secondary_annotation_3",
-            "label": "t:sections.page.settings.secondary_annotation_3"
+            "type": "textarea",
+            "id": "hero_notes",
+            "label": "t:sections.page.settings.hero_notes",
+            "info": "t:sections.page.settings.hero_notes_info"
         },
         {
             "type": "header",

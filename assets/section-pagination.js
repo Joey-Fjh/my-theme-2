@@ -9,6 +9,8 @@ define('sectionPagination', () => ({
     sectionId: null,
     selectors: [],
     focusSelector: null,
+    defaultSort: null,
+    defaultType: null,
     abortController: null,
     _debouncedFetch: null,
 
@@ -26,6 +28,12 @@ define('sectionPagination', () => ({
         }
         if (!this.focusSelector && ds.paginationFocusSelector) {
             this.focusSelector = ds.paginationFocusSelector;
+        }
+        if (!this.defaultSort && ds.paginationDefaultSort) {
+            this.defaultSort = ds.paginationDefaultSort;
+        }
+        if (!this.defaultType && ds.paginationDefaultType) {
+            this.defaultType = ds.paginationDefaultType;
         }
     },
 
@@ -57,9 +65,12 @@ define('sectionPagination', () => ({
         if (!root) return true;
         const relevant = (key) =>
             key === 'sort_by' || key === 'q' || key === 'type' || key.startsWith('filter.');
+        const isDefaultParam = (key, value) =>
+            (key === 'sort_by' && this.defaultSort && value === this.defaultSort) ||
+            (key === 'type' && this.defaultType && value === this.defaultType);
         const params = new URL(window.location.href).searchParams;
         const urlPairs = [...params]
-            .filter(([key]) => relevant(key))
+            .filter(([key, value]) => relevant(key) && !isDefaultParam(key, value))
             .map(([key, value]) => key + '=' + value)
             .sort();
         const form = root.querySelector('form[id$="-desktop"]');
@@ -67,7 +78,10 @@ define('sectionPagination', () => ({
             const formPairs = [...new FormData(form)]
                 .filter(
                     ([key, value]) =>
-                        typeof value === 'string' && value.trim() !== '' && relevant(key),
+                        typeof value === 'string' &&
+                        value.trim() !== '' &&
+                        relevant(key) &&
+                        !isDefaultParam(key, value),
                 )
                 .map(([key, value]) => key + '=' + value)
                 .sort();

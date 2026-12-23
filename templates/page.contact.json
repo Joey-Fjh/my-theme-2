@@ -11,23 +11,30 @@
     "sections": {
         "brand_hero": {
             "type": "brand-hero",
+            "blocks": {
+                "annotation_1": {
+                    "type": "_hero-annotation",
+                    "settings": {
+                        "label": "OPTICAL SUPPORT",
+                        "value": ""
+                    }
+                },
+                "annotation_2": {
+                    "type": "_hero-annotation",
+                    "settings": {
+                        "label": "FOR A BETTER FIT.",
+                        "value": ""
+                    }
+                }
+            },
+            "block_order": ["annotation_1", "annotation_2"],
             "settings": {
                 "color_scheme": "scheme-1",
                 "breadcrumb_parent": "SUPPORT",
                 "breadcrumb_current": "CONTACT",
                 "title_primary": "CONTACT US",
                 "title_secondary": "WE'RE HERE TO HELP.",
-                "spec_line_1": "[ CONTACT ]",
-                "spec_line_2": "",
-                "spec_line_3": "",
-                "spec_line_4": "H / MON – FRI, 9:00 – 18:00 (EST)",
-                "spec_line_5": "",
-                "stage_spec_1_label": "OPTICAL SUPPORT",
-                "stage_spec_1_value": "",
-                "stage_spec_2_label": "FOR A BETTER FIT.",
-                "stage_spec_2_value": "",
-                "stage_spec_3_label": "",
-                "stage_spec_3_value": "",
+                "spec_lines": "[ CONTACT ]\nH / MON – FRI, 9:00 – 18:00 (EST)",
                 "readout": "ø 142.0 mm",
                 "intro": "",
                 "padding_top": 0,

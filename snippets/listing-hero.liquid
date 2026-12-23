@@ -1,11 +1,11 @@
 {% doc %}
-    Renders the shared listing page hero banner (collections list, collection, search).
-    Left copy column with two-line mono label, dash, italic display title, light italic
-    subtitle, and optional outlined CTA; vertical divider with crosshairs; right image
-    panel with cobalt arc, decorative crosshairs, and optional technical annotation rows.
+    Renders the shared listing page hero banner (collections list, collection, search, page).
+    Left copy column with multi-line mono label or breadcrumb, dash, italic display title,
+    light italic subtitle, and optional outlined CTA; vertical divider with crosshairs;
+    right image panel with cobalt arc, decorative crosshairs, and optional technical
+    annotation rows.
 
-    @param {string} [label_line_1] - First uppercase mono label line.
-    @param {string} [label_line_2] - Second uppercase mono label line.
+    @param {string} [label] - Multi-line uppercase mono label text (one line per row; blank lines skipped).
     @param {string} [breadcrumb_parent] - Optional breadcrumb parent label (enables breadcrumb form).
     @param {string} [breadcrumb_current] - Optional breadcrumb current label (enables breadcrumb form).
     @param {string} [title] - Main display heading text.
@@ -17,28 +17,21 @@
     @param {string} [cta_url] - Optional CTA destination URL. CTA hides when blank.
     @param {image} [image] - Optional banner image for the right panel.
     @param {string} [image_alt] - Alt text for the banner image.
-    @param {string} [annotation_1_label] - First annotation row label.
-    @param {string} [annotation_1_value] - First annotation row value (row hides when blank).
-    @param {string} [annotation_2_label] - Second annotation row label.
-    @param {string} [annotation_2_value] - Second annotation row value (row hides when blank).
-    @param {string} [annotation_3_label] - Third annotation row label.
-    @param {string} [annotation_3_value] - Third annotation row value (row hides when blank).
-    @param {string} [secondary_annotation_1] - Optional lower-left media annotation line 1.
-    @param {string} [secondary_annotation_2] - Optional lower-left media annotation line 2.
-    @param {string} [secondary_annotation_3] - Optional lower-left media annotation line 3.
-    @param {string} [secondary_annotation_4] - Optional lower-left media annotation line 4.
+    @param {string} [annotation_blocks] - Pre-rendered `_hero-annotation` block markup captured via `{% content_for 'blocks' %}`.
+    @param {string} [notes] - Multi-line lower-left media annotation text (one line per row; blank lines skipped).
     @param {string} [heading_level] - Heading level `'1'`–`'6'` (default `'1'`).
     @param {string} [class] - Optional extra class on the root `.listing-hero` element.
 
     @example
     {% render 'listing-hero',
-        label_line_1: section.settings.hero_label_line_1,
-        label_line_2: section.settings.hero_label_line_2,
+        label: section.settings.hero_label,
         title: hero_title,
         subtitle: hero_subtitle,
         cta_label: hero_cta_label,
         cta_url: section.settings.hero_cta_url,
         image: section.settings.hero_image,
+        annotation_blocks: hero_annotation_blocks,
+        notes: section.settings.hero_notes,
         heading_level: '1'
     %}
 {% enddoc %}
@@ -50,11 +43,17 @@
         assign resolved_heading_level = '1'
     endunless
 
-    assign label_1 = label_line_1 | strip
-    assign label_2 = label_line_2 | strip
     assign has_label = false
-    if label_1 != blank or label_2 != blank
-        assign has_label = true
+    assign label_parts = '' | split: ''
+    if label != blank
+        assign label_parts = label | newline_to_br | split: '<br />'
+        for raw_line in label_parts
+            assign clean_line = raw_line | strip
+            if clean_line != blank
+                assign has_label = true
+                break
+            endif
+        endfor
     endif
 
     assign crumb_parent = breadcrumb_parent | strip
@@ -71,25 +70,23 @@
     assign resolved_cta_label = cta_label | strip
     assign resolved_cta_url = cta_url | strip
 
-    assign ann_1_label = annotation_1_label | strip
-    assign ann_1_value = annotation_1_value | strip
-    assign ann_2_label = annotation_2_label | strip
-    assign ann_2_value = annotation_2_value | strip
-    assign ann_3_label = annotation_3_label | strip
-    assign ann_3_value = annotation_3_value | strip
-
+    assign resolved_annotation_blocks = annotation_blocks | strip
     assign has_annotation = false
-    if ann_1_value != blank or ann_2_value != blank or ann_3_value != blank
+    if resolved_annotation_blocks != blank
         assign has_annotation = true
     endif
 
-    assign sec_ann_1 = secondary_annotation_1 | strip
-    assign sec_ann_2 = secondary_annotation_2 | strip
-    assign sec_ann_3 = secondary_annotation_3 | strip
-    assign sec_ann_4 = secondary_annotation_4 | strip
     assign has_secondary_annotation = false
-    if sec_ann_1 != blank or sec_ann_2 != blank or sec_ann_3 != blank or sec_ann_4 != blank
-        assign has_secondary_annotation = true
+    assign notes_parts = '' | split: ''
+    if notes != blank
+        assign notes_parts = notes | newline_to_br | split: '<br />'
+        for raw_note in notes_parts
+            assign clean_note = raw_note | strip
+            if clean_note != blank
+                assign has_secondary_annotation = true
+                break
+            endif
+        endfor
     endif
 
     assign resolved_image_alt = image_alt | default: image.alt | default: resolved_title | escape
@@ -152,12 +149,14 @@
                 <span class="listing-hero__breadcrumb-rule" aria-hidden="true"></span>
             {%- elsif has_label -%}
                 <p class="listing-hero__label note-l @max-[112rem]/listing-hero:note-m @max-[94rem]/listing-hero:note-s">
-                    {%- if label_1 != blank -%}
-                        <span class="listing-hero__label-line">{{- label_1 | escape -}}</span>
-                    {%- endif -%}
-                    {%- if label_2 != blank -%}
-                        <span class="listing-hero__label-line">{{- label_2 | escape -}}</span>
-                    {%- endif -%}
+                    {%- for raw_line in label_parts -%}
+                        {%- assign clean_line = raw_line | strip -%}
+                        {%- if clean_line != blank -%}
+                            <span class="listing-hero__label-line">
+                                {{- clean_line | escape -}}
+                            </span>
+                        {%- endif -%}
+                    {%- endfor -%}
                 </p>
                 <span class="listing-hero__dash" aria-hidden="true"></span>
             {%- endif -%}
@@ -253,56 +252,21 @@
             {%- if has_annotation -%}
                 <div class="listing-hero__annotation-wrap">
                     <dl class="listing-hero__annotation note-l @max-[136rem]/listing-hero:note-m @max-[112rem]/listing-hero:note-s">
-                        {%- if ann_1_value != blank -%}
-                            <dt class="listing-hero__annotation-term">
-                                {{- ann_1_label | escape -}}
-                            </dt>
-                            <dd class="listing-hero__annotation-value">
-                                {{- ann_1_value | escape -}}
-                            </dd>
-                        {%- endif -%}
-                        {%- if ann_2_value != blank -%}
-                            <dt class="listing-hero__annotation-term">
-                                {{- ann_2_label | escape -}}
-                            </dt>
-                            <dd class="listing-hero__annotation-value">
-                                {{- ann_2_value | escape -}}
-                            </dd>
-                        {%- endif -%}
-                        {%- if ann_3_value != blank -%}
-                            <dt class="listing-hero__annotation-term">
-                                {{- ann_3_label | escape -}}
-                            </dt>
-                            <dd class="listing-hero__annotation-value">
-                                {{- ann_3_value | escape -}}
-                            </dd>
-                        {%- endif -%}
+                        {{- resolved_annotation_blocks -}}
                     </dl>
                     <span class="listing-hero__annotation-dash" aria-hidden="true"></span>
                 </div>
             {%- endif -%}
             {%- if has_secondary_annotation -%}
                 <p class="listing-hero__annotation-secondary note-l @max-[136rem]/listing-hero:note-m @max-[112rem]/listing-hero:note-s">
-                    {%- if sec_ann_1 != blank -%}
-                        <span class="listing-hero__annotation-secondary-line">
-                            {{- sec_ann_1 | escape -}}
-                        </span>
-                    {%- endif -%}
-                    {%- if sec_ann_2 != blank -%}
-                        <span class="listing-hero__annotation-secondary-line">
-                            {{- sec_ann_2 | escape -}}
-                        </span>
-                    {%- endif -%}
-                    {%- if sec_ann_3 != blank -%}
-                        <span class="listing-hero__annotation-secondary-line">
-                            {{- sec_ann_3 | escape -}}
-                        </span>
-                    {%- endif -%}
-                    {%- if sec_ann_4 != blank -%}
-                        <span class="listing-hero__annotation-secondary-line">
-                            {{- sec_ann_4 | escape -}}
-                        </span>
-                    {%- endif -%}
+                    {%- for raw_note in notes_parts -%}
+                        {%- assign clean_note = raw_note | strip -%}
+                        {%- if clean_note != blank -%}
+                            <span class="listing-hero__annotation-secondary-line">
+                                {{- clean_note | escape -}}
+                            </span>
+                        {%- endif -%}
+                    {%- endfor -%}
                 </p>
             {%- endif -%}
         </div>
@@ -500,11 +464,28 @@
         color: rgb(var(--color-foreground));
     }
 
-    .listing-hero__annotation-term,
-    .listing-hero__annotation-value {
+    .listing-hero__annotation .hero-annotation {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
+        pointer-events: auto;
+    }
+
+    .listing-hero__annotation .hero-annotation--placeholder {
+        display: block;
+        grid-column: 1 / -1;
+        color: var(--color-subtle);
+    }
+
+    .listing-hero__annotation .hero-annotation__term,
+    .listing-hero__annotation .hero-annotation__value {
         margin: 0;
         text-align: start;
         white-space: nowrap;
+    }
+
+    .listing-hero__annotation .hero-annotation__value {
+        grid-column: 2;
     }
 
     .listing-hero__annotation-dash {

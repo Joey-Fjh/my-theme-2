@@ -16,20 +16,17 @@ Evidence, counted from the section schemas on 2026-12-23:
 
 | Section | Settings | Numbered settings | Blocks today |
 | --- | --- | --- | --- |
-| `brand-hero` | 26 | 15 | none |
 | `product` | 18 | 14 | 11 types defined in the section |
-| `collection` | 22 | 12 | none |
 | `password` | 20 | 12 | none |
-| `page` | 18 | 9 | none |
-| `collections` | 17 | 8 | none |
-| `search` | 16 | 8 | none |
 | `product-story` | 10 | 4 | none |
 
 `hero` accepts theme blocks and `frame-geometry` uses `_fit-option`. `material-detail`, `service-strip`, `process-steps`, `link-cards`, `support-cards`, `faq` and `footer` have section-defined blocks. `featured-frames`, `optician-endorsement` and `help-banner` have none.
 
-Order (user, 2026-12-23): by page group. Round 1 splits `collection`, `collections`, `search`, `brand-hero` and `page`; round 2 `product` and `product-story`; round 3 `password` and the homepage sections.
+Order (user, 2026-12-23): by page group. Round 2 splits `product` and `product-story`; round 3 `password` and the homepage sections.
 
-Open: the split itself. For each round the coordinator proposes, per section, the blocks, what the merchant can add, remove and reorder, the blank state, the data source of each value and the template files that change, checked against Shopify's official documentation. `shopify-dev-mcp` must connect for that check. The round 1 proposal is next.
+Direction accepted (user, 2026-12-23): repeated banner annotations become blocks, and system features stay whole. Rounds 2 and 3 follow the pattern of `blocks/_hero-annotation.liquid`.
+
+Open: the split of rounds 2 and 3. For each round the coordinator proposes, per section, the blocks, what the merchant can add, remove and reorder, the blank state, the data source of each value and the template files that change, checked against Shopify's official documentation. `shopify-dev-mcp` must connect for that check.
 
 ### Issues the user finds on the site
 
