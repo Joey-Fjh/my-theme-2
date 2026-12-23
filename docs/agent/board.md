@@ -8,7 +8,7 @@ Last updated: 2026-12-23.
 
 ### Block split: which sections become blocks, and in what order
 
-Status: discussing · Opened: 2026-12-23 · Updated: 2026-12-23
+Status: awaiting user · Opened: 2026-12-23 · Updated: 2026-12-23
 
 Step 4 of the 2026-12-16 direction. It must land before the merchant fills real content, because changing block types resets template content.
 
@@ -26,7 +26,16 @@ Order (user, 2026-12-23): by page group. Round 2 splits `product` and `product-s
 
 Direction accepted (user, 2026-12-23): repeated banner annotations become blocks, and system features stay whole. Rounds 2 and 3 follow the pattern of `blocks/_hero-annotation.liquid`.
 
-Open: the split of rounds 2 and 3. For each round the coordinator proposes, per section, the blocks, what the merchant can add, remove and reorder, the blank state, the data source of each value and the template files that change, checked against Shopify's official documentation. `shopify-dev-mcp` must connect for that check.
+**Round 2 proposal (awaiting the user):**
+
+- Platform facts (Shopify Dev MCP, 2026-12-23): a section cannot use its own blocks and theme blocks together ([blocks](https://shopify.dev/docs/storefronts/themes/architecture/blocks)), so `product` cannot take `_hero-annotation` while its 10 own block types stay. Merchants can connect section and block settings to product attributes and metafields in the editor; `text` takes single-line, number, dimension and weight metafields ([dynamic sources](https://shopify.dev/docs/storefronts/themes/architecture/settings/dynamic-sources)). Support in `textarea` is not confirmed.
+- `product`, 18 settings to 5: two more section-defined blocks, `annotation` (`label`, `value`; replaces 6 settings) and `focus_line` (`text`; replaces 5), because both hold product facts and must be connectable. The 3 label lines become one `textarea`. `readout` stays. The 10 existing block types stay as they are.
+- `product-story`, 10 settings to 6: the 4 image settings become an `image` block, at most 4, reorderable, with editor placeholders.
+- Alternative, not recommended: turn all product blocks into theme blocks. It allows nesting and sharing, but rebuilds the purchase area without a visible gain.
+- Data: today the specs, measurements and story are typed into the template, so every product shows the same facts. The split keeps the text; connecting it to metafields follows once the user has created the definitions and real products carry values, because an empty metafield hides the row.
+- Template change: `templates/product.json`, sections `main` and `product_story`, content moved one to one.
+
+Open: the split of round 3. As for round 2, the coordinator proposes, per section, the blocks, what the merchant can add, remove and reorder, the blank state, the data source of each value and the template files that change, checked against Shopify's official documentation. `shopify-dev-mcp` must connect for that check.
 
 ### Issues the user finds on the site
 
