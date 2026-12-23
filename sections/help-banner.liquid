@@ -115,7 +115,7 @@
         container-type: inline-size;
         container-name: help-banner-frame;
         position: relative;
-        padding-block: 2.469cqi 2.778cqi;
+        padding-block: var(--spacing-step-2xl);
     }
 
     .help-banner__panel {
@@ -197,8 +197,8 @@
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        padding-block: 3.08cqi 4.61cqi;
-        padding-inline: 4.63cqi 3.2cqi;
+        padding-block: var(--spacing-step-2xl) var(--spacing-step-3xl);
+        padding-inline: var(--spacing-step-3xl) var(--spacing-step-2xl);
     }
 
     .help-banner__heading {
@@ -209,7 +209,7 @@
 
     .help-banner__copy {
         margin: 0;
-        margin-block-start: 2.1cqi;
+        margin-block-start: var(--spacing-step-xl);
         max-width: 31.5cqi;
         color: rgb(var(--color-foreground));
     }
@@ -222,11 +222,11 @@
         display: inline-flex;
         align-items: center;
         justify-content: space-between;
-        gap: 2cqi;
+        gap: var(--spacing-step-xl);
         min-width: 27.469cqi;
         height: 4.861cqi;
-        margin-block-start: 2.75cqi;
-        padding-inline: 2.4cqi 2cqi;
+        margin-block-start: var(--spacing-step-2xl);
+        padding-inline: var(--spacing-step-xl);
         border: 1px solid rgb(var(--color-foreground));
         border-radius: 0;
         background-color: rgb(var(--color-background));
@@ -276,7 +276,7 @@
 
     @container help-banner-frame (max-width: 48rem) {
         .help-banner__frame {
-            padding-block: 2rem 2.4rem;
+            padding-block: var(--spacing-step-xl) var(--spacing-step-2xl);
         }
 
         .help-banner__panel {
@@ -317,22 +317,22 @@
         }
 
         .help-banner__content {
-            padding-block: 2rem;
-            padding-inline: 1.6rem 1rem;
+            padding-block: var(--spacing-step-xl);
+            padding-inline: var(--spacing-step-xl) var(--spacing-step-m);
         }
 
         .help-banner__copy,
         .help-banner__panel--text-only .help-banner__copy {
             max-width: none;
-            margin-block-start: 0.8rem;
+            margin-block-start: var(--spacing-step-m);
         }
 
         .help-banner__cta {
             min-width: 0;
             height: 4.4rem;
-            margin-block-start: 1.4rem;
-            padding-inline: 1.4rem;
-            gap: 1.2rem;
+            margin-block-start: var(--spacing-step-l);
+            padding-inline: var(--spacing-step-l);
+            gap: var(--spacing-step-l);
         }
 
         .help-banner__cta-arrow {

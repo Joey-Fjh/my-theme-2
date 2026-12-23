@@ -197,10 +197,10 @@
     .collections-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 0.977cqi;
-        row-gap: 1.1cqi;
+        column-gap: var(--spacing-step-m);
+        row-gap: var(--spacing-step-m);
         margin: 0;
-        margin-block-start: 2.329cqi;
+        margin-block-start: var(--spacing-step-xl);
         padding: 0;
         list-style: none;
     }
@@ -211,8 +211,8 @@
         flex-direction: column;
         min-width: 0;
         height: 26.15cqi;
-        padding-block: 1.58cqi 1.65cqi;
-        padding-inline: 3.08cqi 3.08cqi;
+        padding-block: var(--spacing-step-l);
+        padding-inline: var(--spacing-step-2xl);
         border: 1px solid var(--color-line);
         background-color: rgb(var(--color-background));
     }
@@ -226,7 +226,7 @@
     .collection-tile__header {
         display: flex;
         align-items: baseline;
-        gap: 0.55cqi;
+        gap: var(--spacing-step-xs);
         min-width: 0;
     }
 
@@ -254,8 +254,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        margin-block: 1.3cqi 1.2cqi;
-        padding-inline: 2.4cqi;
+        margin-block: var(--spacing-step-l) var(--spacing-step-m);
+        padding-inline: var(--spacing-step-xl);
     }
 
     .collection-tile__media .svg-placeholder {
@@ -277,7 +277,7 @@
         flex-direction: column;
         align-items: flex-start;
         flex-shrink: 0;
-        padding-inline-start: 0.45cqi;
+        padding-inline-start: var(--spacing-step-2xs);
     }
 
     .collection-tile__description {
@@ -293,15 +293,15 @@
         display: block;
         width: 2.104cqi;
         height: 1.5px;
-        margin-block-start: 1.35cqi;
+        margin-block-start: var(--spacing-step-l);
         background-color: rgb(var(--color-foreground));
     }
 
     .collection-tile__link {
         display: inline-flex;
         align-items: center;
-        gap: 2.05cqi;
-        margin-block-start: 1.72cqi;
+        gap: var(--spacing-step-xl);
+        margin-block-start: var(--spacing-step-l);
         font-weight: var(--font-body-weight);
         text-decoration: none;
         color: rgb(var(--color-foreground));
@@ -338,9 +338,9 @@
     }
 
     .collections-page__empty-wrap {
-        margin-block-start: 2.329cqi;
-        padding-block: 4.8rem;
-        padding-inline: 3.2rem;
+        margin-block-start: var(--spacing-step-xl);
+        padding-block: var(--spacing-step-2xl);
+        padding-inline: var(--spacing-step-xl);
         border: 1px solid var(--color-line);
         text-align: center;
     }
@@ -354,21 +354,21 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        padding-block: 1.43cqi 1.88cqi;
+        padding-block: var(--spacing-step-l) var(--spacing-step-xl);
     }
 
     @container collections-page (max-width: 48rem) {
         .collections-grid {
-            column-gap: 0.8rem;
-            row-gap: 1rem;
-            margin-block-start: 1.2rem;
+            column-gap: var(--spacing-step-m);
+            row-gap: var(--spacing-step-m);
+            margin-block-start: var(--spacing-step-l);
         }
 
         .collection-tile {
             height: auto;
             min-height: 22rem;
-            padding-block: 1.2rem 0.6rem;
-            padding-inline: 1.2rem;
+            padding-block: var(--spacing-step-l) var(--spacing-step-s);
+            padding-inline: var(--spacing-step-l);
         }
 
         .collection-tile__corner {
@@ -376,14 +376,14 @@
         }
 
         .collection-tile__header {
-            gap: 0.4rem;
+            gap: var(--spacing-step-xs);
         }
 
         .collection-tile__media {
             flex: 0 0 auto;
             aspect-ratio: 16 / 9;
-            margin-block: 1rem;
-            padding-inline: 0.4rem;
+            margin-block: var(--spacing-step-m);
+            padding-inline: var(--spacing-step-xs);
         }
 
         .collection-tile__footer {
@@ -400,13 +400,13 @@
 
         .collection-tile__dash {
             width: 2rem;
-            margin-block-start: 0.8rem;
+            margin-block-start: var(--spacing-step-m);
         }
 
         .collection-tile__link {
             min-height: 4.4rem;
             margin-block-start: 0;
-            gap: 1rem;
+            gap: var(--spacing-step-m);
         }
 
         .collection-tile__arrow {
@@ -416,7 +416,7 @@
 
         .collections-page__pagination {
             min-height: 6.4rem;
-            padding-block: 1.6rem;
+            padding-block: var(--spacing-step-xl);
         }
     }
 {% endstylesheet %}

@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "PD4",
-    "generatedAt": "2026-12-23T08:16:55.131Z",
+    "generatedAt": "2026-12-23T12:56:00.616Z",
     "spec": "docs/design/fidelity/PD4/spec.json",
     "design": "docs/design/inputs/product-desktop.png",
     "designHash": "1bd1f6584cad044cd8a5cee9c6fd1fb446dce98cd214227d5da5a9a1b21ced15",
@@ -11,7 +11,7 @@
     "specHash": "7b7544e81ccd87c90d0254dce8d250b6cdd7c9678a0439ca06f0cf5b87466df4",
     "sources": {
         "templates/product.json": "ee7f6020546e36b1e9efd38dc4dd92e1a31151bba0295f93051b7f36cc6d2a1a",
-        "sections/faq.liquid": "6394521aa1a58b099b82734350addc29f4b7c8169c4af40fc066ea08eeda34c2",
+        "sections/faq.liquid": "b91d4c9b69d58ce0026a04e37ac3cee7a540424178f419c17c10a75d1d16c42c",
         "sections/product-recommendations.liquid": "610ad9399502a9c3d921c56852027ab59d7a715adaae45bd35dfc9bd43ff5ed6",
         "assets/product-recommendations.js": "90513ed576aa5d7fb32eec8de33f32ed698f855c99bf51ec7251e0b7e4ab77a4",
         "snippets/scripts.liquid": "2e0f3d222981f1a53192cc9421453dd5fdec5c435be8bc021c3551adc14a25a8",
@@ -26,14 +26,14 @@
         "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
     },
     "artifacts": {
-        "w1440-live.jpg": "ee7b515903c1bc28c3d504c1fc09869f542997936c7db1c85e77e950947f4b18",
-        "w1440-design.jpg": "79a5002182697acd98792b58cae3b641e1eba56c81e0a16a2d88710d9aaf955c",
-        "w1440-side.jpg": "070cc73c73b5a154c458da257bb803a4426acb6cfb836a358f656e276b5fc384",
-        "w1440-overlay.jpg": "2d8c239deab5f14f1c4ac8ef30faa0cb5e6cb8b9ad6150404ef99c5e21112096",
-        "w1440-diff.jpg": "48ec528e99b8ca72148fda80b8f29b3bd88f5992781250bef6a74aae79d0845a",
-        "w1024-live.jpg": "faa43db57806d895ac7443f604e483c3d93ab94a65d56d37064815be9248985c",
-        "w768-live.jpg": "aa240619a550b0253f9941efb0b05d4e76c59c22909924ceef94229722f5bfd2",
-        "w375-live.jpg": "1f1dfd10bd6cd80b5faac6ce8a61308d0f4a163b15286097c0ecc6d106ceab70"
+        "w1440-live.jpg": "2872fa25948dd642dc993cc8fd133ba525d3cd4000740948ba5de6215c7dd7a4",
+        "w1440-design.jpg": "7d34769f94ada3fd006725aeed9628f444d03e41b8dea88c8791cf3e9fe6762e",
+        "w1440-side.jpg": "05aa238f63317be6a3f235d51a620806f4de6659f6aec792e7d46a14ee4e6907",
+        "w1440-overlay.jpg": "10e2b92d521ab955e8790dd1c8e082f940ebdff82575741a59ea41cc4c231fa6",
+        "w1440-diff.jpg": "8d6a05c221340a0c895b0ba4b2427cde1bdf2cc9653ccfaabe1fc6422fd1ef56",
+        "w1024-live.jpg": "6c5ed10a2fec60ae0ae9327ef5b90af76ca1babc466c14a4ea2f6951afa8116a",
+        "w768-live.jpg": "8c1d518b0fd1ffd37ded60fe12a5917b5e053c32eb4b4afdd0945dbc494fd1fe",
+        "w375-live.jpg": "8fcd6562c4cd973c6f875989fd56276948b00ab618072ab8ec4260327c816115"
     },
     "widths": [
         {
@@ -51,15 +51,15 @@
                 "height": 183
             },
             "masks": 0,
-            "diffRatio": 0.0406,
+            "diffRatio": 0.0455,
             "comparedPixels": 260409,
             "horizontalOverflow": false,
             "measures": [
                 {
                     "name": "faq title",
                     "live": {
-                        "x": 30.8,
-                        "y": 27.6,
+                        "x": 31,
+                        "y": 30,
                         "width": 73.3,
                         "height": 32.2
                     },
@@ -70,8 +70,8 @@
                         "height": 27.6
                     },
                     "delta": {
-                        "x": 0,
-                        "y": 0,
+                        "x": 0.2,
+                        "y": 2.4,
                         "width": 3.2,
                         "height": 4.6
                     }
@@ -79,10 +79,10 @@
                 {
                     "name": "faq divider",
                     "live": {
-                        "x": 333.5,
-                        "y": 27.5,
+                        "x": 335.9,
+                        "y": 27.7,
                         "width": 1,
-                        "height": 106.6
+                        "height": 107.4
                     },
                     "design": {
                         "x": 334.7,
@@ -91,17 +91,17 @@
                         "height": 106.3
                     },
                     "delta": {
-                        "x": -1.2,
-                        "y": -0.1,
+                        "x": 1.2,
+                        "y": 0.1,
                         "width": -0.1,
-                        "height": 0.3
+                        "height": 1.1
                     }
                 },
                 {
                     "name": "faq first question",
                     "live": {
-                        "x": 388.9,
-                        "y": 27.6,
+                        "x": 391.6,
+                        "y": 30,
                         "width": 369.4,
                         "height": 22
                     },
@@ -112,8 +112,8 @@
                         "height": 18.1
                     },
                     "delta": {
-                        "x": 0,
-                        "y": -1.1,
+                        "x": 2.7,
+                        "y": 1.3,
                         "width": 30.4,
                         "height": 3.9
                     }
@@ -121,10 +121,10 @@
                 {
                     "name": "faq first icon",
                     "live": {
-                        "x": 1325.5,
-                        "y": 27.6,
-                        "width": 17,
-                        "height": 17
+                        "x": 1334.8,
+                        "y": 30,
+                        "width": 17.2,
+                        "height": 17.2
                     },
                     "design": {
                         "x": 1326.1,
@@ -133,10 +133,10 @@
                         "height": 18.1
                     },
                     "delta": {
-                        "x": -0.6,
-                        "y": 1,
-                        "width": -1.1,
-                        "height": -1.1
+                        "x": 8.7,
+                        "y": 3.4,
+                        "width": -0.9,
+                        "height": -0.9
                     }
                 },
                 {
@@ -230,15 +230,15 @@
             "mode": "capture",
             "frame": {
                 "width": 977,
-                "height": 111.28125
+                "height": 121.421875
             },
             "horizontalOverflow": false,
             "measures": [
                 {
                     "name": "faq title",
                     "live": {
-                        "x": 21.9,
-                        "y": 19.3,
+                        "x": 27.6,
+                        "y": 26.6,
                         "width": 70.2,
                         "height": 30.8
                     }
@@ -246,17 +246,17 @@
                 {
                     "name": "faq divider",
                     "live": {
-                        "x": 234.1,
-                        "y": 19.3,
+                        "x": 232.4,
+                        "y": 19.2,
                         "width": 1,
-                        "height": 74.7
+                        "height": 74.2
                     }
                 },
                 {
                     "name": "faq first question",
                     "live": {
-                        "x": 272.9,
-                        "y": 19.3,
+                        "x": 276.8,
+                        "y": 26.6,
                         "width": 365.4,
                         "height": 21.8
                     }
@@ -264,8 +264,8 @@
                 {
                     "name": "faq first icon",
                     "live": {
-                        "x": 929.4,
-                        "y": 19.3,
+                        "x": 928.7,
+                        "y": 26.6,
                         "width": 11.9,
                         "height": 11.9
                     }
@@ -274,7 +274,7 @@
                     "name": "recs title",
                     "live": {
                         "x": 26.6,
-                        "y": 129,
+                        "y": 139.2,
                         "width": 355.1,
                         "height": 41.1
                     }
@@ -283,7 +283,7 @@
                     "name": "recs grid",
                     "live": {
                         "x": 17.7,
-                        "y": 179,
+                        "y": 189.1,
                         "width": 941.5,
                         "height": 182.6
                     }
@@ -292,7 +292,7 @@
                     "name": "recs first card",
                     "live": {
                         "x": 17.7,
-                        "y": 179,
+                        "y": 189.1,
                         "width": 222.1,
                         "height": 182.6
                     }
@@ -301,7 +301,7 @@
                     "name": "endorsement panel",
                     "live": {
                         "x": 0,
-                        "y": 392.2,
+                        "y": 402.4,
                         "width": 977,
                         "height": 395.7
                     }
@@ -313,15 +313,15 @@
             "mode": "capture",
             "frame": {
                 "width": 721,
-                "height": 236.46875
+                "height": 241.8125
             },
             "horizontalOverflow": false,
             "measures": [
                 {
                     "name": "faq title",
                     "live": {
-                        "x": 25,
-                        "y": 28,
+                        "x": 24.2,
+                        "y": 30.9,
                         "width": 67.1,
                         "height": 29.5
                     }
@@ -338,8 +338,8 @@
                 {
                     "name": "faq first question",
                     "live": {
-                        "x": 25,
-                        "y": 73.5,
+                        "x": 24.2,
+                        "y": 75.9,
                         "width": 361.4,
                         "height": 21.5
                     }
@@ -347,8 +347,8 @@
                 {
                     "name": "faq first icon",
                     "live": {
-                        "x": 678,
-                        "y": 73.5,
+                        "x": 678.8,
+                        "y": 75.9,
                         "width": 18,
                         "height": 18
                     }
@@ -357,7 +357,7 @@
                     "name": "recs title",
                     "live": {
                         "x": 23.2,
-                        "y": 251.9,
+                        "y": 257.3,
                         "width": 339.3,
                         "height": 39.3
                     }
@@ -366,7 +366,7 @@
                     "name": "recs grid",
                     "live": {
                         "x": 15.5,
-                        "y": 299,
+                        "y": 304.3,
                         "width": 690.1,
                         "height": 304.2
                     }
@@ -375,7 +375,7 @@
                     "name": "recs first card",
                     "live": {
                         "x": 15.5,
-                        "y": 299,
+                        "y": 304.3,
                         "width": 331.2,
                         "height": 304.2
                     }
@@ -384,7 +384,7 @@
                     "name": "endorsement panel",
                     "live": {
                         "x": 0,
-                        "y": 632.9,
+                        "y": 638.3,
                         "width": 721,
                         "height": 279.5
                     }
@@ -396,7 +396,7 @@
             "mode": "capture",
             "frame": {
                 "width": 328,
-                "height": 223.5
+                "height": 211.5
             },
             "horizontalOverflow": false,
             "measures": [
@@ -404,7 +404,7 @@
                     "name": "faq title",
                     "live": {
                         "x": 0,
-                        "y": 28,
+                        "y": 24,
                         "width": 38.3,
                         "height": 16.5
                     }
@@ -422,7 +422,7 @@
                     "name": "faq first question",
                     "live": {
                         "x": 0,
-                        "y": 60.5,
+                        "y": 52.5,
                         "width": 298,
                         "height": 35.2
                     }
@@ -431,7 +431,7 @@
                     "name": "faq first icon",
                     "live": {
                         "x": 310,
-                        "y": 60.5,
+                        "y": 52.5,
                         "width": 18,
                         "height": 18
                     }
@@ -440,7 +440,7 @@
                     "name": "recs title",
                     "live": {
                         "x": 18,
-                        "y": 235.5,
+                        "y": 223.5,
                         "width": 196,
                         "height": 22
                     }
@@ -449,7 +449,7 @@
                     "name": "recs grid",
                     "live": {
                         "x": 12,
-                        "y": 263.5,
+                        "y": 251.5,
                         "width": 304,
                         "height": 176.2
                     }
@@ -458,7 +458,7 @@
                     "name": "recs first card",
                     "live": {
                         "x": 12,
-                        "y": 263.5,
+                        "y": 251.5,
                         "width": 145.9,
                         "height": 176.2
                     }
@@ -467,7 +467,7 @@
                     "name": "endorsement panel",
                     "live": {
                         "x": 0,
-                        "y": 468.2,
+                        "y": 456.2,
                         "width": 328,
                         "height": 339.9
                     }
@@ -475,5 +475,5 @@
             ]
         }
     ],
-    "integrity": "3c229b451d16137bd1684f81956c082d410ee8d7eac45336f61650e8ac1166c7"
+    "integrity": "be80f1206dfe04b69f45ef21d97130e61e20308c30ccafb35939fec439f4d464"
 }

@@ -142,25 +142,25 @@
     .link-cards__frame {
         position: relative;
         border-inline: 1px solid var(--color-line);
-        padding-block: 1.77cqi 2.1cqi;
-        padding-inline: 1.65cqi 1.25cqi;
+        padding-block: var(--spacing-step-l) var(--spacing-step-xl);
+        padding-inline: var(--spacing-step-l) var(--spacing-step-m);
     }
 
     .link-cards__grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 1.08cqi;
-        row-gap: 1.22cqi;
+        column-gap: var(--spacing-step-m);
+        row-gap: var(--spacing-step-m);
     }
 
     .link-cards__card {
         display: grid;
         grid-template-columns: 6.8cqi minmax(0, 1fr) auto;
         align-items: start;
-        column-gap: 1.73cqi;
+        column-gap: var(--spacing-step-l);
         min-height: 9.32cqi;
-        padding-block: 1.55cqi 1.25cqi;
-        padding-inline: 2.79cqi 1.6cqi;
+        padding-block: var(--spacing-step-l) var(--spacing-step-m);
+        padding-inline: var(--spacing-step-2xl) var(--spacing-step-l);
         border: 1px solid var(--color-line);
         background-color: rgb(var(--color-background));
         color: rgb(var(--color-foreground));
@@ -190,7 +190,7 @@
         justify-content: flex-start;
         width: 5cqi;
         height: 4.2cqi;
-        margin-block-start: 0.05cqi;
+        margin-block-start: 0;
         color: rgb(var(--color-foreground));
     }
 
@@ -207,7 +207,7 @@
     .link-cards__body {
         display: flex;
         flex-direction: column;
-        gap: 0.4cqi;
+        gap: var(--spacing-tight);
         min-width: 0;
     }
 
@@ -267,21 +267,21 @@
     @container link-cards-frame (max-width: 76rem) {
         .link-cards__frame {
             border-inline: 0;
-            padding-block: 2rem;
+            padding-block: var(--spacing-step-xl);
             padding-inline: 0;
         }
 
         .link-cards__grid {
             grid-template-columns: minmax(0, 1fr);
-            row-gap: 1.2rem;
+            row-gap: var(--spacing-step-m);
         }
 
         .link-cards__card {
             grid-template-columns: 4.4rem minmax(0, 1fr) auto;
             align-items: center;
-            column-gap: 1.4rem;
+            column-gap: var(--spacing-step-l);
             min-height: 8.8rem;
-            padding: 1.6rem;
+            padding: var(--spacing-step-l);
         }
 
         .link-cards__icon {
@@ -291,7 +291,7 @@
         }
 
         .link-cards__body {
-            gap: 0.4rem;
+            gap: var(--spacing-tight);
         }
 
         .link-cards__copy {

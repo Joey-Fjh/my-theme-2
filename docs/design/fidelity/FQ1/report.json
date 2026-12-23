@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "FQ1",
-    "generatedAt": "2026-12-22T09:21:56.807Z",
+    "generatedAt": "2026-12-23T12:55:43.094Z",
     "spec": "docs/design/fidelity/FQ1/spec.json",
     "design": "docs/design/inputs/faq-desktop.png",
     "designHash": "6e56559f5a8c0b46aa068b2fe37f301700786292c92e855f7c31ab5b65dff22d",
@@ -10,11 +10,11 @@
     "diffThreshold": 48,
     "specHash": "4ba160dc994295d7879fe5da895edf9488f0a130273477c6a91dd9b271d5c798",
     "sources": {
-        "sections/page.liquid": "a2bbf2475eaab10e0e6269d3d6b392c22444ed40fd5f9f861f50db3c7686479b",
-        "sections/faq.liquid": "6394521aa1a58b099b82734350addc29f4b7c8169c4af40fc066ea08eeda34c2",
-        "sections/help-banner.liquid": "5c67ba483fa629797b0f52682d9db03b9e675a5ca6c4248b0e3097260025cc8f",
+        "sections/page.liquid": "bc38bb3d955cf01057653ba2ddc58e26f87e17e9e9bcbd489d7efd5df3611007",
+        "sections/faq.liquid": "b91d4c9b69d58ce0026a04e37ac3cee7a540424178f419c17c10a75d1d16c42c",
+        "sections/help-banner.liquid": "447f18d5ac5df425af1c8d642460d2ae3993edbac39a35d3335f15a6c0f405b1",
         "sections/service-strip.liquid": "f73c032b9c02e2171625c4b93ff45c70c4c3d64a2ee89e6c19f023b129d377c9",
-        "snippets/listing-hero.liquid": "577c9f53099f8fc2fa1a8774cd882d0a132d37885bd470299cb673e36b37836c",
+        "snippets/listing-hero.liquid": "58d2a4e87f34a58ef7292bbac1f5bc79cd5fbe850685aa3b45e0574940858452",
         "snippets/accordion.liquid": "a3e84d5c35356447aaf413be6bbf854d77511b5aea25aa3055768790005b8509",
         "assets/accordion.js": "1c7795fc3e437eeb2079d0e8dcd77a250e3fb087323642e6a6df0db33c584151",
         "templates/page.faq.json": "e2169965caa351613d4fdc60b64b980f19c41e69ddd5621011497131f2c72f13",
@@ -32,18 +32,18 @@
         "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
-        "assets/tailwind.output.css": "97a0dae4a293ae6de250c9219fc328e87a8316cab1718b9f6e862eb1f19f68c9",
+        "assets/tailwind.output.css": "7e28e26eee8655b01bfde9ab31ddbe45f2369716d2f823cc67bb08446baa8391",
         "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7"
     },
     "artifacts": {
-        "w1440-live.jpg": "6a0b2e89b310c14fa6f136c6544f74201bb39066a77a6439da6e2890fc907d01",
-        "w1440-design.jpg": "364d69aeef4ab69331743398b4b07b536c389a3104ed20c1e6f371a4fafdfeee",
-        "w1440-side.jpg": "5d16a2c74aea06821ec206ea346d0f8169335aa0350b5baf62cfbc7e03084043",
-        "w1440-overlay.jpg": "0b4f3a2aabbb7c75d39c7addd96d8fd810fb781431462f44d514770fa2daed70",
-        "w1440-diff.jpg": "a55024865d4de2dd2e792a9b128ce5e6c2c1104a018d007f5b38d688c0559ffa",
-        "w1024-live.jpg": "1911775d3b8585298c4efa231bcb8b57cc50f3536eb7ed0f263caf14b7ae2723",
-        "w768-live.jpg": "8a6053672a765492ff93c485e18ae608dbaf79ab1256e8b1ae2004361c11c161",
-        "w375-live.jpg": "bf56ef7404c56a98a481ebd89027f0dfb3e3e0ac6c8742a5154ca3936d8846b5"
+        "w1440-live.jpg": "ee9a279ef593b66c7db5c5f81a3a902b2849954b27d014ee2af892740cac5d0a",
+        "w1440-design.jpg": "fd04f31dd49cf115ac825e7b5235d286b14a67e76d1af025150ae309a997c89b",
+        "w1440-side.jpg": "c0598489dba26fb899d538a0d0146c3ab88efbe94bfd757f5fe83ca608338571",
+        "w1440-overlay.jpg": "3cc963ef1ef55e17ec454c7732111fc3d31f854efcae3fe5e530ea4b97ea31af",
+        "w1440-diff.jpg": "8f3ac383580348d4d946d49000f4869254ee8eefa023754d033204ee13bcf785",
+        "w1024-live.jpg": "577c237ba8e634d79d30b0a87ba7acd101c1c47ee7d33bf6ee6233e9136315c4",
+        "w768-live.jpg": "44a2989812bf31f77bb9269e222a268229d2a043844592fe369e374b68a6cc43",
+        "w375-live.jpg": "966101e7d988a714e8899482ea3f108950cd46d4e32b80d507cab5d837d23d21"
     },
     "widths": [
         {
@@ -52,7 +52,7 @@
             "scale": 1.0747,
             "frame": {
                 "width": 1425,
-                "height": 2197.546875
+                "height": 2180.984375
             },
             "clip": {
                 "x": 0,
@@ -61,8 +61,8 @@
                 "height": 2300
             },
             "masks": 21,
-            "diffRatio": 0.0687,
-            "comparedPixels": 1643613,
+            "diffRatio": 0.0705,
+            "comparedPixels": 1662085,
             "horizontalOverflow": false,
             "measures": [
                 {
@@ -91,7 +91,7 @@
                     "live": {
                         "x": 48.8,
                         "y": 60.3,
-                        "width": 150.3,
+                        "width": 152.7,
                         "height": 22.4
                     },
                     "design": {
@@ -103,7 +103,7 @@
                     "delta": {
                         "x": -1.7,
                         "y": -4.2,
-                        "width": -56,
+                        "width": -53.6,
                         "height": -1.2
                     }
                 },
@@ -155,7 +155,7 @@
                         "x": 557.8,
                         "y": 412,
                         "width": 133.1,
-                        "height": 78.9
+                        "height": 77.2
                     },
                     "design": {
                         "x": 558.8,
@@ -167,16 +167,16 @@
                         "x": -1,
                         "y": -3.9,
                         "width": -10.9,
-                        "height": 9
+                        "height": 7.3
                     }
                 },
                 {
                     "name": "first question row",
                     "live": {
                         "x": 16,
-                        "y": 621.8,
+                        "y": 611.8,
                         "width": 1393,
-                        "height": 194.1
+                        "height": 190.5
                     },
                     "design": {
                         "x": 16.1,
@@ -186,16 +186,16 @@
                     },
                     "delta": {
                         "x": -0.1,
-                        "y": 1.7,
+                        "y": -8.3,
                         "width": 0.2,
-                        "height": -71.3
+                        "height": -74.9
                     }
                 },
                 {
                     "name": "second question row",
                     "live": {
                         "x": 16,
-                        "y": 831,
+                        "y": 817.3,
                         "width": 1393,
                         "height": 77.2
                     },
@@ -207,7 +207,7 @@
                     },
                     "delta": {
                         "x": -0.1,
-                        "y": -68.5,
+                        "y": -82.2,
                         "width": 0.2,
                         "height": -0.2
                     }
@@ -216,7 +216,7 @@
                     "name": "last question row",
                     "live": {
                         "x": 16,
-                        "y": 1433.8,
+                        "y": 1412.8,
                         "width": 1393,
                         "height": 77.2
                     },
@@ -228,7 +228,7 @@
                     },
                     "delta": {
                         "x": -0.1,
-                        "y": -104,
+                        "y": -125,
                         "width": 0.2,
                         "height": 2
                     }
@@ -237,7 +237,7 @@
                     "name": "help panel",
                     "live": {
                         "x": 16,
-                        "y": 1794.3,
+                        "y": 1777.7,
                         "width": 1393,
                         "height": 363.3
                     },
@@ -249,7 +249,7 @@
                     },
                     "delta": {
                         "x": -0.1,
-                        "y": -103.6,
+                        "y": -120.2,
                         "width": 0.2,
                         "height": 0.1
                     }
@@ -257,8 +257,8 @@
                 {
                     "name": "help heading",
                     "live": {
-                        "x": 81.5,
-                        "y": 1838.2,
+                        "x": 77,
+                        "y": 1818.7,
                         "width": 523.7,
                         "height": 63.1
                     },
@@ -269,8 +269,8 @@
                         "height": 47.3
                     },
                     "delta": {
-                        "x": 0.9,
-                        "y": -113.4,
+                        "x": -3.6,
+                        "y": -132.9,
                         "width": -45.9,
                         "height": 15.8
                     }
@@ -278,8 +278,8 @@
                 {
                     "name": "help cta",
                     "live": {
-                        "x": 81.5,
-                        "y": 2003.8,
+                        "x": 77,
+                        "y": 1986.8,
                         "width": 382.6,
                         "height": 67.7
                     },
@@ -290,8 +290,8 @@
                         "height": 67.7
                     },
                     "delta": {
-                        "x": 0.9,
-                        "y": -130.5,
+                        "x": -3.6,
+                        "y": -147.5,
                         "width": 0,
                         "height": 0
                     }
@@ -303,7 +303,7 @@
             "mode": "capture",
             "frame": {
                 "width": 1009,
-                "height": 1743.359375
+                "height": 1834.484375
             },
             "horizontalOverflow": false,
             "measures": [
@@ -321,7 +321,7 @@
                     "live": {
                         "x": 39.3,
                         "y": 42.3,
-                        "width": 139.1,
+                        "width": 148.2,
                         "height": 22.4
                     }
                 },
@@ -349,50 +349,50 @@
                         "x": 396.3,
                         "y": 289,
                         "width": 91.5,
-                        "height": 54.4
+                        "height": 55
                     }
                 },
                 {
                     "name": "first question row",
                     "live": {
                         "x": 16,
-                        "y": 436.6,
+                        "y": 436.5,
                         "width": 977,
-                        "height": 191.8
+                        "height": 201.6
                     }
                 },
                 {
                     "name": "second question row",
                     "live": {
                         "x": 16,
-                        "y": 639,
+                        "y": 651.5,
                         "width": 977,
-                        "height": 61.9
+                        "height": 65
                     }
                 },
                 {
                     "name": "last question row",
                     "live": {
                         "x": 16,
-                        "y": 1188.5,
+                        "y": 1237.8,
                         "width": 977,
-                        "height": 61.9
+                        "height": 65
                     }
                 },
                 {
                     "name": "help panel",
                     "live": {
                         "x": 16,
-                        "y": 1460.1,
+                        "y": 1522.8,
                         "width": 977,
-                        "height": 254.8
+                        "height": 276.3
                     }
                 },
                 {
                     "name": "help heading",
                     "live": {
-                        "x": 62.2,
-                        "y": 1491.2,
+                        "x": 70.2,
+                        "y": 1559.2,
                         "width": 397.4,
                         "height": 48.4
                     }
@@ -400,8 +400,8 @@
                 {
                     "name": "help cta",
                     "live": {
-                        "x": 62.2,
-                        "y": 1614.6,
+                        "x": 70.2,
+                        "y": 1697.3,
                         "width": 268.4,
                         "height": 47.5
                     }
@@ -413,7 +413,7 @@
             "mode": "capture",
             "frame": {
                 "width": 753,
-                "height": 1601.546875
+                "height": 1743.828125
             },
             "horizontalOverflow": false,
             "measures": [
@@ -431,7 +431,7 @@
                     "live": {
                         "x": 33.4,
                         "y": 31.2,
-                        "width": 111.7,
+                        "width": 123.2,
                         "height": 18.3
                     }
                 },
@@ -459,50 +459,50 @@
                         "x": 288.1,
                         "y": 216.3,
                         "width": 91.5,
-                        "height": 52.2
+                        "height": 53.9
                     }
                 },
                 {
                     "name": "first question row",
                     "live": {
                         "x": 16,
-                        "y": 322.6,
+                        "y": 326.9,
                         "width": 721,
-                        "height": 203.8
+                        "height": 219.4
                     }
                 },
                 {
                     "name": "second question row",
                     "live": {
                         "x": 16,
-                        "y": 534.2,
+                        "y": 557.9,
                         "width": 721,
-                        "height": 56
+                        "height": 60.7
                     }
                 },
                 {
                     "name": "last question row",
                     "live": {
                         "x": 16,
-                        "y": 1128.4,
+                        "y": 1207.8,
                         "width": 721,
-                        "height": 99.3
+                        "height": 103.9
                     }
                 },
                 {
                     "name": "help panel",
                     "live": {
                         "x": 16,
-                        "y": 1392.2,
+                        "y": 1488.3,
                         "width": 721,
-                        "height": 188
+                        "height": 224.6
                     }
                 },
                 {
                     "name": "help heading",
                     "live": {
-                        "x": 50.4,
-                        "y": 1415.4,
+                        "x": 63.4,
+                        "y": 1520.2,
                         "width": 307.2,
                         "height": 37.7
                     }
@@ -510,8 +510,8 @@
                 {
                     "name": "help cta",
                     "live": {
-                        "x": 50.4,
-                        "y": 1506.4,
+                        "x": 63.4,
+                        "y": 1630.4,
                         "width": 198,
                         "height": 35
                     }
@@ -523,7 +523,7 @@
             "mode": "capture",
             "frame": {
                 "width": 360,
-                "height": 1441.71875
+                "height": 1485.046875
             },
             "horizontalOverflow": false,
             "measures": [
@@ -533,23 +533,23 @@
                         "x": 16,
                         "y": 0,
                         "width": 328,
-                        "height": 393.4
+                        "height": 397.4
                     }
                 },
                 {
                     "name": "breadcrumb",
                     "live": {
-                        "x": 20,
-                        "y": 16,
-                        "width": 109.9,
+                        "x": 20.5,
+                        "y": 18,
+                        "width": 111.9,
                         "height": 18.7
                     }
                 },
                 {
                     "name": "title",
                     "live": {
-                        "x": 20,
-                        "y": 62.7,
+                        "x": 20.5,
+                        "y": 65.7,
                         "width": 73.2,
                         "height": 40
                     }
@@ -557,9 +557,9 @@
                 {
                     "name": "subtitle",
                     "live": {
-                        "x": 20,
-                        "y": 110.6,
-                        "width": 320,
+                        "x": 20.5,
+                        "y": 114.6,
+                        "width": 319,
                         "height": 44.8
                     }
                 },
@@ -567,16 +567,16 @@
                     "name": "annotation lower left",
                     "live": {
                         "x": 28,
-                        "y": 330,
+                        "y": 330.8,
                         "width": 92.5,
-                        "height": 49.4
+                        "height": 52.6
                     }
                 },
                 {
                     "name": "first question row",
                     "live": {
                         "x": 16,
-                        "y": 406.4,
+                        "y": 421.4,
                         "width": 328,
                         "height": 162.1
                     }
@@ -585,7 +585,7 @@
                     "name": "second question row",
                     "live": {
                         "x": 16,
-                        "y": 580.5,
+                        "y": 595.5,
                         "width": 328,
                         "height": 50
                     }
@@ -594,7 +594,7 @@
                     "name": "last question row",
                     "live": {
                         "x": 16,
-                        "y": 1038,
+                        "y": 1053,
                         "width": 328,
                         "height": 64.7
                     }
@@ -603,7 +603,7 @@
                     "name": "help panel",
                     "live": {
                         "x": 16,
-                        "y": 1251.3,
+                        "y": 1281,
                         "width": 328,
                         "height": 180
                     }
@@ -611,8 +611,8 @@
                 {
                     "name": "help heading",
                     "live": {
-                        "x": 33,
-                        "y": 1272.3,
+                        "x": 35,
+                        "y": 1300,
                         "width": 175.4,
                         "height": 21.1
                     }
@@ -620,14 +620,14 @@
                 {
                     "name": "help cta",
                     "live": {
-                        "x": 33,
-                        "y": 1352.8,
-                        "width": 153.1,
+                        "x": 35,
+                        "y": 1379.5,
+                        "width": 149.1,
                         "height": 44
                     }
                 }
             ]
         }
     ],
-    "integrity": "461c4ba13bc76cee3c6d9d32e0ef9da2fe82a820a13abbec7f548233dca1dc33"
+    "integrity": "befa27d1ef76059d34955a8d277d073f3f7fb44bf0dbd4908d12da9cd58e27d2"
 }

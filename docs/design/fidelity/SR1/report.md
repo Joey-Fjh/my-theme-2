@@ -1,30 +1,30 @@
 # Fidelity report — SR1
 
-Generated 2026-12-17T13:36:26.794Z from `docs/design/fidelity/SR1/spec.json` against `docs/design/inputs/search-desktop.png` at http://127.0.0.1:9292/search?q=shirt&type=product.
+Generated 2026-12-23T13:13:35.305Z from `docs/design/fidelity/SR1/spec.json` against `docs/design/inputs/search-desktop.png` at http://127.0.0.1:9292/search?q=shirt&type=product.
 
 Spec hash `1a9abbf6502e9098072036b4187185879ce0cdb71cc3ae5f991d1e737491b8de`. Design image hash `04fdce454919425ead0ccc72025035fa75a9a593fc2c673100c685f22968c359`.
 
 | Width | Mode | Diff ratio | Frame (CSS px) | Horizontal overflow |
 | --- | --- | --- | --- | --- |
-| 1440 | compare | 0.0509 | 1425×2928 | no |
-| 1024 | capture | — | 1009×3509 | no |
-| 768 | capture | — | 753×3325 | no |
-| 375 | capture | — | 360×2388 | no |
+| 1440 | compare | 0.0568 | 1425×2897 | no |
+| 1024 | capture | — | 1009×3597 | no |
+| 768 | capture | — | 753×3389 | no |
+| 375 | capture | — | 360×2312 | no |
 
 ## Measured against the design at 1440
 
 | Element | Δx | Δy | Δwidth | Δheight |
 | --- | --- | --- | --- | --- |
 | hero | 0.2 | 0 | -1.5 | 0.4 |
-| hero label | 1.2 | -0.1 | -35 | 10 |
+| hero label | 1.2 | -0.1 | -35 | 8.8 |
 | hero dash | 1.2 | -0.2 | 0 | 0.4 |
 | hero title | 1.2 | -0.2 | -24.3 | 6.4 |
-| hero annotation | -10.2 | 0 | 10.9 | 19.5 |
-| search field | 0.2 | 0.4 | -1.5 | -0.1 |
-| sort | -1 | 0.2 | -0.3 | 0 |
-| bar rule | 0.2 | 0.1 | -1.5 | -0.1 |
-| grid | 0.1 | 4.5 | 0.1 | 675 |
-| pagination current | 56.4 | 679.4 | 2.2 | 2.7 |
-| service strip | -15.8 | 682.1 | 30.5 | -20.3 |
+| hero annotation | -10.8 | 0 | 11.5 | 18.4 |
+| search field | -0.7 | -3.7 | 1.2 | -0.1 |
+| sort | -1.3 | -10 | -0.3 | 0 |
+| bar rule | 0.2 | -12.1 | -1.5 | -0.1 |
+| grid | 4 | -12.3 | -3.4 | 669.4 |
+| pagination current | 62.4 | 655 | 2.2 | 2.7 |
+| service strip | -15.8 | 651.5 | 30.5 | -20.3 |
 
 The diff ratio is evidence, not a verdict: an AI or raster design differs from live rendering in fonts and antialiasing. Judge the overlays item by item against the inventory, and list what could not be matched.

@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "CN1",
-    "generatedAt": "2026-12-17T14:35:47.991Z",
+    "generatedAt": "2026-12-23T10:55:38.861Z",
     "spec": "docs/design/fidelity/CN1/spec.json",
     "design": "docs/design/inputs/page-contact-desktop.png",
     "designHash": "00ad1ac2375b61f288032bdd968a4af5013adb10e9ab108222eedca4ed6c5a4b",
@@ -11,10 +11,10 @@
     "specHash": "e7e53f450f5f8ad5d52a66e7e052a1c5bc8724bcc8bdf34f5952593ea6452321",
     "sources": {
         "templates/page.contact.json": "35bbdb5d2f0fa01695855e8d8700b876960d2f10ba72a46c82be62c006ffdfeb",
-        "sections/brand-hero.liquid": "1cec32200d1fa3caa52beaaa73e51aec3857fb86a5c287f97d3d94420aa4e339",
+        "sections/brand-hero.liquid": "362270da551ea318ce9fab087a547c4aa1765154b21a9bc0b471041976629f69",
         "snippets/ring-stage.liquid": "dd901bbb9b09b3c93ec682cb91f282f2a8022a0c442f91595006a1ae7d797034",
-        "sections/main-page-contact.liquid": "eeb00be23099ea1e3288af33514cc0e71efa3ab4fb5166b0c0baca1f6991f855",
-        "sections/support-cards.liquid": "699710968ddc6e786db138495b0da3ffd5206816f57e926e6173619a1e375773",
+        "sections/main-page-contact.liquid": "3a7d8b1ddda035b03232b13d7b458c9c1689400d28029f44d65e0354a2d049d1",
+        "sections/support-cards.liquid": "4e38daade715a541c4d5efd201c8d653d946c4f67d0d0a63242e8456cc619f48",
         "sections/service-strip.liquid": "f73c032b9c02e2171625c4b93ff45c70c4c3d64a2ee89e6c19f023b129d377c9",
         "sections/optician-endorsement.liquid": "70ee6b9fbeb5cb36ec0da09f8ea97d998c7cfbc539cb67a289d9c200b3dad46b",
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
@@ -29,22 +29,22 @@
         "assets/icon-returns.svg": "53cdd2e7caefaf2282df198f15778e656be4cdcea3a9133f0d2627b6af355cc4",
         "assets/icon-arrow-right.svg": "361e5c0ec58db30e3dcf397ee5953f24c52a7fdea03cef526098d0314be31a00",
         "assets/icon-chevron-down.svg": "75153f51dce9400b692e55623e9444fd568fa31720c99555a8f141ecbefe99d7",
-        "snippets/css-variables.liquid": "bc6ba96ddd6654c4e2af6c84a38c8a3beff7514f126ef3c690b2a7a82ab5f4db",
+        "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
-        "tailwind/tailwind.typography.css": "03dbeb0d0d3c9ffb671a7ca6aaa5a9f2b60860549f79b9e772d8396b7bb8ba2b",
-        "assets/tailwind.output.css": "3764d5b270e44c8ed942439ae69a29ef0a478a9e2d4912647b19c072c4f34fa1",
+        "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
+        "assets/tailwind.output.css": "7e28e26eee8655b01bfde9ab31ddbe45f2369716d2f823cc67bb08446baa8391",
         "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7",
         "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
     },
     "artifacts": {
-        "w1440-live.jpg": "21e90921797436749a7f02bbf9be0b8389ff4ed9e9859f32aa41035710004d4e",
+        "w1440-live.jpg": "e2633b391f770b808577de903f7977a377eae61f2be5b214b647bf0711863ff6",
         "w1440-design.jpg": "be643728607c2ec0a89106a1663d39ccead500925d8c0811a114bed01a67cf12",
-        "w1440-side.jpg": "8bd78ab4f6d152b02e7748f21c68a1a4c86199278ad40b223b7da0346188ddc8",
-        "w1440-overlay.jpg": "d617716e0390dd9cb70ba6c2102820348e0123139fbd1cc84c994950c87596e2",
-        "w1440-diff.jpg": "cc50bfa9249f7a5cfe669ecb8fe5c0d3a12c6e66ed22d7b0d354cabf92dfddc8",
-        "w1024-live.jpg": "df8cffb0baded37834b46631ba9076276c1bb2019b47e4b4ab4db346de356952",
-        "w768-live.jpg": "2ab393fc2555e6be8205d78de05e2a8829389d7f9a987a0441c232aef92c9aa2",
-        "w375-live.jpg": "c8d34b47947524e706163b4980581d8d51987500491df8eba40ede5c5e374cf8"
+        "w1440-side.jpg": "f32a359a56a9768d6eb567284079929a4f2ed680d9393778f4b6f4c659d52cb3",
+        "w1440-overlay.jpg": "edfab7525d4aa8740371309c7d32063854a094aa3b15766a714c43ed52a0694d",
+        "w1440-diff.jpg": "f26cfce1e4527425ba324b1b09b759fc6de7639ccb37a41ec0435464dcc49fbf",
+        "w1024-live.jpg": "4b80da1fbc336b64b85af49993a3b9f6f539d2543edfc7cb7fcc013a68afe22a",
+        "w768-live.jpg": "86fa5af3bec41f1f90d496a8dd1fe9f20015b3f32123fd58184068a5b0110625",
+        "w375-live.jpg": "b673f4a8cb32dc6a9457f53b43192d7baf89339f996c7d4d42f99700cba80383"
     },
     "widths": [
         {
@@ -53,7 +53,7 @@
             "scale": 1.0486,
             "frame": {
                 "width": 1425,
-                "height": 2029.5625
+                "height": 2016.328125
             },
             "clip": {
                 "x": 0,
@@ -62,8 +62,8 @@
                 "height": 1947
             },
             "masks": 9,
-            "diffRatio": 0.0786,
-            "comparedPixels": 1939990,
+            "diffRatio": 0.0748,
+            "comparedPixels": 1950267,
             "horizontalOverflow": false,
             "measures": [
                 {
@@ -111,8 +111,8 @@
                 {
                     "name": "breadcrumb rule",
                     "live": {
-                        "x": 56.7,
-                        "y": 84,
+                        "x": 57,
+                        "y": 82.4,
                         "width": 57.8,
                         "height": 4.2
                     },
@@ -123,8 +123,8 @@
                         "height": 2.1
                     },
                     "delta": {
-                        "x": 11.6,
-                        "y": -9.3,
+                        "x": 11.9,
+                        "y": -10.9,
                         "width": -2,
                         "height": 2.1
                     }
@@ -132,8 +132,8 @@
                 {
                     "name": "dash",
                     "live": {
-                        "x": 75.6,
-                        "y": 423.3,
+                        "x": 77,
+                        "y": 418.1,
                         "width": 27.3,
                         "height": 1
                     },
@@ -144,8 +144,8 @@
                         "height": 1
                     },
                     "delta": {
-                        "x": 29.5,
-                        "y": 40.6,
+                        "x": 30.9,
+                        "y": 35.4,
                         "width": -2.1,
                         "height": 0
                     }
@@ -154,7 +154,7 @@
                     "name": "contact bracket",
                     "live": {
                         "x": 299,
-                        "y": 662.2,
+                        "y": 658.7,
                         "width": 54.5,
                         "height": 61.8
                     },
@@ -166,7 +166,7 @@
                     },
                     "delta": {
                         "x": 0.2,
-                        "y": -0.5,
+                        "y": -4,
                         "width": 0,
                         "height": -0.1
                     }
@@ -175,7 +175,7 @@
                     "name": "first field",
                     "live": {
                         "x": 385,
-                        "y": 685.2,
+                        "y": 678.7,
                         "width": 527.3,
                         "height": 60
                     },
@@ -187,7 +187,7 @@
                     },
                     "delta": {
                         "x": 0.2,
-                        "y": -0.6,
+                        "y": -7.1,
                         "width": -0.1,
                         "height": 5.5
                     }
@@ -196,7 +196,7 @@
                     "name": "message field",
                     "live": {
                         "x": 385,
-                        "y": 908.7,
+                        "y": 903.7,
                         "width": 527.3,
                         "height": 159.3
                     },
@@ -208,7 +208,7 @@
                     },
                     "delta": {
                         "x": 0.2,
-                        "y": 13.2,
+                        "y": 8.2,
                         "width": -0.1,
                         "height": -0.1
                     }
@@ -217,7 +217,7 @@
                     "name": "submit",
                     "live": {
                         "x": 385,
-                        "y": 1085.8,
+                        "y": 1080.5,
                         "width": 527.3,
                         "height": 53.5
                     },
@@ -229,7 +229,7 @@
                     },
                     "delta": {
                         "x": 0.2,
-                        "y": 14.2,
+                        "y": 8.9,
                         "width": -0.1,
                         "height": 0
                     }
@@ -259,7 +259,7 @@
                     "name": "support bracket",
                     "live": {
                         "x": 257.1,
-                        "y": 1213.7,
+                        "y": 1204,
                         "width": 40.8,
                         "height": 41.9
                     },
@@ -271,7 +271,7 @@
                     },
                     "delta": {
                         "x": 0.2,
-                        "y": 14.1,
+                        "y": 4.4,
                         "width": -0.1,
                         "height": 0
                     }
@@ -280,8 +280,8 @@
                     "name": "support card 1",
                     "live": {
                         "x": 323.2,
-                        "y": 1213.7,
-                        "width": 348.3,
+                        "y": 1204,
+                        "width": 347.1,
                         "height": 218
                     },
                     "design": {
@@ -292,17 +292,17 @@
                     },
                     "delta": {
                         "x": 0.2,
-                        "y": 14.1,
-                        "width": 0.2,
+                        "y": 4.4,
+                        "width": -1,
                         "height": -0.1
                     }
                 },
                 {
                     "name": "support card 2",
                     "live": {
-                        "x": 684.6,
-                        "y": 1213.7,
-                        "width": 348.3,
+                        "x": 685.2,
+                        "y": 1204,
+                        "width": 347.1,
                         "height": 218
                     },
                     "design": {
@@ -312,18 +312,18 @@
                         "height": 218.1
                     },
                     "delta": {
-                        "x": -0.1,
-                        "y": 14.1,
-                        "width": 0.2,
+                        "x": 0.5,
+                        "y": 4.4,
+                        "width": -1,
                         "height": -0.1
                     }
                 },
                 {
                     "name": "support card 3",
                     "live": {
-                        "x": 1046,
-                        "y": 1213.7,
-                        "width": 348.3,
+                        "x": 1047.3,
+                        "y": 1204,
+                        "width": 347.1,
                         "height": 218
                     },
                     "design": {
@@ -333,9 +333,9 @@
                         "height": 218.1
                     },
                     "delta": {
-                        "x": 0.6,
-                        "y": 14.1,
-                        "width": -0.9,
+                        "x": 1.9,
+                        "y": 4.4,
+                        "width": -2.1,
                         "height": -0.1
                     }
                 },
@@ -343,7 +343,7 @@
                     "name": "philosophy panel",
                     "live": {
                         "x": 16,
-                        "y": 1612.5,
+                        "y": 1599.3,
                         "width": 1393,
                         "height": 389
                     },
@@ -355,7 +355,7 @@
                     },
                     "delta": {
                         "x": 0.3,
-                        "y": 14.5,
+                        "y": 1.3,
                         "width": 0.5,
                         "height": 70.2
                     }
@@ -367,7 +367,7 @@
             "mode": "capture",
             "frame": {
                 "width": 1009,
-                "height": 1462.078125
+                "height": 1492.15625
             },
             "horizontalOverflow": false,
             "measures": [
@@ -392,8 +392,8 @@
                 {
                     "name": "breadcrumb rule",
                     "live": {
-                        "x": 44.8,
-                        "y": 61.3,
+                        "x": 52.5,
+                        "y": 71.3,
                         "width": 40.5,
                         "height": 3
                     }
@@ -401,8 +401,8 @@
                 {
                     "name": "dash",
                     "live": {
-                        "x": 58.1,
-                        "y": 284.4,
+                        "x": 70.2,
+                        "y": 310,
                         "width": 19.1,
                         "height": 1
                     }
@@ -411,7 +411,7 @@
                     "name": "contact bracket",
                     "live": {
                         "x": 214.5,
-                        "y": 464.4,
+                        "y": 467.5,
                         "width": 38.2,
                         "height": 43.4
                     }
@@ -420,7 +420,7 @@
                     "name": "first field",
                     "live": {
                         "x": 274.8,
-                        "y": 480.5,
+                        "y": 485.2,
                         "width": 369.8,
                         "height": 44
                     }
@@ -429,7 +429,7 @@
                     "name": "message field",
                     "live": {
                         "x": 274.8,
-                        "y": 643,
+                        "y": 657.1,
                         "width": 369.8,
                         "height": 111.8
                     }
@@ -438,7 +438,7 @@
                     "name": "submit",
                     "live": {
                         "x": 274.8,
-                        "y": 767.3,
+                        "y": 784.4,
                         "width": 369.8,
                         "height": 44
                     }
@@ -456,7 +456,7 @@
                     "name": "support bracket",
                     "live": {
                         "x": 185.1,
-                        "y": 863.4,
+                        "y": 890.5,
                         "width": 28.6,
                         "height": 29.4
                     }
@@ -465,26 +465,26 @@
                     "name": "support card 1",
                     "live": {
                         "x": 231.4,
-                        "y": 863.4,
-                        "width": 244.3,
+                        "y": 890.5,
+                        "width": 241.6,
                         "height": 152.9
                     }
                 },
                 {
                     "name": "support card 2",
                     "live": {
-                        "x": 484.9,
-                        "y": 863.4,
-                        "width": 244.3,
+                        "x": 486.3,
+                        "y": 890.5,
+                        "width": 241.6,
                         "height": 152.9
                     }
                 },
                 {
                     "name": "support card 3",
                     "live": {
-                        "x": 738.4,
-                        "y": 863.4,
-                        "width": 244.3,
+                        "x": 741.2,
+                        "y": 890.5,
+                        "width": 241.6,
                         "height": 152.9
                     }
                 },
@@ -492,7 +492,7 @@
                     "name": "philosophy panel",
                     "live": {
                         "x": 16,
-                        "y": 1152.8,
+                        "y": 1182.8,
                         "width": 977,
                         "height": 281.3
                     }
@@ -504,7 +504,7 @@
             "mode": "capture",
             "frame": {
                 "width": 753,
-                "height": 1710.53125
+                "height": 1708.1875
             },
             "horizontalOverflow": false,
             "measures": [
@@ -529,8 +529,8 @@
                 {
                     "name": "breadcrumb rule",
                     "live": {
-                        "x": 37.5,
-                        "y": 47.3,
+                        "x": 47.9,
+                        "y": 61.8,
                         "width": 29.9,
                         "height": 3
                     }
@@ -538,8 +538,8 @@
                 {
                     "name": "dash",
                     "live": {
-                        "x": 47.3,
-                        "y": 184.8,
+                        "x": 63.4,
+                        "y": 237.9,
                         "width": 14.1,
                         "height": 1
                     }
@@ -557,7 +557,7 @@
                     "name": "first field",
                     "live": {
                         "x": 16,
-                        "y": 483.2,
+                        "y": 481.2,
                         "width": 721,
                         "height": 48.4
                     }
@@ -566,7 +566,7 @@
                     "name": "message field",
                     "live": {
                         "x": 16,
-                        "y": 664.4,
+                        "y": 661.2,
                         "width": 721,
                         "height": 140
                     }
@@ -575,7 +575,7 @@
                     "name": "submit",
                     "live": {
                         "x": 16,
-                        "y": 818.1,
+                        "y": 814.7,
                         "width": 721,
                         "height": 48
                     }
@@ -602,7 +602,7 @@
                     "name": "support card 1",
                     "live": {
                         "x": 16,
-                        "y": 1155.1,
+                        "y": 1151.6,
                         "width": 721,
                         "height": 52
                     }
@@ -611,7 +611,7 @@
                     "name": "support card 2",
                     "live": {
                         "x": 16,
-                        "y": 1207.1,
+                        "y": 1203.6,
                         "width": 721,
                         "height": 52
                     }
@@ -620,7 +620,7 @@
                     "name": "support card 3",
                     "live": {
                         "x": 16,
-                        "y": 1259.1,
+                        "y": 1255.6,
                         "width": 721,
                         "height": 52
                     }
@@ -629,7 +629,7 @@
                     "name": "philosophy panel",
                     "live": {
                         "x": 16,
-                        "y": 1469.8,
+                        "y": 1467.5,
                         "width": 721,
                         "height": 212.7
                     }
@@ -641,7 +641,7 @@
             "mode": "capture",
             "frame": {
                 "width": 360,
-                "height": 1661.984375
+                "height": 1584.703125
             },
             "horizontalOverflow": false,
             "measures": [
@@ -651,7 +651,7 @@
                         "x": 16,
                         "y": 0,
                         "width": 328,
-                        "height": 198.9
+                        "height": 178.9
                     }
                 },
                 {
@@ -667,7 +667,7 @@
                     "name": "breadcrumb rule",
                     "live": {
                         "x": 16,
-                        "y": 40.5,
+                        "y": 33.5,
                         "width": 32,
                         "height": 2
                     }
@@ -694,7 +694,7 @@
                     "name": "first field",
                     "live": {
                         "x": 16,
-                        "y": 368.3,
+                        "y": 333.3,
                         "width": 328,
                         "height": 48.4
                     }
@@ -703,7 +703,7 @@
                     "name": "message field",
                     "live": {
                         "x": 16,
-                        "y": 549.5,
+                        "y": 505.5,
                         "width": 328,
                         "height": 140
                     }
@@ -712,7 +712,7 @@
                     "name": "submit",
                     "live": {
                         "x": 16,
-                        "y": 702.3,
+                        "y": 656,
                         "width": 328,
                         "height": 48
                     }
@@ -739,7 +739,7 @@
                     "name": "support card 1",
                     "live": {
                         "x": 16,
-                        "y": 1020.8,
+                        "y": 947.5,
                         "width": 328,
                         "height": 52
                     }
@@ -748,7 +748,7 @@
                     "name": "support card 2",
                     "live": {
                         "x": 16,
-                        "y": 1072.8,
+                        "y": 999.5,
                         "width": 328,
                         "height": 52
                     }
@@ -757,7 +757,7 @@
                     "name": "support card 3",
                     "live": {
                         "x": 16,
-                        "y": 1124.8,
+                        "y": 1051.5,
                         "width": 328,
                         "height": 52
                     }
@@ -766,7 +766,7 @@
                     "name": "philosophy panel",
                     "live": {
                         "x": 16,
-                        "y": 1397.3,
+                        "y": 1320,
                         "width": 328,
                         "height": 236.7
                     }
@@ -774,5 +774,5 @@
             ]
         }
     ],
-    "integrity": "cec68a789f4daa35c037de0a584195568329575929fba65f46f45d586b594ff8"
+    "integrity": "337b7fac91255867aa86430081ddd0fdd886b9d5edbb2376bc884eeace75c56f"
 }

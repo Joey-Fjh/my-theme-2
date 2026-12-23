@@ -201,9 +201,9 @@
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        padding-block: 3.05cqi 1.6cqi;
-        padding-inline-start: 2.85cqi;
-        padding-inline-end: 1.2cqi;
+        padding-block: var(--spacing-step-2xl) var(--spacing-step-l);
+        padding-inline-start: var(--spacing-step-2xl);
+        padding-inline-end: var(--spacing-step-m);
         max-width: 39.5cqi;
     }
 
@@ -216,7 +216,7 @@
     .brand-hero__breadcrumb {
         display: flex;
         align-items: baseline;
-        gap: 1.15cqi;
+        gap: var(--spacing-step-m);
         margin: 0;
         font-weight: var(--font-mono-weight);
         color: rgb(var(--color-foreground));
@@ -226,15 +226,15 @@
         display: block;
         width: 4.15cqi;
         height: max(3px, 0.3cqi);
-        margin-block-start: 1.37cqi;
+        margin-block-start: var(--spacing-step-l);
         background-color: rgb(var(--color-accent-background));
     }
 
     .brand-hero__title {
         display: flex;
         flex-direction: column;
-        gap: 0.25cqi;
-        margin: 2.93cqi 0 0 -0.15cqi;
+        gap: var(--spacing-step-3xs);
+        margin: var(--spacing-step-2xl) 0 0 calc(var(--spacing-step-3xs) * -1);
         max-width: 37.5cqi;
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
@@ -252,7 +252,7 @@
     }
 
     .brand-hero__lede {
-        margin: 2.2cqi 0 0;
+        margin: var(--spacing-step-xl) 0 0;
         max-width: 31cqi;
         color: rgb(var(--color-foreground));
     }
@@ -261,8 +261,8 @@
         list-style: none;
         display: flex;
         flex-direction: column;
-        gap: 0.33cqi;
-        margin: 2.05cqi 0 0 1.36cqi;
+        gap: var(--spacing-tight);
+        margin: var(--spacing-step-xl) 0 0 var(--spacing-step-l);
         padding: 0;
         font-weight: var(--font-mono-weight);
         text-transform: none;
@@ -273,8 +273,8 @@
         display: block;
         width: 1.96cqi;
         height: 1px;
-        margin-block-start: 1.7cqi;
-        margin-inline-start: 1.36cqi;
+        margin-block-start: var(--spacing-step-l);
+        margin-inline-start: var(--spacing-step-l);
         background-color: rgb(var(--color-foreground));
     }
 
@@ -366,14 +366,14 @@
     .brand-hero__specs-list {
         display: flex;
         flex-direction: column;
-        gap: 0.1cqi;
+        gap: var(--spacing-step-3xs);
         margin: 0;
     }
 
     .brand-hero__specs-row {
         display: grid;
         grid-template-columns: minmax(3.9cqi, auto) auto;
-        column-gap: 0.95cqi;
+        column-gap: var(--spacing-step-m);
     }
 
     .brand-hero__specs-row--solo {
@@ -396,7 +396,7 @@
         display: block;
         width: 1.89cqi;
         height: 1px;
-        margin-block-start: 1.55cqi;
+        margin-block-start: var(--spacing-step-l);
         background-color: rgb(var(--color-foreground));
     }
 
@@ -407,7 +407,7 @@
         inset-block-start: 27.5cqi;
         display: flex;
         flex-direction: column;
-        gap: 0.2cqi;
+        gap: var(--spacing-step-3xs);
         font-weight: var(--font-mono-weight);
         text-transform: none;
         color: rgb(var(--color-foreground));
@@ -429,8 +429,8 @@
     .brand-hero__intro-band {
         position: relative;
         border-inline: 1px solid var(--color-line);
-        padding-block: 2.15cqi 2.25cqi;
-        padding-inline: 3.15cqi;
+        padding-block: var(--spacing-step-xl);
+        padding-inline: var(--spacing-step-2xl);
     }
 
     .brand-hero__intro {
@@ -477,34 +477,34 @@
 
         .brand-hero__copy {
             max-width: 50%;
-            padding-block: 1.8rem 2.2rem;
+            padding-block: var(--spacing-step-l) var(--spacing-step-xl);
             padding-inline: 0;
         }
 
         .brand-hero__breadcrumb {
-            gap: 0.8rem;
+            gap: var(--spacing-step-s);
         }
 
         .brand-hero__breadcrumb-rule {
             width: 3.2rem;
             height: 2px;
-            margin-block-start: 0.7rem;
+            margin-block-start: var(--spacing-step-s);
         }
 
         .brand-hero__title {
-            gap: 0.2rem;
-            margin: 1.8rem 0 0;
+            gap: var(--spacing-step-3xs);
+            margin: var(--spacing-step-l) 0 0;
             max-width: 100%;
         }
 
         .brand-hero__lede {
-            margin: 1.2rem 0 0;
+            margin: var(--spacing-step-m) 0 0;
             max-width: 100%;
         }
 
         .brand-hero__spec-list {
-            gap: 0.2rem;
-            margin: 1.4rem 0 0;
+            gap: var(--spacing-step-3xs);
+            margin: var(--spacing-step-l) 0 0;
         }
 
         .brand-hero__stage {
@@ -525,7 +525,7 @@
 
         .brand-hero__intro-band {
             border-inline: 0;
-            padding-block: 1.8rem;
+            padding-block: var(--spacing-step-l);
             padding-inline: 0;
         }
 

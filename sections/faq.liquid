@@ -140,7 +140,8 @@
         display: grid;
         grid-template-columns: 27.3% minmax(0, 1fr);
         min-height: 11.289cqi;
-        padding: 1.98cqi 3.55cqi 0.9cqi 2.14cqi;
+        padding: var(--spacing-step-xl) var(--spacing-step-2xl) var(--spacing-step-s)
+            var(--spacing-step-xl);
         border-inline: 1px solid var(--color-line);
     }
 
@@ -172,7 +173,7 @@
 
     .faq-section--split .faq__list {
         gap: 0;
-        margin-block-start: -0.811cqi;
+        margin-block-start: calc(var(--spacing-step-s) * -1);
     }
 
     .faq-section--split .faq__item {
@@ -182,7 +183,7 @@
 
     .faq-section--split .faq__trigger {
         min-height: 3cqi;
-        padding: 0.811cqi 0 0;
+        padding: var(--spacing-step-s) 0 0;
         align-items: flex-start;
     }
 
@@ -210,8 +211,8 @@
     @container faq-shell (max-width: 82rem) {
         .faq-section--split .faq__frame {
             grid-template-columns: minmax(0, 1fr);
-            padding: 2.8rem 2.4rem;
-            gap: 1.6rem;
+            padding: var(--spacing-step-2xl) var(--spacing-step-xl);
+            gap: var(--spacing-step-l);
         }
 
         .faq__divider {
@@ -239,13 +240,13 @@
         container-type: inline-size;
         container-name: faq-frame;
         position: relative;
-        padding-block-start: 3.472cqi;
+        padding-block-start: var(--spacing-step-2xl);
     }
 
     .faq__list {
         display: flex;
         flex-direction: column;
-        gap: 1.08cqi;
+        gap: var(--spacing-group);
     }
 
     .faq__item {
@@ -263,11 +264,11 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 2.4rem;
+        gap: var(--spacing-step-l);
         width: 100%;
         min-height: 5.4cqi;
-        padding-block: 0.75cqi;
-        padding-inline: 3.01cqi 3.28cqi;
+        padding-block: var(--spacing-step-s);
+        padding-inline: var(--spacing-step-2xl);
         border: 0;
         background: transparent;
         text-align: start;
@@ -330,18 +331,18 @@
     }
 
     .faq__body {
-        padding-block-end: 2cqi;
+        padding-block-end: var(--spacing-step-xl);
     }
 
     .faq__rule {
         height: 1px;
-        margin-inline: 0.93cqi;
+        margin-inline: var(--spacing-step-m);
         background-color: var(--color-line);
     }
 
     .faq__answer {
-        margin-block-start: 1.85cqi;
-        padding-inline: 3.01cqi;
+        margin-block-start: var(--spacing-step-l);
+        padding-inline: var(--spacing-step-2xl);
         max-width: 85cqi;
         line-height: calc(var(--font-body-line-height) * 0.89);
         color: rgb(var(--color-foreground));
@@ -350,9 +351,9 @@
     .faq__link {
         display: inline-flex;
         align-items: center;
-        gap: 2.3cqi;
-        margin-block-start: 1.9cqi;
-        margin-inline-start: 3.01cqi;
+        gap: var(--spacing-step-xl);
+        margin-block-start: var(--spacing-step-xl);
+        margin-inline-start: var(--spacing-step-2xl);
         line-height: calc(var(--font-body-line-height) * 0.8);
         text-transform: uppercase;
         text-decoration: none;
@@ -384,8 +385,8 @@
 
     .faq__editor-hint {
         margin: 0;
-        padding-block: 2.4rem;
-        padding-inline: 2rem;
+        padding-block: var(--spacing-step-l);
+        padding-inline: var(--spacing-step-l);
         border: 1px solid var(--color-line);
         font-family: var(--font-mono-family);
         font-size: calc(var(--font-body-scale) * var(--type-step--1));
@@ -396,18 +397,18 @@
 
     @container faq-frame (max-width: 48rem) {
         .faq__frame {
-            padding-block-start: 2rem;
+            padding-block-start: var(--spacing-step-xl);
         }
 
         .faq__list {
-            gap: 1.2rem;
+            gap: var(--spacing-step-l);
         }
 
         .faq__trigger {
             min-height: 4.8rem;
-            padding-block: 1.2rem;
-            padding-inline: 1.4rem;
-            gap: 1.2rem;
+            padding-block: var(--spacing-step-l);
+            padding-inline: var(--spacing-step-l);
+            gap: var(--spacing-step-l);
         }
 
         .faq__icon {
@@ -416,24 +417,24 @@
         }
 
         .faq__rule {
-            margin-inline: 1rem;
+            margin-inline: var(--spacing-step-m);
         }
 
         .faq__body {
-            padding-block-end: 1.6rem;
+            padding-block-end: var(--spacing-step-xl);
         }
 
         .faq__answer {
             max-width: none;
-            margin-block-start: 1.4rem;
-            padding-inline: 1.4rem;
+            margin-block-start: var(--spacing-step-l);
+            padding-inline: var(--spacing-step-l);
         }
 
         .faq__link {
             min-height: 4.4rem;
-            margin-block-start: 0.8rem;
-            margin-inline-start: 1.4rem;
-            gap: 1rem;
+            margin-block-start: var(--spacing-step-m);
+            margin-inline-start: var(--spacing-step-l);
+            gap: var(--spacing-step-m);
         }
 
         .faq__link-arrow {

@@ -200,7 +200,7 @@
         display: flex;
         flex-wrap: nowrap;
         align-items: center;
-        gap: 1.5cqi;
+        gap: var(--spacing-step-l);
         margin: 0;
         padding: 0;
         list-style: none;
@@ -222,7 +222,7 @@
         justify-content: center;
         min-width: 4.4rem;
         min-height: max(4.4rem, 3.617cqi);
-        padding-inline: 2.2cqi;
+        padding-inline: var(--spacing-step-xl);
         border: 1px solid var(--color-line-strong);
         border-radius: 0.3rem;
         background-color: rgb(var(--color-background));
@@ -249,13 +249,13 @@
         }
 
         .listing-tabs__list {
-            gap: 0.8rem;
+            gap: var(--spacing-step-m);
         }
 
         .listing-tabs__tab {
             min-width: 4.4rem;
             min-height: 4.4rem;
-            padding-inline: 1.4rem;
+            padding-inline: var(--spacing-step-l);
         }
     }
 {% endstylesheet %}

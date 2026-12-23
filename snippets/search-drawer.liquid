@@ -147,7 +147,7 @@
 
 {% stylesheet %}
     .ui-dialog__panel.search-drawer {
-        --search-gutter: 3.95rem;
+        --search-gutter: var(--spacing-step-2xl);
         --search-accent: rgb(var(--color-accent-background));
         width: min(100%, 59.1rem);
     }
@@ -163,7 +163,7 @@
         position: relative;
         flex: 1 1 auto;
         min-height: min(50%, 26rem);
-        padding: 3.8rem var(--search-gutter) 3rem;
+        padding: var(--spacing-step-2xl) var(--search-gutter) var(--spacing-step-xl);
         overflow-y: auto;
         overscroll-behavior: contain;
     }
@@ -177,21 +177,21 @@
     .search-drawer__products-header {
         display: flex;
         justify-content: space-between;
-        gap: 1.2rem;
-        margin-inline: -0.5rem;
-        padding-inline: 0.5rem;
+        gap: var(--spacing-step-s);
+        margin-inline: calc(var(--spacing-step-2xs) * -1);
+        padding-inline: var(--spacing-step-2xs);
         border-bottom: 1px solid var(--color-line);
     }
 
     .search-drawer__header {
         align-items: flex-start;
-        padding-bottom: 1.7rem;
+        padding-bottom: var(--spacing-step-m);
     }
 
     .search-drawer__title {
         display: flex;
         align-items: flex-start;
-        gap: 1.7rem;
+        gap: var(--spacing-step-m);
         margin: 0;
         text-transform: uppercase;
     }
@@ -224,8 +224,8 @@
     }
 
     .search-drawer__close {
-        margin-block-start: 0.5rem;
-        margin-inline-end: -0.6rem;
+        margin-block-start: var(--spacing-step-2xs);
+        margin-inline-end: calc(var(--spacing-step-2xs) * -1);
     }
 
     .search-drawer__close-icon {
@@ -243,12 +243,12 @@
     }
 
     .search-drawer__kicker {
-        margin-block-start: 3.4rem;
+        margin-block-start: var(--spacing-step-xl);
     }
 
     .search-drawer__heading {
         width: fit-content;
-        margin: 3.1rem 0 3.8rem;
+        margin: var(--spacing-step-xl) 0 var(--spacing-step-2xl);
         font-weight: var(--font-heading-weight-regular);
         text-transform: uppercase;
     }
@@ -257,7 +257,7 @@
         display: flex;
         align-items: center;
         min-height: 8.1rem;
-        padding-inline: 0.75rem;
+        padding-inline: var(--spacing-step-xs);
         border: 2px solid var(--color-line-strong);
     }
 
@@ -280,7 +280,7 @@
         flex: 1 1 auto;
         min-width: 0;
         min-height: 4.4rem;
-        padding: 0 0.5rem;
+        padding: 0 var(--spacing-step-2xs);
         appearance: none;
         border: 0;
         background: transparent;
@@ -298,21 +298,21 @@
     }
 
     .search-drawer__popular-label {
-        margin-block-start: 2.9rem;
+        margin-block-start: var(--spacing-step-xl);
         color: var(--color-subtle);
     }
 
     .search-drawer__popular {
-        margin-block-start: 0.55rem;
+        margin-block-start: var(--spacing-step-2xs);
     }
 
     .search-drawer__popular-link {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 1.2rem;
+        gap: var(--spacing-step-s);
         min-height: 5.1rem;
-        padding-inline-end: 0.9rem;
+        padding-inline-end: var(--spacing-step-s);
     }
 
     .search-drawer__popular-term {
@@ -335,7 +335,7 @@
     }
 
     .search-drawer__products {
-        margin-block-start: 2.4rem;
+        margin-block-start: var(--spacing-step-l);
         border-top: 1px solid var(--color-line);
     }
 
@@ -345,14 +345,14 @@
     }
 
     .search-drawer__products-label {
-        margin-block-start: 0.6rem;
+        margin-block-start: var(--spacing-step-2xs);
     }
 
     .search-drawer__view-all,
     .search-drawer__message a {
         display: inline-flex;
         align-items: center;
-        gap: 0.6rem;
+        gap: var(--spacing-tight);
         min-height: 4.4rem;
         color: var(--search-accent);
     }
@@ -360,8 +360,8 @@
     .search-drawer__view-all {
         flex-shrink: 0;
         max-width: 45%;
-        margin-inline-end: 4.4rem;
-        margin-block-end: 0.3rem;
+        margin-inline-end: var(--spacing-step-2xl);
+        margin-block-end: var(--spacing-step-3xs);
         font-weight: var(--font-body-weight);
     }
 
@@ -371,24 +371,24 @@
     }
 
     .search-drawer__message {
-        margin-block-start: 2rem;
+        margin-block-start: var(--spacing-step-l);
     }
 
     .search-drawer__tips {
         flex: none;
-        padding: 1.9rem var(--search-gutter) 1.25rem;
+        padding: var(--spacing-step-l) var(--search-gutter) var(--spacing-step-m);
         border-top: 1px solid var(--color-line);
         background: var(--color-surface-muted);
         font-weight: var(--font-body-weight-light);
     }
 
     .search-drawer__tips-label {
-        margin-block-end: 1rem;
+        margin-block-end: var(--spacing-related);
         color: var(--search-accent);
     }
 
     .search-drawer__tips p:last-child {
-        margin-block-start: 0.4rem;
+        margin-block-start: var(--spacing-step-2xs);
         color: var(--color-subtle);
     }
 
@@ -404,17 +404,17 @@
         }
 
         .search-drawer__body {
-            padding-block: 1.6rem;
+            padding-block: var(--spacing-step-xl);
         }
 
         .search-drawer__header {
             align-items: center;
-            padding-bottom: 1.2rem;
+            padding-bottom: var(--spacing-step-l);
         }
 
         .search-drawer__title {
             align-items: center;
-            gap: 1rem;
+            gap: var(--spacing-step-m);
         }
 
         .search-drawer__title::before {
@@ -437,16 +437,16 @@
         .search-drawer__kicker,
         .search-drawer__popular-label,
         .search-drawer__products {
-            margin-block-start: 1.8rem;
+            margin-block-start: var(--spacing-step-xl);
         }
 
         .search-drawer__heading {
-            margin-block: 1rem 1.8rem;
+            margin-block: var(--spacing-step-m) var(--spacing-step-xl);
         }
 
         .search-drawer__field {
             min-height: 5.8rem;
-            padding-inline: 0.2rem;
+            padding-inline: var(--spacing-step-3xs);
         }
 
         .search-drawer__search-icon {
@@ -472,11 +472,11 @@
         }
 
         .search-drawer__tips {
-            padding-block: 1.4rem;
+            padding-block: var(--spacing-step-l);
         }
 
         .search-drawer__tips-label {
-            margin-block-end: 0.5rem;
+            margin-block-end: var(--spacing-step-xs);
         }
     }
 {% endstylesheet %}

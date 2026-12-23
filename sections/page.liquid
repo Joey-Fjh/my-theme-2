@@ -165,7 +165,7 @@
         width: 100%;
         max-width: 78rem;
         margin-inline: auto;
-        padding-block: 2.4rem 4rem;
+        padding-block: var(--spacing-step-2xl) var(--spacing-step-3xl);
     }
 
     @container page-reading-frame (width < 64rem) {
@@ -183,7 +183,7 @@
 
     @container page-reading-frame (width >= 76rem) {
         .page-reading__column {
-            padding-block: 4.8rem 6.4rem;
+            padding-block: var(--spacing-step-2xl) var(--spacing-step-3xl);
         }
     }
 
@@ -204,7 +204,7 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 0.9rem;
+        gap: var(--spacing-related);
         margin: 0;
         padding: 0;
         font-weight: var(--font-mono-weight);
@@ -214,7 +214,7 @@
     .page-reading__breadcrumb-item {
         display: inline-flex;
         align-items: center;
-        gap: 0.9rem;
+        gap: var(--spacing-related);
     }
 
     .page-reading__breadcrumb-link {
@@ -246,15 +246,15 @@
         display: block;
         width: 3.4rem;
         height: 2px;
-        margin-block-start: -0.6rem;
+        margin-block-start: calc(var(--spacing-step-2xs) * -1);
         background-color: rgb(var(--color-accent-background));
     }
 
     .page-reading__title {
         display: flex;
         flex-direction: column;
-        gap: 0.25rem;
-        margin: 2rem 0 0;
+        gap: var(--spacing-step-3xs);
+        margin: var(--spacing-step-l) 0 0;
         color: rgb(var(--color-foreground));
         overflow-wrap: break-word;
     }
@@ -270,7 +270,7 @@
     }
 
     .page-reading__content {
-        margin-block-start: 2.8rem;
+        margin-block-start: var(--spacing-step-xl);
     }
 {% endstylesheet %}
 

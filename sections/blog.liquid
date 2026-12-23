@@ -108,7 +108,7 @@
 
     .blog-tabs {
         position: relative;
-        padding-block-start: 0.9cqi;
+        padding-block-start: var(--spacing-step-s);
     }
 
     .blog-tabs__list {
@@ -116,9 +116,9 @@
         display: flex;
         flex-wrap: nowrap;
         align-items: stretch;
-        gap: 3.1cqi;
+        gap: var(--spacing-step-2xl);
         margin: 0;
-        padding: 0 0 0.1rem 0.9cqi;
+        padding: 0 0 var(--spacing-step-3xs) var(--spacing-step-s);
         overflow-x: auto;
         scrollbar-width: none;
     }
@@ -138,7 +138,7 @@
         justify-content: center;
         min-width: 6.33cqi;
         min-height: max(4.4rem, 3.78cqi);
-        padding-inline: 1.2cqi;
+        padding-inline: var(--spacing-step-m);
         font-weight: var(--font-body-weight);
         text-decoration: none;
         white-space: nowrap;
@@ -183,18 +183,18 @@
 
     .blog-listing__content {
         position: relative;
-        padding-block-start: 1.89cqi;
+        padding-block-start: var(--spacing-step-xl);
     }
 
     .blog-articles-grid {
         display: grid;
         grid-template-columns: 48.11% 50.23%;
         column-gap: 1.66%;
-        row-gap: 1.51cqi;
+        row-gap: var(--spacing-step-l);
     }
 
     .blog-articles-grid > .article-card {
-        padding: 1.13cqi 1.21cqi 1.88cqi;
+        padding: var(--spacing-step-m) var(--spacing-step-m) var(--spacing-step-xl);
     }
 
     .article-card__crosshair {
@@ -209,24 +209,24 @@
     }
 
     .blog-pagination-wrapper {
-        margin-block-start: 1.81cqi;
-        padding-block-end: 1.96cqi;
+        margin-block-start: var(--spacing-step-l);
+        padding-block-end: var(--spacing-step-xl);
     }
 
     @container blog-listing-frame (max-width: 76rem) {
         .blog-tabs {
-            padding-block-start: 0.4rem;
+            padding-block-start: var(--spacing-step-2xs);
         }
 
         .blog-tabs__list {
-            gap: 2rem;
-            padding-inline: 0 0.2rem;
+            gap: var(--spacing-step-xl);
+            padding-inline: 0 var(--spacing-step-3xs);
         }
 
         .blog-tabs__link {
             min-width: 4.4rem;
             min-height: 4.4rem;
-            padding-inline: 0.8rem;
+            padding-inline: var(--spacing-step-m);
         }
 
         .blog-tabs__rule {
@@ -234,16 +234,16 @@
         }
 
         .blog-listing__content {
-            padding-block-start: 2rem;
+            padding-block-start: var(--spacing-step-xl);
         }
 
         .blog-articles-grid {
             grid-template-columns: minmax(0, 1fr);
-            row-gap: 2rem;
+            row-gap: var(--spacing-step-xl);
         }
 
         .blog-articles-grid > .article-card {
-            padding: 1.2rem;
+            padding: var(--spacing-step-m);
         }
 
         .blog-articles-grid .article-card__media {
@@ -252,11 +252,11 @@
         }
 
         .blog-articles-grid .article-card__body {
-            padding: 1.4rem 0.4rem 0.2rem;
+            padding: var(--spacing-step-l) var(--spacing-step-2xs) var(--spacing-step-3xs);
         }
 
         .blog-articles-grid .article-card__title {
-            margin-block-start: 0.6rem;
+            margin-block-start: var(--spacing-step-xs);
         }
 
         .blog-articles-grid .article-card__link {
@@ -266,16 +266,16 @@
         }
 
         .blog-articles-grid .article-card__excerpt {
-            margin-block-start: 0.8rem;
+            margin-block-start: var(--spacing-step-s);
         }
 
         .blog-articles-grid .article-card__footer {
-            padding-block-start: 1.4rem;
+            padding-block-start: var(--spacing-step-l);
         }
 
         .blog-pagination-wrapper {
-            margin-block-start: 2.4rem;
-            padding-block-end: 2.4rem;
+            margin-block-start: var(--spacing-step-xl);
+            padding-block-end: var(--spacing-step-xl);
         }
     }
 {% endstylesheet %}

@@ -343,7 +343,7 @@
         inset-block-start: 3.15cqi;
         display: flex;
         flex-direction: column;
-        gap: 0.58cqi;
+        gap: var(--spacing-step-xs);
         margin: 0;
         font-weight: var(--font-mono-weight);
         color: rgb(var(--color-foreground));
@@ -390,10 +390,10 @@
         display: inline-flex;
         align-items: center;
         justify-content: space-between;
-        gap: 1.4cqi;
+        gap: var(--spacing-step-l);
         min-width: 29.35cqi;
         height: 3.982cqi;
-        padding-inline: 2.2cqi 1.9cqi;
+        padding-inline: var(--spacing-step-xl);
         border: 1px solid rgb(var(--color-foreground));
         border-radius: 0;
         background-color: rgb(var(--color-background));
@@ -493,8 +493,8 @@
     .listing-hero__annotation {
         display: grid;
         grid-template-columns: auto 1fr;
-        column-gap: 1.05cqi;
-        row-gap: 0.4cqi;
+        column-gap: var(--spacing-step-m);
+        row-gap: var(--spacing-tight);
         margin: 0;
         font-weight: var(--font-mono-weight);
         color: rgb(var(--color-foreground));
@@ -511,7 +511,7 @@
         display: block;
         width: 3.08cqi;
         height: 2px;
-        margin-block-start: 1.5cqi;
+        margin-block-start: var(--spacing-step-l);
         background-color: rgb(var(--color-foreground));
     }
 
@@ -521,7 +521,7 @@
         inset-block-start: 4.33cqi;
         display: inline-flex;
         align-items: baseline;
-        gap: 1.35cqi;
+        gap: var(--spacing-step-l);
         margin: 0;
         font-weight: var(--font-mono-weight);
         color: rgb(var(--color-foreground));
@@ -550,7 +550,7 @@
         inset-block-start: 29.58cqi;
         display: flex;
         flex-direction: column;
-        gap: 0.42cqi;
+        gap: var(--spacing-tight);
         margin: 0;
         color: rgb(var(--color-foreground));
         pointer-events: none;
@@ -670,8 +670,8 @@
             z-index: 3;
             width: auto;
             height: auto;
-            padding-block: 1.4rem 2.2rem;
-            padding-inline: 0.4rem 0.8rem;
+            padding-block: var(--spacing-step-l) var(--spacing-step-2xl);
+            padding-inline: var(--spacing-step-xs) var(--spacing-step-m);
             display: flex;
             flex-direction: column;
             align-items: flex-start;
@@ -687,21 +687,21 @@
         }
 
         .listing-hero__label {
-            gap: 0.35rem;
+            gap: var(--spacing-tight);
         }
 
         .listing-hero__dash {
             width: 2rem;
             height: 1.5px;
-            margin-block-start: 1.1rem;
+            margin-block-start: var(--spacing-step-l);
         }
 
         .listing-hero__title {
-            margin-block-start: 2rem;
+            margin-block-start: var(--spacing-step-xl);
         }
 
         .listing-hero__subtitle {
-            margin-block-start: 0.8rem;
+            margin-block-start: var(--spacing-step-m);
         }
 
         .listing-hero__media {
@@ -734,8 +734,8 @@
 
         .listing-hero--breadcrumb .listing-hero__copy {
             width: 100%;
-            padding-block: 1.6rem 1.8rem;
-            padding-inline: 0.4rem;
+            padding-block: var(--spacing-step-xl);
+            padding-inline: var(--spacing-step-xs);
         }
 
         .listing-hero--breadcrumb .listing-hero__breadcrumb,
@@ -745,21 +745,21 @@
         }
 
         .listing-hero--breadcrumb .listing-hero__breadcrumb {
-            gap: 0.8rem;
+            gap: var(--spacing-step-m);
         }
 
         .listing-hero--breadcrumb .listing-hero__breadcrumb-rule {
             width: 4.8rem;
             height: 2px;
-            margin-block-start: 0.8rem;
+            margin-block-start: var(--spacing-step-m);
         }
 
         .listing-hero--breadcrumb .listing-hero__title {
-            margin-block-start: 1.8rem;
+            margin-block-start: var(--spacing-step-xl);
         }
 
         .listing-hero--breadcrumb .listing-hero__subtitle {
-            margin-block-start: 0.8rem;
+            margin-block-start: var(--spacing-step-m);
             max-width: none;
         }
 

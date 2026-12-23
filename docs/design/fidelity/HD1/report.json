@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "HD1",
-    "generatedAt": "2026-12-22T09:22:27.220Z",
+    "generatedAt": "2026-12-23T10:57:21.018Z",
     "spec": "docs/design/fidelity/HD1/spec.json",
     "design": "docs/design/inputs/home-desktop.png",
     "designHash": "186f8d3c712a715f7dd624f174ea165b57298a85145562c9de692ab93958145d",
@@ -22,18 +22,18 @@
         "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
-        "assets/tailwind.output.css": "97a0dae4a293ae6de250c9219fc328e87a8316cab1718b9f6e862eb1f19f68c9",
+        "assets/tailwind.output.css": "7e28e26eee8655b01bfde9ab31ddbe45f2369716d2f823cc67bb08446baa8391",
         "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7"
     },
     "artifacts": {
-        "w1440-live.jpg": "58876257c02db2b629db25e94b7b0ae956ca02da20213d3399dd7004c34fad33",
-        "w1440-design.jpg": "0f1ada802eae820dd5c6fd392b8e07c4e3f00926d899ee9a23cf3833ae6be7b8",
-        "w1440-side.jpg": "ceedd61cc98f89ee55add923a02256f7daefdb95cfe511d8a7739229470671fd",
-        "w1440-overlay.jpg": "08285c7e6bfafcb116ea7669c2d5985a57b786dbafb0c1fb79f19600e87ad3a4",
-        "w1440-diff.jpg": "19fd98db39c817cbc35b965fcf6097693d64e75078fdd58da72a3237a7d85e0b",
-        "w1024-live.jpg": "c96ce6f82ff98b39cdf407e449a99b852ace975fe5bd2143053b6ec0ee1579ad",
-        "w768-live.jpg": "5eb9c70320ccb47e5151868be8d34a9632b92ae917be9b7a9e3c13f35b2a989b",
-        "w375-live.jpg": "0ca0d139ca77b79ea658891f7aa37ec801e786f87efc9c1b169ecd5d4ed6d20b"
+        "w1440-live.jpg": "af0657deae5b56ce4a3273f98cd763c37262872eb36267ab46839c610279c7cb",
+        "w1440-design.jpg": "975e1925e8fa47c91b708b1cc56db66bcbedf1159fae66ced39efe35bf64f2a5",
+        "w1440-side.jpg": "9f055d94d9542f955577b3575069788de3b0314b440a81d7f66fab9ec4939206",
+        "w1440-overlay.jpg": "dfd477d30e0a350d881abaab7034d1ccfb6a9ca8cbcf1ecef16af5bdf39d36fb",
+        "w1440-diff.jpg": "bb1fec4d25f910d89898b0df2a1e54668f8ce23ca885b7e96bb95b2d9d12e315",
+        "w1024-live.jpg": "379644dbddba8170604f599a937bf04c1d143cf2d5f2cd3c86b31d92a79d05d5",
+        "w768-live.jpg": "583bd9bd789a0c8bd48295e5aa05e3df1b67d27a0bedc2179a02a7a783afc686",
+        "w375-live.jpg": "4068acac34873a03604556ef72e05ff39e2a364a6b2cee5fbc6c7ee816a11948"
     },
     "widths": [
         {
@@ -331,5 +331,5 @@
             ]
         }
     ],
-    "integrity": "341d2d4d21a131403720f519ab946d2a14ad62599e1b8ecfacef77409cd76b0f"
+    "integrity": "902999f2b067f4fc7f9b102cb277e6bdf171cb33adcdc80b1a113ef5e0149446"
 }

@@ -64,11 +64,11 @@
 
 {% stylesheet %}
     .search-drawer__empty {
-        padding-block-start: 2rem;
+        padding-block-start: var(--spacing-step-l);
     }
 
     .search-drawer__products-list {
-        padding-block-start: 0.7rem;
+        padding-block-start: var(--spacing-step-xs);
     }
 
     .search-drawer__product {
@@ -76,8 +76,8 @@
         display: grid;
         grid-template-columns: min(39%, 18.75rem) minmax(0, 1fr);
         align-items: start;
-        gap: 2rem;
-        padding-block: 1.4rem 1.55rem;
+        gap: var(--spacing-step-l);
+        padding-block: var(--spacing-step-m);
         border-bottom: 1px solid var(--color-line);
     }
 
@@ -90,8 +90,8 @@
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        padding-block-start: 1.4rem;
-        padding-inline-end: 3.6rem;
+        padding-block-start: var(--spacing-step-m);
+        padding-inline-end: var(--spacing-step-2xl);
     }
 
     .search-drawer__product-title {
@@ -106,13 +106,13 @@
     }
 
     .search-drawer__product-type {
-        margin-block-start: 1.8rem;
+        margin-block-start: var(--spacing-step-l);
         font-weight: var(--font-body-weight-light);
         color: var(--color-subtle);
     }
 
     .search-drawer__price {
-        margin-block-start: 0.8rem;
+        margin-block-start: var(--spacing-step-xs);
         font-weight: var(--font-body-weight);
     }
 
@@ -128,11 +128,11 @@
     @media (width < 48rem) {
         .search-drawer__product {
             grid-template-columns: 32% minmax(0, 1fr);
-            gap: 1.2rem;
+            gap: var(--spacing-step-l);
         }
 
         .search-drawer__details {
-            padding: 0 3rem 0 0;
+            padding: 0 var(--spacing-step-3xl) 0 0;
         }
 
         .search-drawer__product-title::before,
@@ -142,7 +142,7 @@
 
         .search-drawer__product-type,
         .search-drawer__price {
-            margin-block-start: 0.4rem;
+            margin-block-start: var(--spacing-step-xs);
         }
 
         .search-drawer__product-arrow {

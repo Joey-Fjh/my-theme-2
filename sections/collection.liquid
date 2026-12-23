@@ -353,20 +353,20 @@
     }
 
     .collection-page .listing-hero--collection .listing-hero__annotation {
-        column-gap: 2.18cqi;
+        column-gap: var(--spacing-step-xl);
     }
 
     .collection-page .listing-hero--collection .listing-hero__annotation-secondary {
         inset-inline-start: 1.8cqi;
         inset-block-start: 24.5cqi;
-        gap: 0.25cqi;
+        gap: var(--spacing-step-3xs);
         font-weight: var(--font-mono-weight);
         text-transform: none;
     }
 
     /* Menu tabs row (equal-width connected boxes on desktop; scrollable on mobile) */
     .collection-page__tabs-wrap {
-        margin-block-start: 2.48cqi;
+        margin-block-start: var(--spacing-step-xl);
     }
 
     .collection-page .collection-page__tabs-list {
@@ -381,7 +381,7 @@
     .collection-page .collection-page__tab {
         width: 100%;
         min-height: max(4.4rem, 3.76cqi);
-        padding-inline: 1.6cqi;
+        padding-inline: var(--spacing-step-l);
         border-inline-start: 0;
         border-radius: 0;
     }
@@ -390,7 +390,7 @@
     .collection-page__rule {
         width: 100%;
         height: 1px;
-        margin-block-start: 2.26cqi;
+        margin-block-start: var(--spacing-step-xl);
         background-color: var(--cp-line);
     }
 
@@ -402,7 +402,7 @@
     .collection-page__body--with-filters {
         display: grid;
         grid-template-columns: max(21rem, 18.39cqi) minmax(0, 1fr);
-        column-gap: 1.66cqi;
+        column-gap: var(--spacing-step-l);
         align-items: start;
     }
 
@@ -417,14 +417,14 @@
         align-items: center;
         height: 4.9cqi;
         min-height: 5.6rem;
-        padding-inline: 0.3cqi 1.2rem;
+        padding-inline: var(--spacing-step-2xs) var(--spacing-step-s);
         border-block-end: 1px solid var(--cp-line);
     }
 
     .collection-page__filter-heading {
         display: inline-flex;
         align-items: center;
-        gap: 1.05rem;
+        gap: var(--spacing-related);
         margin: 0;
         font-weight: var(--font-mono-weight);
         color: rgb(var(--color-foreground));
@@ -438,7 +438,7 @@
     .collection-page__toolbar-actions {
         display: flex;
         align-items: center;
-        gap: 1rem;
+        gap: var(--spacing-related);
         max-width: 100%;
     }
 
@@ -446,10 +446,10 @@
         display: none;
         align-items: center;
         justify-content: center;
-        gap: 0.8rem;
+        gap: var(--spacing-step-s);
         min-width: 4.4rem;
         min-height: 4.4rem;
-        padding-inline: 1.4rem;
+        padding-inline: var(--spacing-step-l);
         border: 1px solid var(--cp-line-strong);
         border-radius: 0;
         background-color: rgb(var(--color-background));
@@ -471,16 +471,16 @@
     /* Without JavaScript the FILTER trigger is cloaked; a native disclosure reveals the same form inline below the desktop column's width. */
     .collection-page__nojs-filters {
         display: none;
-        margin-block-end: 1.6rem;
+        margin-block-end: var(--spacing-step-l);
         border: 1px solid var(--cp-line);
     }
 
     .collection-page__nojs-summary {
         display: flex;
         align-items: center;
-        gap: 0.8rem;
+        gap: var(--spacing-step-s);
         min-height: 4.4rem;
-        padding-inline: 1.4rem;
+        padding-inline: var(--spacing-step-l);
         font-weight: var(--font-mono-weight);
         color: rgb(var(--color-foreground));
         cursor: pointer;
@@ -504,22 +504,22 @@
         display: flex;
         align-items: center;
         min-height: 5.6rem;
-        padding-inline: 2rem 5.6rem;
+        padding-inline: var(--spacing-step-l) var(--spacing-step-3xl);
         border-block-end: 1px solid var(--cp-line);
     }
 
     .collection-page__drawer-title {
         display: inline-flex;
         align-items: center;
-        gap: 1rem;
+        gap: var(--spacing-related);
         margin: 0;
         font-weight: var(--font-mono-weight);
         color: rgb(var(--color-foreground));
     }
 
     .collection-page__drawer-body {
-        padding-inline: 1.6rem 0.6rem;
-        padding-block-end: 2.4rem;
+        padding-inline: var(--spacing-step-m) var(--spacing-step-2xs);
+        padding-block-end: var(--spacing-step-xl);
     }
 
     .collection-page__main {
@@ -537,7 +537,11 @@
         }
 
         .collection-page__body--with-filters .collection-page__grid .product-card {
-            padding: 1.7cqi 1.9cqi 1.6cqi;
+            padding: var(--spacing-step-l);
+        }
+
+        .collection-page__body--with-filters .collection-page__grid .product-card__footer {
+            gap: var(--spacing-step-m);
         }
 
         .collection-page__body--with-filters .collection-page__grid .product-card__eyebrow {
@@ -549,7 +553,7 @@
             .product-card
             .product-card__media[data-image-mode] {
             height: 11.8cqi;
-            margin-block: 1.2cqi 1.1cqi;
+            margin-block: var(--spacing-step-m);
         }
     }
 
@@ -557,10 +561,10 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 1.5cqi;
+        gap: var(--spacing-step-l);
         min-height: 4.9cqi;
-        padding-block: 1.06cqi 0.98cqi;
-        padding-inline-end: 0.83cqi;
+        padding-block: var(--spacing-step-m);
+        padding-inline-end: var(--spacing-step-s);
     }
 
     .collection-page__summary {
@@ -592,7 +596,7 @@
 
     .collection-page .collection-page__sort-sizer,
     .collection-page .collection-page__sort-select {
-        padding-inline: 0.45cqi 1.8cqi;
+        padding-inline: var(--spacing-step-2xs) var(--spacing-step-xl);
     }
 
     /* Pagination */
@@ -600,13 +604,13 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        padding-block: 2.26cqi 2.55cqi;
+        padding-block: var(--spacing-step-xl) var(--spacing-step-2xl);
     }
 
     /* Empty states */
     .collection-page__empty-wrap {
-        margin-block: 3.2rem 4.8rem;
-        padding: 4.8rem 3.2rem;
+        margin-block: var(--spacing-step-xl) var(--spacing-step-2xl);
+        padding: var(--spacing-step-2xl) var(--spacing-step-xl);
         border: 1px solid var(--cp-line);
         text-align: center;
     }
@@ -621,8 +625,8 @@
         align-items: center;
         justify-content: center;
         min-height: 4.4rem;
-        margin-block-start: 2rem;
-        padding-inline: 2.2rem;
+        margin-block-start: var(--spacing-step-l);
+        padding-inline: var(--spacing-step-l);
         border: 1px solid rgb(var(--color-foreground));
         border-radius: 0;
         background-color: rgb(var(--color-background));
@@ -652,7 +656,7 @@
 
         .collection-page__toolbar {
             min-height: 0;
-            padding-block: 1.4rem 1.2rem;
+            padding-block: var(--spacing-step-l) var(--spacing-step-m);
             padding-inline-end: 0;
         }
 
@@ -698,7 +702,7 @@
         }
 
         .collection-page__tabs-wrap {
-            margin-block-start: 1.4rem;
+            margin-block-start: var(--spacing-step-l);
         }
 
         .collection-page .collection-page__tab-item {
@@ -708,17 +712,17 @@
         .collection-page .collection-page__tab {
             width: auto;
             min-height: 4.4rem;
-            padding-inline: 1.4rem;
+            padding-inline: var(--spacing-step-l);
         }
 
         .collection-page__rule {
-            margin-block-start: 1.4rem;
+            margin-block-start: var(--spacing-step-l);
         }
 
         .collection-page__toolbar {
             flex-wrap: wrap;
-            gap: 1.2rem;
-            padding-block: 1.4rem 1.2rem;
+            gap: var(--spacing-step-l);
+            padding-block: var(--spacing-step-l);
             padding-inline-end: 0;
         }
 
@@ -743,11 +747,11 @@
 
         .collection-page .collection-page__sort-sizer,
         .collection-page .collection-page__sort-select {
-            padding-inline: 0.6rem 2.4rem;
+            padding-inline: var(--spacing-step-s) var(--spacing-step-2xl);
         }
 
         .collection-page__pagination {
-            padding-block: 2rem 2.4rem;
+            padding-block: var(--spacing-step-xl) var(--spacing-step-2xl);
         }
     }
 {% endstylesheet %}
