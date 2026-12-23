@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "OV3",
-    "generatedAt": "2026-12-16T17:39:36.043Z",
+    "generatedAt": "2026-12-23T08:17:23.274Z",
     "spec": "docs/design/fidelity/OV3/spec.json",
     "design": "docs/design/inputs/overlay/quick-view.png",
     "designHash": "34c947633f0154e4613784f571b18e2e8ebfb68e2f367d62f63836080f054401",
@@ -10,13 +10,13 @@
     "diffThreshold": 48,
     "specHash": "448734e2e7a1e57bc6214274ecfd7697c0a843b9988b43cd234f8a5bbc2b0cd1",
     "sources": {
-        "sections/header.liquid": "5547527d7c397554f22a8996b3420ba72f8111fbc9fb052ec114cc319b7b8ec2",
-        "sections/quick-view.liquid": "0a6fbacf90e36ec789f6bfd90b7685ee215624dfd8eea7ef48b38d296f80bf4c",
-        "snippets/quick-view-dialog.liquid": "f7bdb6f73702cd4c2ac33d85b9e32e3b8c56a8fa504df177e0efe083ba719f64",
+        "sections/header.liquid": "05ab4606b6d0a2c77f0a9373c47593823df5e20db1632e718d78ffaba9272360",
+        "sections/quick-view.liquid": "1d4a8417e02b65dd0e6c5dcac666ab3601baf07ee44c463070aafcc6e22dc560",
+        "snippets/quick-view-dialog.liquid": "4f1b4f4af3d944e9d8dcff366eb814261eea42a27f97b7fad26c3179391e1747",
         "assets/quick-view.js": "fae534509179fbc1a646b28c77737aa303c7ad25ff73ed2f0f2ec04254ffba48",
         "snippets/product-card.liquid": "96db857a4958ac8151b2d26a460a1ff367e3e4f00f3476bf9510390d95d80c65",
         "snippets/product-variant-picker.liquid": "e0fedf0665a787dd18189c381c7bdad9dfe97116c1c7b8ce7e6ee61a0535be16",
-        "snippets/buy-buttons.liquid": "1073c0fad62eaf46800df9e5be4408bae7c99c575f33bebf66fcfd22b3637e54",
+        "snippets/buy-buttons.liquid": "71316e7da343a5c2a4ccd890091dde125302f033f943fb9aa0d081b20d8d3d7d",
         "assets/variant-picker.js": "4f76b0dddc73bed9b990856b53df244bbf4aff9f1d400f32a9dff35b1b0ab5e3",
         "assets/buy-buttons.js": "fda9a19a28176f0469eb696a95f266851c3dc950e983063aa2c3e2a5aa9d23ad",
         "snippets/ui-dialog.liquid": "fe8541501e7122d2aa6a8ca616b37ee789238839df566fb25de4542bc5123e2e",
@@ -24,21 +24,21 @@
         "snippets/scripts.liquid": "2e0f3d222981f1a53192cc9421453dd5fdec5c435be8bc021c3551adc14a25a8",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
-        "snippets/css-variables.liquid": "bc6ba96ddd6654c4e2af6c84a38c8a3beff7514f126ef3c690b2a7a82ab5f4db",
+        "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
-        "tailwind/tailwind.typography.css": "05d504b867b4a47132c67b7fdb3cbe6948a9dc4b9caac8bba342a308fb691878",
-        "assets/tailwind.output.css": "ab75c9fed9e74341c565921850645a3ecd6a9fe4defd96ba6f2858612fb97b51",
+        "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
+        "assets/tailwind.output.css": "7e28e26eee8655b01bfde9ab31ddbe45f2369716d2f823cc67bb08446baa8391",
         "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7",
         "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
     },
     "artifacts": {
-        "w1440-live.jpg": "ef42a6b838a09226c5209068955b9ea80ef868dd4c2e6504abf84310196129b3",
+        "w1440-live.jpg": "40e909b6f8f534913d1959e42124222404612cb546fb5d867b25c48492bb5a74",
         "w1440-design.jpg": "ef709f6937af0f05601bc631d285ef249e8a946f9b69468932cbdedf1ff836b9",
-        "w1440-side.jpg": "ff05c23089ffea9edf7d32a55fd454c9640fc642d03b3a7f30fc17f1e797de5c",
-        "w1440-overlay.jpg": "789f4a01474e2f238fa4848b57cbcbc100b28683a07d05a50f90701136ad2556",
-        "w1440-diff.jpg": "54926315eef740584a0b2296c5d8f633b5b8419f19d8fb2153cc7e72c71ca678",
-        "w768-live.jpg": "cdb46c8afb4840b5aee8fe70b746112bc052b6fb5b23e79403fb67fefa001ff0",
-        "w375-live.jpg": "2e309fc1274dab96ec55440455d5fa1ebb08d492658ced5dbc9acffe2e66585f"
+        "w1440-side.jpg": "fd1c78a2278f6f9a7875ca10287f1df27cb8e8fb39af22fa1d49864282a23916",
+        "w1440-overlay.jpg": "67a512525dbeddcf5a9a218ab15b8c8e47fb9fd6d4eed91ce1bc70dee069f95a",
+        "w1440-diff.jpg": "bd52f554cf3ce2b86e96d6622fc03466371bee7c6f0adb6a4fbba0228baadf5a",
+        "w768-live.jpg": "3c433fd33754cfa60816eb0dda0469dd59e0f8299234c046c928cc107f2756ec",
+        "w375-live.jpg": "b87e3df2f6537cc208452d205a14d341646fcc660824996152e2a9afbffc8cd2"
     },
     "widths": [
         {
@@ -47,17 +47,17 @@
             "scale": 1,
             "frame": {
                 "width": 1014,
-                "height": 923.1875
+                "height": 940.0625
             },
             "clip": {
                 "x": 206,
-                "y": 38,
+                "y": 30,
                 "width": 1014,
                 "height": 922
             },
             "masks": 7,
-            "diffRatio": 0.0317,
-            "comparedPixels": 455610,
+            "diffRatio": 0.0422,
+            "comparedPixels": 445792,
             "horizontalOverflow": false,
             "open": [
                 {
@@ -70,7 +70,7 @@
                 {
                     "name": "close",
                     "live": {
-                        "x": 957.5,
+                        "x": 959,
                         "y": 8,
                         "width": 44,
                         "height": 44
@@ -82,7 +82,7 @@
                         "height": 19
                     },
                     "delta": {
-                        "x": -12.5,
+                        "x": -11,
                         "y": -12,
                         "width": 25,
                         "height": 25
@@ -91,10 +91,10 @@
                 {
                     "name": "main media",
                     "live": {
-                        "x": 32,
-                        "y": 66,
-                        "width": 537,
-                        "height": 427
+                        "x": 31,
+                        "y": 66.5,
+                        "width": 539.4,
+                        "height": 428.9
                     },
                     "design": {
                         "x": 32,
@@ -103,19 +103,19 @@
                         "height": 427
                     },
                     "delta": {
-                        "x": 0,
-                        "y": 0,
-                        "width": 0,
-                        "height": 0
+                        "x": -1,
+                        "y": 0.5,
+                        "width": 2.4,
+                        "height": 1.9
                     }
                 },
                 {
                     "name": "thumbnails",
                     "live": {
-                        "x": 32,
-                        "y": 506,
-                        "width": 537,
-                        "height": 102
+                        "x": 31,
+                        "y": 510.4,
+                        "width": 539.4,
+                        "height": 102.5
                     },
                     "design": {
                         "x": 32,
@@ -124,17 +124,17 @@
                         "height": 102
                     },
                     "delta": {
-                        "x": 0,
-                        "y": 0,
-                        "width": 0,
-                        "height": 0
+                        "x": -1,
+                        "y": 4.4,
+                        "width": 2.4,
+                        "height": 0.5
                     }
                 },
                 {
                     "name": "title",
                     "live": {
-                        "x": 622,
-                        "y": 72,
+                        "x": 621.4,
+                        "y": 71.5,
                         "width": 252.5,
                         "height": 25.3
                     },
@@ -145,8 +145,8 @@
                         "height": 29
                     },
                     "delta": {
-                        "x": 2,
-                        "y": 0,
+                        "x": 1.4,
+                        "y": -0.5,
                         "width": -27.5,
                         "height": -3.7
                     }
@@ -154,9 +154,9 @@
                 {
                     "name": "add to cart",
                     "live": {
-                        "x": 622,
-                        "y": 467,
-                        "width": 360,
+                        "x": 621.4,
+                        "y": 465.5,
+                        "width": 361.6,
                         "height": 53
                     },
                     "design": {
@@ -166,18 +166,18 @@
                         "height": 53
                     },
                     "delta": {
-                        "x": 0,
-                        "y": 0,
-                        "width": 1,
+                        "x": -0.6,
+                        "y": -1.5,
+                        "width": 2.6,
                         "height": 0
                     }
                 },
                 {
                     "name": "full details",
                     "live": {
-                        "x": 622,
-                        "y": 538,
-                        "width": 360,
+                        "x": 621.4,
+                        "y": 538.5,
+                        "width": 361.6,
                         "height": 54
                     },
                     "design": {
@@ -187,17 +187,17 @@
                         "height": 54
                     },
                     "delta": {
-                        "x": 0,
-                        "y": 0,
-                        "width": 0,
+                        "x": -0.6,
+                        "y": 0.5,
+                        "width": 1.6,
                         "height": 0
                     }
                 },
                 {
                     "name": "first service item",
                     "live": {
-                        "x": 96,
-                        "y": 662,
+                        "x": 95.3,
+                        "y": 673.9,
                         "width": 108.7,
                         "height": 52.6
                     },
@@ -208,8 +208,8 @@
                         "height": 53
                     },
                     "delta": {
-                        "x": 3,
-                        "y": 0,
+                        "x": 2.3,
+                        "y": 11.9,
                         "width": -3.3,
                         "height": -0.4
                     }
@@ -217,8 +217,8 @@
                 {
                     "name": "first tab",
                     "live": {
-                        "x": 89.6,
-                        "y": 763.9,
+                        "x": 88.1,
+                        "y": 772.8,
                         "width": 71.7,
                         "height": 12.3
                     },
@@ -229,8 +229,8 @@
                         "height": 14
                     },
                     "delta": {
-                        "x": 6.6,
-                        "y": -0.1,
+                        "x": 5.1,
+                        "y": 8.8,
                         "width": -9.3,
                         "height": -1.7
                     }
@@ -238,9 +238,9 @@
                 {
                     "name": "panel copy",
                     "live": {
-                        "x": 64,
-                        "y": 823.6,
-                        "width": 886,
+                        "x": 61,
+                        "y": 831.5,
+                        "width": 892,
                         "height": 47.6
                     },
                     "design": {
@@ -250,9 +250,9 @@
                         "height": 45
                     },
                     "delta": {
-                        "x": 0,
-                        "y": -1.4,
-                        "width": 2,
+                        "x": -3,
+                        "y": 6.5,
+                        "width": 8,
                         "height": 2.6
                     }
                 }
@@ -277,7 +277,7 @@
                 {
                     "name": "close",
                     "live": {
-                        "x": 681,
+                        "x": 684.8,
                         "y": 8,
                         "width": 44,
                         "height": 44
@@ -286,26 +286,26 @@
                 {
                     "name": "main media",
                     "live": {
-                        "x": 17,
-                        "y": 66,
-                        "width": 703.5,
-                        "height": 559.4
+                        "x": 24.2,
+                        "y": 66.7,
+                        "width": 689.1,
+                        "height": 548
                     }
                 },
                 {
                     "name": "thumbnails",
                     "live": {
-                        "x": 17,
-                        "y": 638.4,
-                        "width": 703.5,
-                        "height": 135.9
+                        "x": 24.2,
+                        "y": 626.3,
+                        "width": 689.1,
+                        "height": 133
                     }
                 },
                 {
                     "name": "title",
                     "live": {
-                        "x": 17,
-                        "y": 804.3,
+                        "x": 24.2,
+                        "y": 794,
                         "width": 241.8,
                         "height": 26.3
                     }
@@ -313,35 +313,35 @@
                 {
                     "name": "add to cart",
                     "live": {
-                        "x": 17,
-                        "y": 918.7,
-                        "width": 703.5,
+                        "x": 24.2,
+                        "y": 896,
+                        "width": 689.1,
                         "height": 53
                     }
                 },
                 {
                     "name": "full details",
                     "live": {
-                        "x": 17,
-                        "y": 989.7,
-                        "width": 703.5,
+                        "x": 24.2,
+                        "y": 964.5,
+                        "width": 689.1,
                         "height": 54
                     }
                 },
                 {
                     "name": "first service item",
                     "live": {
-                        "x": 138.5,
-                        "y": 1086.7,
+                        "x": 142.1,
+                        "y": 1065.9,
                         "width": 108.7,
-                        "height": 52.6
+                        "height": 51.5
                     }
                 },
                 {
                     "name": "first tab",
                     "live": {
-                        "x": 31.1,
-                        "y": 1255.7,
+                        "x": 38.3,
+                        "y": 1228.3,
                         "width": 71.7,
                         "height": 12.3
                     }
@@ -349,9 +349,9 @@
                 {
                     "name": "panel copy",
                     "live": {
-                        "x": 17,
-                        "y": 1304.9,
-                        "width": 703.5,
+                        "x": 24.2,
+                        "y": 1284.6,
+                        "width": 689.1,
                         "height": 44.8
                     }
                 }
@@ -362,7 +362,7 @@
             "mode": "capture",
             "frame": {
                 "width": 348,
-                "height": 987.984375
+                "height": 948.609375
             },
             "horizontalOverflow": false,
             "open": [
@@ -376,7 +376,7 @@
                 {
                     "name": "close",
                     "live": {
-                        "x": 291.5,
+                        "x": 297,
                         "y": 8,
                         "width": 44,
                         "height": 44
@@ -385,26 +385,26 @@
                 {
                     "name": "main media",
                     "live": {
-                        "x": 17,
-                        "y": 66,
-                        "width": 314,
-                        "height": 249.7
+                        "x": 19,
+                        "y": 65,
+                        "width": 310,
+                        "height": 246.5
                     }
                 },
                 {
                     "name": "thumbnails",
                     "live": {
-                        "x": 17,
-                        "y": 328.7,
-                        "width": 314,
-                        "height": 56.6
+                        "x": 19,
+                        "y": 320.5,
+                        "width": 310,
+                        "height": 55.8
                     }
                 },
                 {
                     "name": "title",
                     "live": {
-                        "x": 17,
-                        "y": 415.3,
+                        "x": 19,
+                        "y": 403.3,
                         "width": 164.3,
                         "height": 17.6
                     }
@@ -412,35 +412,35 @@
                 {
                     "name": "add to cart",
                     "live": {
-                        "x": 17,
-                        "y": 519.3,
-                        "width": 314,
+                        "x": 19,
+                        "y": 485.3,
+                        "width": 310,
                         "height": 53
                     }
                 },
                 {
                     "name": "full details",
                     "live": {
-                        "x": 17,
-                        "y": 590.3,
-                        "width": 314,
+                        "x": 19,
+                        "y": 550.3,
+                        "width": 310,
                         "height": 54
                     }
                 },
                 {
                     "name": "first service item",
                     "live": {
-                        "x": 41.1,
-                        "y": 687.3,
+                        "x": 42.1,
+                        "y": 641.3,
                         "width": 108.7,
-                        "height": 52.6
+                        "height": 50.6
                     }
                 },
                 {
                     "name": "first tab",
                     "live": {
-                        "x": 31.1,
-                        "y": 856.3,
+                        "x": 33.1,
+                        "y": 793.3,
                         "width": 71.7,
                         "height": 12.3
                     }
@@ -448,14 +448,14 @@
                 {
                     "name": "panel copy",
                     "live": {
-                        "x": 17,
-                        "y": 905.4,
-                        "width": 314,
+                        "x": 19,
+                        "y": 844.4,
+                        "width": 310,
                         "height": 67.2
                     }
                 }
             ]
         }
     ],
-    "integrity": "21c6ef5adaf226c9a03e951b356e08324f73d5d18c7dd38c4dfa269f2c7e5e7c"
+    "integrity": "e1349d1178ba38f6f972772f1fc5b3fea9f1ed94740ad6052e2c875204a2841e"
 }

@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "CT2",
-    "generatedAt": "2026-12-22T09:21:42.281Z",
+    "generatedAt": "2026-12-23T08:44:56.048Z",
     "spec": "docs/design/fidelity/CT2/spec.json",
     "design": "docs/design/inputs/cart-desktop.png",
     "designHash": "0f79988bcc4e805a425c5400659eba0c7ecf23111d8bf2fb4cfe7aaf1f29f98e",
@@ -10,7 +10,7 @@
     "diffThreshold": 48,
     "specHash": "8302e09dfcdcc966b86de4d97e752664840f6bf1dc0ce30410471e9e9eb4bd24",
     "sources": {
-        "sections/cart-recommendations.liquid": "94cdfff8c76d30b0b703b2081bb5ad76a47de9baf85e7263de6c6ebb53c7fae2",
+        "sections/cart-recommendations.liquid": "e79165d4792a470c950de18f621741ee20c7bcc145f5dd753d119748d07758fc",
         "assets/cart-recommendations.js": "606a9f90bbe374e76a386111292d32499928a0ba5fc5af0dfae09de428aa8a0b",
         "snippets/product-card.liquid": "96db857a4958ac8151b2d26a460a1ff367e3e4f00f3476bf9510390d95d80c65",
         "sections/featured-frames.liquid": "676dd149c37d8da8bbfeec993a42188fa8581ed8de3c8472dacaa3abd7ffdc72",
@@ -24,18 +24,18 @@
         "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
-        "assets/tailwind.output.css": "97a0dae4a293ae6de250c9219fc328e87a8316cab1718b9f6e862eb1f19f68c9",
+        "assets/tailwind.output.css": "7e28e26eee8655b01bfde9ab31ddbe45f2369716d2f823cc67bb08446baa8391",
         "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7"
     },
     "artifacts": {
-        "w1440-live.jpg": "0251c7c1b8be4925ad4519885b618469fea2524c980f3def89e14e6aaad0ce78",
+        "w1440-live.jpg": "3829eb0c36dd9c6a2f9cf23b94cc35f0e82bdf5409d707f8af59fbee62939c6e",
         "w1440-design.jpg": "a53bd1505530e0797eca4d50f79530f1a6c4a58f90e950475d51d702e6848990",
-        "w1440-side.jpg": "667d67aac43fd4f9027852f1e3af64bacde74169e375bbbaac5494dffebeb09a",
-        "w1440-overlay.jpg": "7cffbf76366d07eb222dd2dee97603b7646684b50da857fc767de4c24400fa7b",
-        "w1440-diff.jpg": "465859a15c04e0d0c07a366afe0b8629861e744f36b474bcb7bf9b0c555edfb6",
-        "w1024-live.jpg": "7f273c5e4222712d48118df66c4d8f2a118feb8adc50e1ce13689e4634707519",
-        "w768-live.jpg": "7935e3f3878273d1914358f073c68ad018a6c4935a09ee12cac56d419a85bd5d",
-        "w375-live.jpg": "acc469bbd95a4c632af358c082d75ba90c77c3159e91ace263b6db8b580b6e38"
+        "w1440-side.jpg": "1b62328768074d775d3eb13cd7fb3fd60d29690a9f1634aadf4a4c6d9e3582d3",
+        "w1440-overlay.jpg": "16c5bddf5f70670da17d7190fd21f8ae6a6a2d8a1314510d67fcbfbc245df494",
+        "w1440-diff.jpg": "7e9861853d1326e8eb708c58f6c7a9fc9c7748d9c4800149cf164a38d3bdf957",
+        "w1024-live.jpg": "e0087b41124ff8ac1c21cd4a729601ec9ea2c36fe91abec371adec753f40381d",
+        "w768-live.jpg": "81db24d07346bf115488fa3ddf94bbd3d87400993ce9982b51f4b45a11db2293",
+        "w375-live.jpg": "3c0c647c8eb8361b2e8b65db39bbf9774432100159de2aac23440bab93574755"
     },
     "widths": [
         {
@@ -44,23 +44,23 @@
             "scale": 1.0442,
             "frame": {
                 "width": 1393,
-                "height": 583.734375
+                "height": 585.671875
             },
             "clip": {
                 "x": 8,
-                "y": 1352,
+                "y": 1355,
                 "width": 1410,
                 "height": 582
             },
             "masks": 28,
-            "diffRatio": 0.0111,
-            "comparedPixels": 430544,
+            "diffRatio": 0.0123,
+            "comparedPixels": 427832,
             "horizontalOverflow": false,
             "measures": [
                 {
                     "name": "heading slashes",
                     "live": {
-                        "x": 33.3,
+                        "x": 31,
                         "y": 27.1,
                         "width": 18.1,
                         "height": 25
@@ -72,7 +72,7 @@
                         "height": 19.8
                     },
                     "delta": {
-                        "x": -0.1,
+                        "x": -2.4,
                         "y": -2.1,
                         "width": -0.7,
                         "height": 5.2
@@ -81,7 +81,7 @@
                 {
                     "name": "heading",
                     "live": {
-                        "x": 68.1,
+                        "x": 64.1,
                         "y": 27.1,
                         "width": 230.3,
                         "height": 25
@@ -93,7 +93,7 @@
                         "height": 18.8
                     },
                     "delta": {
-                        "x": -0.8,
+                        "x": -4.8,
                         "y": -3.2,
                         "width": -37,
                         "height": 6.2
@@ -102,10 +102,10 @@
                 {
                     "name": "view all",
                     "live": {
-                        "x": 1240.8,
-                        "y": 25.7,
-                        "width": 118.9,
-                        "height": 27.8
+                        "x": 1241.8,
+                        "y": 25.2,
+                        "width": 120.2,
+                        "height": 28.8
                     },
                     "design": {
                         "x": 1251,
@@ -114,18 +114,18 @@
                         "height": 10.4
                     },
                     "delta": {
-                        "x": -10.2,
-                        "y": -9.8,
-                        "width": 9.3,
-                        "height": 17.4
+                        "x": -9.2,
+                        "y": -10.3,
+                        "width": 10.6,
+                        "height": 18.4
                     }
                 },
                 {
                     "name": "grid",
                     "live": {
-                        "x": 21.8,
+                        "x": 21,
                         "y": 78.2,
-                        "width": 1350.4,
+                        "width": 1351,
                         "height": 476.5
                     },
                     "design": {
@@ -135,18 +135,18 @@
                         "height": 477.2
                     },
                     "delta": {
-                        "x": 0.9,
+                        "x": 0.1,
                         "y": 0.9,
-                        "width": -1.9,
+                        "width": -1.3,
                         "height": -0.7
                     }
                 },
                 {
                     "name": "first card",
                     "live": {
-                        "x": 21.8,
+                        "x": 21,
                         "y": 78.2,
-                        "width": 329,
+                        "width": 330.3,
                         "height": 476.5
                     },
                     "design": {
@@ -156,18 +156,18 @@
                         "height": 477.2
                     },
                     "delta": {
-                        "x": 0.9,
+                        "x": 0.1,
                         "y": 0.9,
-                        "width": -5.2,
+                        "width": -3.9,
                         "height": -0.7
                     }
                 },
                 {
                     "name": "last card",
                     "live": {
-                        "x": 1043.2,
+                        "x": 1041.8,
                         "y": 78.2,
-                        "width": 329,
+                        "width": 330.3,
                         "height": 476.5
                     },
                     "design": {
@@ -177,9 +177,9 @@
                         "height": 477.2
                     },
                     "delta": {
-                        "x": 0,
+                        "x": -1.4,
                         "y": 0.9,
-                        "width": -1,
+                        "width": 0.3,
                         "height": -0.7
                     }
                 }
@@ -190,14 +190,14 @@
             "mode": "capture",
             "frame": {
                 "width": 977,
-                "height": 410.03125
+                "height": 416.671875
             },
             "horizontalOverflow": false,
             "measures": [
                 {
                     "name": "heading slashes",
                     "live": {
-                        "x": 23.7,
+                        "x": 27.6,
                         "y": 15.8,
                         "width": 17.8,
                         "height": 24.5
@@ -206,7 +206,7 @@
                 {
                     "name": "heading",
                     "live": {
-                        "x": 53.1,
+                        "x": 58.6,
                         "y": 15.8,
                         "width": 225.7,
                         "height": 24.5
@@ -215,36 +215,36 @@
                 {
                     "name": "view all",
                     "live": {
-                        "x": 845.6,
-                        "y": 15.5,
-                        "width": 107.7,
-                        "height": 25
+                        "x": 837.1,
+                        "y": 15.6,
+                        "width": 112.3,
+                        "height": 24.9
                     }
                 },
                 {
                     "name": "grid",
                     "live": {
-                        "x": 15.6,
+                        "x": 18.7,
                         "y": 55.1,
-                        "width": 946.5,
+                        "width": 939.5,
                         "height": 334
                     }
                 },
                 {
                     "name": "first card",
                     "live": {
-                        "x": 15.6,
+                        "x": 18.7,
                         "y": 55.1,
-                        "width": 230.6,
+                        "width": 228.2,
                         "height": 334
                     }
                 },
                 {
                     "name": "last card",
                     "live": {
-                        "x": 731.5,
+                        "x": 730,
                         "y": 55.1,
-                        "width": 230.6,
+                        "width": 228.3,
                         "height": 334
                     }
                 }
@@ -255,7 +255,7 @@
             "mode": "capture",
             "frame": {
                 "width": 721,
-                "height": 1164.078125
+                "height": 1172.328125
             },
             "horizontalOverflow": false,
             "measures": [
@@ -271,7 +271,7 @@
                 {
                     "name": "heading",
                     "live": {
-                        "x": 38.6,
+                        "x": 41.6,
                         "y": 12.6,
                         "width": 221.1,
                         "height": 23.9
@@ -280,9 +280,9 @@
                 {
                     "name": "view all",
                     "live": {
-                        "x": 623.5,
+                        "x": 621.8,
                         "y": 12.5,
-                        "width": 84.9,
+                        "width": 86.6,
                         "height": 24
                     }
                 },
@@ -320,7 +320,7 @@
             "mode": "capture",
             "frame": {
                 "width": 328,
-                "height": 603.3125
+                "height": 616
             },
             "horizontalOverflow": false,
             "measures": [
@@ -328,7 +328,7 @@
                     "name": "heading slashes",
                     "live": {
                         "x": 10,
-                        "y": 10,
+                        "y": 11,
                         "width": 12,
                         "height": 16
                     }
@@ -336,8 +336,8 @@
                 {
                     "name": "heading",
                     "live": {
-                        "x": 25.9,
-                        "y": 10,
+                        "x": 31,
+                        "y": 11,
                         "width": 153.1,
                         "height": 16
                     }
@@ -346,7 +346,7 @@
                     "name": "view all",
                     "live": {
                         "x": 231.9,
-                        "y": 6,
+                        "y": 7,
                         "width": 86.1,
                         "height": 24
                     }
@@ -355,7 +355,7 @@
                     "name": "grid",
                     "live": {
                         "x": 10,
-                        "y": 35,
+                        "y": 37,
                         "width": 308,
                         "height": 560
                     }
@@ -364,7 +364,7 @@
                     "name": "first card",
                     "live": {
                         "x": 10,
-                        "y": 35,
+                        "y": 37,
                         "width": 308,
                         "height": 133.3
                     }
@@ -373,7 +373,7 @@
                     "name": "last card",
                     "live": {
                         "x": 10,
-                        "y": 461.8,
+                        "y": 463.8,
                         "width": 308,
                         "height": 133.3
                     }
@@ -381,5 +381,5 @@
             ]
         }
     ],
-    "integrity": "b5460112ccbd4bdcc56408bfe6c0d778f1182fb3900fa9e4695e34b718c5a9a2"
+    "integrity": "81996570f4cf40f13830357cba3d238c6bef5c21e9818f080bde385b85e6f697"
 }

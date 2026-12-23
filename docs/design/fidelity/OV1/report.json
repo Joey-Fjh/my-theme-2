@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "OV1",
-    "generatedAt": "2026-12-22T09:22:52.939Z",
+    "generatedAt": "2026-12-23T08:17:08.798Z",
     "spec": "docs/design/fidelity/OV1/spec.json",
     "design": "docs/design/inputs/overlay/cart-overlay.png",
     "designHash": "72faf1a7d226c4132cbc342023d087935cd9ab1d6cc82b608130c4e744a3b62a",
@@ -11,7 +11,7 @@
     "specHash": "5a3d8981186baaa0cc7432f949c2dd2766ad3dc9b5ea05edc8cb177dd68bb389",
     "sources": {
         "sections/header.liquid": "05ab4606b6d0a2c77f0a9373c47593823df5e20db1632e718d78ffaba9272360",
-        "snippets/cart-drawer.liquid": "afbb7bdde1948dbaeab042af2b0cf38163950463b3cf70219d1011f6209d9852",
+        "snippets/cart-drawer.liquid": "877cdd6add41a00b01d857fd3451275baaa35a50eced6ba4b852b5b6a958bc74",
         "assets/cart-drawer.js": "0d6c63482517282640ad8338fe80e3f8ffb975303b0fcfbcd3953fa2dec7f8ab",
         "snippets/ui-dialog.liquid": "fe8541501e7122d2aa6a8ca616b37ee789238839df566fb25de4542bc5123e2e",
         "assets/dialog.js": "7ea208c6716d16e3d8303c11a8c60c050471598617d006928c623a8f1f70d8e0",
@@ -23,18 +23,18 @@
         "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
-        "assets/tailwind.output.css": "97a0dae4a293ae6de250c9219fc328e87a8316cab1718b9f6e862eb1f19f68c9",
+        "assets/tailwind.output.css": "7e28e26eee8655b01bfde9ab31ddbe45f2369716d2f823cc67bb08446baa8391",
         "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7",
         "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
     },
     "artifacts": {
-        "w1440-live.jpg": "9e453bba15f8cd1cf6b668a0d2c4356e16e0f8da6d132d2cdefaa08a4ccf2b1f",
+        "w1440-live.jpg": "f9cf4c7770db5a457e9d910e1fd4e5aab03cfea2ad4dd40673ba43c49174fc5c",
         "w1440-design.jpg": "547bf41fcd168bc808b82057ef5a65c96c156570bd0409071fdb452994da36a4",
-        "w1440-side.jpg": "c122a15031048c0d9adb926bf8211ae1db8888ddb0253f44a5645f26b5394746",
-        "w1440-overlay.jpg": "01761139e7d117d864cee6a1f2ecb6ed4995aa2f7ffd4a4ff14df37cd517ce00",
-        "w1440-diff.jpg": "555098957209ef56d59e098334f78e9e1265b8d3ae48db887b18bcb51adabe1f",
-        "w768-live.jpg": "5f5380063582178473bd4fd35e6d2c95f88638f6ffb08ba5db1743d8b58d04dd",
-        "w375-live.jpg": "ee2f37e654cd0ebf60007cde833aa111665bbad7e91395577c7a3aa7144b0f2b"
+        "w1440-side.jpg": "22cad4b91b6dcb6121bfbf4f03b094dd89413a38bce3a53f9f9d8b2d26508cf8",
+        "w1440-overlay.jpg": "0fad632be6573cb538d47fca80074208c366ffd83e10ffa6ba81e3ccedf53320",
+        "w1440-diff.jpg": "f6c39023ae9432069b3faaf066290b170c8c89c6b0b14ba3db2da8bc520e717e",
+        "w768-live.jpg": "d739cded0f6158a0bcf2a52a8dca2a89316587fe8867ad89d450d994486fc759",
+        "w375-live.jpg": "db26ace12330ab491c1e2cf32e6e42f5a7a06ca3ff1d3caf4e9fe9d385a8bc64"
     },
     "widths": [
         {
@@ -52,8 +52,8 @@
                 "height": 1025
             },
             "masks": 13,
-            "diffRatio": 0.0487,
-            "comparedPixels": 226877,
+            "diffRatio": 0.1048,
+            "comparedPixels": 223251,
             "horizontalOverflow": false,
             "open": [
                 {
@@ -66,8 +66,8 @@
                 {
                     "name": "title",
                     "live": {
-                        "x": 23.5,
-                        "y": 32.4,
+                        "x": 21,
+                        "y": 31.4,
                         "width": 119.3,
                         "height": 21.1
                     },
@@ -78,8 +78,8 @@
                         "height": 22
                     },
                     "delta": {
-                        "x": 1,
-                        "y": -0.6,
+                        "x": -1.5,
+                        "y": -1.6,
                         "width": -18.4,
                         "height": -0.9
                     }
@@ -87,8 +87,8 @@
                 {
                     "name": "close",
                     "live": {
-                        "x": 371.5,
-                        "y": 21,
+                        "x": 371,
+                        "y": 20,
                         "width": 44,
                         "height": 44
                     },
@@ -99,8 +99,8 @@
                         "height": 16
                     },
                     "delta": {
-                        "x": -3.4,
-                        "y": -11.5,
+                        "x": -3.9,
+                        "y": -12.5,
                         "width": 27.5,
                         "height": 28
                     }
@@ -108,9 +108,9 @@
                 {
                     "name": "progress track",
                     "live": {
-                        "x": 23.5,
-                        "y": 123.5,
-                        "width": 382,
+                        "x": 21,
+                        "y": 127,
+                        "width": 384,
                         "height": 9
                     },
                     "design": {
@@ -120,17 +120,17 @@
                         "height": 9
                     },
                     "delta": {
-                        "x": 1.5,
-                        "y": -0.1,
-                        "width": -1.5,
+                        "x": -1,
+                        "y": 3.4,
+                        "width": 0.5,
                         "height": 0
                     }
                 },
                 {
                     "name": "first line image",
                     "live": {
-                        "x": 23.5,
-                        "y": 188.3,
+                        "x": 21,
+                        "y": 192,
                         "width": 84,
                         "height": 72
                     },
@@ -141,8 +141,8 @@
                         "height": 72.1
                     },
                     "delta": {
-                        "x": 1,
-                        "y": 0.1,
+                        "x": -1.5,
+                        "y": 3.8,
                         "width": -0.1,
                         "height": -0.1
                     }
@@ -150,8 +150,8 @@
                 {
                     "name": "first line remove",
                     "live": {
-                        "x": 373.5,
-                        "y": 171.3,
+                        "x": 371,
+                        "y": 172,
                         "width": 44,
                         "height": 44
                     },
@@ -162,8 +162,8 @@
                         "height": 18
                     },
                     "delta": {
-                        "x": -11.5,
-                        "y": -11.9,
+                        "x": -14,
+                        "y": -11.2,
                         "width": 28.5,
                         "height": 26
                     }
@@ -171,8 +171,8 @@
                 {
                     "name": "first line stepper",
                     "live": {
-                        "x": 271.5,
-                        "y": 213.3,
+                        "x": 271,
+                        "y": 216,
                         "width": 134,
                         "height": 46
                     },
@@ -183,8 +183,8 @@
                         "height": 36
                     },
                     "delta": {
-                        "x": -26.4,
-                        "y": -4,
+                        "x": -26.9,
+                        "y": -1.3,
                         "width": 27.9,
                         "height": 10
                     }
@@ -192,8 +192,8 @@
                 {
                     "name": "subtotal label",
                     "live": {
-                        "x": 23.5,
-                        "y": 540,
+                        "x": 21,
+                        "y": 553.2,
                         "width": 137.7,
                         "height": 17.6
                     },
@@ -204,8 +204,8 @@
                         "height": 15
                     },
                     "delta": {
-                        "x": 0.5,
-                        "y": 0.9,
+                        "x": -2,
+                        "y": 14.1,
                         "width": 12.6,
                         "height": 2.6
                     }
@@ -213,9 +213,9 @@
                 {
                     "name": "checkout",
                     "live": {
-                        "x": 23.5,
-                        "y": 580,
-                        "width": 382,
+                        "x": 21,
+                        "y": 591.2,
+                        "width": 384,
                         "height": 48
                     },
                     "design": {
@@ -225,18 +225,18 @@
                         "height": 48.1
                     },
                     "delta": {
-                        "x": 1.5,
-                        "y": 0.8,
-                        "width": -1.5,
+                        "x": -1,
+                        "y": 12,
+                        "width": 0.5,
                         "height": -0.1
                     }
                 },
                 {
                     "name": "view cart",
                     "live": {
-                        "x": 23.5,
-                        "y": 642.5,
-                        "width": 382,
+                        "x": 21,
+                        "y": 654.2,
+                        "width": 384,
                         "height": 47.5
                     },
                     "design": {
@@ -246,17 +246,17 @@
                         "height": 47.6
                     },
                     "delta": {
-                        "x": 1.5,
-                        "y": 0.7,
-                        "width": -1.5,
+                        "x": -1,
+                        "y": 12.4,
+                        "width": 0.5,
                         "height": -0.1
                     }
                 },
                 {
                     "name": "recommendations title",
                     "live": {
-                        "x": 23.5,
-                        "y": 753,
+                        "x": 21,
+                        "y": 762.7,
                         "width": 169.8,
                         "height": 22
                     },
@@ -267,8 +267,8 @@
                         "height": 19.5
                     },
                     "delta": {
-                        "x": -1,
-                        "y": 1.1,
+                        "x": -3.5,
+                        "y": 10.8,
                         "width": -5.9,
                         "height": 2.5
                     }
@@ -276,8 +276,8 @@
                 {
                     "name": "first recommendation add",
                     "live": {
-                        "x": 43.8,
-                        "y": 938,
+                        "x": 42,
+                        "y": 948.7,
                         "width": 145,
                         "height": 44
                     },
@@ -288,8 +288,8 @@
                         "height": 37.5
                     },
                     "delta": {
-                        "x": -1.3,
-                        "y": 9.4,
+                        "x": -3.1,
+                        "y": 20.1,
                         "width": 0.3,
                         "height": 6.5
                     }
@@ -315,8 +315,8 @@
                 {
                     "name": "title",
                     "live": {
-                        "x": 22.5,
-                        "y": 32.7,
+                        "x": 15.5,
+                        "y": 27.1,
                         "width": 116.8,
                         "height": 20.6
                     }
@@ -324,8 +324,8 @@
                 {
                     "name": "close",
                     "live": {
-                        "x": 704.5,
-                        "y": 21,
+                        "x": 705.1,
+                        "y": 15.5,
                         "width": 44,
                         "height": 44
                     }
@@ -333,17 +333,17 @@
                 {
                     "name": "progress track",
                     "live": {
-                        "x": 22.5,
-                        "y": 123.5,
-                        "width": 716,
+                        "x": 15.5,
+                        "y": 112.3,
+                        "width": 725.9,
                         "height": 9
                     }
                 },
                 {
                     "name": "first line image",
                     "live": {
-                        "x": 22.5,
-                        "y": 188.3,
+                        "x": 15.5,
+                        "y": 164.8,
                         "width": 84,
                         "height": 72
                     }
@@ -351,8 +351,8 @@
                 {
                     "name": "first line remove",
                     "live": {
-                        "x": 706.5,
-                        "y": 171.3,
+                        "x": 705.1,
+                        "y": 149.3,
                         "width": 44,
                         "height": 44
                     }
@@ -360,8 +360,8 @@
                 {
                     "name": "first line stepper",
                     "live": {
-                        "x": 604.5,
-                        "y": 213.3,
+                        "x": 607.4,
+                        "y": 193.3,
                         "width": 134,
                         "height": 46
                     }
@@ -369,8 +369,8 @@
                 {
                     "name": "subtotal label",
                     "live": {
-                        "x": 22.5,
-                        "y": 539,
+                        "x": 15.5,
+                        "y": 493.3,
                         "width": 137.7,
                         "height": 17.6
                     }
@@ -378,26 +378,26 @@
                 {
                     "name": "checkout",
                     "live": {
-                        "x": 22.5,
-                        "y": 579.5,
-                        "width": 716,
+                        "x": 15.5,
+                        "y": 527.2,
+                        "width": 725.9,
                         "height": 48
                     }
                 },
                 {
                     "name": "view cart",
                     "live": {
-                        "x": 22.5,
-                        "y": 642,
-                        "width": 716,
+                        "x": 15.5,
+                        "y": 586.8,
+                        "width": 725.9,
                         "height": 47.5
                     }
                 },
                 {
                     "name": "recommendations title",
                     "live": {
-                        "x": 22.5,
-                        "y": 752.5,
+                        "x": 15.5,
+                        "y": 681.7,
                         "width": 166.1,
                         "height": 21.5
                     }
@@ -405,8 +405,8 @@
                 {
                     "name": "first recommendation add",
                     "live": {
-                        "x": 126.3,
-                        "y": 932.6,
+                        "x": 122.5,
+                        "y": 857.2,
                         "width": 145,
                         "height": 44
                     }
@@ -432,8 +432,8 @@
                 {
                     "name": "title",
                     "live": {
-                        "x": 22.5,
-                        "y": 34.5,
+                        "x": 12,
+                        "y": 25.5,
                         "width": 96.9,
                         "height": 16.9
                     }
@@ -441,8 +441,8 @@
                 {
                     "name": "close",
                     "live": {
-                        "x": 311.5,
-                        "y": 21,
+                        "x": 313,
+                        "y": 12,
                         "width": 44,
                         "height": 44
                     }
@@ -450,17 +450,17 @@
                 {
                     "name": "progress track",
                     "live": {
-                        "x": 22.5,
-                        "y": 123.5,
-                        "width": 323,
+                        "x": 12,
+                        "y": 101,
+                        "width": 339,
                         "height": 9
                     }
                 },
                 {
                     "name": "first line image",
                     "live": {
-                        "x": 22.5,
-                        "y": 188.3,
+                        "x": 12,
+                        "y": 144,
                         "width": 84,
                         "height": 72
                     }
@@ -468,8 +468,8 @@
                 {
                     "name": "first line remove",
                     "live": {
-                        "x": 313.5,
-                        "y": 171.3,
+                        "x": 313,
+                        "y": 132,
                         "width": 44,
                         "height": 44
                     }
@@ -477,8 +477,8 @@
                 {
                     "name": "first line stepper",
                     "live": {
-                        "x": 211.5,
-                        "y": 213.3,
+                        "x": 217,
+                        "y": 176,
                         "width": 134,
                         "height": 46
                     }
@@ -486,8 +486,8 @@
                 {
                     "name": "subtotal label",
                     "live": {
-                        "x": 22.5,
-                        "y": 543.5,
+                        "x": 12,
+                        "y": 448.2,
                         "width": 137.7,
                         "height": 17.6
                     }
@@ -495,26 +495,26 @@
                 {
                     "name": "checkout",
                     "live": {
-                        "x": 22.5,
-                        "y": 583.6,
-                        "width": 323,
+                        "x": 12,
+                        "y": 478.3,
+                        "width": 339,
                         "height": 48
                     }
                 },
                 {
                     "name": "view cart",
                     "live": {
-                        "x": 22.5,
-                        "y": 646.1,
-                        "width": 323,
+                        "x": 12,
+                        "y": 535.3,
+                        "width": 339,
                         "height": 47.5
                     }
                 },
                 {
                     "name": "recommendations title",
                     "live": {
-                        "x": 22.5,
-                        "y": 756.6,
+                        "x": 12,
+                        "y": 619.8,
                         "width": 137.7,
                         "height": 17.6
                     }
@@ -522,14 +522,14 @@
                 {
                     "name": "first recommendation add",
                     "live": {
-                        "x": 34.3,
-                        "y": 932.8,
-                        "width": 132.5,
+                        "x": 22.8,
+                        "y": 787,
+                        "width": 145,
                         "height": 44
                     }
                 }
             ]
         }
     ],
-    "integrity": "87488537a79f683f3e73a0540a4b50eeb19a16a50abcfd9b577eb99c4b3c251e"
+    "integrity": "1869d73110402c0a516c839dae6c602c211352b6655b90142e9b9d85a017c0c6"
 }

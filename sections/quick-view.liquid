@@ -276,20 +276,20 @@
 
 {% stylesheet %}
     .quick-view__content {
-        padding: 0.7rem 3.1rem 5.1rem;
+        padding: var(--spacing-step-xs) var(--spacing-step-xl) var(--spacing-step-3xl);
         overflow-wrap: anywhere;
     }
 
     .quick-view__columns {
         display: grid;
         grid-template-columns: minmax(0, 548fr) minmax(0, 360fr);
-        gap: 4.2rem;
-        margin-block-end: 3.5rem;
+        gap: var(--spacing-step-2xl);
+        margin-block-end: var(--spacing-step-2xl);
     }
 
     .quick-view__gallery {
         position: relative;
-        padding-inline-end: 1rem;
+        padding-inline-end: var(--spacing-step-s);
         border-inline-end: 1px solid var(--color-line);
     }
 
@@ -345,7 +345,7 @@
         grid-auto-columns: max(4.4rem, calc((100% - 3.6rem) / 4));
         gap: 1.2rem;
         overflow-x: auto;
-        margin-block-start: 1.3rem;
+        margin-block-start: var(--spacing-step-m);
     }
 
     .quick-view__thumb {
@@ -379,7 +379,7 @@
         position: relative;
         align-self: start;
         min-height: 52.6rem;
-        padding-block-start: 0.6rem;
+        padding-block-start: var(--spacing-step-2xs);
     }
 
     .quick-view__title,
@@ -399,7 +399,7 @@
 
     .quick-view__subtitle,
     .quick-view__rating {
-        margin: 1.3rem 0 0;
+        margin: var(--spacing-group) 0 0;
         line-height: var(--font-body-line-height);
     }
 
@@ -414,15 +414,15 @@
     }
 
     .quick-view__price {
-        margin-block-start: 1.2rem;
-        padding-block-end: 1.5rem;
+        margin-block-start: var(--spacing-related);
+        padding-block-end: var(--spacing-group);
         border-block-end: 1px solid var(--color-line);
     }
 
     .quick-view__buy .product-main__picker {
         display: grid;
-        gap: 1.9rem;
-        padding-block-start: 1.5rem;
+        gap: var(--spacing-step-l);
+        padding-block-start: var(--spacing-group);
     }
 
     .quick-view__buy .product-main__option {
@@ -436,9 +436,9 @@
     .quick-view__buy .product-main__option-legend {
         display: flex;
         flex-wrap: wrap;
-        gap: 0 1.2rem;
+        gap: 0 var(--spacing-related);
         padding: 0;
-        margin: 0 0 1.2rem;
+        margin: 0 0 var(--spacing-related);
         line-height: var(--font-body-line-height);
     }
 
@@ -450,11 +450,11 @@
     .quick-view__buy .product-main__pills {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.6rem;
+        gap: var(--spacing-tight);
     }
 
     .quick-view__buy .product-main__swatches {
-        column-gap: 1.4rem;
+        column-gap: var(--spacing-group);
     }
 
     .quick-view__buy .product-main__swatch-label,
@@ -511,7 +511,7 @@
 
     .quick-view__actions {
         margin-block-start: auto;
-        padding-block-start: 2.8rem;
+        padding-block-start: var(--spacing-section);
     }
 
     .quick-view__buy .quick-view__add,
@@ -519,7 +519,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        gap: 2rem;
+        gap: var(--spacing-step-l);
         width: 100%;
         min-height: 5.3rem;
         padding: 0.5em;
@@ -543,7 +543,7 @@
     }
 
     .quick-view__details-link {
-        margin-block-start: 1.8rem;
+        margin-block-start: var(--spacing-step-l);
         min-height: 5.4rem;
         color: inherit;
         border: 1px solid currentColor;
@@ -554,7 +554,7 @@
     .quick-view__services {
         display: flex;
         margin: 0;
-        padding: 1.8rem 0 2.3rem;
+        padding: var(--spacing-step-l) 0;
         border-block-start: 1px solid var(--color-line);
         list-style: none;
     }
@@ -580,7 +580,7 @@
         --font-preset-custom-tracking-factor: var(--font-heading-tracking-factor-0);
         display: grid;
         justify-items: center;
-        gap: 0.5rem;
+        gap: var(--spacing-tight);
         line-height: var(--font-heading-line-height);
     }
 
@@ -593,8 +593,8 @@
     .quick-view__tabs {
         display: flex;
         align-items: center;
-        gap: 2.6rem;
-        padding-inline: 0.8rem;
+        gap: var(--spacing-step-xl);
+        padding-inline: var(--spacing-step-xs);
         min-height: 6.5rem;
         overflow-x: auto;
         border-block: 1px solid var(--color-line);
@@ -627,7 +627,7 @@
     }
 
     .quick-view__panel-copy {
-        margin: 2.1rem 3.2rem 0;
+        margin: var(--spacing-step-l) var(--spacing-step-xl) 0;
         line-height: calc(var(--font-body-line-height) * 0.85);
     }
 
@@ -637,13 +637,11 @@
 
     @media (width < 64rem) {
         .quick-view__content {
-            padding: 0.7rem 1.6rem 3.2rem;
+            padding: var(--spacing-step-s) var(--spacing-step-xl) var(--spacing-step-3xl);
         }
 
         .quick-view__columns {
             grid-template-columns: minmax(0, 1fr);
-            gap: 2.4rem;
-            margin-block-end: 2.4rem;
         }
 
         .quick-view__gallery {
@@ -663,7 +661,7 @@
         .quick-view__services {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            row-gap: 2rem;
+            row-gap: var(--spacing-step-xl);
         }
 
         .quick-view__service:nth-child(odd) {
@@ -671,7 +669,7 @@
         }
 
         .quick-view__tabs {
-            gap: 0.8rem;
+            gap: var(--spacing-step-m);
             min-height: 5.4rem;
             padding: 0;
         }
@@ -684,7 +682,7 @@
         }
 
         .quick-view__panel-copy {
-            margin: 1.6rem 0 0;
+            margin: var(--spacing-step-xl) 0 0;
             line-height: var(--font-body-line-height);
         }
     }

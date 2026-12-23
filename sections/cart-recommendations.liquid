@@ -156,7 +156,7 @@
         container-name: cart-recs;
         position: relative;
         border: 1px solid var(--cr-line);
-        padding-block-end: 1.949cqi;
+        padding-block-end: var(--spacing-step-xl);
     }
 
     .cart-recommendations__corner {
@@ -168,15 +168,15 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 2.4rem;
+        gap: var(--spacing-step-l);
         height: 5.547cqi;
-        padding-inline: 2.324cqi 2.324cqi;
+        padding-inline: var(--spacing-step-xl);
     }
 
     .cart-recommendations__heading {
         display: inline-flex;
         align-items: baseline;
-        gap: 1.2cqi;
+        gap: var(--spacing-step-m);
         margin: 0;
         line-height: calc(var(--font-heading-line-height) * 0.91);
         text-transform: uppercase;
@@ -192,10 +192,10 @@
     .cart-recommendations__view-all {
         display: inline-flex;
         align-items: center;
-        gap: 1.35cqi;
+        gap: var(--spacing-step-l);
         min-height: 2.4rem;
-        padding-block: 0.45rem;
-        margin-block: -0.45rem;
+        padding-block: var(--spacing-step-2xs);
+        margin-block: calc(var(--spacing-step-2xs) * -1);
         line-height: calc(var(--font-heading-line-height) * 0.91);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
@@ -222,10 +222,10 @@
     .cart-recommendations__grid {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        column-gap: 0.825cqi;
+        column-gap: var(--spacing-related);
         height: 34.258cqi;
         margin-block: 0;
-        margin-inline: 1.499cqi 1.424cqi;
+        margin-inline: var(--spacing-step-l);
         padding: 0;
         list-style: none;
     }
@@ -239,8 +239,8 @@
 
     .cart-recommendations__editor-hint {
         margin: 0;
-        margin-inline: 2.324cqi;
-        padding-block: 2.4cqi;
+        margin-inline: var(--spacing-step-xl);
+        padding-block: var(--spacing-step-xl);
         border-block-start: 1px solid var(--cr-line);
         line-height: var(--font-body-line-height);
         text-transform: uppercase;
@@ -286,14 +286,14 @@
 
     .cart-recommendations .product-card__details {
         padding-block-start: 17.6cqi;
-        padding-inline: 1.95cqi 1.72cqi;
+        padding-inline: var(--spacing-step-xl) var(--spacing-step-l);
     }
 
     .cart-recommendations .product-card__head {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: 0.9cqi;
+        gap: var(--spacing-step-m);
         min-width: 0;
         max-width: 100%;
     }
@@ -344,13 +344,13 @@
         inset-block-start: 22.4cqi;
         display: inline-flex;
         align-items: center;
-        gap: 1.1cqi;
+        gap: var(--spacing-step-m);
     }
 
     .cart-recommendations .product-card__stars {
         display: inline-flex;
         align-items: center;
-        gap: 0.2cqi;
+        gap: var(--spacing-step-3xs);
         color: rgb(var(--color-foreground));
     }
 
@@ -386,7 +386,7 @@
         inset-block-start: 25.1cqi;
         display: inline-flex;
         align-items: center;
-        gap: 1.2cqi;
+        gap: var(--spacing-step-m);
         height: 1.8cqi;
         margin: 0;
         padding: 0;
@@ -406,7 +406,7 @@
     .cart-recommendations .product-card__swatch--selected {
         width: 1.8cqi;
         height: 1.8cqi;
-        padding: 0.14cqi;
+        padding: var(--spacing-step-3xs);
         border: 1.5px solid var(--cr-accent);
     }
 
@@ -428,7 +428,7 @@
         inset-block-start: 29.6cqi;
         display: inline-flex;
         align-items: center;
-        gap: 0.5cqi;
+        gap: var(--spacing-step-xs);
         line-height: calc(var(--font-heading-line-height) * 0.82);
         text-transform: uppercase;
         white-space: nowrap;
@@ -456,7 +456,7 @@
         }
 
         .cart-recommendations__view-all {
-            gap: 0.6rem;
+            gap: var(--spacing-related);
         }
 
         .cart-recommendations__view-all-arrow {
@@ -546,7 +546,7 @@
 
         .cart-recommendations .product-card__rating {
             flex-wrap: wrap;
-            gap: 0.6rem;
+            gap: var(--spacing-related);
         }
 
         .cart-recommendations .product-card__star {
@@ -560,7 +560,7 @@
 
         .cart-recommendations .product-card__swatches {
             flex-wrap: wrap;
-            gap: 0.6rem;
+            gap: var(--spacing-related);
             height: auto;
             margin-block: var(--spacing-step-2xs);
         }
@@ -573,12 +573,11 @@
         .cart-recommendations .product-card__swatch--selected {
             width: 2.2rem;
             height: 2.2rem;
-            padding: 0.2rem;
         }
 
         .cart-recommendations .product-card__link {
             align-self: flex-start;
-            gap: 0.6rem;
+            gap: var(--spacing-related);
             min-height: 2.4rem;
             min-width: 2.4rem;
             line-height: var(--font-heading-line-height);

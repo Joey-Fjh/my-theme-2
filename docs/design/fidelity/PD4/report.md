@@ -1,6 +1,6 @@
 # Fidelity report — PD4
 
-Generated 2026-12-16T17:40:25.971Z from `docs/design/fidelity/PD4/spec.json` against `docs/design/inputs/product-desktop.png` at http://127.0.0.1:9292/products/casual-knitted-shirt3.
+Generated 2026-12-23T08:16:55.131Z from `docs/design/fidelity/PD4/spec.json` against `docs/design/inputs/product-desktop.png` at http://127.0.0.1:9292/products/casual-knitted-shirt3.
 
 Spec hash `7b7544e81ccd87c90d0254dce8d250b6cdd7c9678a0439ca06f0cf5b87466df4`. Design image hash `1bd1f6584cad044cd8a5cee9c6fd1fb446dce98cd214227d5da5a9a1b21ced15`.
 
@@ -19,9 +19,9 @@ Spec hash `7b7544e81ccd87c90d0254dce8d250b6cdd7c9678a0439ca06f0cf5b87466df4`. De
 | faq divider | -1.2 | -0.1 | -0.1 | 0.3 |
 | faq first question | 0 | -1.1 | 30.4 | 3.9 |
 | faq first icon | -0.6 | 1 | -1.1 | -1.1 |
-| recs title | -0.9 | 0.8 | 51.1 | 19.6 |
-| recs grid | -1 | 4.7 | -0.1 | 0 |
-| recs first card | -1 | 4.7 | -1.6 | 0 |
-| endorsement panel | -4.3 | 6.7 | 11.7 | 167.7 |
+| recs title | -2.9 | -1.2 | 51.1 | 19.6 |
+| recs grid | 0.9 | 0.7 | -3.9 | 0 |
+| recs first card | 0.9 | 0.7 | -0.8 | 0 |
+| endorsement panel | -4.3 | 3.6 | 11.7 | 167.7 |
 
 The diff ratio is evidence, not a verdict: an AI or raster design differs from live rendering in fonts and antialiasing. Judge the overlays item by item against the inventory, and list what could not be matched.

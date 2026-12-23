@@ -73,11 +73,11 @@
     .product-recommendations__content {
         container-type: inline-size;
         container-name: product-recommendations;
-        padding-block: 1.53cqi 0.46cqi;
+        padding-block: var(--spacing-step-l) var(--spacing-step-xs);
     }
 
     .product-recommendations__title {
-        margin: 0 0 0.86cqi 2.3cqi;
+        margin: 0 0 var(--spacing-related) var(--spacing-step-xl);
         width: fit-content;
         line-height: var(--font-heading-line-height);
         color: rgb(var(--color-foreground));
@@ -86,8 +86,8 @@
     .product-recommendations__grid {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1.6cqi;
-        margin: 0 1.3cqi;
+        gap: var(--spacing-step-l);
+        margin: 0 var(--spacing-step-l);
         padding: 0;
         list-style: none;
     }
@@ -114,7 +114,7 @@
     }
 
     .product-recommendations .product-card__details {
-        padding: 0 1.5cqi 1cqi;
+        padding: 0 var(--spacing-step-l) var(--spacing-step-m);
     }
 
     .product-recommendations .product-card__title-link {

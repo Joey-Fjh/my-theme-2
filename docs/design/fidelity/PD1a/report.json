@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "PD1a",
-    "generatedAt": "2026-12-16T17:39:52.236Z",
+    "generatedAt": "2026-12-23T08:16:26.428Z",
     "spec": "docs/design/fidelity/PD1a/spec.json",
     "design": "docs/design/inputs/product-desktop.png",
     "designHash": "1bd1f6584cad044cd8a5cee9c6fd1fb446dce98cd214227d5da5a9a1b21ced15",
@@ -11,12 +11,12 @@
     "specHash": "4d1ca95b1f48b2ec3ab2947926003677ff542681799ea84ef9e28758cb273c39",
     "sources": {
         "templates/product.json": "ee7f6020546e36b1e9efd38dc4dd92e1a31151bba0295f93051b7f36cc6d2a1a",
-        "sections/product.liquid": "4163e11a3ba2ab20016a7e58a60155e86d61da89189f9352bd5f3e3a1e43a73d",
+        "sections/product.liquid": "b39528da176b755abe10c88d8b7f9d36be2633c022458a9c4ad7330cfb13ba23",
         "snippets/product-gallery.liquid": "32537a162054f969883a5423d1cc400d52242a4bce422b93231d7b846729c27e",
         "snippets/product-media.liquid": "570532fb6cb80ed7a11ed4e98ae293d5f7a956fca5bc40b13dfff4f14a1c3c69",
         "snippets/ring-stage.liquid": "dd901bbb9b09b3c93ec682cb91f282f2a8022a0c442f91595006a1ae7d797034",
         "snippets/product-variant-picker.liquid": "e0fedf0665a787dd18189c381c7bdad9dfe97116c1c7b8ce7e6ee61a0535be16",
-        "snippets/buy-buttons.liquid": "1073c0fad62eaf46800df9e5be4408bae7c99c575f33bebf66fcfd22b3637e54",
+        "snippets/buy-buttons.liquid": "71316e7da343a5c2a4ccd890091dde125302f033f943fb9aa0d081b20d8d3d7d",
         "snippets/quantity-selector.liquid": "c49e398744c9a778438a2da53a044e1cc5741378fe207c89273ed43c5b12716d",
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
@@ -27,21 +27,21 @@
         "assets/icon-star.svg": "1f2658b3dc1e7f30cf7be7681a037a410b4469743073117fe3ac975cd8a8f0a5",
         "assets/icon-minus.svg": "4093e4d3a8642ea6f9d33e20ec0628b9c202263a353fcd036f96b35f160b1ddd",
         "assets/icon-plus.svg": "250659ff866354d0d46fee336778cfac1514ca6ac8e34f3e207c94d93faae4b6",
-        "snippets/css-variables.liquid": "bc6ba96ddd6654c4e2af6c84a38c8a3beff7514f126ef3c690b2a7a82ab5f4db",
-        "tailwind/tailwind.typography.css": "05d504b867b4a47132c67b7fdb3cbe6948a9dc4b9caac8bba342a308fb691878",
-        "assets/tailwind.output.css": "ab75c9fed9e74341c565921850645a3ecd6a9fe4defd96ba6f2858612fb97b51",
+        "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
+        "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
+        "assets/tailwind.output.css": "7e28e26eee8655b01bfde9ab31ddbe45f2369716d2f823cc67bb08446baa8391",
         "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7",
         "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
     },
     "artifacts": {
-        "w1440-live.jpg": "7d44343d29df661328c2d8f504838bdb6800ad434eccfa7ffb5e465d7f415509",
-        "w1440-design.jpg": "9841393bc3786b5bd4b3daff54b1c2fa065fe8c2b015722f39684c0efda4468a",
-        "w1440-side.jpg": "04e9c7794678f0a3f0732a5d59fe022017ece7b7e9de2f6bf4efb972cbed50f8",
-        "w1440-overlay.jpg": "b708c1db313ac178425d3ac74cc0bcc8766e9ab8996960cada565759314fb71d",
-        "w1440-diff.jpg": "b5849d47750046d589111a2434d6661c552d21be0e14b2cc50ed2fb1dde383de",
-        "w1024-live.jpg": "180a4cfd4ffbc3e56518c0530fe89084c8b16048c01b0a3d024c91974daa54d4",
-        "w768-live.jpg": "81f665222ceb7d2d090fb90d1f9864cdfc97b0ad896c63b4bb396322af598d83",
-        "w375-live.jpg": "918dd512e9f19f39bd4713f00831025372d15c420975184fe234da0e4d429eb5"
+        "w1440-live.jpg": "740e6f9d60ce6fe7cbc7fbce1551c4831cc3180c0bb08a99099af5cd07b70843",
+        "w1440-design.jpg": "ce494820818b2158a50a70c6521ff7221c01549624b129b987797691cb47cf01",
+        "w1440-side.jpg": "c805159362963d4ee2f64b8269aaf5736f334416e72a47c86d7605121f5f2896",
+        "w1440-overlay.jpg": "cb06f0c6e6e27967915206e270de27680c9217fad32c74a39cad05e1eabe91ee",
+        "w1440-diff.jpg": "067671a5071bd2c713b95db3c6ff87e0e0dda21a2b1ddb6e612d8387f53dae32",
+        "w1024-live.jpg": "beab205b115cd8bfee039051c89c9eb25048edc4f661d3850bcd169c2ad4c18f",
+        "w768-live.jpg": "16e0919f6df9b52555d431ad41ae0f8bfec107f6306860c392ec00e1c87b1592",
+        "w375-live.jpg": "6a9794a8245aa8e82cbd4903b547b7c51be0a5f43ffde09ebaa4e991cadcdb34"
     },
     "widths": [
         {
@@ -59,8 +59,8 @@
                 "height": 827
             },
             "masks": 18,
-            "diffRatio": 0.0321,
-            "comparedPixels": 490594,
+            "diffRatio": 0.0449,
+            "comparedPixels": 489879,
             "horizontalOverflow": false,
             "measures": [
                 {
@@ -108,8 +108,8 @@
                 {
                     "name": "label dash",
                     "live": {
-                        "x": 42.4,
-                        "y": 122.3,
+                        "x": 41.4,
+                        "y": 117.9,
                         "width": 29.7,
                         "height": 2
                     },
@@ -120,8 +120,8 @@
                         "height": 2.1
                     },
                     "delta": {
-                        "x": 1,
-                        "y": 5.5,
+                        "x": 0,
+                        "y": 1.1,
                         "width": 0,
                         "height": -0.1
                     }
@@ -132,7 +132,7 @@
                         "x": 697.5,
                         "y": 35.1,
                         "width": 146.3,
-                        "height": 84.7
+                        "height": 83.3
                     },
                     "design": {
                         "x": 696.5,
@@ -144,7 +144,7 @@
                         "x": 1,
                         "y": 0.1,
                         "width": 31.6,
-                        "height": 30.6
+                        "height": 29.2
                     }
                 },
                 {
@@ -153,7 +153,7 @@
                         "x": 41.4,
                         "y": 457.6,
                         "width": 153.6,
-                        "height": 111.9
+                        "height": 115.2
                     },
                     "design": {
                         "x": 40.3,
@@ -165,7 +165,7 @@
                         "x": 1.1,
                         "y": 0,
                         "width": 16.6,
-                        "height": 7.8
+                        "height": 11.1
                     }
                 },
                 {
@@ -213,9 +213,9 @@
                 {
                     "name": "breadcrumb",
                     "live": {
-                        "x": 899.3,
-                        "y": 32.9,
-                        "width": 232.5,
+                        "x": 897.8,
+                        "y": 30,
+                        "width": 233,
                         "height": 14.1
                     },
                     "design": {
@@ -225,17 +225,17 @@
                         "height": 13.8
                     },
                     "delta": {
-                        "x": -1.1,
-                        "y": 0,
-                        "width": -101.9,
+                        "x": -2.6,
+                        "y": -2.9,
+                        "width": -101.4,
                         "height": 0.3
                     }
                 },
                 {
                     "name": "breadcrumb rule",
                     "live": {
-                        "x": 899.3,
-                        "y": 65,
+                        "x": 897.8,
+                        "y": 64.1,
                         "width": 56.3,
                         "height": 4.2
                     },
@@ -246,8 +246,8 @@
                         "height": 4.2
                     },
                     "delta": {
-                        "x": 0,
-                        "y": 0.2,
+                        "x": -1.5,
+                        "y": -0.7,
                         "width": 0,
                         "height": 0
                     }
@@ -255,9 +255,9 @@
                 {
                     "name": "title",
                     "live": {
-                        "x": 899.3,
-                        "y": 94.7,
-                        "width": 473.9,
+                        "x": 897.8,
+                        "y": 98.3,
+                        "width": 474.2,
                         "height": 39.5
                     },
                     "design": {
@@ -267,18 +267,18 @@
                         "height": 39.3
                     },
                     "delta": {
-                        "x": 0,
-                        "y": 0.2,
-                        "width": 90.6,
+                        "x": -1.5,
+                        "y": 3.8,
+                        "width": 90.9,
                         "height": 0.2
                     }
                 },
                 {
                     "name": "price",
                     "live": {
-                        "x": 899.3,
-                        "y": 184.4,
-                        "width": 473.9,
+                        "x": 897.8,
+                        "y": 186.4,
+                        "width": 474.2,
                         "height": 34.4
                     },
                     "design": {
@@ -288,17 +288,17 @@
                         "height": 37.2
                     },
                     "delta": {
-                        "x": -1.1,
-                        "y": -46,
-                        "width": 376.2,
+                        "x": -2.6,
+                        "y": -44,
+                        "width": 376.5,
                         "height": -2.8
                     }
                 },
                 {
                     "name": "quantity stepper",
                     "live": {
-                        "x": 1214,
-                        "y": 581.1,
+                        "x": 1212.8,
+                        "y": 588.8,
                         "width": 159.2,
                         "height": 38.2
                     },
@@ -309,8 +309,8 @@
                         "height": 38.2
                     },
                     "delta": {
-                        "x": 0.4,
-                        "y": 0.3,
+                        "x": -0.8,
+                        "y": 8,
                         "width": -0.1,
                         "height": 0
                     }
@@ -318,9 +318,9 @@
                 {
                     "name": "add to cart",
                     "live": {
-                        "x": 899.3,
-                        "y": 641.5,
-                        "width": 473.9,
+                        "x": 897.8,
+                        "y": 646.9,
+                        "width": 474.2,
                         "height": 49.9
                     },
                     "design": {
@@ -330,18 +330,18 @@
                         "height": 49.9
                     },
                     "delta": {
-                        "x": 0,
-                        "y": 0.2,
-                        "width": 0.4,
+                        "x": -1.5,
+                        "y": 5.6,
+                        "width": 0.7,
                         "height": 0
                     }
                 },
                 {
                     "name": "buy it now",
                     "live": {
-                        "x": 899.3,
-                        "y": 704,
-                        "width": 473.9,
+                        "x": 897.8,
+                        "y": 711.8,
+                        "width": 474.2,
                         "height": 49.9
                     },
                     "design": {
@@ -351,9 +351,9 @@
                         "height": 49.9
                     },
                     "delta": {
-                        "x": 0,
-                        "y": 0.1,
-                        "width": 0.4,
+                        "x": -1.5,
+                        "y": 7.9,
+                        "width": 0.7,
                         "height": 0
                     }
                 }
@@ -364,7 +364,7 @@
             "mode": "capture",
             "frame": {
                 "width": 977,
-                "height": 717.84375
+                "height": 775.53125
             },
             "horizontalOverflow": false,
             "measures": [
@@ -389,8 +389,8 @@
                 {
                     "name": "label dash",
                     "live": {
-                        "x": 30,
-                        "y": 84.9,
+                        "x": 29.3,
+                        "y": 85.5,
                         "width": 20.8,
                         "height": 2
                     }
@@ -401,7 +401,7 @@
                         "x": 489.5,
                         "y": 24.6,
                         "width": 102.6,
-                        "height": 101.2
+                        "height": 100.2
                     }
                 },
                 {
@@ -410,7 +410,7 @@
                         "x": 29.3,
                         "y": 320.9,
                         "width": 105.6,
-                        "height": 77
+                        "height": 81.2
                     }
                 },
                 {
@@ -434,17 +434,17 @@
                 {
                     "name": "breadcrumb",
                     "live": {
-                        "x": 631,
-                        "y": 23,
-                        "width": 229.2,
+                        "x": 637.4,
+                        "y": 26.6,
+                        "width": 233.3,
                         "height": 14.2
                     }
                 },
                 {
                     "name": "breadcrumb rule",
                     "live": {
-                        "x": 631,
-                        "y": 50,
+                        "x": 637.4,
+                        "y": 58.6,
                         "width": 39.5,
                         "height": 3
                     }
@@ -452,26 +452,26 @@
                 {
                     "name": "title",
                     "live": {
-                        "x": 631,
-                        "y": 70.8,
-                        "width": 331.8,
+                        "x": 637.4,
+                        "y": 88.2,
+                        "width": 320.9,
                         "height": 75.7
                     }
                 },
                 {
                     "name": "price",
                     "live": {
-                        "x": 631,
-                        "y": 189.6,
-                        "width": 331.8,
+                        "x": 637.4,
+                        "y": 209.5,
+                        "width": 320.9,
                         "height": 33.3
                     }
                 },
                 {
                     "name": "quantity stepper",
                     "live": {
-                        "x": 842.8,
-                        "y": 537.8,
+                        "x": 838.3,
+                        "y": 587,
                         "width": 120,
                         "height": 34
                     }
@@ -479,18 +479,18 @@
                 {
                     "name": "add to cart",
                     "live": {
-                        "x": 631,
-                        "y": 587.5,
-                        "width": 331.8,
+                        "x": 637.4,
+                        "y": 638.8,
+                        "width": 320.9,
                         "height": 44
                     }
                 },
                 {
                     "name": "buy it now",
                     "live": {
-                        "x": 631,
-                        "y": 640.3,
-                        "width": 331.8,
+                        "x": 637.4,
+                        "y": 696.1,
+                        "width": 320.9,
                         "height": 44
                     }
                 }
@@ -501,7 +501,7 @@
             "mode": "capture",
             "frame": {
                 "width": 721,
-                "height": 759.515625
+                "height": 842.203125
             },
             "horizontalOverflow": false,
             "measures": [
@@ -526,8 +526,8 @@
                 {
                     "name": "label dash",
                     "live": {
-                        "x": 22.4,
-                        "y": 73.6,
+                        "x": 21.9,
+                        "y": 76.4,
                         "width": 15.3,
                         "height": 2
                     }
@@ -538,7 +538,7 @@
                         "x": 361.5,
                         "y": 18.2,
                         "width": 75.7,
-                        "height": 115.2
+                        "height": 114.5
                     }
                 },
                 {
@@ -547,7 +547,7 @@
                         "x": 21.9,
                         "y": 236.8,
                         "width": 105.6,
-                        "height": 75.8
+                        "height": 80
                     }
                 },
                 {
@@ -571,17 +571,17 @@
                 {
                     "name": "breadcrumb",
                     "live": {
-                        "x": 466,
-                        "y": 17,
-                        "width": 228.1,
-                        "height": 14.4
+                        "x": 475.4,
+                        "y": 23.2,
+                        "width": 229.1,
+                        "height": 36.5
                     }
                 },
                 {
                     "name": "breadcrumb rule",
                     "live": {
-                        "x": 466,
-                        "y": 40.8,
+                        "x": 475.4,
+                        "y": 75.2,
                         "width": 29.1,
                         "height": 3
                     }
@@ -589,26 +589,26 @@
                 {
                     "name": "title",
                     "live": {
-                        "x": 466,
-                        "y": 57,
-                        "width": 244.3,
+                        "x": 475.4,
+                        "y": 101.4,
+                        "width": 229.1,
                         "height": 108.5
                     }
                 },
                 {
                     "name": "price",
                     "live": {
-                        "x": 466,
-                        "y": 203.9,
-                        "width": 244.3,
+                        "x": 475.4,
+                        "y": 252.7,
+                        "width": 229.1,
                         "height": 32.1
                     }
                 },
                 {
                     "name": "quantity stepper",
                     "live": {
-                        "x": 590.3,
-                        "y": 594.7,
+                        "x": 584.5,
+                        "y": 662.2,
                         "width": 120,
                         "height": 34
                     }
@@ -616,18 +616,18 @@
                 {
                     "name": "add to cart",
                     "live": {
-                        "x": 466,
-                        "y": 640.3,
-                        "width": 244.3,
+                        "x": 475.4,
+                        "y": 711.7,
+                        "width": 229.1,
                         "height": 44
                     }
                 },
                 {
                     "name": "buy it now",
                     "live": {
-                        "x": 466,
-                        "y": 690.8,
-                        "width": 244.3,
+                        "x": 475.4,
+                        "y": 767.3,
+                        "width": 229.1,
                         "height": 44
                     }
                 }
@@ -638,7 +638,7 @@
             "mode": "capture",
             "frame": {
                 "width": 328,
-                "height": 1059.15625
+                "height": 1075.84375
             },
             "horizontalOverflow": false,
             "measures": [
@@ -646,7 +646,7 @@
                     "name": "ring",
                     "live": {
                         "x": 0,
-                        "y": 211.3,
+                        "y": 216,
                         "width": 328,
                         "height": 246
                     }
@@ -700,7 +700,7 @@
                     "name": "thumbs",
                     "live": {
                         "x": 0,
-                        "y": 469.3,
+                        "y": 474,
                         "width": 328,
                         "height": 57
                     }
@@ -709,7 +709,7 @@
                     "name": "breadcrumb",
                     "live": {
                         "x": 0,
-                        "y": 16,
+                        "y": 18,
                         "width": 212.5,
                         "height": 44
                     }
@@ -718,7 +718,7 @@
                     "name": "breadcrumb rule",
                     "live": {
                         "x": 0,
-                        "y": 64,
+                        "y": 66.5,
                         "width": 32,
                         "height": 2
                     }
@@ -727,7 +727,7 @@
                     "name": "title",
                     "live": {
                         "x": 0,
-                        "y": 80,
+                        "y": 80.5,
                         "width": 328,
                         "height": 20.3
                     }
@@ -736,7 +736,7 @@
                     "name": "price",
                     "live": {
                         "x": 0,
-                        "y": 130.5,
+                        "y": 132.5,
                         "width": 328,
                         "height": 30.4
                     }
@@ -745,7 +745,7 @@
                     "name": "quantity stepper",
                     "live": {
                         "x": 186,
-                        "y": 867.2,
+                        "y": 881.8,
                         "width": 142,
                         "height": 44
                     }
@@ -754,7 +754,7 @@
                     "name": "add to cart",
                     "live": {
                         "x": 0,
-                        "y": 927.2,
+                        "y": 943.8,
                         "width": 328,
                         "height": 48
                     }
@@ -763,7 +763,7 @@
                     "name": "buy it now",
                     "live": {
                         "x": 0,
-                        "y": 987.2,
+                        "y": 1003.8,
                         "width": 328,
                         "height": 48
                     }
@@ -771,5 +771,5 @@
             ]
         }
     ],
-    "integrity": "3642acd7c9e2b0bc2ea9a92d504c028fa13fb903effd5a22d7dc8ef8463f9c67"
+    "integrity": "13206a4afccd08dc91f6f513bd6d42f04a2913ba9fe43a434e032bf4d763b58e"
 }

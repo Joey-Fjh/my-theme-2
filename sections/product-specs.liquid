@@ -182,8 +182,8 @@
         display: flex;
         align-items: baseline;
         justify-content: space-between;
-        gap: 1.2cqi;
-        padding-block: 0.38cqi;
+        gap: var(--spacing-group);
+        padding-block: var(--spacing-step-2xs);
         border-block-end: 1px solid var(--color-line);
         line-height: calc(var(--font-body-line-height) * 0.86);
         color: rgb(var(--color-foreground));
@@ -331,11 +331,11 @@
     @container product-specs-frame (max-width: 116rem) {
         .product-specs__frame {
             height: auto;
-            padding-block: 2.8rem;
-            padding-inline: 2.4rem;
+            padding-block: var(--spacing-step-2xl);
+            padding-inline: var(--spacing-step-xl);
             display: flex;
             flex-direction: column;
-            gap: 1.6rem;
+            gap: var(--spacing-section);
         }
 
         .product-specs__bracket,
@@ -356,15 +356,15 @@
         }
 
         .product-specs__row {
-            padding-block: 1rem;
+            padding-block: var(--spacing-step-m);
             line-height: var(--font-body-line-height);
         }
 
         .product-specs__drawing {
             display: flex;
             flex-direction: column;
-            gap: 2rem;
-            padding-block-start: 0.8rem;
+            gap: var(--spacing-step-xl);
+            padding-block-start: var(--spacing-step-m);
         }
 
         .product-specs__drawing .product-specs__stage {

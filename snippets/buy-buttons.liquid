@@ -190,7 +190,7 @@
         <div x-show="false">
             {%- if product.gift_card? -%}
                 {%- assign fallback_option_count = 0 -%}
-                <div class="flex flex-col gap-2">
+                <div class="flex flex-col gap-tight">
                     {%- for variant in product.variants -%}
                         {%- unless variant.available -%}
                             {%- continue -%}
@@ -263,7 +263,7 @@
                     <legend>
                         {{ 'products.product.selling_plan.purchase_options' | t }}
                     </legend>
-                    <div class="flex flex-col gap-2">
+                    <div class="flex flex-col gap-tight">
                         {%- for variant in product.variants -%}
                             {%- unless variant.available -%}
                                 {%- continue -%}
@@ -327,7 +327,7 @@
                 </fieldset>
             {%- else -%}
                 {%- assign fallback_option_count = 0 -%}
-                <div class="flex flex-col gap-2">
+                <div class="flex flex-col gap-tight">
                     {%- for variant in product.variants -%}
                         {%- unless variant.available -%}
                             {%- continue -%}
