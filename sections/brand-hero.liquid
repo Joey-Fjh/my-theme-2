@@ -347,15 +347,18 @@
     .brand-hero__specs {
         position: absolute;
         z-index: 3;
-        inset-inline-start: 88.35cqi;
+        inset-inline-end: 0;
         inset-block-start: 3.05cqi;
+        box-sizing: border-box;
+        /* Starts at 88.35cqi and grows toward the start edge when a row needs more room. */
+        min-width: calc(100% - 88.35cqi);
         font-weight: var(--font-mono-weight);
         color: rgb(var(--color-foreground));
     }
 
     .brand-hero__specs-list {
         display: grid;
-        grid-template-columns: minmax(3.9cqi, auto) auto;
+        grid-template-columns: minmax(3.9cqi, max-content) max-content;
         column-gap: var(--spacing-step-m);
         row-gap: var(--spacing-step-3xs);
         margin: 0;
@@ -384,9 +387,16 @@
         color: var(--color-subtle);
     }
 
+    @container brand-hero-frame (min-width: 96rem) {
+        .brand-hero__specs {
+            padding-inline-end: var(--spacing-step-l);
+        }
+    }
+
     .brand-hero__specs:has(.hero-annotation--solo) {
-        inset-inline-start: auto;
         inset-inline-end: 3.15cqi;
+        min-width: 0;
+        padding-inline-end: 0;
     }
 
     .brand-hero__specs-list .hero-annotation__term,
