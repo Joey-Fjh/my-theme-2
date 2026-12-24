@@ -14,19 +14,9 @@
     @param {string} [image_sizes] - Responsive `sizes` attribute for the portrait image.
     @param {string} [placeholder_key] - Shopify placeholder key shown in design mode (default: `'lifestyle-1'`).
     @param {boolean} [show_bottom_tick] - Renders `<span class="<prefix>__ring-tick">` inside the ring (default: `false`).
-    @param {string} [spec_blocks] - Optional pre-rendered annotation row markup (takes precedence over `spec_1..3_*`).
-    @param {string} [spec_1_label] - First top-right spec row label (row renders when label or value is set).
-    @param {string} [spec_1_value] - First top-right spec row value.
-    @param {string} [spec_2_label] - Second top-right spec row label (row renders when label or value is set).
-    @param {string} [spec_2_value] - Second top-right spec row value.
-    @param {string} [spec_3_label] - Third top-right spec row label (row renders when label or value is set).
-    @param {string} [spec_3_value] - Third top-right spec row value.
-    @param {string} [focus_blocks] - Optional pre-rendered lower-left focus line markup (takes precedence over `focus_lines` and `focus_line_1..4`).
-    @param {string} [focus_lines] - Optional multi-line lower-left focus annotation text (one line per row; takes precedence over `focus_line_1..4`).
-    @param {string} [focus_line_1] - Optional lower-left focus annotation line 1.
-    @param {string} [focus_line_2] - Optional lower-left focus annotation line 2.
-    @param {string} [focus_line_3] - Optional lower-left focus annotation line 3.
-    @param {string} [focus_line_4] - Optional lower-left focus annotation line 4.
+    @param {string} [spec_blocks] - Optional pre-rendered annotation row markup.
+    @param {string} [focus_blocks] - Optional pre-rendered lower-left focus line markup (takes precedence over `focus_lines`).
+    @param {string} [focus_lines] - Optional multi-line lower-left focus annotation text (one line per row; blank lines skipped).
     @param {string} [readout] - Optional diameter readout text.
 
     @example
@@ -34,8 +24,8 @@
         prefix: 'password-hero',
         image: section.settings.image,
         image_alt: portrait_alt,
-        spec_1_label: section.settings.spec_1_label,
-        spec_1_value: section.settings.spec_1_value,
+        spec_blocks: stage_spec_blocks,
+        focus_lines: section.settings.focus_lines,
         readout: section.settings.readout
     %}
 {% enddoc %}
@@ -60,27 +50,14 @@
     assign crosshair_end_class = resolved_prefix | append: '__crosshair ' | append: resolved_prefix | append: '__crosshair--end'
 
     assign resolved_spec_blocks = spec_blocks | strip
-    assign has_spec_blocks = false
     assign has_specs = false
     if resolved_spec_blocks != blank
-        assign has_spec_blocks = true
         assign has_specs = true
-    else
-        assign s1_label = spec_1_label | strip
-        assign s1_value = spec_1_value | strip
-        assign s2_label = spec_2_label | strip
-        assign s2_value = spec_2_value | strip
-        assign s3_label = spec_3_label | strip
-        assign s3_value = spec_3_value | strip
-        if s1_label != blank or s1_value != blank or s2_label != blank or s2_value != blank or s3_label != blank or s3_value != blank
-            assign has_specs = true
-        endif
     endif
 
     assign resolved_focus_blocks = focus_blocks | strip
     assign has_focus = false
     assign use_focus_blocks = false
-    assign use_focus_lines = false
     assign focus_parts = '' | split: ''
     if resolved_focus_blocks != blank
         assign has_focus = true
@@ -91,19 +68,9 @@
             assign clean_focus = raw_focus | strip
             if clean_focus != blank
                 assign has_focus = true
-                assign use_focus_lines = true
                 break
             endif
         endfor
-    endif
-    if use_focus_blocks == false and use_focus_lines == false
-        assign f1 = focus_line_1 | strip
-        assign f2 = focus_line_2 | strip
-        assign f3 = focus_line_3 | strip
-        assign f4 = focus_line_4 | strip
-        if f1 != blank or f2 != blank or f3 != blank or f4 != blank
-            assign has_focus = true
-        endif
     endif
 
     assign readout_text = readout | strip
@@ -146,52 +113,7 @@
     {%- if has_specs -%}
         <div class="{{ resolved_prefix }}__specs" aria-hidden="true">
             <dl class="{{ resolved_prefix }}__specs-list">
-                {%- if has_spec_blocks -%}
-                    {{- resolved_spec_blocks -}}
-                {%- else -%}
-                    {%- if s1_label != blank or s1_value != blank -%}
-                        <div class="{{ resolved_prefix }}__specs-row{% if s1_value == blank %} {{ resolved_prefix }}__specs-row--solo{% endif %}">
-                            {%- if s1_label != blank or s1_value != blank -%}
-                                <dt class="{{ resolved_prefix }}__specs-term">
-                                    {{- s1_label | escape -}}
-                                </dt>
-                            {%- endif -%}
-                            {%- if s1_value != blank -%}
-                                <dd class="{{ resolved_prefix }}__specs-val">
-                                    {{- s1_value | escape -}}
-                                </dd>
-                            {%- endif -%}
-                        </div>
-                    {%- endif -%}
-                    {%- if s2_label != blank or s2_value != blank -%}
-                        <div class="{{ resolved_prefix }}__specs-row{% if s2_value == blank %} {{ resolved_prefix }}__specs-row--solo{% endif %}">
-                            {%- if s2_label != blank or s2_value != blank -%}
-                                <dt class="{{ resolved_prefix }}__specs-term">
-                                    {{- s2_label | escape -}}
-                                </dt>
-                            {%- endif -%}
-                            {%- if s2_value != blank -%}
-                                <dd class="{{ resolved_prefix }}__specs-val">
-                                    {{- s2_value | escape -}}
-                                </dd>
-                            {%- endif -%}
-                        </div>
-                    {%- endif -%}
-                    {%- if s3_label != blank or s3_value != blank -%}
-                        <div class="{{ resolved_prefix }}__specs-row{% if s3_value == blank %} {{ resolved_prefix }}__specs-row--solo{% endif %}">
-                            {%- if s3_label != blank or s3_value != blank -%}
-                                <dt class="{{ resolved_prefix }}__specs-term">
-                                    {{- s3_label | escape -}}
-                                </dt>
-                            {%- endif -%}
-                            {%- if s3_value != blank -%}
-                                <dd class="{{ resolved_prefix }}__specs-val">
-                                    {{- s3_value | escape -}}
-                                </dd>
-                            {%- endif -%}
-                        </div>
-                    {%- endif -%}
-                {%- endif -%}
+                {{- resolved_spec_blocks -}}
             </dl>
             <span class="{{ resolved_prefix }}__specs-dash"></span>
         </div>
@@ -201,26 +123,13 @@
         <div class="{{ resolved_prefix }}__focus" aria-hidden="true">
             {%- if use_focus_blocks -%}
                 {{- resolved_focus_blocks -}}
-            {%- elsif use_focus_lines -%}
+            {%- else -%}
                 {%- for raw_focus in focus_parts -%}
                     {%- assign clean_focus = raw_focus | strip -%}
                     {%- if clean_focus != blank -%}
                         <span>{{- clean_focus | escape -}}</span>
                     {%- endif -%}
                 {%- endfor -%}
-            {%- else -%}
-                {%- if f1 != blank -%}
-                    <span>{{- f1 | escape -}}</span>
-                {%- endif -%}
-                {%- if f2 != blank -%}
-                    <span>{{- f2 | escape -}}</span>
-                {%- endif -%}
-                {%- if f3 != blank -%}
-                    <span>{{- f3 | escape -}}</span>
-                {%- endif -%}
-                {%- if f4 != blank -%}
-                    <span>{{- f4 | escape -}}</span>
-                {%- endif -%}
             {%- endif -%}
         </div>
     {%- endif -%}

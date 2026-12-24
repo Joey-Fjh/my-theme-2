@@ -81,7 +81,7 @@ Last updated: 2026-12-24.
 
 ## BK4 — password page split into blocks (round 3)
 
-**Status:** recorded on 2026-12-24, not started. Runs from an external execution prompt once SP3 is committed.
+**Status:** Parked — executed on 2026-12-24 and checked by the coordinator. Waiting on the independent review of round 3, which the user runs in a separate session.
 
 **Authorization:** the user asked for the execution prompt and leaves design choices to the coordinator (2026-12-23). Handing the prompt to the implementer authorizes the batch, including section `main` of `templates/password.json`. No other merchant file.
 
@@ -131,4 +131,18 @@ Last updated: 2026-12-24.
 
 ### Execution log (BK4)
 
-Not started.
+- Task 1 (Baseline): done — recorded positions, sizes, type, colour, and password row clearances at 375, 768, 900, 1024, 1200 and 1440 CSS px across `/password`, `/products/casual-knitted-shirt3`, `/pages/about?view=about`, `/pages/contact?view=contact`, and `/blogs/news` in `.tmp-bk4/baseline.json` (10.5 s).
+- Task 2 (`sections/password.liquid`, schema, locales, `templates/password.json`): done — captured `{% content_for 'blocks' %}` (`_hero-annotation`), replaced `label_line_1..2` with `label` and `focus_line_1..4` with `focus_lines` (10 settings with id remain), replaced `.password-hero__specs-row/-term/-val` CSS with `.hero-annotation*` rules, migrated section `main` of `templates/password.json` and `locales/en.default.schema.json`.
+- Task 3 (Row limit): done — cloned 3–6 rows in browser at 768, 900, 1024, 1200 and 1440 CSS px; 3 rows clear the ring (`+10.32 px` text / `+2.34 px` dash at 768), right frame (`+5.73 px`) and readout (`+215.31 px`) everywhere, while 4 rows touch/overlap the ring at 768 (`-0.52 px` text / `-7.82 px` dash); set `"max_blocks": 3`.
+- Task 4 (`snippets/ring-stage.liquid`): done — removed `spec_1..3_*` and `focus_line_1..4` parameters, doc lines and fallback markup; `brand-hero` and `product-gallery` pass only retained parameters.
+- Task 5 (Consumer & numbered-id search): done — `Select-String` across `sections/`, `snippets/`, `blocks/`, `templates/`, `locales/` found 0 consumers of removed settings, parameters, classes (`password-hero__specs-row/term/val`), or locale keys; `sections/*.liquid` schema scan found `numberedSettingIdsCount=0`; `password` has 10 settings with id, `max_blocks: 3`, and 1 block type (`_hero-annotation`).
+- Task 6 (Post-edit measurements vs baseline): done — initial `subgrid` change shifted `dd[2]` (`LENS GREY`) by `4.10 px`; restored `display: flex` on `.password-hero__specs-list` and per-row `grid-template-columns: minmax(4.6cqi, auto) auto` on `.hero-annotation` (with `grid-column: 2` on `.hero-annotation__value`) per Method 3, then re-ran comparison: `0.00 px` max geometry delta and `0` type/colour failures across all 600 checked elements on `/password`, `/products/casual-knitted-shirt3`, `/pages/about?view=about`, `/pages/contact?view=contact`, and `/blogs/news` at all 6 widths; password clearances identical to baseline.
+- Task 7 (Edge states): done — tested no row + blank `label`/`focus_lines`, label-only + value-only (in column 2) + both-blank + one-line `label`/`focus_lines` with empty lines, and only-blank row via temporary edits to `templates/password.json`; 0 empty elements, clipping, overlap, or overflow; reverted and confirmed via `git diff -- templates/password.json`.
+- Task 8 (Validate): done — `build:tw` (`0` diff in `assets/tailwind.output.css`), `lint:theme` (`[stylesheet-spacing] 28 before baseline`), `lint:compat` (58 stylesheet blocks, 0 js blocks), `lint:liquid-syntax`, `lint:i18n`, `test:theme-check` (168 files, 0 offenses), `lint:records`, `lint:doc-paths`, and Prettier on all 5 changed files passed; `test:layout` reported 9 `newIssues`, all the known `shop.app` CSP framing message (1 per page); all 5 fidelity specs passed with `0.0000` delta (`PW1` 0.0840, `PD1a` 0.0449, `AB1` 0.0938, `BL1` 0.0868, `CN1` 0.0746) and overlays inspected. Removed `.tmp-bk4`; `shopify:dev` remains running on `http://127.0.0.1:9292`.
+
+### Coordinator check (BK4, 2026-12-24)
+
+- Diff read in full, validators and `build:tw` re-run: all pass. The rendered password page has the same text in the same order.
+- The PW1, PD1a, AB1 and CN1 captures are byte-identical to the committed ones at every width. One BL1 capture differed at 768; a re-run gave the committed file again there and a different one at 1440, with the same ratio, so the BL1 captures vary between runs.
+
+Unverified (deferred to user's final browser pass per acceptance check 8): Theme Editor block selection, reordering, and blank-block placeholder rendering (`request.design_mode`).
