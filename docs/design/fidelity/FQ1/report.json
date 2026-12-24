@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "FQ1",
-    "generatedAt": "2026-12-23T15:46:18.954Z",
+    "generatedAt": "2026-12-24T07:53:02.709Z",
     "spec": "docs/design/fidelity/FQ1/spec.json",
     "design": "docs/design/inputs/faq-desktop.png",
     "designHash": "6e56559f5a8c0b46aa068b2fe37f301700786292c92e855f7c31ab5b65dff22d",
@@ -13,7 +13,7 @@
         "sections/page.liquid": "d45f32775c159ef2645e3c92e1b2721e3255668528792c8c291f992d8aebdd38",
         "sections/faq.liquid": "b91d4c9b69d58ce0026a04e37ac3cee7a540424178f419c17c10a75d1d16c42c",
         "sections/help-banner.liquid": "447f18d5ac5df425af1c8d642460d2ae3993edbac39a35d3335f15a6c0f405b1",
-        "sections/service-strip.liquid": "f73c032b9c02e2171625c4b93ff45c70c4c3d64a2ee89e6c19f023b129d377c9",
+        "sections/service-strip.liquid": "e4895a1cdcc162ed9ffdfa7299fccce09c08990ee05749734462cb5b0a99ee84",
         "snippets/listing-hero.liquid": "2d1482956efc13ab1244241dbc4323f33ba16643b23e3162862274527cda602e",
         "snippets/accordion.liquid": "a3e84d5c35356447aaf413be6bbf854d77511b5aea25aa3055768790005b8509",
         "assets/accordion.js": "1c7795fc3e437eeb2079d0e8dcd77a250e3fb087323642e6a6df0db33c584151",
@@ -32,18 +32,18 @@
         "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
-        "assets/tailwind.output.css": "7e28e26eee8655b01bfde9ab31ddbe45f2369716d2f823cc67bb08446baa8391",
-        "locales/en.default.json": "5d8c3b121dbbe1cda64b9faaa04b35f9a4b55f61fbdf61ecfe87ec1f9b284720"
+        "assets/tailwind.output.css": "080aca29d2ea5c03f01fb68e38e150b24572900571c85736d377166b8d4a1b93",
+        "locales/en.default.json": "46800aa450559f35052a51e4c7f5c96766b5fbcb358130246a7e8ceecaa07356"
     },
     "artifacts": {
-        "w1440-live.jpg": "ee9a279ef593b66c7db5c5f81a3a902b2849954b27d014ee2af892740cac5d0a",
-        "w1440-design.jpg": "fd04f31dd49cf115ac825e7b5235d286b14a67e76d1af025150ae309a997c89b",
-        "w1440-side.jpg": "c0598489dba26fb899d538a0d0146c3ab88efbe94bfd757f5fe83ca608338571",
-        "w1440-overlay.jpg": "3cc963ef1ef55e17ec454c7732111fc3d31f854efcae3fe5e530ea4b97ea31af",
-        "w1440-diff.jpg": "8f3ac383580348d4d946d49000f4869254ee8eefa023754d033204ee13bcf785",
-        "w1024-live.jpg": "577c237ba8e634d79d30b0a87ba7acd101c1c47ee7d33bf6ee6233e9136315c4",
-        "w768-live.jpg": "44a2989812bf31f77bb9269e222a268229d2a043844592fe369e374b68a6cc43",
-        "w375-live.jpg": "966101e7d988a714e8899482ea3f108950cd46d4e32b80d507cab5d837d23d21"
+        "w1440-live.jpg": "79501b7c73fce4f39793dda0510eb9497fb2cfcb2ae5abae85117e5930ebe843",
+        "w1440-design.jpg": "364d69aeef4ab69331743398b4b07b536c389a3104ed20c1e6f371a4fafdfeee",
+        "w1440-side.jpg": "24828e121dfe6ae94a8f8c5d8872513c344ceed3fed60eda932187cf86b3d41f",
+        "w1440-overlay.jpg": "a3034431fff8b151ce99b966efce3438aa70ea8651743cb0417ff29622c139d0",
+        "w1440-diff.jpg": "922eee0b62b1d99002cf0025c1461b8186bba832d221faedaf891b5759f86371",
+        "w1024-live.jpg": "18b838da4cb1facad23c9172f09127308cb8937f26bacb6dff1f77d2ab374681",
+        "w768-live.jpg": "adbbc900384cdf7fad32b8c20899cf59991b88f9dc45b839ec70ceea66d8888b",
+        "w375-live.jpg": "516230721f80a8e2979094aac25807ba331c8eecd7964281881e838f3a46fbc6"
     },
     "widths": [
         {
@@ -523,7 +523,7 @@
             "mode": "capture",
             "frame": {
                 "width": 360,
-                "height": 1485.046875
+                "height": 1488.046875
             },
             "horizontalOverflow": false,
             "measures": [
@@ -603,7 +603,7 @@
                     "name": "help panel",
                     "live": {
                         "x": 16,
-                        "y": 1281,
+                        "y": 1284,
                         "width": 328,
                         "height": 180
                     }
@@ -612,7 +612,7 @@
                     "name": "help heading",
                     "live": {
                         "x": 35,
-                        "y": 1300,
+                        "y": 1303,
                         "width": 175.4,
                         "height": 21.1
                     }
@@ -621,7 +621,7 @@
                     "name": "help cta",
                     "live": {
                         "x": 35,
-                        "y": 1379.5,
+                        "y": 1382.5,
                         "width": 149.1,
                         "height": 44
                     }
@@ -629,5 +629,5 @@
             ]
         }
     ],
-    "integrity": "82dcc804a4f8e9b75f5c6d5585377d4f083081fa4fa897cc6da73fff3e2d6f93"
+    "integrity": "9b878539486f699bb11ba107eaadaac653c7491fc260ada59f24c3e867f1bcc3"
 }

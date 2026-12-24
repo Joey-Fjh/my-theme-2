@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "AB1",
-    "generatedAt": "2026-12-24T06:44:00.177Z",
+    "generatedAt": "2026-12-24T07:53:06.372Z",
     "spec": "docs/design/fidelity/AB1/spec.json",
     "design": "docs/design/inputs/page-about-desktop.png",
     "designHash": "0042dcd3ba47fba8db0effb632f20305eebf66707420957ce5cc63e314dd11a4",
@@ -13,9 +13,9 @@
         "templates/page.about.json": "9678e24a8b777396302269b3320fc56e1a6c729bb528cb70403d1ce65283c214",
         "sections/brand-hero.liquid": "7f722616bff537b0c6e5d8c7e74e3acf579b7e83840465ab7179bdf44c6364c4",
         "sections/link-cards.liquid": "668ed6dc67c5eb1ac706e91c3c07ba0f6c1339e57b16a321ad2d55ffd32946da",
-        "sections/process-steps.liquid": "36e8d25563176887f819b14558a55ea9293b0ff40e1fd4ebc424ddfcdf85971b",
-        "sections/optician-endorsement.liquid": "70ee6b9fbeb5cb36ec0da09f8ea97d998c7cfbc539cb67a289d9c200b3dad46b",
-        "sections/password.liquid": "6c1d9270aa8028967f5eda989099efd275ff3cad070f8459751d3346c1140a4d",
+        "sections/process-steps.liquid": "ef3411ae96d2d82d64395c394e64db9722b0eb90371e4493decdb27d0c9b1c71",
+        "sections/optician-endorsement.liquid": "632c1c3179a4440fb4cffc10cbf893167a64aa490c5d16cee0f140c93f7b9b3f",
+        "sections/password.liquid": "9486aee682422628a56cfcf3f943366143979c50914572136db66e0ae172f199",
         "snippets/ring-stage.liquid": "190d97dbf8397f1a9b51884f16e21b163723e20e60dd9d9ecf598c84d4b255e7",
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
@@ -28,19 +28,19 @@
         "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
-        "assets/tailwind.output.css": "7e28e26eee8655b01bfde9ab31ddbe45f2369716d2f823cc67bb08446baa8391",
+        "assets/tailwind.output.css": "080aca29d2ea5c03f01fb68e38e150b24572900571c85736d377166b8d4a1b93",
         "locales/en.default.json": "46800aa450559f35052a51e4c7f5c96766b5fbcb358130246a7e8ceecaa07356",
         "locales/en.default.schema.json": "85f1f8fe4d9d8022a2386d9fd5fea054142c455de7e5139d559e4896dea9a698"
     },
     "artifacts": {
-        "w1440-live.jpg": "58b592683411f3a40a9a423fbc163fafca3591c640e76f5d405c28460a442328",
+        "w1440-live.jpg": "0598529a31a48190af6a33678065c8201b716477333300a420d7087588e11458",
         "w1440-design.jpg": "8be1533c1e4b19132ac6eb8c7b8a0992c95351ef0b5a800ae459ac3fb45c8b5e",
-        "w1440-side.jpg": "b94a8b910a429aec375855755dd40f4e97204db448a361f5d1594cbd5800dc8e",
-        "w1440-overlay.jpg": "ee8f936ef64e85055feb93cfe45c80e5e75124a72b182bc3d017d7485df97769",
-        "w1440-diff.jpg": "dbadc5b536e74f262115f58f884939b6d3afb93431e500af3864e834aac0437e",
-        "w1024-live.jpg": "816b6eb23498a6d24c0f5d9a0955436ecedc258865f266a9093421afd1e69a12",
-        "w768-live.jpg": "1a295e5a284e1f06274e2c9514c0cdf6ad1fef12305107e23d51285228628004",
-        "w375-live.jpg": "90217b5539124979d79aafe869d75c2b2788eb0f82442792f3d6737f76917e08"
+        "w1440-side.jpg": "30cfe64c8b570917e842932c340cd73e708c3b227a1abdd41355fb0749e78a1d",
+        "w1440-overlay.jpg": "28034c619d3665d44779fbc4671089a2dd75871fc617580b31b53658cfef61d1",
+        "w1440-diff.jpg": "ae344b430065f6d3ec1f93c3671bbc3ba5dd4c4bad61fcbe54f3e4547735980a",
+        "w1024-live.jpg": "6f491284a2a48b88618f31dd763ab45a3a7a4193f83d8a5788d69862673bd936",
+        "w768-live.jpg": "2420cb423799a546379aabf72631e033551315c82e6a038c21281c817e4159e6",
+        "w375-live.jpg": "4cccc279d98bf07a273951412c56110ac138adbd5360f3e0324aa920b9eb9407"
     },
     "widths": [
         {
@@ -49,7 +49,7 @@
             "scale": 1.0517,
             "frame": {
                 "width": 1425,
-                "height": 1952.140625
+                "height": 1959.921875
             },
             "clip": {
                 "x": 0,
@@ -276,7 +276,7 @@
                     "name": "first dot",
                     "live": {
                         "x": 86.5,
-                        "y": 1635.6,
+                        "y": 1636.7,
                         "width": 27.9,
                         "height": 27.9
                     },
@@ -288,7 +288,7 @@
                     },
                     "delta": {
                         "x": 1.3,
-                        "y": -9.2,
+                        "y": -8.1,
                         "width": -0.5,
                         "height": 0.6
                     }
@@ -296,9 +296,9 @@
                 {
                     "name": "cta 1",
                     "live": {
-                        "x": 40,
-                        "y": 1839.6,
-                        "width": 653.7,
+                        "x": 37,
+                        "y": 1841,
+                        "width": 655.5,
                         "height": 58.9
                     },
                     "design": {
@@ -308,18 +308,18 @@
                         "height": 58.9
                     },
                     "delta": {
-                        "x": 0,
-                        "y": -9.2,
-                        "width": 0.6,
+                        "x": -3,
+                        "y": -7.8,
+                        "width": 2.4,
                         "height": 0
                     }
                 },
                 {
                     "name": "cta 2",
                     "live": {
-                        "x": 731.3,
-                        "y": 1839.6,
-                        "width": 653.7,
+                        "x": 732.5,
+                        "y": 1841,
+                        "width": 655.5,
                         "height": 58.9
                     },
                     "design": {
@@ -329,9 +329,9 @@
                         "height": 58.9
                     },
                     "delta": {
-                        "x": -0.7,
-                        "y": -9.2,
-                        "width": 0.6,
+                        "x": 0.5,
+                        "y": -7.8,
+                        "width": 2.4,
                         "height": 0
                     }
                 }
@@ -342,7 +342,7 @@
             "mode": "capture",
             "frame": {
                 "width": 1009,
-                "height": 1438.203125
+                "height": 1483.03125
             },
             "horizontalOverflow": false,
             "measures": [
@@ -440,7 +440,7 @@
                     "name": "first dot",
                     "live": {
                         "x": 65.8,
-                        "y": 1204,
+                        "y": 1216.8,
                         "width": 19.5,
                         "height": 19.5
                     }
@@ -448,18 +448,18 @@
                 {
                     "name": "cta 1",
                     "live": {
-                        "x": 33.1,
-                        "y": 1356.6,
-                        "width": 458.2,
+                        "x": 34.7,
+                        "y": 1385.8,
+                        "width": 452,
                         "height": 44
                     }
                 },
                 {
                     "name": "cta 2",
                     "live": {
-                        "x": 517.7,
-                        "y": 1356.6,
-                        "width": 458.2,
+                        "x": 522.2,
+                        "y": 1385.8,
+                        "width": 452,
                         "height": 44
                     }
                 }
@@ -470,7 +470,7 @@
             "mode": "capture",
             "frame": {
                 "width": 753,
-                "height": 1519.421875
+                "height": 1584.921875
             },
             "horizontalOverflow": false,
             "measures": [
@@ -561,14 +561,14 @@
                         "x": 16,
                         "y": 919,
                         "width": 721,
-                        "height": 161.5
+                        "height": 176.5
                     }
                 },
                 {
                     "name": "first dot",
                     "live": {
                         "x": 16,
-                        "y": 1199.5,
+                        "y": 1226.5,
                         "width": 16,
                         "height": 16
                     }
@@ -577,7 +577,7 @@
                     "name": "cta 1",
                     "live": {
                         "x": 16,
-                        "y": 1379.4,
+                        "y": 1427,
                         "width": 721,
                         "height": 48
                     }
@@ -586,7 +586,7 @@
                     "name": "cta 2",
                     "live": {
                         "x": 16,
-                        "y": 1439.4,
+                        "y": 1490.5,
                         "width": 721,
                         "height": 48
                     }
@@ -598,7 +598,7 @@
             "mode": "capture",
             "frame": {
                 "width": 360,
-                "height": 1523.109375
+                "height": 1498.09375
             },
             "horizontalOverflow": false,
             "measures": [
@@ -689,14 +689,14 @@
                         "x": 16,
                         "y": 891.6,
                         "width": 328,
-                        "height": 171
+                        "height": 145
                     }
                 },
                 {
                     "name": "first dot",
                     "live": {
                         "x": 16,
-                        "y": 1165.3,
+                        "y": 1137.3,
                         "width": 16,
                         "height": 16
                     }
@@ -705,7 +705,7 @@
                     "name": "cta 1",
                     "live": {
                         "x": 16,
-                        "y": 1383.1,
+                        "y": 1354.1,
                         "width": 328,
                         "height": 48
                     }
@@ -714,7 +714,7 @@
                     "name": "cta 2",
                     "live": {
                         "x": 16,
-                        "y": 1443.1,
+                        "y": 1414.1,
                         "width": 328,
                         "height": 48
                     }
@@ -722,5 +722,5 @@
             ]
         }
     ],
-    "integrity": "37d10a8b6fc9885afa0996ffbdb82bf4b5b3609d4ac3cdfac0fb46367221af51"
+    "integrity": "66a6a507cd709a1bbf3afbeb918d026c286ad966bdbf1c00dbbc6bf67ccc6e5b"
 }

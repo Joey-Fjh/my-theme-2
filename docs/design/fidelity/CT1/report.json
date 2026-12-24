@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "CT1",
-    "generatedAt": "2026-12-23T08:44:38.633Z",
+    "generatedAt": "2026-12-24T07:52:16.002Z",
     "spec": "docs/design/fidelity/CT1/spec.json",
     "design": "docs/design/inputs/cart-desktop.png",
     "designHash": "0f79988bcc4e805a425c5400659eba0c7ecf23111d8bf2fb4cfe7aaf1f29f98e",
@@ -27,8 +27,8 @@
         "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
-        "assets/tailwind.output.css": "7e28e26eee8655b01bfde9ab31ddbe45f2369716d2f823cc67bb08446baa8391",
-        "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7"
+        "assets/tailwind.output.css": "080aca29d2ea5c03f01fb68e38e150b24572900571c85736d377166b8d4a1b93",
+        "locales/en.default.json": "46800aa450559f35052a51e4c7f5c96766b5fbcb358130246a7e8ceecaa07356"
     },
     "artifacts": {
         "w1440-live.jpg": "4494151477ba94fbe3043d9fbd2267ed275159ba559fc1911e8c3811cf10918e",
@@ -37,7 +37,7 @@
         "w1440-overlay.jpg": "8a7c4c8f12c283c63cdcc433e98aa09b4ac06d028b8726fa240eafec2148d1d1",
         "w1440-diff.jpg": "24884e8d76869d2a5bbb51122cc59227913cb0ee49caf328584090097bfce63a",
         "w1024-live.jpg": "9997d7cac32daf43aa46d526c65a9b1655b3da0782c9f32267c1e7362f9ea830",
-        "w768-live.jpg": "bbd689eec2c1726bc89b33049ea192af26c6099d207a2e7a40519ec31e1d3bbb",
+        "w768-live.jpg": "0bea2de8fab98df56c3ef62b3d7d6a8886d56930959d844b0c3809430693cf63",
         "w375-live.jpg": "4825d1eb2830e86429d6ffe09cb9ce4d1a70d7e17f6c5776e44a11a5045f2393"
     },
     "widths": [
@@ -816,5 +816,5 @@
             ]
         }
     ],
-    "integrity": "7bef1718bb67164907cfb56d74d42742b5bbe19f41ca0b5484c6d4bf56ca3a6a"
+    "integrity": "374038337dd275c2ed80b074b22f3ce37290739841c8f797ff341d8c01569b3e"
 }

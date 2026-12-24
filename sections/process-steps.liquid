@@ -159,7 +159,7 @@
     .process-steps__frame {
         position: relative;
         border-inline: 1px solid var(--color-line);
-        padding-block: 2cqi 3.85cqi;
+        padding-block: var(--spacing-step-xl) var(--spacing-step-3xl);
     }
 
     .process-steps__top-rule {
@@ -177,7 +177,7 @@
     }
 
     .process-steps__header {
-        padding-inline: 2.25cqi;
+        padding-inline: var(--spacing-step-xl);
     }
 
     .process-steps__label {
@@ -187,7 +187,7 @@
     }
 
     .process-steps__title {
-        margin: 0.4cqi 0 0;
+        margin: var(--spacing-tight) 0 0;
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
     }
@@ -199,7 +199,7 @@
         display: grid;
         grid-template-columns: 22.42% 25.13% 25.13% 27.32%;
         column-gap: 0;
-        margin: 2.19cqi 0 0;
+        margin: var(--spacing-section) 0 0;
         padding: 0;
     }
 
@@ -275,7 +275,7 @@
     }
 
     .process-steps__step-body {
-        margin-block-start: 1.78cqi;
+        margin-block-start: var(--spacing-step-l);
         min-width: 0;
     }
 
@@ -286,7 +286,7 @@
     }
 
     .process-steps__step-copy {
-        margin: 0.55cqi 0 0;
+        margin: var(--spacing-step-xs) 0 0;
         max-width: 12.2cqi;
         color: rgb(var(--color-foreground));
     }
@@ -310,18 +310,18 @@
     .process-steps__ctas {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 2.7cqi;
-        margin-block-start: 3.93cqi;
-        padding-inline: 1.65cqi;
+        column-gap: var(--spacing-step-2xl);
+        margin-block-start: var(--spacing-step-3xl);
+        padding-inline: var(--spacing-step-l);
     }
 
     .process-steps__cta {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 1.2rem;
+        gap: var(--spacing-related);
         min-height: max(4.4rem, 4.23cqi);
-        padding-inline: 2.1cqi 1.9cqi;
+        padding-inline: var(--spacing-step-xl);
         border: 1px solid var(--color-line-strong);
         background-color: rgb(var(--color-background));
         color: rgb(var(--color-foreground));
@@ -365,14 +365,14 @@
 
     .process-steps__empty {
         margin: 0;
-        padding: var(--spacing-step-m) 2.34cqi;
+        padding: var(--spacing-step-m) var(--spacing-step-xl);
         color: var(--color-subtle);
     }
 
     @container process-steps-frame (max-width: 76rem) {
         .process-steps__frame {
             border-inline: 0;
-            padding-block: 2.4rem 3.2rem;
+            padding-block: var(--spacing-step-2xl) var(--spacing-step-3xl);
         }
 
         .process-steps__top-rule {
@@ -388,15 +388,15 @@
         }
 
         .process-steps__title {
-            margin-block-start: 0.6rem;
+            margin-block-start: var(--spacing-related);
         }
 
         .process-steps__timeline {
             --ps-dot-size: 1.6rem;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            column-gap: 1.8rem;
-            row-gap: 2.4rem;
-            margin-block-start: 2rem;
+            column-gap: var(--spacing-step-xl);
+            row-gap: var(--spacing-step-2xl);
+            margin-block-start: var(--spacing-section);
             padding: 0;
         }
 
@@ -416,25 +416,25 @@
         }
 
         .process-steps__step-body {
-            margin-block-start: 1rem;
+            margin-block-start: var(--spacing-group);
         }
 
         .process-steps__step-copy,
         .process-steps__step:nth-child(n) .process-steps__step-copy {
             max-width: 100%;
-            margin-block-start: 0.4rem;
+            margin-block-start: var(--spacing-step-xs);
         }
 
         .process-steps__ctas {
             grid-template-columns: minmax(0, 1fr);
-            row-gap: 1.2rem;
-            margin-block-start: 2.4rem;
+            row-gap: var(--spacing-step-l);
+            margin-block-start: var(--spacing-step-2xl);
             padding-inline: 0;
         }
 
         .process-steps__cta {
             min-height: 4.8rem;
-            padding-inline: 1.6rem;
+            padding-inline: var(--spacing-step-xl);
         }
     }
 {% endstylesheet %}

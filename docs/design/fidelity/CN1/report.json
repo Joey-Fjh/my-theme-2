@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "CN1",
-    "generatedAt": "2026-12-24T06:44:32.638Z",
+    "generatedAt": "2026-12-24T07:53:55.436Z",
     "spec": "docs/design/fidelity/CN1/spec.json",
     "design": "docs/design/inputs/page-contact-desktop.png",
     "designHash": "00ad1ac2375b61f288032bdd968a4af5013adb10e9ab108222eedca4ed6c5a4b",
@@ -15,8 +15,8 @@
         "snippets/ring-stage.liquid": "190d97dbf8397f1a9b51884f16e21b163723e20e60dd9d9ecf598c84d4b255e7",
         "sections/main-page-contact.liquid": "3a7d8b1ddda035b03232b13d7b458c9c1689400d28029f44d65e0354a2d049d1",
         "sections/support-cards.liquid": "4e38daade715a541c4d5efd201c8d653d946c4f67d0d0a63242e8456cc619f48",
-        "sections/service-strip.liquid": "f73c032b9c02e2171625c4b93ff45c70c4c3d64a2ee89e6c19f023b129d377c9",
-        "sections/optician-endorsement.liquid": "70ee6b9fbeb5cb36ec0da09f8ea97d998c7cfbc539cb67a289d9c200b3dad46b",
+        "sections/service-strip.liquid": "e4895a1cdcc162ed9ffdfa7299fccce09c08990ee05749734462cb5b0a99ee84",
+        "sections/optician-endorsement.liquid": "632c1c3179a4440fb4cffc10cbf893167a64aa490c5d16cee0f140c93f7b9b3f",
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
@@ -32,19 +32,19 @@
         "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
-        "assets/tailwind.output.css": "7e28e26eee8655b01bfde9ab31ddbe45f2369716d2f823cc67bb08446baa8391",
+        "assets/tailwind.output.css": "080aca29d2ea5c03f01fb68e38e150b24572900571c85736d377166b8d4a1b93",
         "locales/en.default.json": "46800aa450559f35052a51e4c7f5c96766b5fbcb358130246a7e8ceecaa07356",
         "locales/en.default.schema.json": "85f1f8fe4d9d8022a2386d9fd5fea054142c455de7e5139d559e4896dea9a698"
     },
     "artifacts": {
-        "w1440-live.jpg": "63f97e3da25dd04b3b01d4aabed3f3242726028aa9ae20bd572a3eee07912868",
+        "w1440-live.jpg": "07d5fbaf8ccb021401523d6b39fa1a5b626a009c93d089f43054329af3427b28",
         "w1440-design.jpg": "72bf70963ee30760be4ad0008f39190dea3aed925de425c573ca084e93d90656",
-        "w1440-side.jpg": "63b901ab2a772f69c47ee8744bbc81c1f4661815df8e02fae10d10234c668bcd",
-        "w1440-overlay.jpg": "a5910be6a0064ca51654d63031a1363419a6cd646fb7244bccfeeff8551196bd",
-        "w1440-diff.jpg": "0d52dc12fe148960c7a9f035c4f5995f2dbe02dc284f9bb3040071bb380e3ec7",
-        "w1024-live.jpg": "177edaee9528e00bbc42ad4645db3b5cd7e4bcd299dbaa23a5ea30beb6601cbe",
-        "w768-live.jpg": "deebe147f677885b2b6518cd8fd11a66c8061e43f9abd135bbb262f8a7b7d1e2",
-        "w375-live.jpg": "7365edda158755a24b837593b923a91d07d2f83e78f953b2eec86046aba6a64d"
+        "w1440-side.jpg": "fbca3c99e74957e0f501ab7de1f312693c28c34810041de9241a21e0940bd6f6",
+        "w1440-overlay.jpg": "0593261c26366235921405706ed577b385a00ebaeb12bbe819cff3d5e17e3eb8",
+        "w1440-diff.jpg": "c5b51fca328ddd27e381ac7dc909da7feea6d5ed52137a8efb0f7547367e9fd7",
+        "w1024-live.jpg": "d9ecda08542559a753cc9b63966fa0d5c8cb696436ecb1c3edcb99d24a4d619f",
+        "w768-live.jpg": "6887efc6dd5a958eae49748004f42710aacc48dc51f674411f0e2f7c12486840",
+        "w375-live.jpg": "5a59d2139557f95420034b6cf10b25c7397a00d859e795e1e1be3028a2c412b7"
     },
     "widths": [
         {
@@ -367,7 +367,7 @@
             "mode": "capture",
             "frame": {
                 "width": 1009,
-                "height": 1492.15625
+                "height": 1518.328125
             },
             "horizontalOverflow": false,
             "measures": [
@@ -492,9 +492,9 @@
                     "name": "philosophy panel",
                     "live": {
                         "x": 16,
-                        "y": 1182.8,
+                        "y": 1184.6,
                         "width": 977,
-                        "height": 281.3
+                        "height": 305.8
                     }
                 }
             ]
@@ -504,7 +504,7 @@
             "mode": "capture",
             "frame": {
                 "width": 753,
-                "height": 1708.1875
+                "height": 1748.46875
             },
             "horizontalOverflow": false,
             "measures": [
@@ -629,9 +629,9 @@
                     "name": "philosophy panel",
                     "live": {
                         "x": 16,
-                        "y": 1467.5,
+                        "y": 1485.5,
                         "width": 721,
-                        "height": 212.7
+                        "height": 235
                     }
                 }
             ]
@@ -641,7 +641,7 @@
             "mode": "capture",
             "frame": {
                 "width": 360,
-                "height": 1584.703125
+                "height": 1592.703125
             },
             "horizontalOverflow": false,
             "measures": [
@@ -766,13 +766,13 @@
                     "name": "philosophy panel",
                     "live": {
                         "x": 16,
-                        "y": 1320,
+                        "y": 1330,
                         "width": 328,
-                        "height": 236.7
+                        "height": 234.7
                     }
                 }
             ]
         }
     ],
-    "integrity": "1f1656bddc27c5ef8c3eb440597f4eb2434a8f8eeede0f2d9230431529a6b4d8"
+    "integrity": "39110d962933ccd783d09d88fb3b78261f301bb562f0ae2ded539c88722c235a"
 }

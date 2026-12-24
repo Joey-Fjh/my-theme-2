@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "PD2",
-    "generatedAt": "2026-12-24T07:13:14.404Z",
+    "generatedAt": "2026-12-24T07:53:00.839Z",
     "spec": "docs/design/fidelity/PD2/spec.json",
     "design": "docs/design/inputs/product-desktop.png",
     "designHash": "1bd1f6584cad044cd8a5cee9c6fd1fb446dce98cd214227d5da5a9a1b21ced15",
@@ -11,16 +11,16 @@
     "specHash": "50828afc6bc07bbfcef290a0f9a1c040608f0e946e4ba35357c9b7cf52be6422",
     "sources": {
         "templates/product.json": "82a8e0af1c78366d40e59d10c50af36e598fcd49bcdd17c15871a1de796074af",
-        "sections/service-strip.liquid": "f73c032b9c02e2171625c4b93ff45c70c4c3d64a2ee89e6c19f023b129d377c9",
+        "sections/service-strip.liquid": "e4895a1cdcc162ed9ffdfa7299fccce09c08990ee05749734462cb5b0a99ee84",
         "sections/product-story.liquid": "3867137bb9bcb5cf889f47490ff0a5c86067846873eb913b0c1fe8c8f5ac3cb5",
         "sections/product-specs.liquid": "946c5f0df6d4ba23b65a68abddd0e77d9433502db1efada8f8c128ae108bebe4",
-        "sections/frame-geometry.liquid": "9cd8fc056aef76db16d0d3cb6e64e8459f9f846977d2fbcef4f33593a85513e7",
+        "sections/frame-geometry.liquid": "5f612fe63cf22aae48ecd4cd632817a4adfd002141b38e0e7a8c3a76532b591a",
         "snippets/frame-drawing.liquid": "851a17c84afc8d3ffbfe7d5981c6021aaa155d8cc0b720c272fc34f90091db64",
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
         "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
-        "assets/tailwind.output.css": "7e28e26eee8655b01bfde9ab31ddbe45f2369716d2f823cc67bb08446baa8391",
+        "assets/tailwind.output.css": "080aca29d2ea5c03f01fb68e38e150b24572900571c85736d377166b8d4a1b93",
         "locales/en.default.json": "46800aa450559f35052a51e4c7f5c96766b5fbcb358130246a7e8ceecaa07356",
         "locales/en.default.schema.json": "85f1f8fe4d9d8022a2386d9fd5fea054142c455de7e5139d559e4896dea9a698"
     },
@@ -30,9 +30,9 @@
         "w1440-side.jpg": "a309ef0db09934074493bba7af2831952761153546f9f24551e9ce3f6482d260",
         "w1440-overlay.jpg": "b40e5aafa597442a9997416147c61b586910fa3d79c7bbc7fcbc0585fa152481",
         "w1440-diff.jpg": "f70ace221b9c84fa4df64c309891fc15a0b68986e87f6f342b27cd057e630b1c",
-        "w1024-live.jpg": "a95bd5c2d1eaedf060322382c781d3d84aba005dd0bddc32847ea0679ca99500",
+        "w1024-live.jpg": "4e244a8b1e05efaf09e7f4ba973eb60c0223d215c83e5f61822a98da9f4e7c51",
         "w768-live.jpg": "21897f906ede176129c76f3d8a841ba0cd546b31f2c306e008dd09190c954428",
-        "w375-live.jpg": "02ff112e0bf490a83ae1e03c0bafc8cad4db78f000e6297d491ce972261cb79c"
+        "w375-live.jpg": "4dc83103ef444731da277ac47778d18cdbc83beafd14ba1347eae7031210881d"
     },
     "widths": [
         {
@@ -363,9 +363,9 @@
                     "name": "strip items",
                     "live": {
                         "x": 1,
-                        "y": -302.3,
+                        "y": -306.9,
                         "width": 975,
-                        "height": 78.1
+                        "height": 82.6
                     }
                 },
                 {
@@ -426,7 +426,7 @@
                     "name": "specs bracket",
                     "live": {
                         "x": -16,
-                        "y": -1161.4,
+                        "y": -1165.9,
                         "width": 0,
                         "height": 0
                     }
@@ -500,9 +500,9 @@
                     "name": "strip items",
                     "live": {
                         "x": 1,
-                        "y": -303.8,
+                        "y": -321.8,
                         "width": 719,
-                        "height": 104.7
+                        "height": 122.7
                     }
                 },
                 {
@@ -563,7 +563,7 @@
                     "name": "specs bracket",
                     "live": {
                         "x": -16,
-                        "y": -1210,
+                        "y": -1228,
                         "width": 0,
                         "height": 0
                     }
@@ -637,9 +637,9 @@
                     "name": "strip items",
                     "live": {
                         "x": 0,
-                        "y": -356.8,
+                        "y": -366.8,
                         "width": 328,
-                        "height": 166.6
+                        "height": 176.6
                     }
                 },
                 {
@@ -700,7 +700,7 @@
                     "name": "specs bracket",
                     "live": {
                         "x": -16,
-                        "y": -1496.7,
+                        "y": -1506.7,
                         "width": 0,
                         "height": 0
                     }
@@ -762,5 +762,5 @@
             ]
         }
     ],
-    "integrity": "fe6e4d274fd33fc9abbbeb1d7c02eb907551c6511ba7e2918c331a47d2fdca51"
+    "integrity": "d31ac2613c3537432e3e156b246b69114d739310c24632f0706a03d88c00c576"
 }

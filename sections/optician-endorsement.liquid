@@ -303,8 +303,8 @@
         z-index: 1;
         display: flex;
         flex-direction: column;
-        padding-block: 2.55cqi 1.9cqi;
-        padding-inline: 3.7685cqi 4.5cqi;
+        padding-block: var(--spacing-step-2xl) var(--spacing-step-xl);
+        padding-inline: var(--spacing-step-3xl);
         min-width: 0;
     }
 
@@ -318,7 +318,7 @@
         align-items: baseline;
         align-self: flex-start;
         gap: 0.55em;
-        margin: 0 0 2.5cqi;
+        margin: 0 0 var(--spacing-section);
         line-height: calc(var(--font-heading-line-height) * 0.9);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
@@ -359,7 +359,7 @@
         --font-preset-custom-tracking-factor: var(--font-heading-tracking-factor-5);
         position: relative;
         margin: 0;
-        padding-inline-start: 1.95cqi;
+        padding-inline-start: var(--spacing-step-xl);
         line-height: var(--font-heading-line-height);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
@@ -373,7 +373,7 @@
     }
 
     .endorsement__quote-body {
-        margin: 1.44cqi 0 0 2.4cqi;
+        margin: var(--spacing-step-l) 0 0 var(--spacing-step-xl);
         max-width: 51.2cqi;
         line-height: calc(var(--font-body-line-height) * 0.96);
         color: rgb(var(--color-foreground));
@@ -383,8 +383,8 @@
     .endorsement__attribution {
         display: flex;
         flex-direction: column;
-        gap: 0.62cqi;
-        margin: 2.55cqi 0 0 1.66cqi;
+        gap: var(--spacing-step-xs);
+        margin: var(--spacing-step-2xl) 0 0 var(--spacing-step-l);
         text-transform: uppercase;
         min-width: 0;
     }
@@ -398,7 +398,7 @@
 
     .endorsement__role {
         align-self: flex-start;
-        margin-inline-start: 2.49cqi;
+        margin-inline-start: var(--spacing-step-xl);
         line-height: calc(var(--font-heading-line-height) * 0.95);
         color: rgb(var(--color-foreground));
         overflow-wrap: break-word;
@@ -455,11 +455,11 @@
 
         .endorsement__content,
         .endorsement__panel--text-only .endorsement__content {
-            padding: 2.4rem 2rem 2.8rem;
+            padding: var(--spacing-step-2xl) var(--spacing-step-xl) var(--spacing-step-2xl);
         }
 
         .endorsement__kicker {
-            margin-block-end: 1.8rem;
+            margin-block-end: var(--spacing-section);
         }
 
         .endorsement__quote-lead {
@@ -467,7 +467,7 @@
             --font-preset-custom-floor: var(--font-heading-floor-0);
             --font-preset-custom-cap: var(--font-heading-cap-4);
             --font-preset-custom-tracking-factor: var(--font-heading-tracking-factor-4);
-            padding-inline-start: 1.4rem;
+            padding-inline-start: var(--spacing-step-l);
         }
 
         .endorsement__quote-open {
@@ -475,17 +475,17 @@
         }
 
         .endorsement__quote-body {
-            margin: 1.6rem 0 0 1.4rem;
+            margin: var(--spacing-step-xl) 0 0 var(--spacing-step-l);
             max-width: none;
         }
 
         .endorsement__attribution {
-            margin: 2rem 0 0 1.4rem;
-            gap: 0.4rem;
+            margin: var(--spacing-step-xl) 0 0 var(--spacing-step-l);
+            gap: var(--spacing-step-xs);
         }
 
         .endorsement__role {
-            margin-inline-start: 1.8rem;
+            margin-inline-start: var(--spacing-step-xl);
         }
     }
 {% endstylesheet %}

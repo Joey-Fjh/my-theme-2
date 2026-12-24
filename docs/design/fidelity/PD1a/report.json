@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "PD1a",
-    "generatedAt": "2026-12-24T07:16:09.362Z",
+    "generatedAt": "2026-12-24T07:52:44.703Z",
     "spec": "docs/design/fidelity/PD1a/spec.json",
     "design": "docs/design/inputs/product-desktop.png",
     "designHash": "1bd1f6584cad044cd8a5cee9c6fd1fb446dce98cd214227d5da5a9a1b21ced15",
@@ -29,7 +29,7 @@
         "assets/icon-plus.svg": "250659ff866354d0d46fee336778cfac1514ca6ac8e34f3e207c94d93faae4b6",
         "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
-        "assets/tailwind.output.css": "7e28e26eee8655b01bfde9ab31ddbe45f2369716d2f823cc67bb08446baa8391",
+        "assets/tailwind.output.css": "080aca29d2ea5c03f01fb68e38e150b24572900571c85736d377166b8d4a1b93",
         "locales/en.default.json": "46800aa450559f35052a51e4c7f5c96766b5fbcb358130246a7e8ceecaa07356",
         "locales/en.default.schema.json": "85f1f8fe4d9d8022a2386d9fd5fea054142c455de7e5139d559e4896dea9a698"
     },
@@ -39,9 +39,9 @@
         "w1440-side.jpg": "c805159362963d4ee2f64b8269aaf5736f334416e72a47c86d7605121f5f2896",
         "w1440-overlay.jpg": "cb06f0c6e6e27967915206e270de27680c9217fad32c74a39cad05e1eabe91ee",
         "w1440-diff.jpg": "067671a5071bd2c713b95db3c6ff87e0e0dda21a2b1ddb6e612d8387f53dae32",
-        "w1024-live.jpg": "f46d109eb46953e7884f1f261fe3f2b54d1566d20f589e4e2ccc802829ef772b",
-        "w768-live.jpg": "7b8aa7aea28e7e6bd3bb1bd4daed492fe144b2fab19912c88c83e728fdf5173a",
-        "w375-live.jpg": "6a9794a8245aa8e82cbd4903b547b7c51be0a5f43ffde09ebaa4e991cadcdb34"
+        "w1024-live.jpg": "5a17f8dc1cc75eda4f8c0a535dc27ceb147417f9747cfefb558d769674f14d92",
+        "w768-live.jpg": "9bb6ebeeb1df3c36add09b0a481e6a9f02ef6ad1b7268a7ea42605ec08dde302",
+        "w375-live.jpg": "f3dc161663f551f3c0b4c584cf886fe89fa9852dd8fcd96eabf573b01a9d3434"
     },
     "widths": [
         {
@@ -771,5 +771,5 @@
             ]
         }
     ],
-    "integrity": "8d905d860752271a113f34f777dfa5f2c5a606e5d1673c9de0005ee80825cdb2"
+    "integrity": "7c7468aa34ad44feaa5f0a81b5f266f4d8e36f9196311e446fd207f0b7aab640"
 }

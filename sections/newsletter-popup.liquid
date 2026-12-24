@@ -151,7 +151,7 @@
         --crosshair-span: 2.2rem;
         position: relative;
         flex: none;
-        padding: 5rem 5.55rem 4.85rem;
+        padding: var(--spacing-step-3xl) var(--spacing-step-3xl) var(--spacing-step-2xl);
         overflow-wrap: anywhere;
     }
 
@@ -194,13 +194,13 @@
     .newsletter-popup__intro {
         position: relative;
         max-width: 48%;
-        margin-block-end: 3.4rem;
+        margin-block-end: var(--spacing-section);
     }
 
     .newsletter-popup__kicker {
         position: relative;
         width: fit-content;
-        margin: 0 0 5.95rem;
+        margin: 0 0 var(--spacing-step-3xl);
         font-weight: var(--font-mono-weight);
         text-transform: none;
     }
@@ -218,20 +218,20 @@
     .newsletter-popup__title {
         width: fit-content;
         margin: 0;
-        margin-inline-start: -0.35rem;
+        margin-inline-start: calc(var(--spacing-step-3xs) * -1);
         text-transform: uppercase;
     }
 
     .newsletter-popup__title span {
         display: block;
-        margin-block-start: 2.55rem;
+        margin-block-start: var(--spacing-step-xl);
         text-transform: uppercase;
     }
 
     .newsletter-popup__copy {
         width: fit-content;
         max-width: 28.5rem;
-        margin: 1.85rem 0 0;
+        margin: var(--spacing-step-l) 0 0;
     }
 
     .newsletter-popup__field {
@@ -242,7 +242,7 @@
     .newsletter-popup__field input {
         flex: 1;
         min-width: 0;
-        padding-inline: 2.35rem;
+        padding-inline: var(--spacing-step-l);
         border: 1px solid var(--color-indicator-strong);
         border-inline-end: 0;
         border-radius: 0;
@@ -271,10 +271,10 @@
     .newsletter-popup__consent {
         display: flex;
         align-items: center;
-        gap: 2.1rem;
+        gap: var(--spacing-step-l);
         width: fit-content;
         min-height: 4.4rem;
-        margin-block-start: 0.65rem;
+        margin-block-start: var(--spacing-step-xs);
         cursor: pointer;
     }
 
@@ -293,8 +293,8 @@
 
     .newsletter-popup__error,
     .newsletter-popup__success {
-        margin-block-start: 1rem;
-        padding: 1rem;
+        margin-block-start: var(--spacing-related);
+        padding: var(--spacing-step-s);
     }
 
     .newsletter-popup__error {
@@ -311,10 +311,10 @@
         display: grid;
         grid-auto-flow: column;
         grid-auto-columns: minmax(0, 1fr);
-        column-gap: 4rem;
+        column-gap: var(--spacing-step-2xl);
         /* The design's benefit row sits slightly right of the field's left edge. */
-        margin: 2.05rem -0.4rem 0 0;
-        padding: 0 0 0 0.4rem;
+        margin: var(--spacing-step-l) calc(var(--spacing-step-2xs) * -1) 0 0;
+        padding: 0 0 0 var(--spacing-step-2xs);
         list-style: none;
     }
 
@@ -323,7 +323,7 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 0.95rem;
+        gap: var(--spacing-related);
         min-height: 8.75rem;
         text-align: center;
     }
@@ -360,7 +360,7 @@
             --popup-x: 1.6rem;
             --popup-y: 1.6rem;
             --crosshair-span: 1.6rem;
-            padding: 4rem 2.2rem 3.6rem;
+            padding: var(--spacing-step-3xl) var(--spacing-step-2xl) var(--spacing-step-3xl);
         }
 
         .newsletter-popup .ui-dialog__close {
@@ -374,12 +374,12 @@
 
         .newsletter-popup__intro {
             max-width: none;
-            margin-block-end: 2.4rem;
+            margin-block-end: var(--spacing-step-2xl);
         }
 
         .newsletter-popup__kicker {
             max-width: calc(100% - 4rem);
-            margin-block-end: 4.2rem;
+            margin-block-end: var(--spacing-step-3xl);
         }
 
         .newsletter-popup__kicker::after {
@@ -387,16 +387,16 @@
         }
 
         .newsletter-popup__title span {
-            margin-block-start: 1.2rem;
+            margin-block-start: var(--spacing-step-l);
         }
 
         .newsletter-popup__copy {
             max-width: none;
-            margin-block-start: 1.6rem;
+            margin-block-start: var(--spacing-step-xl);
         }
 
         .newsletter-popup__field input {
-            padding-inline: 1.2rem;
+            padding-inline: var(--spacing-step-l);
         }
 
         .newsletter-popup__submit {
@@ -404,14 +404,14 @@
         }
 
         .newsletter-popup__consent {
-            gap: 1.2rem;
-            margin-block-start: 1rem;
+            gap: var(--spacing-step-l);
+            margin-block-start: var(--spacing-group);
         }
 
         .newsletter-popup__benefits {
             grid-auto-flow: row;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1.8rem;
+            gap: var(--spacing-step-xl);
             margin-inline-end: 0;
             padding-inline-start: 0;
         }

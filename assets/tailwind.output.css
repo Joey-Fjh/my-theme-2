@@ -5755,11 +5755,11 @@
     line-height: calc(var(--font-body-line-height) * 1.08);
   }
   .rte.rte--prose p {
-    margin: 0 0 1.6rem;
+    margin: 0 0 var(--spacing-step-l);
   }
   .rte.rte--prose h2 {
-    margin: 3.2rem 0 1.2rem;
-    padding-block-start: 2.4rem;
+    margin: var(--spacing-section) 0 var(--spacing-related);
+    padding-block-start: var(--spacing-step-l);
     border-block-start: 1px solid var(--color-line);
     font-family: var(--font-heading-family);
     font-weight: var(--font-heading-weight-bold);
@@ -5770,7 +5770,7 @@
     color: rgb(var(--color-foreground));
   }
   .rte.rte--prose h3 {
-    margin: 2.4rem 0 1rem;
+    margin: var(--spacing-step-l) 0 var(--spacing-related);
     font-family: var(--font-heading-family);
     font-weight: var(--font-heading-weight-bold);
     font-size: calc(var(--font-heading-scale) * 1.7rem);
@@ -5779,7 +5779,7 @@
     color: rgb(var(--color-foreground));
   }
   .rte.rte--prose h4 {
-    margin: 2rem 0 0.8rem;
+    margin: var(--spacing-step-l) 0 var(--spacing-step-xs);
     font-family: var(--font-heading-family);
     font-weight: var(--font-heading-weight-bold);
     font-size: calc(var(--font-heading-scale) * 1.5rem);
@@ -5790,11 +5790,11 @@
     display: block;
     width: 100%;
     height: auto;
-    margin-block: 2.4rem;
+    margin-block: var(--spacing-step-l);
   }
   .rte.rte--prose blockquote {
-    margin: 2.4rem 0;
-    padding: 0.4rem 0 0.4rem 2rem;
+    margin: var(--spacing-step-l) 0;
+    padding: var(--spacing-tight) 0 var(--spacing-tight) var(--spacing-step-l);
     border-inline-start: 2px solid rgb(var(--color-accent-background));
     font-family: var(--font-heading-family);
     font-style: italic;
@@ -5804,8 +5804,8 @@
     color: rgb(var(--color-foreground));
   }
   .rte.rte--prose ul, .rte.rte--prose ol {
-    margin: 0 0 1.8rem;
-    padding-inline-start: 2.2rem;
+    margin: 0 0 var(--spacing-step-l);
+    padding-inline-start: 1.5em;
   }
   .rte.rte--prose ul {
     list-style: disc;
@@ -5814,7 +5814,7 @@
     list-style: decimal;
   }
   .rte.rte--prose li {
-    margin-block-end: 0.6rem;
+    margin-block-end: var(--spacing-tight);
   }
   .rte.rte--prose a {
     color: rgb(var(--color-foreground));
@@ -5836,12 +5836,12 @@
     max-width: 100%;
     overflow-x: auto;
     border-collapse: collapse;
-    margin: 2.4rem 0;
+    margin: var(--spacing-step-l) 0;
     font-size: calc(var(--font-body-scale) * 1.4rem);
     line-height: var(--font-body-line-height);
   }
   .rte.rte--prose th {
-    padding: 1rem 1.2rem;
+    padding: var(--spacing-step-s);
     border-block-end: 1px solid var(--color-line-strong);
     font-family: var(--font-mono-family);
     font-weight: var(--font-mono-weight);
@@ -5854,7 +5854,7 @@
     white-space: nowrap;
   }
   .rte.rte--prose td {
-    padding: 1rem 1.2rem;
+    padding: var(--spacing-step-s);
     border-block-end: 1px solid var(--color-line);
     text-align: start;
     vertical-align: top;

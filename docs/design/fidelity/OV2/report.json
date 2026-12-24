@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "OV2",
-    "generatedAt": "2026-12-23T10:57:37.771Z",
+    "generatedAt": "2026-12-24T07:52:12.371Z",
     "spec": "docs/design/fidelity/OV2/spec.json",
     "design": "docs/design/inputs/overlay/search-overlay.png",
     "designHash": "4431474b656b0778b137373bf439f2964d9a6252fba72cdac3e328d48328fdd0",
@@ -10,7 +10,7 @@
     "diffThreshold": 48,
     "specHash": "a5010dc555a83170405eaf8a79c1f76fc86106b973448db00645abd8e2880082",
     "sources": {
-        "sections/header.liquid": "05ab4606b6d0a2c77f0a9373c47593823df5e20db1632e718d78ffaba9272360",
+        "sections/header.liquid": "20dea962da9cbc05f7bb2c9db0230f1110bdba0c6dcd867b223b3d641d347d90",
         "snippets/search-drawer.liquid": "e64200f701344e68c16400e7b1b0da165510e369dba80f3e1a2d5b7325303deb",
         "sections/predictive-search.liquid": "f42e3ea91c5db3c56bdfee7a9a37780532e4495ae49124be79ace3c533de33d7",
         "assets/search-drawer.js": "d66d830d146dbfe9b456b73a0bcc4cae4db7fe133874d405a7fa509767c856e9",
@@ -21,18 +21,18 @@
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
         "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
-        "assets/tailwind.output.css": "7e28e26eee8655b01bfde9ab31ddbe45f2369716d2f823cc67bb08446baa8391",
-        "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7",
-        "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
+        "assets/tailwind.output.css": "080aca29d2ea5c03f01fb68e38e150b24572900571c85736d377166b8d4a1b93",
+        "locales/en.default.json": "46800aa450559f35052a51e4c7f5c96766b5fbcb358130246a7e8ceecaa07356",
+        "locales/en.default.schema.json": "85f1f8fe4d9d8022a2386d9fd5fea054142c455de7e5139d559e4896dea9a698"
     },
     "artifacts": {
-        "w1440-live.jpg": "b9aed845878baf824362743402ffd922b9498966bc2cf69d06a14d2627240165",
+        "w1440-live.jpg": "cc05f09b6f08563660c4f47fd1f53ef6325a1787b722b1f916fbb1f655086502",
         "w1440-design.jpg": "1e5580be7796757325d7fa337974fddf8c4a348499e85dc98f6bbc748f5a66c0",
-        "w1440-side.jpg": "ba13e8df6c65f7cb28c16a16e6bea7100efcc45aee4eaec57044dfb3a98fe780",
-        "w1440-overlay.jpg": "3fd69429042fd83d2a1ea8810a758bfedfa68b56c258ebac8d8490d318b306f7",
-        "w1440-diff.jpg": "de80f95e35ec9ba0f9a4d30e4fd3e1ad10eefa0225653e7bc670356cd01491fc",
-        "w768-live.jpg": "0c7b2f9a33ecfe008a33e9e6fd62fc3992f175675af51043b4fc2a29792115a6",
-        "w375-live.jpg": "0d77d96008105291aa74fc4a47954c0e9306fc73584dda944cb7b0b0f10081c0"
+        "w1440-side.jpg": "013f5bd4a722ef0c684354c8b97873c48051b30f5d5ebac54884a67bff5fbcc1",
+        "w1440-overlay.jpg": "ffeaac6ecf8f7ca5a5ac718882d846c1f22f3589343f427c4017811a6d3f8797",
+        "w1440-diff.jpg": "4275379bc9e5364681c18bf8996e6b91b682f346a0bd18e3dcb495144f01aea8",
+        "w768-live.jpg": "a62c0b19e78523eea381d5540f0f40ed9e3924ab1d7e1438594f0d5bda60bcea",
+        "w375-live.jpg": "04380018f85ddb54d53e3b8a9191b8f53c82a37b4488977e98d767d411da0b82"
     },
     "widths": [
         {
@@ -50,7 +50,7 @@
                 "height": 1000
             },
             "masks": 4,
-            "diffRatio": 0.0609,
+            "diffRatio": 0.0608,
             "comparedPixels": 363762,
             "horizontalOverflow": false,
             "open": [
@@ -556,5 +556,5 @@
             ]
         }
     ],
-    "integrity": "4242351f5104d10b13a3102d20b827545a9ed733befaf825947b12b105490bb4"
+    "integrity": "3ca7723a0ef6498de74ce2ef518adea216e115e2e9051223edf8112776d9372a"
 }

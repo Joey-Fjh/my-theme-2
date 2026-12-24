@@ -2,29 +2,9 @@
 
 The board is where work is discussed, researched and planned before it becomes a plan. Each topic carries its evidence, options and current leaning, and a status line (`discussing` or `awaiting user`, with the dates it was opened and last updated). When the user decides, the topic leaves the board in that change: into a plan in `docs/agent/context.md`, one line in `docs/agent/backlog.md`, a line under Pending migration, or deletion. Recording a plan does not authorize implementation. Project identity, scope, and overall status belong in `docs/project.md`; completed execution history belongs in Git.
 
-Last updated: 2026-12-23.
+Last updated: 2026-12-24.
 
 ## Topics
-
-### Block split: which sections become blocks, and in what order
-
-Status: awaiting user · Opened: 2026-12-23 · Updated: 2026-12-23
-
-Step 4 of the 2026-12-16 direction. It must land before the merchant fills real content, because changing block types resets template content.
-
-Evidence, counted from the section schemas on 2026-12-23:
-
-| Section | Settings | Numbered settings | Blocks today |
-| --- | --- | --- | --- |
-| `password` | 20 | 12 | none |
-
-`hero` accepts theme blocks and `frame-geometry` uses `_fit-option`. `material-detail`, `service-strip`, `process-steps`, `link-cards`, `support-cards`, `faq` and `footer` have section-defined blocks. `featured-frames`, `optician-endorsement` and `help-banner` have none.
-
-Order (user, 2026-12-23): by page group. What is left is round 3: `password` and the homepage sections.
-
-Direction accepted (user, 2026-12-23): repeated banner annotations become blocks, and system features stay whole. Round 3 follows the pattern of `blocks/_hero-annotation.liquid`.
-
-Open: the split of round 3. The coordinator proposes, per section, the blocks, what the merchant can add, remove and reorder, the blank state, the data source of each value and the template files that change, checked against Shopify's official documentation. `shopify-dev-mcp` must connect for that check.
 
 ### Issues the user finds on the site
 

@@ -1,13 +1,13 @@
 # Fidelity report — TY1
 
-Generated 2026-12-16T17:41:25.865Z from `docs/design/fidelity/TY1/spec.json` against `docs/design/inputs/home-desktop.png` at http://127.0.0.1:9292/.
+Generated 2026-12-24T07:54:01.854Z from `docs/design/fidelity/TY1/spec.json` against `docs/design/inputs/home-desktop.png` at http://127.0.0.1:9292/.
 
 Spec hash `56e3e74a4fecad2bb0181fb26eb1eb432f834ac91806904fcfe40810039316f6`. Design image hash `186f8d3c712a715f7dd624f174ea165b57298a85145562c9de692ab93958145d`.
 
 | Width | Mode | Diff ratio | Frame (CSS px) | Horizontal overflow |
 | --- | --- | --- | --- | --- |
-| 1440 | compare | 0.0817 | 1333×776 | no |
-| 1024 | capture | — | 917×556 | no |
+| 1440 | compare | 0.0809 | 1333×776 | no |
+| 1024 | capture | — | 917×555 | no |
 | 768 | capture | — | 721×464 | no |
 | 375 | capture | — | 328×753 | no |
 
@@ -16,7 +16,7 @@ Spec hash `56e3e74a4fecad2bb0181fb26eb1eb432f834ac91806904fcfe40810039316f6`. De
 | Element | Δx | Δy | Δwidth | Δheight |
 | --- | --- | --- | --- | --- |
 | outer ring | 0.9 | 0.2 | -1.5 | -0.6 |
-| cta | 0.4 | -0.1 | 0.5 | -1.2 |
+| cta | 0.4 | -1.6 | 0.5 | -1.2 |
 
 Threshold: maxDiffRatio 0.085 — within.
 

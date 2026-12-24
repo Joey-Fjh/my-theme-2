@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "PD4",
-    "generatedAt": "2026-12-24T06:43:46.250Z",
+    "generatedAt": "2026-12-24T07:53:16.836Z",
     "spec": "docs/design/fidelity/PD4/spec.json",
     "design": "docs/design/inputs/product-desktop.png",
     "designHash": "1bd1f6584cad044cd8a5cee9c6fd1fb446dce98cd214227d5da5a9a1b21ced15",
@@ -15,13 +15,13 @@
         "sections/product-recommendations.liquid": "610ad9399502a9c3d921c56852027ab59d7a715adaae45bd35dfc9bd43ff5ed6",
         "assets/product-recommendations.js": "90513ed576aa5d7fb32eec8de33f32ed698f855c99bf51ec7251e0b7e4ab77a4",
         "snippets/scripts.liquid": "2e0f3d222981f1a53192cc9421453dd5fdec5c435be8bc021c3551adc14a25a8",
-        "sections/optician-endorsement.liquid": "70ee6b9fbeb5cb36ec0da09f8ea97d998c7cfbc539cb67a289d9c200b3dad46b",
+        "sections/optician-endorsement.liquid": "632c1c3179a4440fb4cffc10cbf893167a64aa490c5d16cee0f140c93f7b9b3f",
         "snippets/product-card.liquid": "96db857a4958ac8151b2d26a460a1ff367e3e4f00f3476bf9510390d95d80c65",
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
         "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
-        "assets/tailwind.output.css": "7e28e26eee8655b01bfde9ab31ddbe45f2369716d2f823cc67bb08446baa8391",
+        "assets/tailwind.output.css": "080aca29d2ea5c03f01fb68e38e150b24572900571c85736d377166b8d4a1b93",
         "locales/en.default.json": "46800aa450559f35052a51e4c7f5c96766b5fbcb358130246a7e8ceecaa07356",
         "locales/en.default.schema.json": "85f1f8fe4d9d8022a2386d9fd5fea054142c455de7e5139d559e4896dea9a698"
     },
@@ -31,7 +31,7 @@
         "w1440-side.jpg": "1adcec136317096aa81aff3eb6685476a4e3e763cce7c048d10a1eb6f79e8d78",
         "w1440-overlay.jpg": "a5b3c0d82cb7302c8f987024313ff52d5bc2981cc0de0ec3785b9f9821f69188",
         "w1440-diff.jpg": "fe01e661c9aa4a6e6d0f13b13730b88a9972823fda88511aceef400e6c0d8953",
-        "w1024-live.jpg": "2fd14defcf988c776b0b2958021ee9bd6dde1c3668a4657f8459e3829878327f",
+        "w1024-live.jpg": "3d62378e97d763394eaf37b5bb3a64b8911f4dd01c1c1b21ae0798726178f8ce",
         "w768-live.jpg": "27fd4864e3d639d1a639bd74362db50badc4d357cf3548db9cc4b433399266c5",
         "w375-live.jpg": "f862bca450b2c1f234b75371c6fb79c42eb343e4b085b429ae581ce25ebd8ba4"
     },
@@ -208,7 +208,7 @@
                         "x": 0,
                         "y": 522.1,
                         "width": 1393,
-                        "height": 423.8
+                        "height": 430.3
                     },
                     "design": {
                         "x": 4.3,
@@ -220,7 +220,7 @@
                         "x": -4.3,
                         "y": 3.6,
                         "width": 11.7,
-                        "height": 167.7
+                        "height": 174.2
                     }
                 }
             ]
@@ -303,7 +303,7 @@
                         "x": 0,
                         "y": 402.4,
                         "width": 977,
-                        "height": 395.7
+                        "height": 431.3
                     }
                 }
             ]
@@ -330,7 +330,7 @@
                     "name": "faq divider",
                     "live": {
                         "x": -16,
-                        "y": -2208.7,
+                        "y": -2226.7,
                         "width": 0,
                         "height": 0
                     }
@@ -386,7 +386,7 @@
                         "x": 0,
                         "y": 638.3,
                         "width": 721,
-                        "height": 279.5
+                        "height": 306.8
                     }
                 }
             ]
@@ -413,7 +413,7 @@
                     "name": "faq divider",
                     "live": {
                         "x": -16,
-                        "y": -2110.2,
+                        "y": -2120.2,
                         "width": 0,
                         "height": 0
                     }
@@ -469,11 +469,11 @@
                         "x": 0,
                         "y": 456.2,
                         "width": 328,
-                        "height": 339.9
+                        "height": 336.4
                     }
                 }
             ]
         }
     ],
-    "integrity": "6d7447f9c074cd5717763c472b274b9998d32397552089e4460c37245b50b9dc"
+    "integrity": "1c5be73f5e01864e217420140c21fcb0baabb8f91091e43f65fec2746d52f9f9"
 }

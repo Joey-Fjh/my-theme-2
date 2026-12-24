@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "OV1",
-    "generatedAt": "2026-12-23T08:17:08.798Z",
+    "generatedAt": "2026-12-24T07:52:51.883Z",
     "spec": "docs/design/fidelity/OV1/spec.json",
     "design": "docs/design/inputs/overlay/cart-overlay.png",
     "designHash": "72faf1a7d226c4132cbc342023d087935cd9ab1d6cc82b608130c4e744a3b62a",
@@ -10,7 +10,7 @@
     "diffThreshold": 48,
     "specHash": "5a3d8981186baaa0cc7432f949c2dd2766ad3dc9b5ea05edc8cb177dd68bb389",
     "sources": {
-        "sections/header.liquid": "05ab4606b6d0a2c77f0a9373c47593823df5e20db1632e718d78ffaba9272360",
+        "sections/header.liquid": "20dea962da9cbc05f7bb2c9db0230f1110bdba0c6dcd867b223b3d641d347d90",
         "snippets/cart-drawer.liquid": "877cdd6add41a00b01d857fd3451275baaa35a50eced6ba4b852b5b6a958bc74",
         "assets/cart-drawer.js": "0d6c63482517282640ad8338fe80e3f8ffb975303b0fcfbcd3953fa2dec7f8ab",
         "snippets/ui-dialog.liquid": "fe8541501e7122d2aa6a8ca616b37ee789238839df566fb25de4542bc5123e2e",
@@ -23,18 +23,18 @@
         "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
-        "assets/tailwind.output.css": "7e28e26eee8655b01bfde9ab31ddbe45f2369716d2f823cc67bb08446baa8391",
-        "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7",
-        "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
+        "assets/tailwind.output.css": "080aca29d2ea5c03f01fb68e38e150b24572900571c85736d377166b8d4a1b93",
+        "locales/en.default.json": "46800aa450559f35052a51e4c7f5c96766b5fbcb358130246a7e8ceecaa07356",
+        "locales/en.default.schema.json": "85f1f8fe4d9d8022a2386d9fd5fea054142c455de7e5139d559e4896dea9a698"
     },
     "artifacts": {
-        "w1440-live.jpg": "f9cf4c7770db5a457e9d910e1fd4e5aab03cfea2ad4dd40673ba43c49174fc5c",
+        "w1440-live.jpg": "c35fe3df4b82f8ba8054785f3606a2961e830329ec788e3a9e885061ddda66fd",
         "w1440-design.jpg": "547bf41fcd168bc808b82057ef5a65c96c156570bd0409071fdb452994da36a4",
-        "w1440-side.jpg": "22cad4b91b6dcb6121bfbf4f03b094dd89413a38bce3a53f9f9d8b2d26508cf8",
-        "w1440-overlay.jpg": "0fad632be6573cb538d47fca80074208c366ffd83e10ffa6ba81e3ccedf53320",
-        "w1440-diff.jpg": "f6c39023ae9432069b3faaf066290b170c8c89c6b0b14ba3db2da8bc520e717e",
-        "w768-live.jpg": "d739cded0f6158a0bcf2a52a8dca2a89316587fe8867ad89d450d994486fc759",
-        "w375-live.jpg": "db26ace12330ab491c1e2cf32e6e42f5a7a06ca3ff1d3caf4e9fe9d385a8bc64"
+        "w1440-side.jpg": "41f3d22059ee31e0963336c9dbaef94662f9245aa25199d324ff0634679a7b83",
+        "w1440-overlay.jpg": "41a1e8a061d86b55adc2888204904c1ca05cabc905d3a76a2d0f9dd95ef88030",
+        "w1440-diff.jpg": "060bac340e5b20ce60d1c25a71adea13017d39ff74374aae0337e142523f99f5",
+        "w768-live.jpg": "3d2317f05778794eebdf49bf337897774eb74781579f6258ce5738778b6d8e55",
+        "w375-live.jpg": "6a2b9600d1b560af2439687b8c82a4be82591fcedcdf6444d5e891b328207b27"
     },
     "widths": [
         {
@@ -531,5 +531,5 @@
             ]
         }
     ],
-    "integrity": "1869d73110402c0a516c839dae6c602c211352b6655b90142e9b9d85a017c0c6"
+    "integrity": "547acf166073807331151b3d936d877ec7e1cf7cf77b3c2a2a90f112d9612fa9"
 }

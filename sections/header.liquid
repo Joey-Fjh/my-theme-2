@@ -603,14 +603,14 @@
         grid-template-columns: 25.45% minmax(0, 1fr) auto;
         align-items: center;
         min-height: 8.35rem;
-        padding-block: 1.55rem 2.4rem;
-        padding-inline: 0 2.43rem;
+        padding-block: var(--spacing-step-m) var(--spacing-step-l);
+        padding-inline: 0 var(--spacing-step-l);
         column-gap: 0;
     }
 
     .header__brand {
         justify-self: start;
-        padding-inline-start: 2.5rem;
+        padding-inline-start: var(--spacing-step-l);
         min-width: 0;
         max-width: 100%;
     }
@@ -648,7 +648,7 @@
         flex-wrap: wrap;
         align-items: center;
         justify-content: flex-start;
-        column-gap: clamp(var(--spacing-step-l), 3.8cqi, 5.1rem);
+        column-gap: clamp(var(--spacing-step-l), 3.8cqi, var(--spacing-step-3xl));
         row-gap: var(--spacing-step-2xs);
         list-style: none;
         padding: 0;
@@ -715,14 +715,14 @@
     .mega-menu__list {
         display: flex;
         flex-direction: column;
-        margin-inline-start: 2.52rem;
-        margin-block: 1.91rem 1.38rem;
+        margin-inline-start: var(--spacing-step-xl);
+        margin-block: var(--spacing-step-l) var(--spacing-step-m);
         border-inline-end: 1px solid var(--color-line);
         min-width: 0;
     }
 
     .mega-menu__label {
-        margin: 2.29rem 0 0 2.9rem;
+        margin: var(--spacing-step-l) 0 0 var(--spacing-step-xl);
         width: fit-content;
         line-height: calc(var(--font-heading-line-height) * 0.91);
         text-transform: uppercase;
@@ -732,7 +732,7 @@
     .mega-menu__items {
         list-style: none;
         padding: 0;
-        margin: 2.65rem 0 0;
+        margin: var(--spacing-step-xl) 0 0;
         min-height: 24.85rem;
     }
 
@@ -742,10 +742,10 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 1.2rem;
+        gap: var(--spacing-related);
         width: 100%;
         min-height: 4.97rem;
-        padding: 0 2.6rem 0 2.75rem;
+        padding: 0 var(--spacing-step-xl);
         border: 0;
         background-color: transparent;
         cursor: pointer;
@@ -785,7 +785,8 @@
     }
 
     .mega-menu__list-footer {
-        padding: 3.6rem 2.52rem 2.4rem 2.68rem;
+        padding: var(--spacing-step-2xl) var(--spacing-step-xl) var(--spacing-step-l)
+            var(--spacing-step-xl);
     }
 
     .mega-menu__rule {
@@ -793,14 +794,14 @@
         width: 100%;
         height: 1px;
         background-color: var(--color-line);
-        margin-block-end: 5.4rem;
+        margin-block-end: var(--spacing-step-3xl);
     }
 
     .mega-menu__view-all {
         position: relative;
         display: flex;
         align-items: center;
-        gap: 1rem;
+        gap: var(--spacing-related);
         width: 100%;
         text-decoration: none;
         color: rgb(var(--color-foreground));
@@ -836,7 +837,7 @@
     }
 
     .mega-menu__content {
-        padding: 4.13rem 2.68rem 3.2rem 2.75rem;
+        padding: var(--spacing-step-2xl) var(--spacing-step-xl) var(--spacing-step-xl);
         min-width: 0;
     }
 
@@ -845,8 +846,8 @@
     }
 
     .mega-menu__column:not([hidden]) ~ .mega-menu__column:not([hidden]) {
-        margin-block-start: 3.6rem;
-        padding-block-start: 3.2rem;
+        margin-block-start: var(--spacing-step-2xl);
+        padding-block-start: var(--spacing-step-xl);
         border-block-start: 1px solid var(--color-line);
     }
 
@@ -854,8 +855,8 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 1.6rem;
-        margin-block-end: 3.45rem;
+        gap: var(--spacing-group);
+        margin-block-end: var(--spacing-section);
     }
 
     /* The menu snippet uses paragraphs and spans. At desktop widths the
@@ -872,8 +873,8 @@
     .mega-menu__heading {
         display: inline-flex;
         align-items: baseline;
-        gap: 1.2rem;
-        margin: 0 0 0 0.3rem;
+        gap: var(--spacing-related);
+        margin: 0 0 0 var(--spacing-step-3xs);
         width: fit-content;
         line-height: calc(var(--font-heading-line-height) * 0.91);
         text-transform: uppercase;
@@ -884,8 +885,8 @@
         position: relative;
         display: inline-flex;
         align-items: center;
-        gap: 2.2rem;
-        margin-inline-end: 0.45rem;
+        gap: var(--spacing-step-l);
+        margin-inline-end: var(--spacing-tight);
         width: fit-content;
         text-decoration: none;
         color: rgb(var(--color-foreground));
@@ -908,8 +909,8 @@
     .mega-menu__cards {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        column-gap: 1.91rem;
-        row-gap: 2.4rem;
+        column-gap: var(--spacing-step-l);
+        row-gap: var(--spacing-step-l);
         list-style: none;
         padding: 0;
         margin: 0;
@@ -937,13 +938,13 @@
     }
 
     .mega-menu__card-title {
-        margin-block-start: 1.75rem;
+        margin-block-start: var(--spacing-step-l);
         line-height: calc(var(--font-heading-line-height) * 1.05);
         color: rgb(var(--color-foreground));
     }
 
     .mega-menu__card-text {
-        margin-block-start: 0.85rem;
+        margin-block-start: var(--spacing-step-xs);
         line-height: calc(var(--font-body-line-height) * 0.93);
         color: var(--color-subtle);
         white-space: nowrap;
@@ -986,7 +987,10 @@
     .mega-menu__promo-body {
         position: relative;
         z-index: 1;
-        padding: 33.25rem 2.4rem 5.27rem clamp(3.2rem, 3.98cqi, 5.3rem);
+        padding-block-start: 33.25rem;
+        padding-block-end: var(--spacing-step-3xl);
+        padding-inline: clamp(var(--spacing-step-xl), 3.98cqi, var(--spacing-step-3xl))
+            var(--spacing-step-l);
         display: flex;
         flex-direction: column;
         align-items: flex-start;
@@ -995,7 +999,7 @@
     .mega-menu__promo-heading {
         display: inline-flex;
         align-items: baseline;
-        gap: 0.9rem;
+        gap: var(--spacing-related);
         margin: 0;
         font-size: calc(var(--font-heading-scale) * var(--type-step-2));
         --font-heading-tier-tracking: calc(
@@ -1008,7 +1012,7 @@
     }
 
     .mega-menu__promo-copy {
-        margin: 2.1rem 0 0;
+        margin: var(--spacing-step-l) 0 0;
         line-height: var(--font-body-line-height);
         text-transform: uppercase;
         color: rgb(var(--color-foreground));
@@ -1018,11 +1022,11 @@
         display: inline-flex;
         align-items: center;
         justify-content: space-between;
-        gap: 1.6rem;
+        gap: var(--spacing-group);
         min-width: 20.2rem;
         min-height: 3.82rem;
-        padding: 0 2rem;
-        margin-block-start: 2.4rem;
+        padding: 0 var(--spacing-step-l);
+        margin-block-start: var(--spacing-step-l);
         border: 1px solid rgb(var(--color-foreground));
         background-color: transparent;
         color: rgb(var(--color-foreground));
@@ -1035,7 +1039,7 @@
         justify-self: end;
         display: flex;
         align-items: center;
-        gap: 2.2rem;
+        gap: var(--spacing-step-l);
     }
 
     .header__tool {
@@ -1148,7 +1152,7 @@
         justify-content: center;
         min-width: 1.9rem;
         height: 1.9rem;
-        padding-inline: 0.3rem;
+        padding-inline: var(--spacing-step-3xs);
         border-radius: 9999px;
         background-color: rgb(var(--color-accent-background));
         color: rgb(var(--color-accent-foreground));
@@ -1170,7 +1174,7 @@
         display: inline-flex;
         flex-direction: column;
         justify-content: center;
-        gap: 0.45rem;
+        gap: var(--spacing-step-xs);
         width: 2rem;
         height: 2rem;
     }
@@ -1500,19 +1504,19 @@
         }
 
         .mega-menu__list {
-            margin-inline-start: 1.6rem;
+            margin-inline-start: var(--spacing-step-l);
         }
 
         .mega-menu__label {
-            margin-inline-start: 1.8rem;
+            margin-inline-start: var(--spacing-step-l);
         }
 
         .mega-menu__item {
-            padding-inline: 1.8rem;
+            padding-inline: var(--spacing-step-l);
         }
 
         .mega-menu__list-footer {
-            padding-inline: 1.8rem;
+            padding-inline: var(--spacing-step-l);
         }
 
         .mega-menu__promo {

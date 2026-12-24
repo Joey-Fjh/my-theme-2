@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "FF1",
-    "generatedAt": "2026-12-16T17:37:19.734Z",
+    "generatedAt": "2026-12-24T07:52:33.152Z",
     "spec": "docs/design/fidelity/FF1/spec.json",
     "design": "docs/design/inputs/home-desktop.png",
     "designHash": "186f8d3c712a715f7dd624f174ea165b57298a85145562c9de692ab93958145d",
@@ -10,29 +10,29 @@
     "diffThreshold": 48,
     "specHash": "073872803747d29ef4a744bbd6f900677ff9ffaca7bd762754b9a453eabdc64f",
     "sources": {
-        "sections/featured-frames.liquid": "676dd149c37d8da8bbfeec993a42188fa8581ed8de3c8472dacaa3abd7ffdc72",
+        "sections/featured-frames.liquid": "cbfd2bdb84c9498f87cc3aea7e87b7307f535a8c5899122a40a1140e8beb3f7a",
         "blocks/_product-card.liquid": "91eceaa0e6ee6b324a88057a4b6cbecfe58eb4e8bd633914cb82b16874c690e6",
         "snippets/product-card.liquid": "96db857a4958ac8151b2d26a460a1ff367e3e4f00f3476bf9510390d95d80c65",
         "snippets/section-header.liquid": "eb4842a68e8cad3bfe3f1aadb84ed3773d01fc8c5ff27a7349f1d3e66a7ae0e8",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
-        "snippets/css-variables.liquid": "bc6ba96ddd6654c4e2af6c84a38c8a3beff7514f126ef3c690b2a7a82ab5f4db",
+        "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "templates/index.json": "25710f379923a7fdf579fa2f20de3e84ccde2b84be95acac1f19eee932db9d55",
-        "tailwind/tailwind.typography.css": "05d504b867b4a47132c67b7fdb3cbe6948a9dc4b9caac8bba342a308fb691878",
-        "assets/tailwind.output.css": "ab75c9fed9e74341c565921850645a3ecd6a9fe4defd96ba6f2858612fb97b51",
-        "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7",
-        "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
+        "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
+        "assets/tailwind.output.css": "080aca29d2ea5c03f01fb68e38e150b24572900571c85736d377166b8d4a1b93",
+        "locales/en.default.json": "46800aa450559f35052a51e4c7f5c96766b5fbcb358130246a7e8ceecaa07356",
+        "locales/en.default.schema.json": "85f1f8fe4d9d8022a2386d9fd5fea054142c455de7e5139d559e4896dea9a698"
     },
     "artifacts": {
-        "w1440-live.jpg": "72b841f183115a0fefc3e8b256aad8d1a0bbf33809060815196d82be0cd8a1d5",
-        "w1440-design.jpg": "995f3b07ed8a022ea44ae3d50ca47872ce9bee535cbdc99db9bcb68cd313d320",
-        "w1440-side.jpg": "36a50e5b6651b47c176562be8fee2b1672fd309580fa2d7846d71d1fe6274923",
-        "w1440-overlay.jpg": "60ba189908130a2245a67dccf379c364c4961135187402d0284f09bd745e00d6",
-        "w1440-diff.jpg": "e8af4541ad19424e63054e88f4fc7854fd2afebd369a7ab4bc6eb3abe9bc2f6f",
-        "w1024-live.jpg": "5a7a5ab3d6f9bb6fb2fb01dd507b40623fd63a23ac0455e498aa8b654190297e",
-        "w768-live.jpg": "1a630538c00af05951b8e1488a1ca2929a7fc6d5d264985357b6adc06045ef0f",
-        "w375-live.jpg": "bde9e6cd02c2cdef91f71904b60fa79a503e537507c0e4476d47cd7d397aa3a5"
+        "w1440-live.jpg": "2f97cd5a156b7297e101e77256f8eeb28632204013b1643430e76563b9cda574",
+        "w1440-design.jpg": "706ecf93dbaae9b6249676e44bb10e12e078cbc0e8a2947ea5f165b8c7c54831",
+        "w1440-side.jpg": "2f89944e9ac597572fe3955ea97432c41c5312703f78590013182656c1d8192a",
+        "w1440-overlay.jpg": "163ca4451bd6e4294f3a85aa2b1c20b75dc425327797ba43b8a90c7de5161c22",
+        "w1440-diff.jpg": "bd7c4bc603e6d4cc7858764d066aa9ed7bb85ce3730354b3f8ca589ca65095ec",
+        "w1024-live.jpg": "f8dc47e75dd49d89d476a79f085ca5cad763c01d7128126ee6198a89caaef127",
+        "w768-live.jpg": "5a69221f2ccd7e53e62ef8f4cbfe5070b0a07dd2ca6746368072d028acd991dc",
+        "w375-live.jpg": "5c85b78ca989d651d077a41787d24dcabf8b6d626d31bca6ef8e9319e2a408f7"
     },
     "widths": [
         {
@@ -50,7 +50,7 @@
                 "height": 575
             },
             "masks": 0,
-            "diffRatio": 0.0403,
+            "diffRatio": 0.0412,
             "comparedPixels": 788325,
             "horizontalOverflow": false,
             "measures": [
@@ -102,7 +102,7 @@
                         "x": 1131.7,
                         "y": 56.6,
                         "width": 176,
-                        "height": 27.5
+                        "height": 28.9
                     },
                     "design": {
                         "x": 1121.6,
@@ -114,7 +114,7 @@
                         "x": 10.1,
                         "y": -0.1,
                         "width": -11.1,
-                        "height": -1.3
+                        "height": 0.1
                     }
                 },
                 {
@@ -185,7 +185,7 @@
                     "live": {
                         "x": 35.2,
                         "y": 141.9,
-                        "width": 145.2,
+                        "width": 147.7,
                         "height": 18
                     },
                     "design": {
@@ -197,14 +197,14 @@
                     "delta": {
                         "x": 1,
                         "y": -0.2,
-                        "width": -10.4,
+                        "width": -7.9,
                         "height": 0
                     }
                 },
                 {
                     "name": "card 1 title",
                     "live": {
-                        "x": 35.2,
+                        "x": 34.7,
                         "y": 363.7,
                         "width": 140.2,
                         "height": 18.7
@@ -216,7 +216,7 @@
                         "height": 16.2
                     },
                     "delta": {
-                        "x": 1.9,
+                        "x": 1.4,
                         "y": -0.6,
                         "width": -5.5,
                         "height": 2.5
@@ -227,7 +227,7 @@
                     "live": {
                         "x": 33.4,
                         "y": 481.4,
-                        "width": 138.5,
+                        "width": 141.3,
                         "height": 30.5
                     },
                     "design": {
@@ -239,16 +239,16 @@
                     "delta": {
                         "x": 1.9,
                         "y": -0.7,
-                        "width": 1.8,
+                        "width": 4.6,
                         "height": -0.1
                     }
                 },
                 {
                     "name": "card 1 link",
                     "live": {
-                        "x": 290,
+                        "x": 289.1,
                         "y": 492.2,
-                        "width": 125.6,
+                        "width": 126.5,
                         "height": 11.5
                     },
                     "design": {
@@ -258,9 +258,9 @@
                         "height": 11.7
                     },
                     "delta": {
-                        "x": -0.5,
+                        "x": -1.4,
                         "y": -0.7,
-                        "width": -0.3,
+                        "width": 0.6,
                         "height": -0.2
                     }
                 }
@@ -333,7 +333,7 @@
                     "name": "card 1 badge",
                     "live": {
                         "x": -76,
-                        "y": -2252.4,
+                        "y": -2252.3,
                         "width": 0,
                         "height": 0
                     }
@@ -361,7 +361,7 @@
                     "live": {
                         "x": 420.2,
                         "y": 335.3,
-                        "width": 123.5,
+                        "width": 126.3,
                         "height": 24
                     }
                 }
@@ -434,7 +434,7 @@
                     "name": "card 1 badge",
                     "live": {
                         "x": -16,
-                        "y": -2541.8,
+                        "y": -2540.8,
                         "width": 0,
                         "height": 0
                     }
@@ -462,7 +462,7 @@
                     "live": {
                         "x": 331.8,
                         "y": 290.5,
-                        "width": 124.6,
+                        "width": 126.4,
                         "height": 24
                     }
                 }
@@ -535,7 +535,7 @@
                     "name": "card 1 badge",
                     "live": {
                         "x": -16,
-                        "y": -1969.6,
+                        "y": -1967.6,
                         "width": 0,
                         "height": 0
                     }
@@ -570,5 +570,5 @@
             ]
         }
     ],
-    "integrity": "6a50053ccc6a1cdae8abca8897c73cc3032ba90cb367efcea94ae0aec9052337"
+    "integrity": "395bd2a01e13951aa3fe1b0e491720bc0d37979325de26eb7a1c0c340c1573cf"
 }

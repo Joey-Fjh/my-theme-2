@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "CL1",
-    "generatedAt": "2026-12-23T15:44:44.972Z",
+    "generatedAt": "2026-12-24T07:53:37.164Z",
     "spec": "docs/design/fidelity/CL1/spec.json",
     "design": "docs/design/inputs/collections-desktop.png",
     "designHash": "7bc92328a4da26b80882a2192ea56c50b040babeace5446ae046813f4c38f896",
@@ -13,7 +13,7 @@
         "sections/collections.liquid": "54a786eb06962d1cd9e3ecd8a08dabe6f3655931e9aec2619f23f83803f99fc9",
         "snippets/listing-hero.liquid": "2d1482956efc13ab1244241dbc4323f33ba16643b23e3162862274527cda602e",
         "snippets/pagination.liquid": "6b3bb6e4334cda2565743eb138380611729872ebdc6e5080d3fa59a333f444b2",
-        "sections/service-strip.liquid": "f73c032b9c02e2171625c4b93ff45c70c4c3d64a2ee89e6c19f023b129d377c9",
+        "sections/service-strip.liquid": "e4895a1cdcc162ed9ffdfa7299fccce09c08990ee05749734462cb5b0a99ee84",
         "templates/list-collections.json": "a651cd282d947cd1989af0be2edfb51eb6693c8b6867bd6c2f524673170af5a9",
         "layout/theme.liquid": "7b03e164b8723c237f3950d039fa3da437a1269b13e2fb71f1fadd5dadc24bcf",
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
@@ -29,18 +29,18 @@
         "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
-        "assets/tailwind.output.css": "7e28e26eee8655b01bfde9ab31ddbe45f2369716d2f823cc67bb08446baa8391",
-        "locales/en.default.json": "5d8c3b121dbbe1cda64b9faaa04b35f9a4b55f61fbdf61ecfe87ec1f9b284720"
+        "assets/tailwind.output.css": "080aca29d2ea5c03f01fb68e38e150b24572900571c85736d377166b8d4a1b93",
+        "locales/en.default.json": "46800aa450559f35052a51e4c7f5c96766b5fbcb358130246a7e8ceecaa07356"
     },
     "artifacts": {
-        "w1440-live.jpg": "6a59aa441979577cb1b595cbc368862df7b47de3e0f624267495fd0f20ca1334",
-        "w1440-design.jpg": "37a0fe3ec6dc4aa178d4f624d90c6babfc4263f79965d573fbb64853720a280b",
-        "w1440-side.jpg": "db684cc2629609f68861130a750c7810f858262ae68377ea87ec2ec85470773b",
-        "w1440-overlay.jpg": "9ace1d0093cd35a3765f9ed70fe43916a98d73b17f3574ff9af23e4cddf1893b",
-        "w1440-diff.jpg": "a0bb874055b1bfde894c4fb13036952e66b4e6540dabf3a63b75a98bef8c0289",
-        "w1024-live.jpg": "e99e3ff97e82e4893451231f71efee4b0bedf2a49402d633041b35e5a3bcc573",
-        "w768-live.jpg": "ffb51ec9d94ad69f7385699c7304cb5c76692cc8f22c099b5856791369a3be97",
-        "w375-live.jpg": "2dac1c4dccc8d9efae38d8826455cf19729bf75605ee1a35f9a5e1765561573d"
+        "w1440-live.jpg": "748b08af9d1d0d5a553fdc6c78a1842f0733e47d6ad718c02dc6e877b33c45ec",
+        "w1440-design.jpg": "1ffc77ab8de1486f9ecb2d4ac342edf815265aeb824914eaa1be19dba6eb9004",
+        "w1440-side.jpg": "7a10d475da1d888fa814894e0618700628b7db816cb8d2762db8ceb2ca3fa2c0",
+        "w1440-overlay.jpg": "bc355bcd569cd6855b4ddf17f813bb81d71d5ec64afabeb13634bcf1dd67b191",
+        "w1440-diff.jpg": "6abb700931f67763db229f4c06fa223467546cbbedd8dd46e136dc285bdd9c43",
+        "w1024-live.jpg": "b2c6ac2e25cd9b1641a5409bf0f3e010977787fbfdc4de598ed97f232e8a75fa",
+        "w768-live.jpg": "2fc80e89f730d742936cfb89f6b65daf95169c274c8a46ef3bdbf896e23d0cce",
+        "w375-live.jpg": "0304e7832bd6432c0c422fb8e7faa50ce6138529039fc7cf9745bebe73fe99f1"
     },
     "widths": [
         {
@@ -359,7 +359,7 @@
                 {
                     "name": "strip lead",
                     "live": {
-                        "x": 32.4,
+                        "x": 30,
                         "y": 1823,
                         "width": 256,
                         "height": 19
@@ -371,7 +371,7 @@
                         "height": 17.8
                     },
                     "delta": {
-                        "x": 0,
+                        "x": -2.4,
                         "y": 4,
                         "width": -105.1,
                         "height": 1.2
@@ -517,8 +517,8 @@
                 {
                     "name": "strip lead",
                     "live": {
-                        "x": 22.8,
-                        "y": 1311.4,
+                        "x": 26.6,
+                        "y": 1315,
                         "width": 256,
                         "height": 19
                     }
@@ -663,7 +663,7 @@
                 {
                     "name": "strip lead",
                     "live": {
-                        "x": 16.8,
+                        "x": 23.2,
                         "y": 993.4,
                         "width": 209.6,
                         "height": 15.6
@@ -810,7 +810,7 @@
                     "name": "strip lead",
                     "live": {
                         "x": 0,
-                        "y": 986,
+                        "y": 988,
                         "width": 328,
                         "height": 15.9
                     }
@@ -818,5 +818,5 @@
             ]
         }
     ],
-    "integrity": "423975ddddcac8a8d28ea20f5a48f8155d00b67a9d0f43186267a7250a67a957"
+    "integrity": "7d44af00be857b8edeac6f789d14bcfe4b0b60a5dd87cd793adffa38949643ab"
 }

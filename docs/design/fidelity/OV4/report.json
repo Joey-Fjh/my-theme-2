@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "OV4",
-    "generatedAt": "2026-12-17T16:03:40.923Z",
+    "generatedAt": "2026-12-24T08:01:05.137Z",
     "spec": "docs/design/fidelity/OV4/spec.json",
     "design": "docs/design/inputs/overlay/subscription-overlay.png",
     "designHash": "3948b0cd4726a82505413b1525f6d97ac90ace43ddddf3a67cfb90997474e468",
@@ -11,13 +11,13 @@
     "specHash": "edab4f66e3c6da3045dff33e84468585f7b9339b121927d1395b4b690c14f100",
     "sources": {
         "layout/theme.liquid": "7b03e164b8723c237f3950d039fa3da437a1269b13e2fb71f1fadd5dadc24bcf",
-        "sections/newsletter-popup.liquid": "c16dcbdc4a119d3eaf9f43fb409459a1c00f384f8f00afb094d6b0ff38fc1001",
+        "sections/newsletter-popup.liquid": "729b866b5ca9a1240c3fd8f9708b25a765da2f3df59f23f7069ff1ffbf60292b",
         "assets/newsletter-popup.js": "7027898de582963344609e4522c9b8a353cd71cbb994198afa32d2c0510eb6b9",
         "snippets/ui-dialog.liquid": "fe8541501e7122d2aa6a8ca616b37ee789238839df566fb25de4542bc5123e2e",
         "assets/dialog.js": "7ea208c6716d16e3d8303c11a8c60c050471598617d006928c623a8f1f70d8e0",
         "snippets/scripts.liquid": "2e0f3d222981f1a53192cc9421453dd5fdec5c435be8bc021c3551adc14a25a8",
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
-        "snippets/css-variables.liquid": "a2b1eeac7ecb42c89baede15a6a7f3f12bd65e72f08efc52bb00b15d46a62745",
+        "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "assets/icon-eyewear.svg": "a17e3c43bb6dd712ed3d1e7cc19aff58659921cfa1154646193af300fdeb3949",
         "assets/icon-prescription.svg": "f3b2923d3f9e74607b3a023a7c9849f201b6d695e48d01802a224dc0d4cf90b8",
         "assets/icon-cube.svg": "952a01c9eb51f997fdcddf63586504af14fed6c5b65a82a6c8c9ea676ba89221",
@@ -25,18 +25,18 @@
         "assets/icon-close.svg": "423fb0c0e25754a375dab9561d3fa636b10f1abdfbbfe72dbb31d17cf5644e64",
         "assets/icon-arrow-right.svg": "361e5c0ec58db30e3dcf397ee5953f24c52a7fdea03cef526098d0314be31a00",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
-        "assets/tailwind.output.css": "42c72eed950e64d0f586a2f493ab4bbbd3fe34d3db2fec0803d767b300ac8ec1",
-        "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7",
-        "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
+        "assets/tailwind.output.css": "080aca29d2ea5c03f01fb68e38e150b24572900571c85736d377166b8d4a1b93",
+        "locales/en.default.json": "46800aa450559f35052a51e4c7f5c96766b5fbcb358130246a7e8ceecaa07356",
+        "locales/en.default.schema.json": "85f1f8fe4d9d8022a2386d9fd5fea054142c455de7e5139d559e4896dea9a698"
     },
     "artifacts": {
-        "w1440-live.jpg": "554fe62d69df9ad159a693c91f4b2b0204ef971856b0d15faf971c76659b282d",
-        "w1440-design.jpg": "8e379c55521bd76fa086c39b676d067f838fe19fd48f5e901339cf02204fa438",
-        "w1440-side.jpg": "7dfac5a41c82d4599e85f8f2be7762db6e2467f628af02d68c0fac20abfe4a3f",
-        "w1440-overlay.jpg": "6a3a757403482762113d46603afc878f2b945a6f658193e8d4c1f9dcd568d1bd",
-        "w1440-diff.jpg": "3fc78a544c26bde842e27053e474ec7d14dcd412ceb03b984dfd4c73b52974ea",
-        "w768-live.jpg": "e32922e78286081db1b92da9d3a0b0ec14b7ca3dd31d50c9c14ff3f30bb410f8",
-        "w375-live.jpg": "ee302650c64df421d114239543c35ff75a2bf52570bc594458e2cc247cdcac52"
+        "w1440-live.jpg": "406e7c5cef5d589c932324a15f23afc6ce58628b3ad50a30063a164e5d6c306e",
+        "w1440-design.jpg": "80dc65c713bcf72a4d7684202c3b14e5ac48988e277ef3c416a054a5e87ceb46",
+        "w1440-side.jpg": "83f1ad2641454906f5afe4389eeeec7d8071104746b7de0e28bf5e83244416b1",
+        "w1440-overlay.jpg": "555cc00efa65b0ee0288ab050cc73b3d036363fd544e0eba2f429dcd809612a3",
+        "w1440-diff.jpg": "5d2b50ecaff760614bdf044ecce3f3425ae2b493f340246509843e56c2f2e8a0",
+        "w768-live.jpg": "97a4d7ce3fe066020cbb6cea9fc91f94095da7f9972232b73e449a09e95d0652",
+        "w375-live.jpg": "235fc672a0c760d7962d80a0d576cc8f3ffc07559eceee1089a0c9cd37d945d8"
     },
     "widths": [
         {
@@ -45,16 +45,16 @@
             "scale": 0.9946,
             "frame": {
                 "width": 739,
-                "height": 651.9375
+                "height": 656.9375
             },
             "clip": {
                 "x": 343,
-                "y": 174,
+                "y": 172,
                 "width": 739,
                 "height": 623
             },
             "masks": 2,
-            "diffRatio": 0.1336,
+            "diffRatio": 0.1495,
             "comparedPixels": 320096,
             "horizontalOverflow": false,
             "open": [
@@ -89,8 +89,8 @@
                 {
                     "name": "kicker",
                     "live": {
-                        "x": 55.5,
-                        "y": 50,
+                        "x": 60,
+                        "y": 60,
                         "width": 133.1,
                         "height": 22.4
                     },
@@ -101,8 +101,8 @@
                         "height": 14.9
                     },
                     "delta": {
-                        "x": -1.2,
-                        "y": 0.3,
+                        "x": 3.3,
+                        "y": 10.3,
                         "width": -24,
                         "height": 7.5
                     }
@@ -110,10 +110,10 @@
                 {
                     "name": "title",
                     "live": {
-                        "x": 52,
-                        "y": 131.9,
+                        "x": 57.5,
+                        "y": 142.4,
                         "width": 267.5,
-                        "height": 117.8
+                        "height": 122.3
                     },
                     "design": {
                         "x": 51.7,
@@ -122,17 +122,17 @@
                         "height": 99.5
                     },
                     "delta": {
-                        "x": 0.3,
-                        "y": 7.6,
+                        "x": 5.8,
+                        "y": 18.1,
                         "width": -26.9,
-                        "height": 18.3
+                        "height": 22.8
                     }
                 },
                 {
                     "name": "copy",
                     "live": {
-                        "x": 55.5,
-                        "y": 268.2,
+                        "x": 60,
+                        "y": 284.7,
                         "width": 285,
                         "height": 84
                     },
@@ -143,8 +143,8 @@
                         "height": 75.6
                     },
                     "delta": {
-                        "x": -0.2,
-                        "y": 19.5,
+                        "x": 4.3,
+                        "y": 36,
                         "width": 5.5,
                         "height": 8.4
                     }
@@ -152,9 +152,9 @@
                 {
                     "name": "email field",
                     "live": {
-                        "x": 55.5,
-                        "y": 386.2,
-                        "width": 628,
+                        "x": 60,
+                        "y": 398.7,
+                        "width": 619,
                         "height": 54
                     },
                     "design": {
@@ -164,17 +164,17 @@
                         "height": 53.7
                     },
                     "delta": {
-                        "x": -0.2,
-                        "y": 25.2,
-                        "width": 1.4,
+                        "x": 4.3,
+                        "y": 37.7,
+                        "width": -7.6,
                         "height": 0.3
                     }
                 },
                 {
                     "name": "submit",
                     "live": {
-                        "x": 590.5,
-                        "y": 386.2,
+                        "x": 586,
+                        "y": 398.7,
                         "width": 93,
                         "height": 54
                     },
@@ -185,8 +185,8 @@
                         "height": 52.7
                     },
                     "delta": {
-                        "x": 0.7,
-                        "y": 24.2,
+                        "x": -3.8,
+                        "y": 36.7,
                         "width": 0.5,
                         "height": 1.3
                     }
@@ -194,9 +194,9 @@
                 {
                     "name": "consent",
                     "live": {
-                        "x": 55.5,
-                        "y": 446.7,
-                        "width": 465.8,
+                        "x": 60,
+                        "y": 460.2,
+                        "width": 464.8,
                         "height": 44
                     },
                     "design": {
@@ -206,19 +206,19 @@
                         "height": 19.9
                     },
                     "delta": {
-                        "x": -1.2,
-                        "y": 13,
-                        "width": -28.5,
+                        "x": 3.3,
+                        "y": 26.5,
+                        "width": -29.5,
                         "height": 24.1
                     }
                 },
                 {
                     "name": "benefits",
                     "live": {
-                        "x": 55.5,
-                        "y": 511.2,
-                        "width": 632,
-                        "height": 92.3
+                        "x": 60,
+                        "y": 524.2,
+                        "width": 624,
+                        "height": 92.8
                     },
                     "design": {
                         "x": 55.7,
@@ -227,19 +227,19 @@
                         "height": 87.5
                     },
                     "delta": {
-                        "x": -0.2,
-                        "y": 24.8,
-                        "width": 5.4,
-                        "height": 4.8
+                        "x": 4.3,
+                        "y": 37.8,
+                        "width": -2.6,
+                        "height": 5.3
                     }
                 },
                 {
                     "name": "first benefit",
                     "live": {
-                        "x": 59.5,
-                        "y": 511.2,
-                        "width": 127,
-                        "height": 92.3
+                        "x": 65,
+                        "y": 524.2,
+                        "width": 124.8,
+                        "height": 92.8
                     },
                     "design": {
                         "x": 83.5,
@@ -248,10 +248,10 @@
                         "height": 83.5
                     },
                     "delta": {
-                        "x": -24,
-                        "y": 24.8,
-                        "width": 46.4,
-                        "height": 8.8
+                        "x": -18.5,
+                        "y": 37.8,
+                        "width": 44.2,
+                        "height": 9.3
                     }
                 }
             ]
@@ -261,7 +261,7 @@
             "mode": "capture",
             "frame": {
                 "width": 737.53125,
-                "height": 658.78125
+                "height": 600.9375
             },
             "horizontalOverflow": false,
             "open": [
@@ -284,8 +284,8 @@
                 {
                     "name": "kicker",
                     "live": {
-                        "x": 55.5,
-                        "y": 50,
+                        "x": 46.4,
+                        "y": 46.4,
                         "width": 133.1,
                         "height": 22.4
                     }
@@ -293,17 +293,17 @@
                 {
                     "name": "title",
                     "live": {
-                        "x": 52,
-                        "y": 131.9,
+                        "x": 44.5,
+                        "y": 115.2,
                         "width": 293,
-                        "height": 126.5
+                        "height": 124.2
                     }
                 },
                 {
                     "name": "copy",
                     "live": {
-                        "x": 55.5,
-                        "y": 276.9,
+                        "x": 46.4,
+                        "y": 254.9,
                         "width": 285,
                         "height": 82.1
                     }
@@ -311,17 +311,17 @@
                 {
                     "name": "email field",
                     "live": {
-                        "x": 55.5,
-                        "y": 393,
-                        "width": 626.5,
+                        "x": 46.4,
+                        "y": 360.2,
+                        "width": 644.7,
                         "height": 54
                     }
                 },
                 {
                     "name": "submit",
                     "live": {
-                        "x": 589,
-                        "y": 393,
+                        "x": 598.1,
+                        "y": 360.2,
                         "width": 93,
                         "height": 54
                     }
@@ -329,28 +329,28 @@
                 {
                     "name": "consent",
                     "live": {
-                        "x": 55.5,
-                        "y": 453.5,
-                        "width": 465.8,
+                        "x": 46.4,
+                        "y": 420,
+                        "width": 460.3,
                         "height": 44
                     }
                 },
                 {
                     "name": "benefits",
                     "live": {
-                        "x": 55.5,
-                        "y": 518,
-                        "width": 630.5,
-                        "height": 92.3
+                        "x": 46.4,
+                        "y": 479.5,
+                        "width": 648.5,
+                        "height": 90.5
                     }
                 },
                 {
                     "name": "first benefit",
                     "live": {
-                        "x": 59.5,
-                        "y": 518,
-                        "width": 126.6,
-                        "height": 92.3
+                        "x": 50.3,
+                        "y": 479.5,
+                        "width": 138,
+                        "height": 90.5
                     }
                 }
             ]
@@ -360,7 +360,7 @@
             "mode": "capture",
             "frame": {
                 "width": 348,
-                "height": 643.84375
+                "height": 619.34375
             },
             "horizontalOverflow": false,
             "open": [
@@ -383,8 +383,8 @@
                 {
                     "name": "kicker",
                     "live": {
-                        "x": 22,
-                        "y": 40,
+                        "x": 24,
+                        "y": 36,
                         "width": 133.1,
                         "height": 22.4
                     }
@@ -392,8 +392,8 @@
                 {
                     "name": "title",
                     "live": {
-                        "x": 18.5,
-                        "y": 104.4,
+                        "x": 22.5,
+                        "y": 94.4,
                         "width": 244.4,
                         "height": 87.6
                     }
@@ -401,26 +401,26 @@
                 {
                     "name": "copy",
                     "live": {
-                        "x": 22,
-                        "y": 208,
-                        "width": 304,
+                        "x": 24,
+                        "y": 200,
+                        "width": 300,
                         "height": 44.8
                     }
                 },
                 {
                     "name": "email field",
                     "live": {
-                        "x": 22,
-                        "y": 276.8,
-                        "width": 304,
+                        "x": 24,
+                        "y": 268.8,
+                        "width": 300,
                         "height": 54
                     }
                 },
                 {
                     "name": "submit",
                     "live": {
-                        "x": 270,
-                        "y": 276.8,
+                        "x": 268,
+                        "y": 268.8,
                         "width": 56,
                         "height": 54
                     }
@@ -428,32 +428,32 @@
                 {
                     "name": "consent",
                     "live": {
-                        "x": 22,
-                        "y": 340.8,
-                        "width": 304,
+                        "x": 24,
+                        "y": 331.8,
+                        "width": 300,
                         "height": 44
                     }
                 },
                 {
                     "name": "benefits",
                     "live": {
-                        "x": 22,
-                        "y": 405.3,
-                        "width": 304,
-                        "height": 202.6
+                        "x": 24,
+                        "y": 387.8,
+                        "width": 300,
+                        "height": 195.6
                     }
                 },
                 {
                     "name": "first benefit",
                     "live": {
-                        "x": 22,
-                        "y": 405.3,
-                        "width": 143,
-                        "height": 92.3
+                        "x": 24,
+                        "y": 387.8,
+                        "width": 141,
+                        "height": 88.8
                     }
                 }
             ]
         }
     ],
-    "integrity": "97bb54602eb57cb99d357564d74a7357f5e9c33da9a2849d5f669fc5711e8264"
+    "integrity": "3a74729960ea19e13f5090c39a3db0c82eafcd481b5f1e482ba3e24c4c1135b0"
 }

@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "CO2b",
-    "generatedAt": "2026-12-23T15:43:48.423Z",
+    "generatedAt": "2026-12-24T07:52:14.404Z",
     "spec": "docs/design/fidelity/CO2b/spec.json",
     "design": "docs/design/inputs/collection-desktop.png",
     "designHash": "e150ae745a8175b674b382999bec58754d25201f8daaff73400d40be31637664",
@@ -25,26 +25,26 @@
         "snippets/scripts.liquid": "2e0f3d222981f1a53192cc9421453dd5fdec5c435be8bc021c3551adc14a25a8",
         "snippets/product-card.liquid": "96db857a4958ac8151b2d26a460a1ff367e3e4f00f3476bf9510390d95d80c65",
         "snippets/pagination.liquid": "6b3bb6e4334cda2565743eb138380611729872ebdc6e5080d3fa59a333f444b2",
-        "sections/service-strip.liquid": "f73c032b9c02e2171625c4b93ff45c70c4c3d64a2ee89e6c19f023b129d377c9",
+        "sections/service-strip.liquid": "e4895a1cdcc162ed9ffdfa7299fccce09c08990ee05749734462cb5b0a99ee84",
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
         "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
-        "assets/tailwind.output.css": "7e28e26eee8655b01bfde9ab31ddbe45f2369716d2f823cc67bb08446baa8391",
-        "locales/en.default.json": "5d8c3b121dbbe1cda64b9faaa04b35f9a4b55f61fbdf61ecfe87ec1f9b284720",
-        "locales/en.default.schema.json": "a41e27ce0688dbb3721bfa957bcbeb5d9bff4ca30881bfa74d33d94a1b60ff25"
+        "assets/tailwind.output.css": "080aca29d2ea5c03f01fb68e38e150b24572900571c85736d377166b8d4a1b93",
+        "locales/en.default.json": "46800aa450559f35052a51e4c7f5c96766b5fbcb358130246a7e8ceecaa07356",
+        "locales/en.default.schema.json": "85f1f8fe4d9d8022a2386d9fd5fea054142c455de7e5139d559e4896dea9a698"
     },
     "artifacts": {
-        "w1440-live.jpg": "d1d3a7e47d0e2894baaab8064a73d9bba2f4d1f62e1f750c1c7e2a6ee5cefd6d",
-        "w1440-design.jpg": "1cc8f84babd63646cd65a03b6b6078caaa52769267f1fe56338fc86905aad94a",
-        "w1440-side.jpg": "79f9284a6d6f570a0f31db4bf45a1bf30b0ea6e2a317beb0a906d283e9bf2cde",
-        "w1440-overlay.jpg": "32836240887f31ac6e2a8b5c467a21186d594261a1c21b691a57559dee8064bf",
-        "w1440-diff.jpg": "4e33d3533ea662293254babe6285e389073726326797d0949b50521f8d60fbcb",
-        "w1024-live.jpg": "521b1f99dd9c1855a19447b42f21453ad4dbb8d67e8f0c45f0c4c2cac1c824ac",
-        "w768-live.jpg": "092d6da39a86ffbc28c99fc3b552b60dc0897535ae2d4065e0082a8b58924dbd",
-        "w375-live.jpg": "bfacd1f044f9936578046aea353a56f06d30fd47c5f76fd5fbfc57cf61d95de8"
+        "w1440-live.jpg": "50eca5799fe7794ce47da9d57f58298b5553c39cd2c0fad0ebd962f86821a3ab",
+        "w1440-design.jpg": "201bbb5d0f3bd9bbeea79431f718009235892dd99adf1bc20e7ce5e6f4f19d56",
+        "w1440-side.jpg": "b5c8917b89e7ef8ef08543dff57a3a361c2afb0bb32b2c344724fd5f56e920ee",
+        "w1440-overlay.jpg": "5974ecbb40fdb8ff69fac4c910342de76b577d3a7206b6174b20b94b90c6533c",
+        "w1440-diff.jpg": "273149b58451823f32531fa5f3439f158b4a4adfa736aba5788bd25568e9e37d",
+        "w1024-live.jpg": "3cb85ae805ea69f096ea458ee61f43d4c83c87a89c792cf0c418d15d56adae70",
+        "w768-live.jpg": "c29269ebd202a6831b4098fce9f8ae4d337b0463f171a0bc91aa7260ea3abddf",
+        "w375-live.jpg": "4ef6f87aea36298c5bff4d0da96a76838a4faf08a1186535c98a9f7d48cc53e9"
     },
     "widths": [
         {
@@ -62,7 +62,7 @@
                 "height": 1883
             },
             "masks": 47,
-            "diffRatio": 0.0614,
+            "diffRatio": 0.0608,
             "comparedPixels": 744353,
             "horizontalOverflow": false,
             "measures": [
@@ -304,7 +304,7 @@
             "mode": "capture",
             "frame": {
                 "width": 1009,
-                "height": 2955.453125
+                "height": 2957.1875
             },
             "horizontalOverflow": false,
             "measures": [
@@ -404,7 +404,7 @@
                         "x": 0,
                         "y": 2874.6,
                         "width": 1009,
-                        "height": 80.9
+                        "height": 82.6
                     }
                 }
             ]
@@ -414,7 +414,7 @@
             "mode": "capture",
             "frame": {
                 "width": 753,
-                "height": 2772.09375
+                "height": 2790.09375
             },
             "horizontalOverflow": false,
             "measures": [
@@ -514,7 +514,7 @@
                         "x": 0,
                         "y": 2667.4,
                         "width": 753,
-                        "height": 104.7
+                        "height": 122.7
                     }
                 }
             ]
@@ -524,7 +524,7 @@
             "mode": "capture",
             "frame": {
                 "width": 360,
-                "height": 1872.90625
+                "height": 1882.90625
             },
             "horizontalOverflow": false,
             "measures": [
@@ -624,11 +624,11 @@
                         "x": 0,
                         "y": 1706.3,
                         "width": 360,
-                        "height": 166.6
+                        "height": 176.6
                     }
                 }
             ]
         }
     ],
-    "integrity": "a65e653c81662246bd7654c71a419c8691bb7a3e83c38ac2dbcbec313479c5b8"
+    "integrity": "9100846112af93e61ccaa2a926f0375027e71f5649ace3642f4d8fbbf53cdfdf"
 }

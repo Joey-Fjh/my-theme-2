@@ -208,7 +208,7 @@
     }
 
     .hero__copy {
-        --hero-slot-gap: clamp(var(--spacing-step-m), 2.1cqi, 2.8rem);
+        --hero-slot-gap: clamp(var(--spacing-step-m), 2.1cqi, var(--spacing-step-xl));
         position: relative;
         z-index: 2;
         display: flex;
@@ -217,8 +217,8 @@
         justify-content: flex-start;
         gap: var(--hero-slot-gap);
         min-width: 0;
-        padding-block: clamp(var(--spacing-step-xl), 6.1cqi, 8.1rem)
-            clamp(var(--spacing-step-l), 4.5cqi, 6rem);
+        padding-block: clamp(var(--spacing-step-xl), 6.1cqi, var(--spacing-step-4xl))
+            clamp(var(--spacing-step-l), 4.5cqi, var(--spacing-step-3xl));
         padding-inline: clamp(var(--spacing-step-m), 2.4cqi, var(--spacing-step-xl));
     }
 
@@ -232,7 +232,7 @@
     }
 
     .hero__copy > .block-dash + * {
-        margin-block-start: clamp(var(--spacing-step-s), 1.9cqi, 2.5rem);
+        margin-block-start: clamp(var(--spacing-step-s), 1.9cqi, var(--spacing-step-xl));
     }
 
     .hero__copy > .type-preset-h1 {
@@ -261,11 +261,11 @@
     }
 
     .hero__copy > .type-preset-h1 + .type-preset-h2 {
-        margin-block-start: calc(var(--hero-slot-gap) * -0.95);
+        margin-block-start: calc(var(--hero-slot-gap) * -1);
     }
 
     .hero__copy > .type-preset-h2 + * {
-        margin-block-start: clamp(var(--spacing-step-xs), 0.7cqi, 0.9rem);
+        margin-block-start: clamp(var(--spacing-step-xs), 0.7cqi, var(--spacing-step-s));
     }
 
     /* Copy-size roles measured on the design at 1440: kicker 15px,
@@ -286,7 +286,7 @@
     }
 
     .hero__copy > div:has(.block-button--outline) {
-        margin-block-start: clamp(var(--spacing-step-xs), 0.7cqi, 0.9rem);
+        margin-block-start: clamp(var(--spacing-step-xs), 0.7cqi, var(--spacing-step-s));
     }
 
     .hero__copy .block-button--outline {

@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "FT1",
-    "generatedAt": "2026-12-23T12:55:59.722Z",
+    "generatedAt": "2026-12-24T07:53:17.925Z",
     "spec": "docs/design/fidelity/FT1/spec.json",
     "design": "docs/design/inputs/home-desktop.png",
     "designHash": "186f8d3c712a715f7dd624f174ea165b57298a85145562c9de692ab93958145d",
@@ -10,7 +10,7 @@
     "diffThreshold": 48,
     "specHash": "6ba648d95d917990187db7e62dcdbddc1c84e9ed17410d4f263160c3a290865f",
     "sources": {
-        "sections/footer.liquid": "16e71b1736b457cead69c5695dfbe0a6f653619b66ded4e7dc25801c2f614d95",
+        "sections/footer.liquid": "6f6993a09c149480ba8c78f215a1ea993beb3545342ba2cf4941e7bde199e323",
         "snippets/accordion.liquid": "a3e84d5c35356447aaf413be6bbf854d77511b5aea25aa3055768790005b8509",
         "assets/accordion.js": "1c7795fc3e437eeb2079d0e8dcd77a250e3fb087323642e6a6df0db33c584151",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
@@ -23,19 +23,19 @@
         "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
-        "assets/tailwind.output.css": "7e28e26eee8655b01bfde9ab31ddbe45f2369716d2f823cc67bb08446baa8391",
-        "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7",
-        "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
+        "assets/tailwind.output.css": "080aca29d2ea5c03f01fb68e38e150b24572900571c85736d377166b8d4a1b93",
+        "locales/en.default.json": "46800aa450559f35052a51e4c7f5c96766b5fbcb358130246a7e8ceecaa07356",
+        "locales/en.default.schema.json": "85f1f8fe4d9d8022a2386d9fd5fea054142c455de7e5139d559e4896dea9a698"
     },
     "artifacts": {
-        "w1440-live.jpg": "190ed482c98aebdb0cc78d53d608796c84449ca93d97cc4269f7271d26a8e814",
-        "w1440-design.jpg": "3469ab8d423c7f98830ddcf1d1813b6c265b7fd4ab2d06dd3ea04b043cc4002b",
-        "w1440-side.jpg": "ad6f76c2f53469a53f3d3c08690b349fa1f8ce6e5fd2fcc1ffb98b8150def96c",
-        "w1440-overlay.jpg": "fdae4e2c6747f3db9c75619bfec6afcda6333954ff804af22c2a6fe6b1e81365",
-        "w1440-diff.jpg": "857ce6f50121c8d1fd476f1a5939cd068b6140994e876ae02bbff76c2d821a65",
-        "w1024-live.jpg": "7b189859f4c47469e2e00c69f95c6704b8eff4e13b6394346973c400801dfa1d",
-        "w768-live.jpg": "91013c529e596829c10b280f060897ce4d81ef19d91621ffda268f4c3f982fe3",
-        "w375-live.jpg": "c72c3a7482b58bc2bb706451a5ca29b203533921e1d92492f071eea537e3cc9f"
+        "w1440-live.jpg": "20f30378199598a81d398e62f7aa056214d3f77f90e47b73f00bb8c9cb8299c7",
+        "w1440-design.jpg": "9621507029638f9a9bc7534e9976d979fa6c395c7c05a6ebe34fdacb5fdf921e",
+        "w1440-side.jpg": "bfa6741d8596ccd29165a734c35ef39b585b733953fa962fddd4e7aed897c029",
+        "w1440-overlay.jpg": "adca35cf2b204d4040693e3815b662954bf776529beca556bdbe144240588be0",
+        "w1440-diff.jpg": "70def665118d6806e3f967848bd8bd720b81e636712f5145029c55a64de9967c",
+        "w1024-live.jpg": "942224747f301fd722a553be87a23b27448240a613cd10cd31831c0c3ea30634",
+        "w768-live.jpg": "f6233fa2c746b07efa55af35a3660232adc65d1322ee942394f60c7469e61538",
+        "w375-live.jpg": "b648ae17104ac1235e72724f374b9908f43e6dad6a292ec93e3ae1dbadd0a1a8"
     },
     "widths": [
         {
@@ -53,8 +53,8 @@
                 "height": 258
             },
             "masks": 2,
-            "diffRatio": 0.078,
-            "comparedPixels": 345024,
+            "diffRatio": 0.0782,
+            "comparedPixels": 345122,
             "horizontalOverflow": false,
             "measures": [
                 {
@@ -124,7 +124,7 @@
                     "name": "wordmark",
                     "live": {
                         "x": 0,
-                        "y": 34,
+                        "y": 30,
                         "width": 330.5,
                         "height": 34.4
                     },
@@ -136,7 +136,7 @@
                     },
                     "delta": {
                         "x": -0.9,
-                        "y": -3,
+                        "y": -7,
                         "width": 122.9,
                         "height": 9.1
                     }
@@ -181,7 +181,7 @@
                     "name": "copyright",
                     "live": {
                         "x": 0,
-                        "y": 216.3,
+                        "y": 215.8,
                         "width": 302.8,
                         "height": 15.4
                     },
@@ -193,7 +193,7 @@
                     },
                     "delta": {
                         "x": -0.9,
-                        "y": -2.1,
+                        "y": -2.6,
                         "width": 9.5,
                         "height": 6.4
                     }
@@ -202,7 +202,7 @@
                     "name": "legal",
                     "live": {
                         "x": 1234.4,
-                        "y": 212.8,
+                        "y": 212.3,
                         "width": 98.6,
                         "height": 22.4
                     },
@@ -214,7 +214,7 @@
                     },
                     "delta": {
                         "x": 472.7,
-                        "y": -5.6,
+                        "y": -6.1,
                         "width": -267.8,
                         "height": 13.4
                     }
@@ -269,7 +269,7 @@
                     "name": "wordmark",
                     "live": {
                         "x": 0,
-                        "y": 34,
+                        "y": 26.6,
                         "width": 320.4,
                         "height": 33.3
                     }
@@ -314,7 +314,7 @@
                     "name": "copyright",
                     "live": {
                         "x": 0,
-                        "y": 216.3,
+                        "y": 216.1,
                         "width": 302.8,
                         "height": 15.4
                     }
@@ -323,7 +323,7 @@
                     "name": "legal",
                     "live": {
                         "x": 818.4,
-                        "y": 212.8,
+                        "y": 212.6,
                         "width": 98.6,
                         "height": 22.4
                     }
@@ -423,7 +423,7 @@
                     "name": "copyright",
                     "live": {
                         "x": 0,
-                        "y": 101.8,
+                        "y": 101.9,
                         "width": 302.8,
                         "height": 15.4
                     }
@@ -432,7 +432,7 @@
                     "name": "legal",
                     "live": {
                         "x": 622.4,
-                        "y": 98.3,
+                        "y": 98.4,
                         "width": 98.6,
                         "height": 22.4
                     }
@@ -557,5 +557,5 @@
             ]
         }
     ],
-    "integrity": "53b64043271939a057308aadf24cee1f19e8f04ae7a54743d8b79230040d43e1"
+    "integrity": "63b78fb490c51295aab49cd5613e84c4900b50101dc0e0709b8419283637a7f7"
 }
