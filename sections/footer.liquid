@@ -913,6 +913,22 @@
         }
     }
 
+    @media not ((hover: hover) and (pointer: fine)) {
+        .footer__social {
+            gap: 0;
+        }
+
+        .footer__social-link {
+            width: 4.4rem;
+            height: 4.4rem;
+        }
+
+        .footer__localization .localization-switcher :where(button) {
+            min-width: 4.4rem;
+            min-height: 4.4rem;
+        }
+    }
+
     /* Compact desktop (1024px) */
     @container footer-frame (max-width: 112rem) {
         .footer__utility {
@@ -1092,7 +1108,17 @@
 
         .footer__social {
             justify-content: center;
-            gap: var(--spacing-step-l);
+            gap: 0;
+        }
+
+        .footer__social-link {
+            width: 4.4rem;
+            height: 4.4rem;
+        }
+
+        .footer__localization .localization-switcher :where(button) {
+            min-width: 4.4rem;
+            min-height: 4.4rem;
         }
     }
 

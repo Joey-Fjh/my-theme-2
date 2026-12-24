@@ -321,6 +321,18 @@
         cursor: pointer;
     }
 
+    @media not ((hover: hover) and (pointer: fine)) {
+        /* The sizer sets the box width, so it changes size together with the select. */
+        .listing-sort__prefix,
+        .listing-sort__sizer,
+        .listing-sort__select {
+            font-size: max(
+                var(--font-input-floor),
+                calc(var(--font-body-scale) * var(--type-step-0))
+            );
+        }
+    }
+
     /*
      * Where the FILTER button sits beside the sort (below the desktop layout) the box is always sized to the longest
      * option, whatever JavaScript does, so its width is the same before and after Alpine starts and nothing moves.
