@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "BL1",
-    "generatedAt": "2026-12-23T16:44:47.402Z",
+    "generatedAt": "2026-12-24T06:44:15.327Z",
     "spec": "docs/design/fidelity/BL1/spec.json",
     "design": "docs/design/inputs/blog-desktop.png",
     "designHash": "ed144f16f627114d1e55b2260baff6928e9fca969fdefeb056e3dd07561353a9",
@@ -16,7 +16,7 @@
         "assets/blog-tabs.js": "7f6051fc4cb043b5ea4887c0766979dc4d3d751b8f5698aaf956c315a7e25f29",
         "snippets/scripts.liquid": "2e0f3d222981f1a53192cc9421453dd5fdec5c435be8bc021c3551adc14a25a8",
         "sections/brand-hero.liquid": "7f722616bff537b0c6e5d8c7e74e3acf579b7e83840465ab7179bdf44c6364c4",
-        "snippets/ring-stage.liquid": "664bb5ac314f401a07fabacd49d0c082a5f58f8e29bb30c84c5b2dac8bbf2738",
+        "snippets/ring-stage.liquid": "190d97dbf8397f1a9b51884f16e21b163723e20e60dd9d9ecf598c84d4b255e7",
         "snippets/pagination.liquid": "6b3bb6e4334cda2565743eb138380611729872ebdc6e5080d3fa59a333f444b2",
         "sections/service-strip.liquid": "f73c032b9c02e2171625c4b93ff45c70c4c3d64a2ee89e6c19f023b129d377c9",
         "sections/optician-endorsement.liquid": "70ee6b9fbeb5cb36ec0da09f8ea97d998c7cfbc539cb67a289d9c200b3dad46b",
@@ -34,18 +34,18 @@
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
         "assets/tailwind.output.css": "7e28e26eee8655b01bfde9ab31ddbe45f2369716d2f823cc67bb08446baa8391",
-        "locales/en.default.json": "5d8c3b121dbbe1cda64b9faaa04b35f9a4b55f61fbdf61ecfe87ec1f9b284720",
-        "locales/en.default.schema.json": "a41e27ce0688dbb3721bfa957bcbeb5d9bff4ca30881bfa74d33d94a1b60ff25"
+        "locales/en.default.json": "46800aa450559f35052a51e4c7f5c96766b5fbcb358130246a7e8ceecaa07356",
+        "locales/en.default.schema.json": "85f1f8fe4d9d8022a2386d9fd5fea054142c455de7e5139d559e4896dea9a698"
     },
     "artifacts": {
-        "w1440-live.jpg": "9bcdd65523f3135f74641cfd485d8f7c1bd54c14ad56a2a79a7f3f22aa6c6633",
-        "w1440-design.jpg": "4a36232e526955e033299d39fcb7e2d018389e87572c7fb66c4ddc90340b39bf",
-        "w1440-side.jpg": "9e9a30cabc55a056cb51eea6e73b2bca87cd8fb2e82126216cb56ff17bd1cc42",
-        "w1440-overlay.jpg": "842f031ba589fd0ff19b0b8dd08dac0164304d067fb091e48372cfd24a85a583",
-        "w1440-diff.jpg": "ba6f51debd73a6428a7b5f26b762df8f1b8fe7d31e92426f9e97e351317fef52",
-        "w1024-live.jpg": "1e5be66771ea7065458ce3e51c251449684cc6553cdcb52f24f07bf0c874a570",
-        "w768-live.jpg": "cd6c3a4b58d118e079e8629f8dd75d688d9160a5a7db23aacd6994ae1b84f345",
-        "w375-live.jpg": "e9e08a7fe8872427a8d4ee1a6785c9a6780972c65a27bfe4dcede594e203de56"
+        "w1440-live.jpg": "9677db3dc588cfeb8bc27ecfa3fdb7468e494561c1f2174b09aa4a8d621d4720",
+        "w1440-design.jpg": "214bc6c5b3323cc07f2deb561f85eddbf5d777bdcde1d64a00a3ba13a0618242",
+        "w1440-side.jpg": "1ecac056bc4cacc92efb37fb23b5c6409ec523ad89e461a3fc31402095fe0577",
+        "w1440-overlay.jpg": "1cff1fb666311586a5b0e806779a43857c0c76d68fed27c730461138c62aa148",
+        "w1440-diff.jpg": "53ba00d4155d9c54e042eeb9f20956540b68c21eb35c179f2a0b063bd688c95a",
+        "w1024-live.jpg": "9c78cede7e32c5d41348dd0458bda6326ab37ab4e2782daca57f7ecf2984a81c",
+        "w768-live.jpg": "24eedaef7e9eae6438c360ade46ccca206ca43603488908c138c78b0bfc78f45",
+        "w375-live.jpg": "560867ecf104716fcaec0cf02b6a03184430682f8c82aa57232a0f9a08965cf6"
     },
     "widths": [
         {
@@ -727,5 +727,5 @@
             ]
         }
     ],
-    "integrity": "77283df959a542b33698dbd632e82292c4c3032d16bcfc34b9de34cb703e07d1"
+    "integrity": "a29ca0acaaef0a03bb4662a3963444b7ea3568fedfdfc4a7c472ab7c8991f946"
 }

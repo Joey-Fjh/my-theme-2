@@ -5,20 +5,9 @@
     @param {object} media - `product.media` list.
     @param {string} [id] - Gallery root id used by `PRODUCT_GALLERY_SLIDE_TO_REQUEST`.
     @param {number} [initial_index] - Zero-based index of the initial active media (default: 0).
-    @param {string} [label_line_1] - Optional top-left label line 1.
-    @param {string} [label_line_2] - Optional top-left label line 2.
-    @param {string} [label_line_3] - Optional top-left label line 3.
-    @param {string} [spec_1_label] - Top-right spec row 1 label.
-    @param {string} [spec_1_value] - Top-right spec row 1 value.
-    @param {string} [spec_2_label] - Top-right spec row 2 label.
-    @param {string} [spec_2_value] - Top-right spec row 2 value.
-    @param {string} [spec_3_label] - Top-right spec row 3 label.
-    @param {string} [spec_3_value] - Top-right spec row 3 value.
-    @param {string} [focus_line_1] - Lower-left annotation line 1.
-    @param {string} [focus_line_2] - Lower-left annotation line 2.
-    @param {string} [focus_line_3] - Lower-left annotation line 3.
-    @param {string} [focus_line_4] - Lower-left annotation line 4.
-    @param {string} [focus_line_5] - Lower-left annotation line 5.
+    @param {string} [label] - Multi-line top-left label text (one line per row; blank lines skipped).
+    @param {string} [spec_blocks] - Pre-rendered top-right annotation row markup.
+    @param {string} [focus_blocks] - Pre-rendered lower-left focus line markup.
     @param {string} [readout] - Width readout text.
     @param {string} [color_scheme] - Optional Shopify colour scheme id passed to the lightbox dialog.
 {% enddoc %}
@@ -31,12 +20,17 @@
         assign gallery_initial_index = 0
     endif
 
-    assign l1 = label_line_1 | strip
-    assign l2 = label_line_2 | strip
-    assign l3 = label_line_3 | strip
     assign has_label = false
-    if l1 != blank or l2 != blank or l3 != blank
-        assign has_label = true
+    assign label_parts = '' | split: ''
+    if label != blank
+        assign label_parts = label | newline_to_br | split: '<br />'
+        for raw_line in label_parts
+            assign clean_line = raw_line | strip
+            if clean_line != blank
+                assign has_label = true
+                break
+            endif
+        endfor
     endif
 
     assign image_media_count = 0
@@ -137,15 +131,12 @@
     {%- if has_label -%}
         <div class="product-main__label-group" aria-hidden="true">
             <p class="product-main__label">
-                {%- if l1 != blank -%}
-                    <span>{{- l1 | escape -}}</span>
-                {%- endif -%}
-                {%- if l2 != blank -%}
-                    <span>{{- l2 | escape -}}</span>
-                {%- endif -%}
-                {%- if l3 != blank -%}
-                    <span>{{- l3 | escape -}}</span>
-                {%- endif -%}
+                {%- for raw_line in label_parts -%}
+                    {%- assign clean_line = raw_line | strip -%}
+                    {%- if clean_line != blank -%}
+                        <span>{{- clean_line | escape -}}</span>
+                    {%- endif -%}
+                {%- endfor -%}
             </p>
             <span class="product-main__label-dash"></span>
         </div>
@@ -154,17 +145,8 @@
     {%- render 'ring-stage',
         prefix: 'product-main',
         media_content: stage_media_html,
-        spec_1_label: spec_1_label,
-        spec_1_value: spec_1_value,
-        spec_2_label: spec_2_label,
-        spec_2_value: spec_2_value,
-        spec_3_label: spec_3_label,
-        spec_3_value: spec_3_value,
-        focus_line_1: focus_line_1,
-        focus_line_2: focus_line_2,
-        focus_line_3: focus_line_3,
-        focus_line_4: focus_line_4,
-        focus_line_5: focus_line_5,
+        spec_blocks: spec_blocks,
+        focus_blocks: focus_blocks,
         readout: readout
     -%}
 

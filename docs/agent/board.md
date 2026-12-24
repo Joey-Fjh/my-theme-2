@@ -16,26 +16,15 @@ Evidence, counted from the section schemas on 2026-12-23:
 
 | Section | Settings | Numbered settings | Blocks today |
 | --- | --- | --- | --- |
-| `product` | 18 | 14 | 11 types defined in the section |
 | `password` | 20 | 12 | none |
-| `product-story` | 10 | 4 | none |
 
 `hero` accepts theme blocks and `frame-geometry` uses `_fit-option`. `material-detail`, `service-strip`, `process-steps`, `link-cards`, `support-cards`, `faq` and `footer` have section-defined blocks. `featured-frames`, `optician-endorsement` and `help-banner` have none.
 
-Order (user, 2026-12-23): by page group. Round 2 splits `product` and `product-story`; round 3 `password` and the homepage sections.
+Order (user, 2026-12-23): by page group. What is left is round 3: `password` and the homepage sections.
 
-Direction accepted (user, 2026-12-23): repeated banner annotations become blocks, and system features stay whole. Rounds 2 and 3 follow the pattern of `blocks/_hero-annotation.liquid`.
+Direction accepted (user, 2026-12-23): repeated banner annotations become blocks, and system features stay whole. Round 3 follows the pattern of `blocks/_hero-annotation.liquid`.
 
-**Round 2 proposal (awaiting the user):**
-
-- Platform facts (Shopify Dev MCP, 2026-12-23): a section cannot use its own blocks and theme blocks together ([blocks](https://shopify.dev/docs/storefronts/themes/architecture/blocks)), so `product` cannot take `_hero-annotation` while its 10 own block types stay. Merchants can connect section and block settings to product attributes and metafields in the editor; `text` takes single-line, number, dimension and weight metafields ([dynamic sources](https://shopify.dev/docs/storefronts/themes/architecture/settings/dynamic-sources)). Support in `textarea` is not confirmed.
-- `product`, 18 settings to 5: two more section-defined blocks, `annotation` (`label`, `value`; replaces 6 settings) and `focus_line` (`text`; replaces 5), because both hold product facts and must be connectable. The 3 label lines become one `textarea`. `readout` stays. The 10 existing block types stay as they are.
-- `product-story`, 10 settings to 6: the 4 image settings become an `image` block, at most 4, reorderable, with editor placeholders.
-- Alternative, not recommended: turn all product blocks into theme blocks. It allows nesting and sharing, but rebuilds the purchase area without a visible gain.
-- Data: today the specs, measurements and story are typed into the template, so every product shows the same facts. The split keeps the text; connecting it to metafields follows once the user has created the definitions and real products carry values, because an empty metafield hides the row.
-- Template change: `templates/product.json`, sections `main` and `product_story`, content moved one to one.
-
-Open: the split of round 3. As for round 2, the coordinator proposes, per section, the blocks, what the merchant can add, remove and reorder, the blank state, the data source of each value and the template files that change, checked against Shopify's official documentation. `shopify-dev-mcp` must connect for that check.
+Open: the split of round 3. The coordinator proposes, per section, the blocks, what the merchant can add, remove and reorder, the blank state, the data source of each value and the template files that change, checked against Shopify's official documentation. `shopify-dev-mcp` must connect for that check.
 
 ### Issues the user finds on the site
 
@@ -43,7 +32,10 @@ Status: awaiting user · Opened: 2026-12-23 · Updated: 2026-12-23
 
 The user reports a page, a width and what is wrong; round 1 pages first (`docs/project.md`, 2026-12-23). The coordinator sorts each issue: a small fix joins the detail batch of its page's round; a structural one joins that round's block split; a content, configuration or platform one is named as such.
 
-None reported yet.
+None reported by the user yet. Found while checking BK3 on the product page (2026-12-23), proposed for the detail batch of round 2:
+
+- With three annotation rows the text crosses the gallery ring by 14.7 px at 768 and 0.3 px at 1024; the numbered settings did the same.
+- With 1 to 3 product story images the wide layout leaves large empty cells. Leaning: adapt the grid to the number of images.
 
 ### CI fails on a harness test on Linux
 

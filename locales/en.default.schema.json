@@ -1088,21 +1088,8 @@
         "product": {
             "settings": {
                 "color_scheme": "Color scheme",
-                "label_line_1": "Top-left label line 1",
-                "label_line_2": "Top-left label line 2",
-                "label_line_3": "Top-left label line 3",
-                "spec_1_label": "Top-right row 1 label",
-                "spec_1_value": "Top-right row 1 value",
-                "spec_1_value_info": "Leave blank to show the product title.",
-                "spec_2_label": "Top-right row 2 label",
-                "spec_2_value": "Top-right row 2 value",
-                "spec_3_label": "Top-right row 3 label",
-                "spec_3_value": "Top-right row 3 value",
-                "focus_line_1": "Lower-left line 1",
-                "focus_line_2": "Lower-left line 2",
-                "focus_line_3": "Lower-left line 3",
-                "focus_line_4": "Lower-left line 4",
-                "focus_line_5": "Lower-left line 5",
+                "gallery_label": "Top-left label",
+                "gallery_label_info": "One line per row.",
                 "readout": "Width readout",
                 "padding_top": "Padding top",
                 "padding_bottom": "Padding bottom"
@@ -1121,7 +1108,9 @@
                 "inventory_notice": "Inventory notice",
                 "buy_buttons": "Buy buttons",
                 "custom_liquid": "Custom liquid",
-                "collapsible_tab": "Collapsible tab"
+                "collapsible_tab": "Collapsible tab",
+                "annotation": "Annotation row",
+                "focus_line": "Focus line"
             },
             "block_settings": {
                 "show_breadcrumb": "Show breadcrumb",
@@ -1130,7 +1119,10 @@
                 "size_guide_page": "Size guide page",
                 "custom_liquid": "Custom liquid",
                 "heading": "Heading",
-                "text": "Text"
+                "text": "Text",
+                "annotation_label": "Label",
+                "annotation_value": "Value",
+                "focus_line_text": "Text"
             },
             "blocks_defaults": {
                 "collapsible_tab_heading": "Collapsible tab",
@@ -1187,7 +1179,6 @@
             "name": "Product story",
             "content": {
                 "copy": "Content",
-                "media": "Mosaic images",
                 "padding": "Padding"
             },
             "settings": {
@@ -1195,12 +1186,16 @@
                 "heading": "Heading",
                 "tagline": "Tagline",
                 "copy": "Copy",
-                "image_1": "Image 1 (top left)",
-                "image_2": "Image 2 (top right)",
-                "image_3": "Image 3 (bottom left)",
-                "image_4": "Image 4 (bottom right)",
                 "padding_top": "Padding top",
                 "padding_bottom": "Padding bottom"
+            },
+            "blocks": {
+                "image": {
+                    "name": "Image",
+                    "settings": {
+                        "image": "Image"
+                    }
+                }
             },
             "defaults": {
                 "heading": "PRODUCT STORY",

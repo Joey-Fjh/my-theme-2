@@ -6,12 +6,6 @@
         assign gallery_initial_index = current_variant.featured_media.position | minus: 1
     endif
 
-    assign spec_1_label = section.settings.spec_1_label | strip
-    assign spec_1_value = section.settings.spec_1_value | strip
-    if spec_1_value == blank and spec_1_label != blank
-        assign spec_1_value = product.title
-    endif
-
     assign selected_color = ''
     for option in product.options_with_values
         assign opt_name_lower = option.name | strip | downcase
@@ -64,10 +58,57 @@
     endfor
     assign header_blocks_html = ''
     assign controls_blocks_html = ''
+    assign annotation_blocks_html = ''
+    assign focus_blocks_html = ''
 -%}
 
 {%- for block in section.blocks -%}
-    {%- capture block_html -%}
+    {%- if block.type == 'annotation' -%}
+        {%- liquid
+            assign ann_label = block.settings.label | strip
+            assign ann_value = block.settings.value | strip
+        -%}
+        {%- capture ann_html -%}
+            {%- if ann_value != blank -%}
+                <div
+                    class="product-main__specs-row{% if ann_label == blank %} product-main__specs-row--solo{% endif %}"
+                    {{ block.shopify_attributes }}
+                >
+                    {%- if ann_label != blank -%}
+                        <dt class="product-main__specs-term">
+                            {{- ann_label | escape -}}
+                        </dt>
+                    {%- endif -%}
+                    <dd class="product-main__specs-val">
+                        {{- ann_value | escape -}}
+                    </dd>
+                </div>
+            {%- elsif request.design_mode -%}
+                <div
+                    class="product-main__specs-row product-main__specs-row--solo"
+                    {{ block.shopify_attributes }}
+                >
+                    <dt class="product-main__specs-term">
+                        {{- 'sections.product.placeholders.annotation' | t -}}
+                    </dt>
+                </div>
+            {%- endif -%}
+        {%- endcapture -%}
+        {%- assign annotation_blocks_html = annotation_blocks_html | append: ann_html -%}
+    {%- elsif block.type == 'focus_line' -%}
+        {%- assign focus_text = block.settings.text | strip -%}
+        {%- capture focus_html -%}
+            {%- if focus_text != blank -%}
+                <span {{ block.shopify_attributes }}>{{- focus_text | escape -}}</span>
+            {%- elsif request.design_mode -%}
+                <span {{ block.shopify_attributes }}>
+                    {{- 'sections.product.placeholders.focus_line' | t -}}
+                </span>
+            {%- endif -%}
+        {%- endcapture -%}
+        {%- assign focus_blocks_html = focus_blocks_html | append: focus_html -%}
+    {%- else -%}
+        {%- capture block_html -%}
         {%- case block.type -%}
             {%- when '@app' -%}
                 <div {{ block.shopify_attributes }}>
@@ -259,11 +300,12 @@
                     id_prefix: block.id
                 -%}
         {%- endcase -%}
-    {%- endcapture -%}
-    {%- if forloop.index <= header_end_index -%}
-        {%- assign header_blocks_html = header_blocks_html | append: block_html -%}
-    {%- else -%}
-        {%- assign controls_blocks_html = controls_blocks_html | append: block_html -%}
+        {%- endcapture -%}
+        {%- if forloop.index <= header_end_index -%}
+            {%- assign header_blocks_html = header_blocks_html | append: block_html -%}
+        {%- else -%}
+            {%- assign controls_blocks_html = controls_blocks_html | append: block_html -%}
+        {%- endif -%}
     {%- endif -%}
 {%- endfor -%}
 
@@ -290,20 +332,9 @@
                 media: product.media,
                 id: gallery_id,
                 initial_index: gallery_initial_index,
-                label_line_1: section.settings.label_line_1,
-                label_line_2: section.settings.label_line_2,
-                label_line_3: section.settings.label_line_3,
-                spec_1_label: spec_1_label,
-                spec_1_value: spec_1_value,
-                spec_2_label: section.settings.spec_2_label,
-                spec_2_value: section.settings.spec_2_value,
-                spec_3_label: section.settings.spec_3_label,
-                spec_3_value: section.settings.spec_3_value,
-                focus_line_1: section.settings.focus_line_1,
-                focus_line_2: section.settings.focus_line_2,
-                focus_line_3: section.settings.focus_line_3,
-                focus_line_4: section.settings.focus_line_4,
-                focus_line_5: section.settings.focus_line_5,
+                label: section.settings.gallery_label,
+                spec_blocks: annotation_blocks_html,
+                focus_blocks: focus_blocks_html,
                 readout: section.settings.readout,
                 color_scheme: section.settings.color_scheme
             -%}
@@ -1371,75 +1402,10 @@
             "content": "t:sections.product.content.annotations"
         },
         {
-            "type": "text",
-            "id": "label_line_1",
-            "label": "t:sections.product.settings.label_line_1"
-        },
-        {
-            "type": "text",
-            "id": "label_line_2",
-            "label": "t:sections.product.settings.label_line_2"
-        },
-        {
-            "type": "text",
-            "id": "label_line_3",
-            "label": "t:sections.product.settings.label_line_3"
-        },
-        {
-            "type": "text",
-            "id": "spec_1_label",
-            "label": "t:sections.product.settings.spec_1_label"
-        },
-        {
-            "type": "text",
-            "id": "spec_1_value",
-            "label": "t:sections.product.settings.spec_1_value",
-            "info": "t:sections.product.settings.spec_1_value_info"
-        },
-        {
-            "type": "text",
-            "id": "spec_2_label",
-            "label": "t:sections.product.settings.spec_2_label"
-        },
-        {
-            "type": "text",
-            "id": "spec_2_value",
-            "label": "t:sections.product.settings.spec_2_value"
-        },
-        {
-            "type": "text",
-            "id": "spec_3_label",
-            "label": "t:sections.product.settings.spec_3_label"
-        },
-        {
-            "type": "text",
-            "id": "spec_3_value",
-            "label": "t:sections.product.settings.spec_3_value"
-        },
-        {
-            "type": "text",
-            "id": "focus_line_1",
-            "label": "t:sections.product.settings.focus_line_1"
-        },
-        {
-            "type": "text",
-            "id": "focus_line_2",
-            "label": "t:sections.product.settings.focus_line_2"
-        },
-        {
-            "type": "text",
-            "id": "focus_line_3",
-            "label": "t:sections.product.settings.focus_line_3"
-        },
-        {
-            "type": "text",
-            "id": "focus_line_4",
-            "label": "t:sections.product.settings.focus_line_4"
-        },
-        {
-            "type": "text",
-            "id": "focus_line_5",
-            "label": "t:sections.product.settings.focus_line_5"
+            "type": "textarea",
+            "id": "gallery_label",
+            "label": "t:sections.product.settings.gallery_label",
+            "info": "t:sections.product.settings.gallery_label_info"
         },
         {
             "type": "text",
@@ -1568,6 +1534,35 @@
                     "id": "collapsible_tab_text",
                     "label": "t:sections.product.block_settings.text",
                     "default": "t:sections.product.blocks_defaults.collapsible_tab_text"
+                }
+            ]
+        },
+        {
+            "type": "annotation",
+            "name": "t:sections.product.blocks.annotation",
+            "limit": 3,
+            "settings": [
+                {
+                    "type": "text",
+                    "id": "label",
+                    "label": "t:sections.product.block_settings.annotation_label"
+                },
+                {
+                    "type": "text",
+                    "id": "value",
+                    "label": "t:sections.product.block_settings.annotation_value"
+                }
+            ]
+        },
+        {
+            "type": "focus_line",
+            "name": "t:sections.product.blocks.focus_line",
+            "limit": 6,
+            "settings": [
+                {
+                    "type": "text",
+                    "id": "text",
+                    "label": "t:sections.product.block_settings.focus_line_text"
                 }
             ]
         }

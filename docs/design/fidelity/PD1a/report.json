@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "PD1a",
-    "generatedAt": "2026-12-23T08:16:26.428Z",
+    "generatedAt": "2026-12-24T07:00:37.861Z",
     "spec": "docs/design/fidelity/PD1a/spec.json",
     "design": "docs/design/inputs/product-desktop.png",
     "designHash": "1bd1f6584cad044cd8a5cee9c6fd1fb446dce98cd214227d5da5a9a1b21ced15",
@@ -10,11 +10,11 @@
     "diffThreshold": 48,
     "specHash": "4d1ca95b1f48b2ec3ab2947926003677ff542681799ea84ef9e28758cb273c39",
     "sources": {
-        "templates/product.json": "ee7f6020546e36b1e9efd38dc4dd92e1a31151bba0295f93051b7f36cc6d2a1a",
-        "sections/product.liquid": "b39528da176b755abe10c88d8b7f9d36be2633c022458a9c4ad7330cfb13ba23",
-        "snippets/product-gallery.liquid": "32537a162054f969883a5423d1cc400d52242a4bce422b93231d7b846729c27e",
+        "templates/product.json": "82a8e0af1c78366d40e59d10c50af36e598fcd49bcdd17c15871a1de796074af",
+        "sections/product.liquid": "a3a7a3cf3d44ce9b9854aeff71fd69e7234a2af2d5a1efe56175d28de4bcc16c",
+        "snippets/product-gallery.liquid": "ff63689f21de610dcbc7281b30cf86b3ec1d5a10da1dc4e6c26f5b9d39c253c3",
         "snippets/product-media.liquid": "570532fb6cb80ed7a11ed4e98ae293d5f7a956fca5bc40b13dfff4f14a1c3c69",
-        "snippets/ring-stage.liquid": "dd901bbb9b09b3c93ec682cb91f282f2a8022a0c442f91595006a1ae7d797034",
+        "snippets/ring-stage.liquid": "190d97dbf8397f1a9b51884f16e21b163723e20e60dd9d9ecf598c84d4b255e7",
         "snippets/product-variant-picker.liquid": "e0fedf0665a787dd18189c381c7bdad9dfe97116c1c7b8ce7e6ee61a0535be16",
         "snippets/buy-buttons.liquid": "71316e7da343a5c2a4ccd890091dde125302f033f943fb9aa0d081b20d8d3d7d",
         "snippets/quantity-selector.liquid": "c49e398744c9a778438a2da53a044e1cc5741378fe207c89273ed43c5b12716d",
@@ -30,8 +30,8 @@
         "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
         "assets/tailwind.output.css": "7e28e26eee8655b01bfde9ab31ddbe45f2369716d2f823cc67bb08446baa8391",
-        "locales/en.default.json": "5367a5b62398ff87fa2274cd0eca16b69f3565e7a8dd680533554c2c487eb7e7",
-        "locales/en.default.schema.json": "a9e3a2bdd2e114f116bd939dd3f4ada44e00b17706ece3371030e23c5cc6bd2c"
+        "locales/en.default.json": "46800aa450559f35052a51e4c7f5c96766b5fbcb358130246a7e8ceecaa07356",
+        "locales/en.default.schema.json": "85f1f8fe4d9d8022a2386d9fd5fea054142c455de7e5139d559e4896dea9a698"
     },
     "artifacts": {
         "w1440-live.jpg": "740e6f9d60ce6fe7cbc7fbce1551c4831cc3180c0bb08a99099af5cd07b70843",
@@ -771,5 +771,5 @@
             ]
         }
     ],
-    "integrity": "13206a4afccd08dc91f6f513bd6d42f04a2913ba9fe43a434e032bf4d763b58e"
+    "integrity": "d2f50ac5b8165df59b33e33e5cd533f7d02cd7cf09c93d53332a5dbfb2c82a9e"
 }
