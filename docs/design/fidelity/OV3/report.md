@@ -1,6 +1,6 @@
 # Fidelity report — OV3
 
-Generated 2026-12-24T15:07:04.351Z from `docs/design/fidelity/OV3/spec.json` against `docs/design/inputs/overlay/quick-view.png` at http://127.0.0.1:9292/collections/all.
+Generated 2026-12-24T15:26:00.474Z from `docs/design/fidelity/OV3/spec.json` against `docs/design/inputs/overlay/quick-view.png` at http://127.0.0.1:9292/collections/all.
 
 Spec hash `448734e2e7a1e57bc6214274ecfd7697c0a843b9988b43cd234f8a5bbc2b0cd1`. Design image hash `34c947633f0154e4613784f571b18e2e8ebfb68e2f367d62f63836080f054401`.
 

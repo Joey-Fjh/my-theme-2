@@ -91,7 +91,7 @@
 
             {%- if product.gift_card? and close_dialog_id == blank -%}
                 {%- comment -%} Without JavaScript the fallback forms below carry the fields. {%- endcomment -%}
-                <div class="buy-buttons__recipient" x-cloak>
+                <div class="buy-buttons__recipient" x-show="recipientReady" x-cloak>
                     {%- render 'gift-card-recipient-form', form: form, form_id: product_form_id -%}
                 </div>
             {%- endif -%}
@@ -131,7 +131,7 @@
                             : $el.dataset.unavailableClass
                         "
                         disabled
-                        :disabled="!available || !canPurchaseQuantity || isLoading"
+                        :disabled="!available || !canPurchaseQuantity || isLoading || !recipientReady"
                         :aria-busy="isLoading"
                         @click.prevent="addToCart()"
                     >
@@ -202,7 +202,7 @@
             -%}
         {%- endif -%}
 
-        <div x-show="false">
+        <div class="buy-buttons__fallback" x-show="false">
             {%- if product.gift_card? -%}
                 {%- assign fallback_option_count = 0 -%}
                 <div class="flex flex-col gap-tight">
@@ -419,6 +419,16 @@
         display: flex;
         flex-direction: column;
         gap: var(--spacing-step-xs);
+    }
+
+    .buy-buttons__fallback button,
+    .buy-buttons__fallback summary {
+        min-height: 4.4rem;
+    }
+
+    .buy-buttons__fallback summary {
+        padding-block: 0.75em;
+        cursor: pointer;
     }
 
     .buy-buttons__recipient {

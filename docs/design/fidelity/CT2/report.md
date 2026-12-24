@@ -1,12 +1,12 @@
 # Fidelity report — CT2
 
-Generated 2026-12-24T14:22:37.330Z from `docs/design/fidelity/CT2/spec.json` against `docs/design/inputs/cart-desktop.png` at http://127.0.0.1:9292/cart/add?id[]=42213835538506&id[]=42213835440202&return_to=/cart.
+Generated 2026-12-24T15:24:51.683Z from `docs/design/fidelity/CT2/spec.json` against `docs/design/inputs/cart-desktop.png` at http://127.0.0.1:9292/cart/add?id[]=42213835538506&id[]=42213835440202&return_to=/cart.
 
 Spec hash `8302e09dfcdcc966b86de4d97e752664840f6bf1dc0ce30410471e9e9eb4bd24`. Design image hash `0f79988bcc4e805a425c5400659eba0c7ecf23111d8bf2fb4cfe7aaf1f29f98e`.
 
 | Width | Mode | Diff ratio | Frame (CSS px) | Horizontal overflow |
 | --- | --- | --- | --- | --- |
-| 1440 | compare | 0.0116 | 1393×586 | no |
+| 1440 | compare | 0.0123 | 1393×586 | no |
 | 1024 | capture | — | 977×417 | no |
 | 768 | capture | — | 721×1172 | no |
 | 375 | capture | — | 328×616 | no |

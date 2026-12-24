@@ -63,7 +63,8 @@ define('cartPage', () => ({
 
     saveNote() {
         clearTimeout(note.timer);
-        if (note.value === null || note.value === note.saved) return;
+        // While a save is on its way, the text it carries may already be out of date.
+        if (note.value === null || (note.value === note.saved && !note.saving)) return;
 
         const cart = this.$store.cart;
         const savedText = this.$refs.note?.dataset.savedText || '';
@@ -77,8 +78,10 @@ define('cartPage', () => ({
                 await cart.update({ note: value });
                 note.saved = value;
                 note.failed = '';
-                if (page) page.noteStatus = savedText;
+                if (page && note.value === value) page.noteStatus = savedText;
             } catch (err) {
+                // A failed request may still have reached the server.
+                note.saved = null;
                 note.failed = cart.messageFromError(err);
             }
             note.saving = false;

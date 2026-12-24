@@ -14,6 +14,7 @@ define('BuyButtons', () => ({
     isSuccess: false,
     errorMessage: '',
     canPurchaseQuantity: true,
+    recipientReady: true,
     _eventScope: null,
     _successTimeout: null,
     _buttonLabels: {
@@ -36,6 +37,8 @@ define('BuyButtons', () => ({
 
     init() {
         const dataset = this.$el?.dataset || {};
+        // The recipient fields load their own module and set this once they can validate.
+        this.recipientReady = !this.$el.querySelector('[data-gift-card-recipient]');
         this._closeDialogId = dataset.closeDialog;
         this._buttonLabels = {
             addToCart: dataset.addToCartText || '',
@@ -186,6 +189,7 @@ define('BuyButtons', () => ({
     addToCart() {
         if (!this.available || !this.variantId || this.isLoading || !this._quantityAllowsSubmit())
             return;
+        if (!this.recipientReady) return;
 
         this.errorMessage = '';
         const recipient = this._recipient();

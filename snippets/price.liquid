@@ -56,6 +56,13 @@
 
         if product.price_varies
             assign show_from = true
+            # The unit price must belong to the variant whose price is shown.
+            for candidate in product.variants
+                if candidate.price == product.price
+                    assign price_variant = candidate
+                    break
+                endif
+            endfor
         else
             assign uniform_compare_at = true
             assign first_compare_at = product.variants.first.compare_at_price

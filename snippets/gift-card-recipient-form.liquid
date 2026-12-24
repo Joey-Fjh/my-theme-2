@@ -3,6 +3,7 @@
 
     The values travel as line item properties. JavaScript adds the checkbox behaviour, the
     timezone offset and validation; without it the native form submits the same properties.
+    Render it inside `BuyButtons`, which waits for `recipientReady` before it sells.
 
     @param {form} form - Product form object (errors and posted values).
     @param {string} form_id - ID of the surrounding form, used to build unique field IDs.
@@ -37,6 +38,7 @@
     data-max-name="{{ max_chars_name }}"
     data-max-message="{{ max_chars_message }}"
     x-data="GiftCardRecipient()"
+    x-init="recipientReady = true"
     data-module-id="gift-card-recipient"
 >
     <div class="gift-card-recipient__toggle" x-show="jsReady" x-cloak>
@@ -262,6 +264,11 @@
         align-items: center;
         gap: var(--spacing-related);
         min-height: 4.4rem;
+    }
+
+    /* The `display` above outranks the shared cloak rule. */
+    .gift-card-recipient__toggle[x-cloak] {
+        display: none;
     }
 
     .gift-card-recipient__checkbox {

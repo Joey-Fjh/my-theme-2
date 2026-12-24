@@ -16,7 +16,7 @@ None reported. The user checks all pages once, at the final browser pass (user, 
 
 ## Pending migration
 
-None. The seven lines approved on 2026-12-03 moved to their targets in HM1.
+- Add `gift-card-recipient.js`, `pickup-availability.js` and `payment-terms.js` to the feature modules in the File Ownership table. Target: `docs/references/architecture/javascript-runtime.md`. Source: commerce stage review (2026-12-24).
 
 ## Deferred ideas
 

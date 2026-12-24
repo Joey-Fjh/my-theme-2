@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "OV3",
-    "generatedAt": "2026-12-24T15:07:04.351Z",
+    "generatedAt": "2026-12-24T15:26:00.474Z",
     "spec": "docs/design/fidelity/OV3/spec.json",
     "design": "docs/design/inputs/overlay/quick-view.png",
     "designHash": "34c947633f0154e4613784f571b18e2e8ebfb68e2f367d62f63836080f054401",
@@ -16,9 +16,9 @@
         "assets/quick-view.js": "fae534509179fbc1a646b28c77737aa303c7ad25ff73ed2f0f2ec04254ffba48",
         "snippets/product-card.liquid": "5d58c6dcfbc2efa0e070e22a148d3f8d40bbc677d716e7db1726f199e3f54163",
         "snippets/product-variant-picker.liquid": "492ee6422e9287788cc079878ada41997524fe75c281eac87f3643592bac0c23",
-        "snippets/buy-buttons.liquid": "487930a41a0a81276dd5f883473d308a06b046233a65469f0e292890889c1824",
+        "snippets/buy-buttons.liquid": "8984e224a5160573c6badf458b54f416fd3723ceec7444abf80e089aaba6eb23",
         "assets/variant-picker.js": "09b2b29ff0cd34703d3f5d0787e984ec06461c78d23a81a0da9f5dde696f8648",
-        "assets/buy-buttons.js": "5a1b2dbc708d0b4a9718be718661450a83c345d3484bb9a357fad3b7cc6ea50d",
+        "assets/buy-buttons.js": "4952713778f14a903ae21753a42f5c732f10ad15dd8e9113966d051aa331778d",
         "snippets/ui-dialog.liquid": "fe8541501e7122d2aa6a8ca616b37ee789238839df566fb25de4542bc5123e2e",
         "assets/dialog.js": "7ea208c6716d16e3d8303c11a8c60c050471598617d006928c623a8f1f70d8e0",
         "snippets/scripts.liquid": "9bf1895f6ed62c9d2d6730a137e154f40599e652c8742861a15e185f80db859c",
@@ -32,10 +32,10 @@
         "locales/en.default.schema.json": "65fa95e91bd95228c9cbf1b27a04a54d134236d47a991b3fea3e6f6219cb1898"
     },
     "artifacts": {
-        "w1440-live.jpg": "54fbcf34284a9d82c5a2f0b0ee1336d86c37afccfe942d8646d33092146831f9",
+        "w1440-live.jpg": "cc27ccb34d952d9ce8e4142720d1877b4d224e14c5b89d64e3e4b6651b12a062",
         "w1440-design.jpg": "ef709f6937af0f05601bc631d285ef249e8a946f9b69468932cbdedf1ff836b9",
-        "w1440-side.jpg": "0817f2e52c09d952ef4c19fda20006df3e772a2261b1b1ad6499b2cd864ab89c",
-        "w1440-overlay.jpg": "e144b381be4b8598f141df0fc86fdb6c1071b812b8f5e8266469701823002a89",
+        "w1440-side.jpg": "878afb82d82b57c4cf67132ed491a7ac27a2b623b29cd48c9164711e4798fc01",
+        "w1440-overlay.jpg": "ca747e630364e4919e00f0b33b9b79bed10f36874c5b9e1edfa3bd61ce42bbf8",
         "w1440-diff.jpg": "15975f55d7b79f16c40b08fb0408ed3085e7238ce0e22200de6141551eda72e2",
         "w768-live.jpg": "05df6f1b1321d41d1386c36b6b8908f986e93528d4ced772420701b9415e3dd4",
         "w375-live.jpg": "95575c5cf4f232acab9e3332e308b3ceef1e648e6339d11279ab172cbf449b48"
@@ -457,5 +457,5 @@
             ]
         }
     ],
-    "integrity": "484a3f1af5d8a28b5100dc267fbca7a765570a39a957cf904fd57e207e030b62"
+    "integrity": "0fe1c02214f378e114547068641aeb4950c02920cb0ce314b7bf81afa6e43bf9"
 }

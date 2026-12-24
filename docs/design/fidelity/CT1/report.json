@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "CT1",
-    "generatedAt": "2026-12-24T15:07:09.678Z",
+    "generatedAt": "2026-12-24T15:26:06.353Z",
     "spec": "docs/design/fidelity/CT1/spec.json",
     "design": "docs/design/inputs/cart-desktop.png",
     "designHash": "0f79988bcc4e805a425c5400659eba0c7ecf23111d8bf2fb4cfe7aaf1f29f98e",
@@ -11,7 +11,7 @@
     "specHash": "39c244b80d238af0a825db468addf991a48be6b969019759a191718dd72256ad",
     "sources": {
         "sections/cart.liquid": "6c0cd20e8477a4efa98898e819f9f2097496d78480f8cff740ada7d42f079dab",
-        "assets/cart-page.js": "9ff672a61a01e2ccc3dd905f1c0e224583b668c183e35b9ee50b0214d9885552",
+        "assets/cart-page.js": "81f86152e52360fec73d7556b1715b254cf13ca254fdad392b9c3a501f21b28c",
         "templates/cart.json": "2c797a34acaecd2359b5456904903b68be1a282db68f76e375e9f6c71a3b72ed",
         "layout/theme.liquid": "7b03e164b8723c237f3950d039fa3da437a1269b13e2fb71f1fadd5dadc24bcf",
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
@@ -816,5 +816,5 @@
             ]
         }
     ],
-    "integrity": "1bc784c0c703d61854500fd4c71a82130b31fa86563812694d5105e7159ce241"
+    "integrity": "11b1bb162f9d62d2c1e90d29a429a78578c14952c779fcc4e5a6ad75b06794de"
 }

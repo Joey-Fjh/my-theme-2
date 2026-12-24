@@ -1,6 +1,6 @@
 # Fidelity report — OV1
 
-Generated 2026-12-24T15:07:01.754Z from `docs/design/fidelity/OV1/spec.json` against `docs/design/inputs/overlay/cart-overlay.png` at http://127.0.0.1:9292/cart/add?id[]=42213835538506&id[]=42693390663754&return_to=/.
+Generated 2026-12-24T15:23:59.006Z from `docs/design/fidelity/OV1/spec.json` against `docs/design/inputs/overlay/cart-overlay.png` at http://127.0.0.1:9292/cart/add?id[]=42213835538506&id[]=42693390663754&return_to=/.
 
 Spec hash `5a3d8981186baaa0cc7432f949c2dd2766ad3dc9b5ea05edc8cb177dd68bb389`. Design image hash `72faf1a7d226c4132cbc342023d087935cd9ab1d6cc82b608130c4e744a3b62a`.
 
