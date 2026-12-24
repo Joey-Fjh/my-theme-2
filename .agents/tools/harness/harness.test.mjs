@@ -47,21 +47,19 @@ function output(result) {
     return JSON.parse(result.stdout);
 }
 
+// Every git command that writes a commit uses this identity: CI runners have none configured.
+const GIT_ENV = {
+    ...process.env,
+    GIT_AUTHOR_DATE: '2026-10-20T12:00:00+08:00',
+    GIT_COMMITTER_DATE: '2026-10-20T12:00:00+08:00',
+    GIT_AUTHOR_NAME: 'test',
+    GIT_AUTHOR_EMAIL: 'test@example.com',
+    GIT_COMMITTER_NAME: 'test',
+    GIT_COMMITTER_EMAIL: 'test@example.com',
+};
+
 function git(root, args) {
-    const result = spawnSync('git', args, {
-        cwd: root,
-        encoding: 'utf8',
-        windowsHide: true,
-        env: {
-            ...process.env,
-            GIT_AUTHOR_DATE: '2026-10-20T12:00:00+08:00',
-            GIT_COMMITTER_DATE: '2026-10-20T12:00:00+08:00',
-            GIT_AUTHOR_NAME: 'test',
-            GIT_AUTHOR_EMAIL: 'test@example.com',
-            GIT_COMMITTER_NAME: 'test',
-            GIT_COMMITTER_EMAIL: 'test@example.com',
-        },
-    });
+    const result = spawnSync('git', args, { cwd: root, encoding: 'utf8', windowsHide: true, env: GIT_ENV });
     assert.equal(result.status, 0, result.stderr || result.stdout);
 }
 
@@ -1353,7 +1351,14 @@ test('lint:fidelity walks real commits, including merge conflict resolutions', (
         fs.writeFileSync(path.join(root, 'sections/demo.liquid'), '<div>side</div>\n');
         git(root, ['commit', '-am', 'side\n\nFidelity: side change for the merge test']);
         git(root, ['checkout', 'main']);
-        spawnSync('git', ['merge', 'side', '-m', 'merge'], { cwd: root, encoding: 'utf8' });
+        const merge = spawnSync('git', ['merge', 'side', '-m', 'merge'], {
+            cwd: root,
+            encoding: 'utf8',
+            windowsHide: true,
+            env: GIT_ENV,
+        });
+        assert.equal(merge.status, 1, merge.stderr);
+        assert.match(merge.stdout, /CONFLICT/);
         fs.writeFileSync(path.join(root, 'sections/demo.liquid'), '<div>resolved differently</div>\n');
         git(root, ['add', '-A']);
         git(root, ['commit', '--no-edit']);
