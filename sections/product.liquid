@@ -199,9 +199,11 @@
                 </div>
             {%- when 'price' -%}
                 <div class="product-main__price-block" {{ block.shopify_attributes }}>
-                    <p class="product-main__price price-xl" data-product-price>
-                        {{- current_variant.price | money -}}
-                    </p>
+                    {%- render 'price',
+                        variant: current_variant,
+                        dynamic: true,
+                        class: 'product-main__price price-xl'
+                    -%}
                     {%- render 'product-tax-note', class: 'product-main__tax-note' -%}
                 </div>
             {%- when 'description' -%}

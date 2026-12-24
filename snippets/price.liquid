@@ -1,0 +1,217 @@
+{% doc %}
+    Renders formatted pricing for a single variant or a product.
+
+    Supports current price, "From" prefix when product variant prices differ,
+    struck compare-at price, unit price through `snippets/unit-price.liquid`,
+    screen-reader labels, caller money format, and optional `data-product-price*`
+    hooks for `assets/variant-picker.js` text-only updates.
+
+    @param {object} [variant] - Shopify variant object. Takes precedence over `product` when present.
+    @param {object} [product] - Shopify product object for cards, predictive search, and recommendations.
+    @param {boolean} [show_unit_price] - Render unit price when available (default: `true`).
+    @param {boolean} [dynamic] - Emit `data-product-price*` hooks for live variant updates (default: `false`).
+    @param {string} [money_format] - `'money'` (default) or `'money_without_trailing_zeros'`.
+    @param {string} [class] - Optional escape-hatch classes on the `.price` root element.
+
+    @example
+    {% render 'price', variant: current_variant, dynamic: true, class: 'product-main__price price-xl' %}
+    {% render 'price', product: product, class: 'product-card__price' %}
+{% enddoc %}
+
+{%- liquid
+    assign show_unit_price_enabled = true
+    if show_unit_price == false or show_unit_price == 'false'
+        assign show_unit_price_enabled = false
+    endif
+
+    assign is_dynamic = false
+    if dynamic == true or dynamic == 'true'
+        assign is_dynamic = true
+    endif
+
+    assign use_no_trailing_zeros = false
+    if money_format == 'money_without_trailing_zeros'
+        assign use_no_trailing_zeros = true
+    endif
+
+    assign has_target = false
+    assign show_from = false
+    assign show_compare_at = false
+    assign raw_price = null
+    assign raw_compare_at = null
+    assign price_variant = null
+
+    if variant != blank
+        assign has_target = true
+        assign price_variant = variant
+        assign raw_price = variant.price
+        if variant.compare_at_price > variant.price
+            assign show_compare_at = true
+            assign raw_compare_at = variant.compare_at_price
+        endif
+    elsif product != blank
+        assign has_target = true
+        assign price_variant = product.selected_or_first_available_variant
+        assign raw_price = product.price
+
+        if product.price_varies
+            assign show_from = true
+        else
+            assign uniform_compare_at = true
+            assign first_compare_at = product.variants.first.compare_at_price
+            for candidate in product.variants
+                if candidate.compare_at_price != first_compare_at
+                    assign uniform_compare_at = false
+                    break
+                endif
+            endfor
+            if uniform_compare_at and first_compare_at > product.price
+                assign show_compare_at = true
+                assign raw_compare_at = first_compare_at
+            endif
+        endif
+    endif
+
+    assign formatted_price = ''
+    assign formatted_compare_at = ''
+    if has_target
+        if use_no_trailing_zeros
+            assign formatted_price = raw_price | money_without_trailing_zeros
+            if show_compare_at
+                assign formatted_compare_at = raw_compare_at | money_without_trailing_zeros
+            endif
+        else
+            assign formatted_price = raw_price | money
+            if show_compare_at
+                assign formatted_compare_at = raw_compare_at | money
+            endif
+        endif
+
+        if show_from
+            assign formatted_price = 'products.product.price.from_price' | t: price: formatted_price
+        endif
+    endif
+
+    assign has_unit_price = false
+    if show_unit_price_enabled and price_variant != blank and price_variant.unit_price_measurement
+        assign has_unit_price = true
+    endif
+-%}
+
+{%- if has_target -%}
+    <span class="price{% if class != blank %} {{ class }}{% endif %}">
+        <span class="price__row">
+            {%- if is_dynamic -%}
+                <span class="sr-only" data-product-price-label>
+                    {%- if show_compare_at -%}
+                        {{- 'products.product.price.sale_price' | t -}}
+                    {%- else -%}
+                        {{- 'products.product.price.regular_price' | t -}}
+                    {%- endif -%}
+                </span>
+                <span class="price__current" data-product-price>
+                    {{- formatted_price -}}
+                </span>
+                <span
+                    class="price__compare-wrap"
+                    data-product-compare-wrap
+                    {% unless show_compare_at %}
+                        hidden
+                    {% endunless %}
+                >
+                    <span class="sr-only">{{ 'products.product.price.regular_price' | t }}</span>
+                    <s class="price__compare" data-product-compare-price>
+                        {%- if show_compare_at -%}
+                            {{- formatted_compare_at -}}
+                        {%- endif -%}
+                    </s>
+                </span>
+            {%- else -%}
+                {%- if show_compare_at -%}
+                    <span class="sr-only">{{ 'products.product.price.sale_price' | t }}</span>
+                {%- else -%}
+                    <span class="sr-only">{{ 'products.product.price.regular_price' | t }}</span>
+                {%- endif -%}
+                <span class="price__current">{{- formatted_price -}}</span>
+                {%- if show_compare_at -%}
+                    <span class="price__compare-wrap">
+                        <span class="sr-only">
+                            {{- 'products.product.price.regular_price' | t -}}
+                        </span>
+                        <s class="price__compare">{{- formatted_compare_at -}}</s>
+                    </span>
+                {%- endif -%}
+            {%- endif -%}
+        </span>
+
+        {%- if is_dynamic and show_unit_price_enabled -%}
+            <span
+                class="price__unit-wrap copy-s"
+                data-product-unit-wrap
+                {% unless has_unit_price %}
+                    hidden
+                {% endunless %}
+            >
+                <span class="sr-only">{{ 'products.product.price.unit_price' | t }}</span>
+                {%- if has_unit_price -%}
+                    {%- render 'unit-price', target: price_variant, class: 'price__unit' -%}
+                {%- else -%}
+                    <span class="unit-price price__unit"></span>
+                {%- endif -%}
+            </span>
+        {%- elsif has_unit_price -%}
+            <span class="price__unit-wrap copy-s">
+                <span class="sr-only">{{ 'products.product.price.unit_price' | t }}</span>
+                {%- render 'unit-price', target: price_variant, class: 'price__unit' -%}
+            </span>
+        {%- endif -%}
+    </span>
+{%- endif -%}
+
+{% stylesheet %}
+    .price {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-step-3xs);
+    }
+
+    .price__row {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: var(--spacing-related);
+        row-gap: var(--spacing-step-3xs);
+    }
+
+    .price__current {
+        white-space: nowrap;
+    }
+
+    .price__compare-wrap {
+        display: inline-flex;
+        align-items: baseline;
+    }
+
+    .price__compare-wrap[hidden],
+    .price__unit-wrap[hidden] {
+        display: none;
+    }
+
+    .price__compare {
+        font-size: 0.8em;
+        font-weight: var(--font-body-weight);
+        color: var(--color-subtle);
+        text-decoration: line-through;
+        white-space: nowrap;
+    }
+
+    .price__unit-wrap {
+        display: block;
+        color: var(--color-subtle);
+    }
+
+    .price__unit {
+        font-weight: var(--font-body-weight);
+        white-space: nowrap;
+    }
+{% endstylesheet %}

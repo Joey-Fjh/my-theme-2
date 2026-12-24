@@ -41,7 +41,7 @@
                                         </span>
                                     {%- endif -%}
                                     <span class="search-drawer__price price-l max-tablet:price-m">
-                                        {{- suggestion.price | money -}}
+                                        {%- render 'price', product: suggestion -%}
                                     </span>
                                 </div>
                                 {%- render 'icons',

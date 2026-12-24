@@ -17,6 +17,8 @@ define('VariantPicker', () => ({
     _optionNames: [],
     _colorOptionIndex: -1,
     _formattedPrices: {},
+    _regularPriceLabel: '',
+    _salePriceLabel: '',
 
     init() {
         const dataset = this.$el?.dataset || {};
@@ -25,6 +27,8 @@ define('VariantPicker', () => ({
         this.productFormId = dataset.productFormId || this.productFormId || '';
         this.galleryId = dataset.galleryId || this.galleryId || '';
         this.updateUrl = dataset.updateUrl === 'true';
+        this._regularPriceLabel = dataset.regularPriceLabel || '';
+        this._salePriceLabel = dataset.salePriceLabel || '';
         const rawColorIdx = Number(dataset.colorOptionIndex);
         this._colorOptionIndex =
             Number.isInteger(rawColorIdx) && rawColorIdx >= 0 ? rawColorIdx : -1;
@@ -151,10 +155,40 @@ define('VariantPicker', () => ({
             }
         }
 
-        const formattedPrice = this._formattedPrices?.[String(variant.id)];
+        const priceEntry = this._formattedPrices?.[String(variant.id)];
+        const priceText = typeof priceEntry === 'string' ? priceEntry : priceEntry?.price;
+        const compareText =
+            priceEntry && typeof priceEntry === 'object' ? priceEntry.compare_at_price : null;
+        const unitText =
+            priceEntry && typeof priceEntry === 'object' ? priceEntry.unit_price : null;
+
         const priceEl = sectionEl.querySelector('[data-product-price]');
-        if (priceEl && typeof formattedPrice === 'string') {
-            priceEl.textContent = formattedPrice;
+        if (priceEl && typeof priceText === 'string') {
+            priceEl.textContent = priceText;
+        }
+
+        const priceLabelEl = sectionEl.querySelector('[data-product-price-label]');
+        if (priceLabelEl) {
+            const label = compareText ? this._salePriceLabel : this._regularPriceLabel;
+            if (label) {
+                priceLabelEl.textContent = label;
+            }
+        }
+
+        const compareWrap = sectionEl.querySelector('[data-product-compare-wrap]');
+        const compareEl = sectionEl.querySelector('[data-product-compare-price]');
+        if (compareWrap && compareEl) {
+            const hasCompare = typeof compareText === 'string' && compareText.length > 0;
+            compareEl.textContent = hasCompare ? compareText : '';
+            compareWrap.hidden = !hasCompare;
+        }
+
+        const unitWrap = sectionEl.querySelector('[data-product-unit-wrap]');
+        const unitEl = unitWrap?.querySelector('.unit-price');
+        if (unitWrap && unitEl) {
+            const hasUnit = typeof unitText === 'string' && unitText.length > 0;
+            unitEl.textContent = hasUnit ? unitText : '';
+            unitWrap.hidden = !hasUnit;
         }
     },
 

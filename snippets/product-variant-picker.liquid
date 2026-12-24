@@ -45,8 +45,18 @@
     {%- capture variants_formatted_prices_json -%}
         {
         {%- for variant in product.variants -%}
-            {%- assign variant_id_key = variant.id | append: '' -%}
-            {{ variant_id_key | json }}:{{ variant.price | money | json }}
+            {%- liquid
+                assign variant_id_key = variant.id | append: ''
+                assign variant_compare_formatted = null
+                if variant.compare_at_price > variant.price
+                    assign variant_compare_formatted = variant.compare_at_price | money
+                endif
+                assign variant_unit_formatted = null
+                if variant.unit_price_measurement
+                    assign variant_unit_formatted = variant.unit_price | unit_price_with_measurement: variant.unit_price_measurement
+                endif
+            -%}
+            {{ variant_id_key | json }}:{"price":{{ variant.price | money | json }},"compare_at_price":{{ variant_compare_formatted | json }},"unit_price":{{ variant_unit_formatted | json }}}
             {%- unless forloop.last -%},{%- endunless -%}
         {%- endfor -%}
         }
@@ -64,6 +74,8 @@
         data-variants="{{ product.variants | json | escape }}"
         data-variants-quantity-meta="{{ variants_quantity_meta_json | strip | escape }}"
         data-variants-formatted-prices="{{ variants_formatted_prices_json | strip | escape }}"
+        data-regular-price-label="{{ 'products.product.price.regular_price' | t | escape }}"
+        data-sale-price-label="{{ 'products.product.price.sale_price' | t | escape }}"
         x-data="VariantPicker()"
         data-module-id="variant-picker"
         {% if block %}

@@ -239,6 +239,13 @@
             "add_to_cart": "Add to Cart",
             "added_to_cart": "Added to cart!",
             "sold_out": "Sold out",
+            "on_sale": "Sale",
+            "price": {
+                "from_price": "From {{ price }}",
+                "regular_price": "Regular price",
+                "sale_price": "Sale price",
+                "unit_price": "Unit price"
+            },
             "maximum_in_cart": "Maximum in cart",
             "only_in_stock_html": "Only {{ quantity }} in stock",
             "unavailable": "Unavailable",

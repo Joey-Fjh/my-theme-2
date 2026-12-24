@@ -220,27 +220,127 @@
                                     </button>
                                 </div>
 
-                                <p class="cart-drawer__line-price price-m">
-                                    {{- item.final_line_price | money_without_trailing_zeros -}}
-                                </p>
+                                <div class="cart-drawer__line-pricing">
+                                    <p class="cart-drawer__line-price price-m">
+                                        {%- if item.original_line_price > item.final_line_price -%}
+                                            <span class="sr-only">
+                                                {{- 'products.product.price.regular_price' | t -}}
+                                            </span>
+                                            <s class="cart-drawer__line-price-compare">
+                                                {{-
+                                                    item.original_line_price
+                                                    | money_without_trailing_zeros
+                                                -}}
+                                            </s>
+                                            <span class="sr-only">
+                                                {{- 'products.product.price.sale_price' | t -}}
+                                            </span>
+                                            <span>
+                                                {{-
+                                                    item.final_line_price
+                                                    | money_without_trailing_zeros
+                                                -}}
+                                            </span>
+                                        {%- else -%}
+                                            {{-
+                                                item.final_line_price
+                                                | money_without_trailing_zeros
+                                            -}}
+                                        {%- endif -%}
+                                    </p>
+                                    {%- if item.unit_price_measurement -%}
+                                        <span class="sr-only">
+                                            {{- 'products.product.price.unit_price' | t -}}
+                                        </span>
+                                    {%- endif -%}
+                                    {%- render 'unit-price',
+                                        target: item,
+                                        class: 'cart-drawer__line-unit-price note-s'
+                                    -%}
+                                    {%- if item.line_level_discount_allocations.size > 0 -%}
+                                        <ul
+                                            class="cart-drawer__line-discounts note-s"
+                                            aria-label="{{ 'cart.discounts' | t }}"
+                                            role="list"
+                                        >
+                                            {%- for allocation in item.line_level_discount_allocations -%}
+                                                <li>
+                                                    {{-
+                                                        allocation.discount_application.title
+                                                        | escape
+                                                    }}
+                                                    (-
+                                                    {{-
+                                                        allocation.amount
+                                                        | money_without_trailing_zeros
+                                                    -}}
+                                                    )
+                                                </li>
+                                            {%- endfor -%}
+                                        </ul>
+                                    {%- endif -%}
+                                </div>
                             </div>
                         </li>
                     {%- endfor -%}
                 </ul>
 
                 <div class="cart-drawer__summary">
-                    <div class="cart-drawer__subtotal">
-                        <span class="cart-drawer__subtotal-label price-m">
-                            {%- if cart.item_count == 1 -%}
-                                {{- 'cart.subtotal_items.one' | t: count: cart.item_count -}}
-                            {%- else -%}
-                                {{- 'cart.subtotal_items.other' | t: count: cart.item_count -}}
-                            {%- endif -%}
-                        </span>
-                        <span class="cart-drawer__subtotal-value price-l">
-                            {{- cart.total_price | money_without_trailing_zeros -}}
-                        </span>
-                    </div>
+                    {%- if cart.cart_level_discount_applications.size > 0 -%}
+                        <div class="cart-drawer__subtotal">
+                            <span class="cart-drawer__subtotal-label price-m">
+                                {%- if cart.item_count == 1 -%}
+                                    {{- 'cart.subtotal_items.one' | t: count: cart.item_count -}}
+                                {%- else -%}
+                                    {{- 'cart.subtotal_items.other' | t: count: cart.item_count -}}
+                                {%- endif -%}
+                            </span>
+                            <span class="cart-drawer__subtotal-value price-m">
+                                {{- cart.items_subtotal_price | money_without_trailing_zeros -}}
+                            </span>
+                        </div>
+
+                        <ul
+                            class="cart-drawer__discounts note-m"
+                            aria-label="{{ 'cart.discounts' | t }}"
+                            role="list"
+                        >
+                            {%- for discount_application in cart.cart_level_discount_applications -%}
+                                <li class="cart-drawer__discount-row">
+                                    <span>{{ discount_application.title | escape }}</span>
+                                    <span class="cart-drawer__discount-amount">
+                                        -
+                                        {{-
+                                            discount_application.total_allocated_amount
+                                            | money_without_trailing_zeros
+                                        -}}
+                                    </span>
+                                </li>
+                            {%- endfor -%}
+                        </ul>
+
+                        <div class="cart-drawer__total">
+                            <span class="cart-drawer__subtotal-label price-l">
+                                {{- 'cart.estimate_total' | t -}}
+                            </span>
+                            <span class="cart-drawer__subtotal-value price-l">
+                                {{- cart.total_price | money_without_trailing_zeros -}}
+                            </span>
+                        </div>
+                    {%- else -%}
+                        <div class="cart-drawer__subtotal">
+                            <span class="cart-drawer__subtotal-label price-m">
+                                {%- if cart.item_count == 1 -%}
+                                    {{- 'cart.subtotal_items.one' | t: count: cart.item_count -}}
+                                {%- else -%}
+                                    {{- 'cart.subtotal_items.other' | t: count: cart.item_count -}}
+                                {%- endif -%}
+                            </span>
+                            <span class="cart-drawer__subtotal-value price-l">
+                                {{- cart.total_price | money_without_trailing_zeros -}}
+                            </span>
+                        </div>
+                    {%- endif -%}
 
                     <form action="{{ routes.cart_url }}" method="post" class="cart-drawer__checkout-form">
                         <button
@@ -314,9 +414,12 @@
                             <a class="cart-drawer__rec-title type-preset-custom" href="{{ rec_product.url }}">
                                 {{- rec_product.title | escape -}}
                             </a>
-                            <p class="cart-drawer__rec-price price-l max-desktop:price-m">
-                                {{- rec_product.price | money_without_trailing_zeros -}}
-                            </p>
+                            <div class="cart-drawer__rec-price price-l max-desktop:price-m">
+                                {%- render 'price',
+                                    product: rec_product,
+                                    money_format: 'money_without_trailing_zeros'
+                                -%}
+                            </div>
                             {%- if rec_product.variants.size == 1 and rec_product.available -%}
                                 <button
                                     type="button"
@@ -624,11 +727,52 @@
         margin: 0;
     }
 
+    /* Prices and discounts wrap within the stepper's width, so they never squeeze the title column. */
+    .cart-drawer__line-pricing {
+        width: 0;
+        min-width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: var(--spacing-step-3xs);
+        margin-block-start: var(--spacing-step-xs);
+        text-align: end;
+    }
+
     .cart-drawer__line-price {
-        margin: var(--spacing-step-xs) 0 0;
+        display: inline-flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: baseline;
+        column-gap: var(--spacing-tight);
+        margin: 0;
         line-height: var(--font-heading-line-height);
         color: rgb(var(--color-foreground));
         white-space: nowrap;
+    }
+
+    .cart-drawer__line-price-compare {
+        font-size: 0.85em;
+        font-weight: var(--font-body-weight);
+        color: var(--color-subtle);
+        text-decoration: line-through;
+    }
+
+    .cart-drawer__line-unit-price {
+        color: var(--color-subtle);
+        text-transform: none;
+    }
+
+    .cart-drawer__line-discounts {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: var(--spacing-step-3xs);
+        color: var(--color-subtle);
+        text-transform: none;
     }
 
     .cart-drawer__summary {
@@ -640,6 +784,39 @@
         align-items: baseline;
         justify-content: space-between;
         gap: var(--spacing-related);
+    }
+
+    .cart-drawer__discounts {
+        list-style: none;
+        padding: 0;
+        margin: var(--spacing-related) 0 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-tight);
+        color: var(--color-subtle);
+        text-transform: none;
+    }
+
+    .cart-drawer__discount-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: var(--spacing-related);
+    }
+
+    .cart-drawer__discount-amount {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    .cart-drawer__total {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: var(--spacing-related);
+        margin-block-start: var(--spacing-related);
+        padding-block-start: var(--spacing-related);
+        border-block-start: 1px solid var(--color-line);
     }
 
     .cart-drawer__subtotal-label {

@@ -177,9 +177,9 @@
                         </span>
                     </div>
                 {%- endif -%}
-                <p class="quick-view__price price-xl" data-product-price>
-                    {{- current_variant.price | money -}}
-                </p>
+                <div class="quick-view__price price-xl">
+                    {%- render 'price', variant: current_variant, dynamic: true -%}
+                </div>
                 {%- render 'product-variant-picker',
                     product: product,
                     section_id: 'quick-view',
