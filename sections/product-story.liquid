@@ -222,10 +222,25 @@
         overflow: hidden;
     }
 
-    .product-story__media,
+    /* Out of flow, so the image never sets the height of the mosaic. */
+    .product-story__media {
+        position: absolute;
+        inset: 0;
+    }
+
     .product-story__image {
         width: 100%;
         height: 100%;
+    }
+
+    /* One image fills the mosaic, two stand side by side, three are one tall and two stacked. */
+    .product-story__tile:first-child:nth-last-child(-n + 3),
+    .product-story__tile:first-child:nth-last-child(2) + .product-story__tile {
+        grid-row: 1 / -1;
+    }
+
+    .product-story__tile:only-child {
+        grid-column: 1 / -1;
     }
 
     .product-story__rule {
@@ -296,6 +311,12 @@
             aspect-ratio: 4 / 3;
         }
 
+        .product-story__tile:first-child:nth-last-child(-n + 3),
+        .product-story__tile:first-child:nth-last-child(2) + .product-story__tile {
+            grid-row: auto;
+        }
+
+        .product-story__tile:only-child,
         .product-story__tile:nth-child(n + 3) {
             grid-column: 1 / -1;
             aspect-ratio: 16 / 9;

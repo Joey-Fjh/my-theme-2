@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "PD1a",
-    "generatedAt": "2026-12-24T07:00:37.861Z",
+    "generatedAt": "2026-12-24T07:16:09.362Z",
     "spec": "docs/design/fidelity/PD1a/spec.json",
     "design": "docs/design/inputs/product-desktop.png",
     "designHash": "1bd1f6584cad044cd8a5cee9c6fd1fb446dce98cd214227d5da5a9a1b21ced15",
@@ -11,7 +11,7 @@
     "specHash": "4d1ca95b1f48b2ec3ab2947926003677ff542681799ea84ef9e28758cb273c39",
     "sources": {
         "templates/product.json": "82a8e0af1c78366d40e59d10c50af36e598fcd49bcdd17c15871a1de796074af",
-        "sections/product.liquid": "a3a7a3cf3d44ce9b9854aeff71fd69e7234a2af2d5a1efe56175d28de4bcc16c",
+        "sections/product.liquid": "13d06aebe168a5872bcd07265fabef6f598090c3d54fb5490bbd270caaceab41",
         "snippets/product-gallery.liquid": "ff63689f21de610dcbc7281b30cf86b3ec1d5a10da1dc4e6c26f5b9d39c253c3",
         "snippets/product-media.liquid": "570532fb6cb80ed7a11ed4e98ae293d5f7a956fca5bc40b13dfff4f14a1c3c69",
         "snippets/ring-stage.liquid": "190d97dbf8397f1a9b51884f16e21b163723e20e60dd9d9ecf598c84d4b255e7",
@@ -39,8 +39,8 @@
         "w1440-side.jpg": "c805159362963d4ee2f64b8269aaf5736f334416e72a47c86d7605121f5f2896",
         "w1440-overlay.jpg": "cb06f0c6e6e27967915206e270de27680c9217fad32c74a39cad05e1eabe91ee",
         "w1440-diff.jpg": "067671a5071bd2c713b95db3c6ff87e0e0dda21a2b1ddb6e612d8387f53dae32",
-        "w1024-live.jpg": "beab205b115cd8bfee039051c89c9eb25048edc4f661d3850bcd169c2ad4c18f",
-        "w768-live.jpg": "16e0919f6df9b52555d431ad41ae0f8bfec107f6306860c392ec00e1c87b1592",
+        "w1024-live.jpg": "f46d109eb46953e7884f1f261fe3f2b54d1566d20f589e4e2ccc802829ef772b",
+        "w768-live.jpg": "7b8aa7aea28e7e6bd3bb1bd4daed492fe144b2fab19912c88c83e728fdf5173a",
         "w375-live.jpg": "6a9794a8245aa8e82cbd4903b547b7c51be0a5f43ffde09ebaa4e991cadcdb34"
     },
     "widths": [
@@ -398,10 +398,10 @@
                 {
                     "name": "specs",
                     "live": {
-                        "x": 489.5,
-                        "y": 24.6,
-                        "width": 102.6,
-                        "height": 100.2
+                        "x": 29.3,
+                        "y": 562.3,
+                        "width": 200.8,
+                        "height": 42.9
                     }
                 },
                 {
@@ -535,10 +535,10 @@
                 {
                     "name": "specs",
                     "live": {
-                        "x": 361.5,
-                        "y": 18.2,
-                        "width": 75.7,
-                        "height": 114.5
+                        "x": 21.9,
+                        "y": 414.9,
+                        "width": 199.1,
+                        "height": 42.9
                     }
                 },
                 {
@@ -771,5 +771,5 @@
             ]
         }
     ],
-    "integrity": "d2f50ac5b8165df59b33e33e5cd533f7d02cd7cf09c93d53332a5dbfb2c82a9e"
+    "integrity": "8d905d860752271a113f34f777dfa5f2c5a606e5d1673c9de0005ee80825cdb2"
 }

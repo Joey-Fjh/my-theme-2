@@ -1154,8 +1154,19 @@
     }
 
     @container product-main-frame (width < 112rem) {
+        /* The corner beside the ring is too narrow for the rows here, so they sit below the thumbnails. */
+        .product-main__gallery {
+            min-height: calc(57.55cqi + 9rem);
+        }
+
+        .product-main__specs {
+            inset-inline-start: 2.9cqi;
+            inset-block-start: 57.55cqi;
+            max-width: 55cqi;
+        }
+
         .product-main__specs-row {
-            grid-template-columns: minmax(0, 1fr);
+            grid-template-columns: minmax(6ch, auto) minmax(0, 1fr);
         }
 
         .product-main__readout {

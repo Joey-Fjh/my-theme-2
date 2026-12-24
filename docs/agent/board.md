@@ -32,10 +32,7 @@ Status: awaiting user · Opened: 2026-12-23 · Updated: 2026-12-23
 
 The user reports a page, a width and what is wrong; round 1 pages first (`docs/project.md`, 2026-12-23). The coordinator sorts each issue: a small fix joins the detail batch of its page's round; a structural one joins that round's block split; a content, configuration or platform one is named as such.
 
-None reported by the user yet. Found while checking BK3 on the product page (2026-12-23), proposed for the detail batch of round 2:
-
-- With three annotation rows the text crosses the gallery ring by 14.7 px at 768 and 0.3 px at 1024; the numbered settings did the same.
-- With 1 to 3 product story images the wide layout leaves large empty cells. Leaning: adapt the grid to the number of images.
+None reported. The user checks all pages once, at the final browser pass (user, 2026-12-23).
 
 ### CI fails on a harness test on Linux
 

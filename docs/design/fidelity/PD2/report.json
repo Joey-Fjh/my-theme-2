@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "PD2",
-    "generatedAt": "2026-12-24T06:43:32.276Z",
+    "generatedAt": "2026-12-24T07:13:14.404Z",
     "spec": "docs/design/fidelity/PD2/spec.json",
     "design": "docs/design/inputs/product-desktop.png",
     "designHash": "1bd1f6584cad044cd8a5cee9c6fd1fb446dce98cd214227d5da5a9a1b21ced15",
@@ -12,7 +12,7 @@
     "sources": {
         "templates/product.json": "82a8e0af1c78366d40e59d10c50af36e598fcd49bcdd17c15871a1de796074af",
         "sections/service-strip.liquid": "f73c032b9c02e2171625c4b93ff45c70c4c3d64a2ee89e6c19f023b129d377c9",
-        "sections/product-story.liquid": "6cc955178020fd2cb4ec95a4515ab89b8bf6bb8bc84bf806e76ffc65404949ae",
+        "sections/product-story.liquid": "3867137bb9bcb5cf889f47490ff0a5c86067846873eb913b0c1fe8c8f5ac3cb5",
         "sections/product-specs.liquid": "946c5f0df6d4ba23b65a68abddd0e77d9433502db1efada8f8c128ae108bebe4",
         "sections/frame-geometry.liquid": "9cd8fc056aef76db16d0d3cb6e64e8459f9f846977d2fbcef4f33593a85513e7",
         "snippets/frame-drawing.liquid": "851a17c84afc8d3ffbfe7d5981c6021aaa155d8cc0b720c272fc34f90091db64",
@@ -762,5 +762,5 @@
             ]
         }
     ],
-    "integrity": "77606b1fe7b0e076dded3cc4691390884dbf93c2e92527131ba1ee5653e56ab9"
+    "integrity": "fe6e4d274fd33fc9abbbeb1d7c02eb907551c6511ba7e2918c331a47d2fdca51"
 }
