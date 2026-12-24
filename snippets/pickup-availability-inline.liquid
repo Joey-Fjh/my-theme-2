@@ -1,0 +1,69 @@
+{% doc %}
+    Container for the pickup availability of the selected variant on the product page.
+    `assets/pickup-availability.js` fills it from `sections/pickup-availability.liquid`.
+    It takes no space until there is a result or an error to show.
+
+    @param {string} section_id - Section whose variant changes it follows.
+    @param {number} variant_id - Variant selected on load.
+
+    Usage: {% render 'pickup-availability-inline', section_id: section_id, variant_id:
+    current_variant.id %}
+{% enddoc %}
+
+<div
+    data-section-id="{{ section_id }}"
+    data-root-url="{{ routes.root_url }}"
+    data-variant-id="{{ variant_id }}"
+    data-loading-text="{{ 'products.product.pickup_availability.loading' | t | escape }}"
+    x-data="PickupAvailability()"
+    data-module-id="pickup-availability"
+>
+    <p class="sr-only" role="status" aria-live="polite" x-text="statusText"></p>
+
+    <div class="pickup-availability-inline" x-show="failed" x-cloak>
+        <p class="pickup-availability-inline__error copy-s" role="alert">
+            <span x-show="failed">
+                {{- 'products.product.pickup_availability.error' | t -}}
+            </span>
+        </p>
+        <button
+            type="button"
+            class="pickup-availability-inline__retry copy-s"
+            @click="retry()"
+        >
+            {{- 'products.product.pickup_availability.retry' | t -}}
+        </button>
+    </div>
+
+    <div class="pickup-availability-inline" x-show="hasContent" x-cloak>
+        <div data-pickup-availability-content></div>
+    </div>
+</div>
+
+{% stylesheet %}
+    .pickup-availability-inline {
+        margin-block-start: var(--spacing-group);
+    }
+
+    .pickup-availability-inline__error {
+        margin: 0;
+        color: rgb(var(--color-foreground));
+    }
+
+    .pickup-availability-inline__retry {
+        min-width: 4.4rem;
+        min-height: 4.4rem;
+        padding: 0;
+        border: 0;
+        background-color: transparent;
+        color: rgb(var(--color-foreground));
+        text-align: start;
+        text-decoration: underline;
+        cursor: pointer;
+    }
+
+    .pickup-availability-inline__retry:focus-visible {
+        outline: 2px solid rgb(var(--color-accent-background));
+        outline-offset: 2px;
+    }
+{% endstylesheet %}

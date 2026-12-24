@@ -3,7 +3,8 @@
     Syncs with VariantPicker via variant:change events.
     Uses $store.cart.add() for AJAX add-to-cart with inline feedback.
     Supports Shopify dynamic checkout (Buy it now) via {{ form | payment_button }}.
-    Supports pickup availability on PDP via a separate Alpine fetch component.
+    On the product page it also renders the gift card recipient fields and pickup availability;
+    a dialog (`close_dialog_id`) shows neither.
 
     @param {product} product - Product object
     @param [block] - Block object (for shopify_attributes + settings)
@@ -87,6 +88,13 @@
                 :value="variantId"
                 :disabled="!available"
             >
+
+            {%- if product.gift_card? and close_dialog_id == blank -%}
+                {%- comment -%} Without JavaScript the fallback forms below carry the fields. {%- endcomment -%}
+                <div class="buy-buttons__recipient" x-cloak>
+                    {%- render 'gift-card-recipient-form', form: form, form_id: product_form_id -%}
+                </div>
+            {%- endif -%}
 
             <div class="buy-buttons__actions--purchase-group">
                 <div class="buy-buttons__primary-row">
@@ -187,6 +195,13 @@
             ></p>
         {%- endform -%}
 
+        {%- if close_dialog_id == blank and current_variant.requires_shipping -%}
+            {%- render 'pickup-availability-inline',
+                section_id: section_id,
+                variant_id: current_variant.id
+            -%}
+        {%- endif -%}
+
         <div x-show="false">
             {%- if product.gift_card? -%}
                 {%- assign fallback_option_count = 0 -%}
@@ -241,6 +256,14 @@
                                     name="quantity"
                                     value="{{ gift_card_variant_quantity }}"
                                 >
+                                {%- if close_dialog_id == blank -%}
+                                    <div class="buy-buttons__recipient">
+                                        {%- render 'gift-card-recipient-form',
+                                            form: form,
+                                            form_id: gift_card_fallback_form_id
+                                        -%}
+                                    </div>
+                                {%- endif -%}
                                 <button type="submit" name="add" class="btn w-full">
                                     {{ 'products.product.add_to_cart' | t }}
                                 </button>
@@ -396,6 +419,10 @@
         display: flex;
         flex-direction: column;
         gap: var(--spacing-step-xs);
+    }
+
+    .buy-buttons__recipient {
+        margin-block-end: var(--spacing-group);
     }
 
     .buy-buttons__primary-row {

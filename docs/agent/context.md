@@ -6,7 +6,7 @@ Last updated: 2026-12-24.
 
 ## PR1 — prices: compare-at, badges, From, unit price and drawer discounts (commerce stage, batch 1)
 
-**Status:** Parked — executed on 2026-12-24 (no commit, no push), checked and corrected by the coordinator. Waiting on the independent review of the commerce stage, which the user runs in a separate session.
+**Status:** Parked — executed on 2026-12-24 (local commit af9183c, not pushed), checked and corrected by the coordinator. Waiting on the independent review of the commerce stage, which the user runs in a separate session.
 
 **Outcome:** every place that shows a price shows the full price information the store holds: sale and compare-at price, unit price, a From price when variants differ, a Sale or Sold out badge on cards, and discounts in the cart drawer. Governing decision: commerce features, option B (user, 2026-12-24).
 
@@ -85,3 +85,73 @@ Added evidence, `node .tmp-pr1/probe.mjs` at 375, 768, 1024 and 1440 (drawer: 37
 Still unproven with real data: unit price, line discount, order discount. The markup of those states was simulated, so the Liquid output for them is checked by reading only.
 
 Adjacent, on the backlog: in the drawer recommendations the price sits 3 to 5 px over the title's box, visible with a two-line title. Measured the same with the old markup.
+
+## CM1 — gift card recipient, pickup availability, installments and cart note (commerce stage, batch 2)
+
+**Status:** Parked — authorized and executed on 2026-12-24 (committed locally, not pushed). Waiting on the independent review of the commerce stage, which the user runs in a separate session.
+
+**Outcome:** the remaining four features of option B (user, 2026-12-24) work on the storefront: a customer can send a gift card to a recipient, see pickup availability and installments on the product page, and leave a note on the cart page.
+
+**Facts (checked on 2026-12-24):**
+
+- Gift card (Shopify's gift card guide): recipient data travels as line item properties with the control property `__shopify_send_gift_card_to_recipient`; name up to 255 and message up to 200 characters, sending up to 90 days ahead, no accelerated checkout, and server errors must be shown. `snippets/buy-buttons.liquid` already hides quick checkout for gift cards, `assets/buy-buttons.js` already collects properties, `locales/en.default.json` already holds the `recipient.form` strings, and the cart page prints properties while the drawer does not. The store has a gift card product, and an invalid address returns a 422 with field errors, so this part can be tested with real data.
+- Pickup: a section rendered through `/variants/<id>/?section_id=pickup-availability`, updated on variant change, and shown only when a location has pickup enabled. Whether the store has such a location is unknown.
+- Installments: `form | payment_terms` must run inside a product or cart form. The product price sits outside the buy form, so the guide asks for a second, banner-only form whose `id` input is updated with a `change` event. The filter prints nothing in an ineligible store.
+- Cart note: a `note` textarea tied to the cart form is saved on checkout without JavaScript. `$store.cart.update()` exists. The cart page re-renders after a quantity change, which could drop unsaved text.
+
+**Dependencies:** none blocks the start. For real data the user enables local pickup for one location in the Shopify admin, and Shop Pay Installments if the store is eligible. Without them those outputs are named as unproven.
+
+**Implementation surface:**
+
+- Gift card: new `snippets/gift-card-recipient-form.liquid` and `assets/gift-card-recipient.js`; `snippets/buy-buttons.liquid`, `assets/buy-buttons.js`; `snippets/cart-drawer.liquid` (recipient properties on the line)
+- Pickup: new `sections/pickup-availability.liquid`, `snippets/pickup-availability-inline.liquid` and `assets/pickup-availability.js`; `snippets/buy-buttons.liquid`
+- Installments: new `snippets/payment-terms.liquid` and `assets/payment-terms.js`; `sections/product.liquid` (price block), `sections/cart.liquid` (under the total)
+- Cart note: `sections/cart.liquid`, `assets/cart-page.js`
+- `snippets/scripts.liquid` (import map lines), `locales/en.default.json`, `locales/en.default.schema.json`, `assets/tailwind.output.css` through `npm.cmd run build:tw` only, fidelity reports, record files
+
+One new setting: a "Show order note" checkbox on the cart section, on by default. No merchant file, no new dependency.
+
+**Method:**
+
+1. Port behaviour from `my-theme-1` (its files carry the same names, except payment terms) into this theme's modules, type roles, spacing steps and form styles; no copy of its utility classes.
+2. The recipient form appears on the product page only. In the quick view a gift card is bought for oneself, and the existing link leads to the full page. Without JavaScript each fallback form carries the recipient fields.
+3. Validation runs before the request; server errors land on their field, with a focused summary. A successful add clears the form.
+4. Pickup shows nothing while loading, without a pickup location, and for a combination that does not exist; a failed request offers a retry; a late answer for an earlier variant is dropped. Locations open in a native `details` element.
+5. The banner-only forms hold no submit button and are never nested in another form. Their wrapper collapses when Shopify prints nothing. The cart total carries `data-cart-subtotal` so the banner follows it.
+6. The note is saved on change and announced as saved or failed. A re-render of the cart never loses typed text.
+7. Property names that start with an underscore are never shown.
+
+**Estimate:** about 30 minutes of agent work, with checks run in parallel.
+
+**Checkpoint:** none inside the batch. Report after the acceptance checks, before any commit. Stop earlier if a fix needs a file or method not listed here.
+
+**Bar:** judged with the development store's content at 375, 768, 1024 and 1440 CSS px. Must fix: a recipient, note or variant lost or sent wrongly; an error without a message on its field; a control without a name, a visible focus or 44 px on touch; stale pickup or installment data after a variant change; a gap where a feature prints nothing; overflow, overlap or a failing validator. Accepted residue: the look of the Shopify-owned installments banner.
+
+**Review tier:** Ask, as the one independent review of the commerce stage, together with PR1.
+
+**Fidelity:** n/a — the design images show none of these features. Regression record: CT1, OV1, OV3 and PD1a are re-run.
+
+**Acceptance checks:**
+
+1. Gift card, real cart: valid data arrives as line item properties; empty and invalid addresses, long text and a date out of range are refused with a message on the field; a server 422 is shown; buying without a recipient still works; the cart page and the drawer show the recipient but no internal property.
+2. Pickup: simulated answers prove available, unavailable, several locations, none, failure with retry, and a fast variant change; the real endpoint is called with the right variant.
+3. Installments: the forms are valid and separate, the hidden `id` follows every variant change with a `change` event, and no gap appears when the filter prints nothing.
+4. Cart note: it survives a reload, a quantity change right after typing, a failed save with a message, and checkout without JavaScript.
+5. Keyboard and screen reader names, focus after errors, and 44 px targets are checked by script on every new control.
+6. The four-width comparison finds no new overflow, overlap or clipped text; the product, cart and quick view pages look as before when a feature prints nothing, except for the note field.
+7. `lint:theme`, `lint:i18n`, `lint:compat`, `lint:liquid-syntax`, `test:theme-check`, `scan:compat`, `test:layout`, `lint:records`, `lint:doc-paths` and Prettier on the changed files pass.
+8. States that could not be proven with real data are named.
+
+**Execution log (2026-12-24):**
+
+- All four parts are built on the planned surface. No merchant file changed.
+- Found and fixed inside `sections/cart.liquid`: the cart page never printed line item properties, because `item.properties.size` is blank. The rows are now collected first. Property values keep the customer's own case on the cart page and in the drawer.
+- A note save does not lock the page, because a locked page swallowed a click on the checkout button. Line changes and note saves run one after the other, and the typed text lives outside the component, which is replaced on every cart change.
+- Shopify's own sentence is shown for a refused name, message or date (for example, HTML tags in the message). The email keeps the theme's sentence, because Shopify only answers "is invalid".
+- Checked in the browser: gift card (blank, invalid, long, date, two server refusals, valid order, own purchase, quick view, no JavaScript); note (autosave, reload, quantity change right after typing, typing during the re-render, failed save, checkout with and without JavaScript); pickup with simulated answers (one, several, none, failure and retry, fast variant change); installments with simulated markup (20 of 20 variants followed, no nested form). New controls measure at least 44 px at 375, 768, 1024 and 1440, without horizontal overflow.
+- `test:layout`, run as three parallel width groups that cover the full list: 0 new issues. `lint:theme`, `lint:i18n`, `lint:compat`, `lint:liquid-syntax`, `test:theme-check`, `scan:compat`, `lint:doc-paths` and Prettier pass.
+- Fidelity: OV1, OV3 and PD1a keep their ratios. CT1 goes from 0.0551 to 0.089 at 1440, because the note field moves the checkout button 112 px down.
+
+**Not proven with real data:** the filled pickup section (no location offers pickup, so the real endpoint answers empty) and the installments banner (Shopify prints nothing for this store).
+
+**Known:** without JavaScript, a recipient that Shopify refuses is not added, but the development server answers with a redirect to the homepage, so no message is seen. The browser's own field checks cover the email, the lengths and the date. In one of the test runs under load the gift checkbox stayed off after a click at 375; it did not happen again in 18 further tries, 12 of them on a slowed processor.

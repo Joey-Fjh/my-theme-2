@@ -76,6 +76,10 @@
         "empty": "Your cart is empty.",
         "discounts": "Discounts",
         "selling_plan_label": "Plan",
+        "note": {
+            "label": "Order note (optional)",
+            "saved": "Order note saved."
+        },
         "drawer": {
             "title_with_count": "Your Cart ({{ count }})",
             "view_cart": "View Cart",
@@ -252,6 +256,17 @@
             "breadcrumb_label": "Breadcrumb",
             "breadcrumb_home": "Home",
             "size_guide": "Size Guide",
+            "pickup_availability": {
+                "loading": "Checking store pickup availability",
+                "error": "We couldn't check store pickup.",
+                "retry": "Try again",
+                "available_at": "Pickup available at {{ location_name }}",
+                "unavailable_at": "Pickup currently unavailable at {{ location_name }}",
+                "view_store_info": "View store information",
+                "check_other_stores": "Check other stores",
+                "available": "Pickup available",
+                "unavailable": "Pickup unavailable"
+            },
             "selling_plan": {
                 "purchase_options": "Purchase options"
             }

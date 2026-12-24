@@ -160,6 +160,26 @@
                                         {%- endfor -%}
                                     </ul>
                                 {%- endunless -%}
+                                {%- capture line_properties -%}
+                                    {%- for property in item.properties -%}
+                                        {%- assign property_key_first = property.first | slice: 0 -%}
+                                        {%- if property_key_first == '_' or property.last == blank -%}
+                                            {%- continue -%}
+                                        {%- endif -%}
+                                        <li>
+                                            {{- property.first | escape -}}:
+                                            {{ property.last | escape }}
+                                        </li>
+                                    {%- endfor -%}
+                                {%- endcapture -%}
+                                {%- if line_properties != blank -%}
+                                    <ul
+                                        class="cart-drawer__line-options cart-drawer__line-properties note-m"
+                                        role="list"
+                                    >
+                                        {{ line_properties }}
+                                    </ul>
+                                {%- endif -%}
                             </div>
 
                             <div class="cart-drawer__line-actions">
@@ -650,6 +670,12 @@
         gap: var(--spacing-step-3xs);
         line-height: calc(var(--font-body-line-height) * 0.88);
         color: var(--color-subtle);
+    }
+
+    /* Customers typed these values, so keep their case. */
+    .cart-drawer__line-properties {
+        overflow-wrap: anywhere;
+        text-transform: none;
     }
 
     .cart-drawer__line-actions {

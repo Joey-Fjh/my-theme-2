@@ -1,15 +1,15 @@
 # Fidelity report — CT1
 
-Generated 2026-12-24T08:51:34.217Z from `docs/design/fidelity/CT1/spec.json` against `docs/design/inputs/cart-desktop.png` at http://127.0.0.1:9292/cart/add?id[]=42213835538506&id[]=42693390663754&return_to=/cart.
+Generated 2026-12-24T15:07:09.678Z from `docs/design/fidelity/CT1/spec.json` against `docs/design/inputs/cart-desktop.png` at http://127.0.0.1:9292/cart/add?id[]=42213835538506&id[]=42693390663754&return_to=/cart.
 
 Spec hash `39c244b80d238af0a825db468addf991a48be6b969019759a191718dd72256ad`. Design image hash `0f79988bcc4e805a425c5400659eba0c7ecf23111d8bf2fb4cfe7aaf1f29f98e`.
 
 | Width | Mode | Diff ratio | Frame (CSS px) | Horizontal overflow |
 | --- | --- | --- | --- | --- |
-| 1440 | compare | 0.0551 | 1393×1092 | no |
+| 1440 | compare | 0.089 | 1393×1092 | no |
 | 1024 | capture | — | 977×782 | no |
-| 768 | capture | — | 721×1062 | no |
-| 375 | capture | — | 328×819 | no |
+| 768 | capture | — | 721×1172 | no |
+| 375 | capture | — | 328×924 | no |
 
 ## Measured against the design at 1440
 
@@ -29,6 +29,6 @@ Spec hash `39c244b80d238af0a825db468addf991a48be6b969019759a191718dd72256ad`. De
 | first line remove icon | -1.6 | 5.8 | 0 | 0 |
 | summary heading | 0.7 | 1.2 | -28.2 | 5.1 |
 | total label | -0.3 | 0.4 | 2.1 | 9.4 |
-| checkout button | 0.7 | -2.5 | -2.4 | 0 |
+| checkout button | 0.7 | 112.4 | -2.4 | 0 |
 
 The diff ratio is evidence, not a verdict: an AI or raster design differs from live rendering in fonts and antialiasing. Judge the overlays item by item against the inventory, and list what could not be matched.

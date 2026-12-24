@@ -1,0 +1,37 @@
+{% doc %}
+    Shop Pay Installments banner beside the product price.
+    The price sits outside the add-to-cart form, so the banner has its own form that only
+    carries the variant. Prints nothing when Shopify has no banner for the store or product.
+
+    @param {product} product - Product object.
+    @param {string} section_id - Section whose variant changes the banner follows.
+
+    Usage: {% render 'payment-terms', product: product, section_id: section.id %}
+{% enddoc %}
+
+{%- assign installment_form_id = 'product-form-installment-' | append: section_id -%}
+{%- assign has_payment_terms = false -%}
+{%- capture payment_terms_form -%}
+    {%- form 'product', product, id: installment_form_id, class: 'payment-terms copy-s' -%}
+        <input
+            type="hidden"
+            name="id"
+            value="{{ product.selected_or_first_available_variant.id }}"
+        >
+        {%- assign payment_terms_banner = form | payment_terms -%}
+        {%- if payment_terms_banner != blank -%}
+            {%- assign has_payment_terms = true -%}
+        {%- endif -%}
+        {{ payment_terms_banner }}
+    {%- endform -%}
+{%- endcapture -%}
+
+{%- if has_payment_terms -%}
+    <div
+        data-section-id="{{ section_id }}"
+        x-data="PaymentTerms()"
+        data-module-id="payment-terms"
+    >
+        {{ payment_terms_form }}
+    </div>
+{%- endif -%}

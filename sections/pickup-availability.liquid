@@ -1,0 +1,154 @@
+{%- comment -%}
+    Fetched by `assets/pickup-availability.js` through /variants/<id>/?section_id=pickup-availability.
+    Prints nothing inside the wrapper when no location offers pickup for the variant.
+{%- endcomment -%}
+{%- assign pickup_availabilities = product_variant.store_availabilities
+    | where: 'pick_up_enabled', true
+-%}
+
+<div data-pickup-availability-content>
+    {%- if pickup_availabilities.size > 0 -%}
+        {%- assign first_availability = pickup_availabilities.first -%}
+        <div class="pickup-availability">
+            <span class="pickup-availability__icon" aria-hidden="true">
+                {%- if first_availability.available -%}
+                    {%- render 'icons', icon: 'icon-check', size: 'xs' -%}
+                {%- else -%}
+                    {%- render 'icons', icon: 'icon-close', size: 'xs' -%}
+                {%- endif -%}
+            </span>
+            <div class="pickup-availability__body">
+                <p class="pickup-availability__status copy-m">
+                    {%- assign first_name = first_availability.location.name | escape -%}
+                    {%- if first_availability.available -%}
+                        {{-
+                            'products.product.pickup_availability.available_at'
+                            | t: location_name: first_name
+                        -}}
+                    {%- else -%}
+                        {{-
+                            'products.product.pickup_availability.unavailable_at'
+                            | t: location_name: first_name
+                        -}}
+                    {%- endif -%}
+                </p>
+                {%- if first_availability.available and first_availability.pick_up_time != blank -%}
+                    <p class="pickup-availability__time copy-s">
+                        {{- first_availability.pick_up_time -}}
+                    </p>
+                {%- endif -%}
+
+                <details class="pickup-availability__details">
+                    <summary class="pickup-availability__summary copy-s">
+                        {%- if pickup_availabilities.size == 1 -%}
+                            {{- 'products.product.pickup_availability.view_store_info' | t -}}
+                        {%- else -%}
+                            {{- 'products.product.pickup_availability.check_other_stores' | t -}}
+                        {%- endif -%}
+                    </summary>
+                    <ul class="pickup-availability__list" role="list">
+                        {%- for availability in pickup_availabilities -%}
+                            {%- assign address = availability.location.address -%}
+                            <li class="pickup-availability__location copy-s">
+                                <p class="pickup-availability__name copy-m">
+                                    {{- availability.location.name | escape -}}
+                                </p>
+                                <p>
+                                    {%- if availability.available -%}
+                                        {{- 'products.product.pickup_availability.available' | t -}}
+                                        {%- if availability.pick_up_time != blank -%}
+                                            , {{ availability.pick_up_time -}}
+                                        {%- endif -%}
+                                    {%- else -%}
+                                        {{-
+                                            'products.product.pickup_availability.unavailable'
+                                            | t
+                                        -}}
+                                    {%- endif -%}
+                                </p>
+                                {{ address | format_address }}
+                                {%- if address.phone != blank -%}
+                                    <p>{{ address.phone | escape }}</p>
+                                {%- endif -%}
+                            </li>
+                        {%- endfor -%}
+                    </ul>
+                </details>
+            </div>
+        </div>
+    {%- endif -%}
+</div>
+
+{% stylesheet %}
+    .pickup-availability {
+        display: flex;
+        gap: var(--spacing-related);
+        color: rgb(var(--color-foreground));
+    }
+
+    .pickup-availability p {
+        margin: 0;
+    }
+
+    .pickup-availability__icon {
+        flex-shrink: 0;
+        padding-block-start: var(--spacing-step-3xs);
+    }
+
+    .pickup-availability__body {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .pickup-availability__time {
+        color: var(--color-subtle);
+    }
+
+    .pickup-availability__summary {
+        display: inline-flex;
+        align-items: center;
+        min-height: 4.4rem;
+        list-style: none;
+        text-decoration: underline;
+        cursor: pointer;
+    }
+
+    .pickup-availability__summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .pickup-availability__summary:focus-visible {
+        outline: 2px solid rgb(var(--color-accent-background));
+        outline-offset: 2px;
+    }
+
+    .pickup-availability__list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-group);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .pickup-availability__location {
+        padding-block-start: var(--spacing-group);
+        border-block-start: 1px solid var(--color-line);
+        color: var(--color-subtle);
+    }
+
+    .pickup-availability__name {
+        color: rgb(var(--color-foreground));
+    }
+{% endstylesheet %}
+
+{% schema %}
+{
+    "name": "t:sections.pickup-availability.name",
+    "enabled_on": {
+        "templates": ["product"]
+    },
+    "settings": []
+}
+{% endschema %}

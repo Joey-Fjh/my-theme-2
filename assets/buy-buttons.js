@@ -1,4 +1,4 @@
-import { define, store } from 'alpine-adapter';
+import { data, define, store } from 'alpine-adapter';
 import { useDisposable } from 'utils';
 import ThemeEvents from 'events';
 import QuantityConstraints from './quantity-constraints.js';
@@ -176,12 +176,22 @@ define('BuyButtons', () => ({
         return item;
     },
 
+    _recipient() {
+        // Inside a click handler `this.$el` is the button, so look the fields up by form.
+        const form = document.getElementById(this.productFormId);
+        const root = form?.querySelector('[data-gift-card-recipient]');
+        return root ? data(root) : null;
+    },
+
     addToCart() {
         if (!this.available || !this.variantId || this.isLoading || !this._quantityAllowsSubmit())
             return;
 
-        this.isLoading = true;
         this.errorMessage = '';
+        const recipient = this._recipient();
+        if (recipient && !recipient.validate()) return;
+
+        this.isLoading = true;
         this._clearSuccessState();
 
         const cart = store('cart');
@@ -195,6 +205,7 @@ define('BuyButtons', () => ({
                 const dialogId = this._closeDialogId;
                 if (dialogId && !this.$el.isConnected) return;
                 this._showSuccessState();
+                recipient?.reset();
                 const dialogStore = store('dialog');
                 const returnTo = dialogId && dialogStore?.openerFor(dialogId);
                 if (dialogId) dialogStore?.close(dialogId);
@@ -208,6 +219,7 @@ define('BuyButtons', () => ({
                 }
             })
             .catch((err) => {
+                if (recipient?.showServerErrors(err)) return;
                 this.errorMessage = cart.messageFromError(err);
             })
             .finally(() => {

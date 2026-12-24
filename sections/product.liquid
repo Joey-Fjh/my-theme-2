@@ -205,6 +205,7 @@
                         class: 'product-main__price price-xl'
                     -%}
                     {%- render 'product-tax-note', class: 'product-main__tax-note' -%}
+                    {%- render 'payment-terms', product: product, section_id: section.id -%}
                 </div>
             {%- when 'description' -%}
                 {%- if product.description != blank -%}

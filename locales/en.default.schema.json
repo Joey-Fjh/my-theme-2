@@ -460,12 +460,16 @@
             "settings": {
                 "color_scheme": "Color scheme",
                 "image": "Banner image",
+                "show_note": "Show order note",
                 "padding_top": "Padding top",
                 "padding_bottom": "Padding bottom"
             },
             "content": {
                 "padding": "Padding"
             }
+        },
+        "pickup-availability": {
+            "name": "Pickup availability"
         },
         "cart-recommendations": {
             "name": "Cart recommendations",

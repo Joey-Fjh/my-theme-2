@@ -13,7 +13,7 @@
     "
     x-data="cartPage()"
     data-module-id="cart-page"
-    :class="{ 'cart-page--loading': $store.cart.loading }"
+    :class="{ 'cart-page--loading': busy }"
 >
     <div class="cart-page__frame">
         <div class="cart-hero">
@@ -303,57 +303,59 @@
                                                     </p>
                                                 {%- endif -%}
 
-                                                {%- if item.properties.size > 0 -%}
+                                                {%- comment -%} `item.properties.size` is blank, so collect the visible rows first. {%- endcomment -%}
+                                                {%- capture line_properties -%}
+                                                    {%- for property in item.properties -%}
+                                                        {%- assign property_key = property.first -%}
+                                                        {%- assign property_value = property.last -%}
+                                                        {%- assign property_key_first = property_key
+                                                            | slice: 0
+                                                        -%}
+                                                        {%- if property_key == blank
+                                                            or property_key_first == '_'
+                                                        -%}
+                                                            {%- continue -%}
+                                                        {%- endif -%}
+                                                        {%- if property_value == blank -%}
+                                                            {%- continue -%}
+                                                        {%- endif -%}
+                                                        {%- assign property_value_text = property_value
+                                                            | append: ''
+                                                        -%}
+                                                        <li>
+                                                            <span>{{ property_key | escape }}:</span>
+                                                            {{ ' ' }}
+                                                            {%- if property_value_text
+                                                                    contains '/uploads/'
+                                                            -%}
+                                                                <a
+                                                                    href="{{ property_value_text | escape }}"
+                                                                    class="underline underline-offset-4"
+                                                                >
+                                                                    {{-
+                                                                        property_value_text
+                                                                        | split: '/'
+                                                                        | last
+                                                                        | escape
+                                                                    -}}
+                                                                </a>
+                                                            {%- else -%}
+                                                                <span>
+                                                                    {{-
+                                                                        property_value
+                                                                        | escape
+                                                                    -}}
+                                                                </span>
+                                                            {%- endif -%}
+                                                        </li>
+                                                    {%- endfor -%}
+                                                {%- endcapture -%}
+                                                {%- if line_properties != blank -%}
                                                     <ul
                                                         class="cart-line__meta-list note-m"
                                                         role="list"
                                                     >
-                                                        {%- for property in item.properties -%}
-                                                            {%- assign property_key = property.first -%}
-                                                            {%- assign property_value = property.last -%}
-                                                            {%- assign property_key_first = property_key
-                                                                | slice: 0
-                                                            -%}
-                                                            {%- if property_key == blank
-                                                                or property_key_first == '_'
-                                                            -%}
-                                                                {%- continue -%}
-                                                            {%- endif -%}
-                                                            {%- if property_value == blank -%}
-                                                                {%- continue -%}
-                                                            {%- endif -%}
-                                                            {%- assign property_value_text = property_value
-                                                                | append: ''
-                                                            -%}
-                                                            <li>
-                                                                <span>
-                                                                    {{- property_key | escape -}}
-                                                                    :</span
-                                                                >
-                                                                {%- if property_value_text
-                                                                        contains '/uploads/'
-                                                                -%}
-                                                                    <a
-                                                                        href="{{ property_value_text | escape }}"
-                                                                        class="underline underline-offset-4"
-                                                                    >
-                                                                        {{-
-                                                                            property_value_text
-                                                                            | split: '/'
-                                                                            | last
-                                                                            | escape
-                                                                        -}}
-                                                                    </a>
-                                                                {%- else -%}
-                                                                    <span>
-                                                                        {{-
-                                                                            property_value
-                                                                            | escape
-                                                                        -}}
-                                                                    </span>
-                                                                {%- endif -%}
-                                                            </li>
-                                                        {%- endfor -%}
+                                                        {{ line_properties }}
                                                     </ul>
                                                 {%- endif -%}
                                             </div>
@@ -546,18 +548,57 @@
                                 <span class="cart-summary__currency note-l">
                                     {{- cart.currency.iso_code -}}
                                 </span>
-                                <span class="cart-summary__total-value price-xl">
+                                <span class="cart-summary__total-value price-xl" data-cart-subtotal>
                                     {{- cart.total_price | money -}}
                                 </span>
                             </span>
                         </div>
 
-                        <form
-                            id="{{ cart_form_id }}"
-                            action="{{ routes.cart_url }}"
-                            method="post"
-                            class="cart-summary__form"
-                        >
+                        {%- form 'cart', cart, id: cart_form_id, class: 'cart-summary__form' -%}
+                            {%- assign payment_terms_banner = form | payment_terms -%}
+                            {%- if payment_terms_banner != blank -%}
+                                <div class="cart-summary__payment-terms copy-s">
+                                    {{ payment_terms_banner }}
+                                </div>
+                            {%- endif -%}
+
+                            {%- if section.settings.show_note -%}
+                                {%- assign cart_note_id = 'CartNote-' | append: section.id -%}
+                                <div class="cart-summary__note">
+                                    <label
+                                        class="cart-summary__note-label copy-s"
+                                        for="{{ cart_note_id }}"
+                                    >
+                                        {{- 'cart.note.label' | t -}}
+                                    </label>
+                                    <textarea
+                                        id="{{ cart_note_id }}"
+                                        class="cart-summary__note-field field-textarea"
+                                        name="note"
+                                        rows="2"
+                                        data-saved-text="{{ 'cart.note.saved' | t | escape }}"
+                                        aria-describedby="{{ cart_note_id }}-error"
+                                        x-ref="note"
+                                        :aria-invalid="noteError ? 'true' : null"
+                                        @input="onNoteInput($el)"
+                                        @blur="saveNote()"
+                                    >
+                                        {{- cart.note | escape -}}
+                                    </textarea>
+                                    <p
+                                        class="cart-summary__note-status copy-s"
+                                        role="status"
+                                        x-text="noteStatus"
+                                    ></p>
+                                    <p
+                                        id="{{ cart_note_id }}-error"
+                                        class="cart-summary__note-error copy-s"
+                                        role="alert"
+                                        x-text="noteError"
+                                    ></p>
+                                </div>
+                            {%- endif -%}
+
                             <noscript>
                                 <button
                                     type="submit"
@@ -579,7 +620,7 @@
                                     class: 'cart-summary__checkout-arrow'
                                 -%}
                             </button>
-                        </form>
+                        {%- endform -%}
 
                         {%- if additional_checkout_buttons -%}
                             <div class="cart-summary__express">
@@ -968,6 +1009,12 @@
         color: var(--color-text-muted);
     }
 
+    /* Customers typed these values, so keep their case. */
+    .cart-line__meta-list {
+        overflow-wrap: anywhere;
+        text-transform: none;
+    }
+
     .cart-line__pricing {
         display: flex;
         flex-direction: column;
@@ -1195,6 +1242,42 @@
         margin: 0;
     }
 
+    .cart-summary__payment-terms,
+    .cart-summary__note {
+        margin-block-end: var(--spacing-step-l);
+    }
+
+    .cart-summary__note {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-tight);
+    }
+
+    .cart-summary__note-label {
+        color: rgb(var(--color-foreground));
+    }
+
+    .cart-summary__note-field {
+        min-height: 7.2rem;
+        border-color: var(--color-line-strong);
+        border-radius: 0;
+    }
+
+    .cart-summary__note-status,
+    .cart-summary__note-error {
+        margin: 0;
+        color: var(--color-text-muted);
+    }
+
+    .cart-summary__note-error {
+        color: rgb(var(--color-error-foreground));
+    }
+
+    .cart-summary__note-status:empty,
+    .cart-summary__note-error:empty {
+        display: none;
+    }
+
     .cart-summary__checkout {
         display: inline-flex;
         align-items: center;
@@ -1311,6 +1394,7 @@
     .cart-line__title:focus-visible,
     .cart-line__remove:focus-visible,
     .cart-summary__checkout:focus-visible,
+    .cart-summary__note-field:focus-visible,
     .cart-empty__cta:focus-visible,
     .cart-line__quantity .quantity-selector__button:focus-visible,
     .cart-line__quantity .quantity-selector__input:focus-visible {
@@ -1675,6 +1759,12 @@
             "type": "image_picker",
             "id": "image",
             "label": "t:sections.cart.settings.image"
+        },
+        {
+            "type": "checkbox",
+            "id": "show_note",
+            "label": "t:sections.cart.settings.show_note",
+            "default": true
         },
         {
             "type": "header",

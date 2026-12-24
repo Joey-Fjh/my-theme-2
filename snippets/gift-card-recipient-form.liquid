@@ -1,0 +1,380 @@
+{% doc %}
+    Renders the gift card recipient fields inside a product form.
+
+    The values travel as line item properties. JavaScript adds the checkbox behaviour, the
+    timezone offset and validation; without it the native form submits the same properties.
+
+    @param {form} form - Product form object (errors and posted values).
+    @param {string} form_id - ID of the surrounding form, used to build unique field IDs.
+
+    Usage: {% render 'gift-card-recipient-form', form: form, form_id: product_form_id %}
+{% enddoc %}
+
+{%- liquid
+    assign control_name = 'properties[__shopify_send_gift_card_to_recipient]'
+    assign max_chars_message = 200
+    assign max_chars_name = 255
+    assign send_on_min = 'now' | date: '%Y-%m-%d'
+    assign send_on_max_timestamp = 'now' | date: '%s' | plus: 7776000
+    assign send_on_max = send_on_max_timestamp | date: '%Y-%m-%d'
+    assign has_errors = false
+    if form.errors
+        assign has_errors = true
+    endif
+-%}
+
+<div
+    class="gift-card-recipient"
+    data-gift-card-recipient
+    data-has-errors="{{ has_errors }}"
+    data-expanded-text="{{ 'recipient.form.expanded' | t | escape }}"
+    data-collapsed-text="{{ 'recipient.form.collapsed' | t | escape }}"
+    data-email-blank-text="{{ 'recipient.form.email_blank' | t | escape }}"
+    data-email-invalid-text="{{ 'recipient.form.email_invalid' | t | escape }}"
+    data-name-too-long-text="{{ 'recipient.form.name_too_long' | t: max_chars: max_chars_name | escape }}"
+    data-message-too-long-text="{{ 'recipient.form.message_too_long' | t: max_chars: max_chars_message | escape }}"
+    data-send-on-invalid-text="{{ 'recipient.form.send_on_invalid' | t | escape }}"
+    data-max-name="{{ max_chars_name }}"
+    data-max-message="{{ max_chars_message }}"
+    x-data="GiftCardRecipient()"
+    data-module-id="gift-card-recipient"
+>
+    <div class="gift-card-recipient__toggle" x-show="jsReady" x-cloak>
+        <input
+            id="Recipient-checkbox-{{ form_id }}"
+            class="gift-card-recipient__checkbox"
+            type="checkbox"
+            name="{{ control_name }}"
+            value="true"
+            x-model="enabled"
+            disabled
+            :disabled="!jsReady"
+            @change="onToggle()"
+        >
+        <label
+            class="gift-card-recipient__toggle-label copy-m"
+            for="Recipient-checkbox-{{ form_id }}"
+        >
+            {{- 'recipient.form.checkbox' | t -}}
+        </label>
+    </div>
+
+    <div
+        class="gift-card-recipient__errors copy-s"
+        role="alert"
+        tabindex="-1"
+        x-ref="errorSummary"
+        {% unless has_errors %}
+            hidden
+        {% endunless %}
+        :hidden="!showErrorSummary"
+    >
+        <p class="gift-card-recipient__errors-heading">{{ 'recipient.form.error_heading' | t }}</p>
+        <ul class="gift-card-recipient__errors-list" x-ref="errorList">
+            {%- if has_errors -%}
+                {%- for field in form.errors -%}
+                    <li>
+                        {%- if field == 'form' -%}
+                            {{ form.errors.messages[field] }}
+                        {%- else -%}
+                            {%- assign field_slug = field | replace: '_', '-' -%}
+                            <a href="#Recipient-{{ field_slug }}-{{ form_id }}">
+                                {{- form.errors.translated_fields[field] | capitalize }}
+                                {{ form.errors.messages[field] -}}
+                            </a>
+                        {%- endif -%}
+                    </li>
+                {%- endfor -%}
+            {%- endif -%}
+        </ul>
+    </div>
+
+    <p class="sr-only" role="status" aria-live="polite" x-text="statusText"></p>
+
+    <div class="gift-card-recipient__fields" :hidden="jsReady && !enabled">
+        <div class="gift-card-recipient__field">
+            <label class="gift-card-recipient__label copy-s" for="Recipient-email-{{ form_id }}">
+                <span x-show="!jsReady">
+                    {{- 'recipient.form.email_label_optional_for_no_js_behavior' | t -}}
+                </span>
+                <span x-show="jsReady" x-cloak>
+                    {{- 'recipient.form.email_label' | t -}}
+                </span>
+            </label>
+            <input
+                class="gift-card-recipient__input field"
+                id="Recipient-email-{{ form_id }}"
+                type="email"
+                name="properties[Recipient email]"
+                autocomplete="email"
+                placeholder="{{ 'recipient.form.email' | t | escape }}"
+                value="{{ form.email }}"
+                x-ref="email"
+                :required="enabled"
+                :disabled="jsReady && !enabled"
+                {% if form.errors contains 'email' %}
+                    aria-invalid="true"
+                {% endif %}
+                aria-describedby="Recipient-email-error-{{ form_id }}"
+            >
+            <p
+                id="Recipient-email-error-{{ form_id }}"
+                class="gift-card-recipient__error copy-s"
+                x-ref="emailError"
+            >
+                {%- if form.errors contains 'email' -%}
+                    {{- form.errors.translated_fields.email | capitalize }}
+                    {{ form.errors.messages.email -}}
+                {%- endif -%}
+            </p>
+        </div>
+
+        <div class="gift-card-recipient__field">
+            <label class="gift-card-recipient__label copy-s" for="Recipient-name-{{ form_id }}">
+                {{- 'recipient.form.name_label' | t -}}
+            </label>
+            <input
+                class="gift-card-recipient__input field"
+                id="Recipient-name-{{ form_id }}"
+                type="text"
+                name="properties[Recipient name]"
+                autocomplete="name"
+                maxlength="{{ max_chars_name }}"
+                placeholder="{{ 'recipient.form.name' | t | escape }}"
+                value="{{ form.name }}"
+                x-ref="name"
+                :disabled="jsReady && !enabled"
+                {% if form.errors contains 'name' %}
+                    aria-invalid="true"
+                {% endif %}
+                aria-describedby="Recipient-name-error-{{ form_id }}"
+            >
+            <p
+                id="Recipient-name-error-{{ form_id }}"
+                class="gift-card-recipient__error copy-s"
+                x-ref="nameError"
+            >
+                {%- if form.errors contains 'name' -%}
+                    {{- form.errors.translated_fields.name | capitalize }}
+                    {{ form.errors.messages.name -}}
+                {%- endif -%}
+            </p>
+        </div>
+
+        <div class="gift-card-recipient__field">
+            <label class="gift-card-recipient__label copy-s" for="Recipient-message-{{ form_id }}">
+                {{- 'recipient.form.message_label' | t -}}
+            </label>
+            <textarea
+                class="gift-card-recipient__input gift-card-recipient__message field-textarea"
+                id="Recipient-message-{{ form_id }}"
+                name="properties[Message]"
+                rows="3"
+                maxlength="{{ max_chars_message }}"
+                placeholder="{{ 'recipient.form.message' | t | escape }}"
+                x-ref="message"
+                :disabled="jsReady && !enabled"
+                {% if form.errors contains 'message' %}
+                    aria-invalid="true"
+                {% endif %}
+                aria-describedby="Recipient-message-help-{{ form_id }} Recipient-message-error-{{ form_id }}"
+            >
+                {{- form.message -}}
+            </textarea>
+            <p
+                id="Recipient-message-help-{{ form_id }}"
+                class="gift-card-recipient__help copy-s"
+            >
+                {{- 'recipient.form.max_characters' | t: max_chars: max_chars_message -}}
+            </p>
+            <p
+                id="Recipient-message-error-{{ form_id }}"
+                class="gift-card-recipient__error copy-s"
+                x-ref="messageError"
+            >
+                {%- if form.errors contains 'message' -%}
+                    {{- form.errors.translated_fields.message | capitalize }}
+                    {{ form.errors.messages.message -}}
+                {%- endif -%}
+            </p>
+        </div>
+
+        <div class="gift-card-recipient__field">
+            <label class="gift-card-recipient__label copy-s" for="Recipient-send-on-{{ form_id }}">
+                {{- 'recipient.form.send_on_label' | t -}}
+            </label>
+            <input
+                class="gift-card-recipient__input field"
+                id="Recipient-send-on-{{ form_id }}"
+                type="date"
+                name="properties[Send on]"
+                autocomplete="off"
+                placeholder="{{ 'recipient.form.send_on' | t | escape }}"
+                pattern="\d{4}-\d{2}-\d{2}"
+                min="{{ send_on_min }}"
+                max="{{ send_on_max }}"
+                value="{{ form.send_on }}"
+                x-ref="sendOn"
+                :disabled="jsReady && !enabled"
+                {% if form.errors contains 'send_on' %}
+                    aria-invalid="true"
+                {% endif %}
+                aria-describedby="Recipient-send-on-error-{{ form_id }}"
+            >
+            <p
+                id="Recipient-send-on-error-{{ form_id }}"
+                class="gift-card-recipient__error copy-s"
+                x-ref="sendOnError"
+            >
+                {%- if form.errors contains 'send_on' -%}
+                    {{- form.errors.translated_fields.send_on | capitalize }}
+                    {{ form.errors.messages.send_on -}}
+                {%- endif -%}
+            </p>
+        </div>
+    </div>
+
+    <input
+        type="hidden"
+        name="{{ control_name }}"
+        value="if_present"
+        :disabled="jsReady"
+    >
+    <input
+        type="hidden"
+        name="properties[__shopify_offset]"
+        value=""
+        x-ref="offset"
+        disabled
+        :disabled="!enabled"
+    >
+</div>
+
+{% stylesheet %}
+    .gift-card-recipient {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-related);
+    }
+
+    .gift-card-recipient__toggle {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-related);
+        min-height: 4.4rem;
+    }
+
+    .gift-card-recipient__checkbox {
+        position: relative;
+        flex-shrink: 0;
+        width: 2.4rem;
+        height: 2.4rem;
+        margin: 0;
+        border: 1px solid var(--color-line-strong);
+        border-radius: 0;
+        background-color: rgb(var(--color-background));
+        appearance: none;
+        cursor: pointer;
+    }
+
+    .gift-card-recipient__checkbox:checked {
+        border-color: rgb(var(--color-accent-background));
+        background-color: rgb(var(--color-accent-background));
+    }
+
+    .gift-card-recipient__checkbox:checked::after {
+        content: '';
+        position: absolute;
+        inset-inline-start: 0.8rem;
+        inset-block-start: 0.35rem;
+        width: 0.6rem;
+        height: 1.2rem;
+        border-inline-end: 2px solid rgb(var(--color-accent-foreground));
+        border-block-end: 2px solid rgb(var(--color-accent-foreground));
+        transform: rotate(45deg);
+    }
+
+    .gift-card-recipient__toggle-label {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        min-height: 4.4rem;
+        color: rgb(var(--color-foreground));
+        cursor: pointer;
+    }
+
+    .gift-card-recipient__fields:not([hidden]) {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-group);
+    }
+
+    .gift-card-recipient__field {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-tight);
+    }
+
+    .gift-card-recipient__label {
+        color: rgb(var(--color-foreground));
+    }
+
+    .gift-card-recipient__input {
+        min-height: 4.4rem;
+        border-color: var(--color-line-strong);
+        border-radius: 0;
+    }
+
+    .gift-card-recipient__message {
+        min-height: 9rem;
+    }
+
+    .gift-card-recipient__input[aria-invalid='true'] {
+        border-color: rgb(var(--color-error-foreground));
+    }
+
+    .gift-card-recipient__checkbox:focus-visible,
+    .gift-card-recipient__input:focus-visible,
+    .gift-card-recipient__errors:focus-visible {
+        outline: 2px solid rgb(var(--color-accent-background));
+        outline-offset: 2px;
+    }
+
+    .gift-card-recipient__help {
+        margin: 0;
+        color: var(--color-subtle);
+    }
+
+    .gift-card-recipient__error {
+        margin: 0;
+        color: rgb(var(--color-error-foreground));
+    }
+
+    .gift-card-recipient__error:empty {
+        display: none;
+    }
+
+    .gift-card-recipient__errors {
+        padding: var(--spacing-related);
+        border: 1px solid rgb(var(--color-error-foreground));
+        color: rgb(var(--color-error-foreground));
+    }
+
+    .gift-card-recipient__errors-heading {
+        margin: 0;
+    }
+
+    .gift-card-recipient__errors-list {
+        margin: var(--spacing-tight) 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .gift-card-recipient__errors-list a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 4.4rem;
+        color: inherit;
+        text-decoration: underline;
+    }
+{% endstylesheet %}
