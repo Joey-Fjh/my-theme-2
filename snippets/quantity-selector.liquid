@@ -208,4 +208,13 @@
             );
         }
     }
+
+    @media not ((hover: hover) and (pointer: fine)) {
+        .quantity-selector__input {
+            font-size: max(
+                var(--font-input-floor),
+                calc(var(--font-body-scale) * var(--type-step-0))
+            );
+        }
+    }
 {% endstylesheet %}

@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "NF1",
-    "generatedAt": "2026-12-24T07:54:19.790Z",
+    "generatedAt": "2026-12-24T09:13:17.705Z",
     "spec": "docs/design/fidelity/NF1/spec.json",
     "design": "docs/design/inputs/404-desktop.png",
     "designHash": "a50abe7530b2877698ad9eab4ad75b85656554643b6dc46dc7dfe7dd0f8de31e",
@@ -10,7 +10,7 @@
     "diffThreshold": 48,
     "specHash": "3bcf9c4767728606e15747cedbb7dd24010cfaa674063f87e5dd032dbded7dd5",
     "sources": {
-        "sections/404.liquid": "cd717ab7ebeb9be7acfd156241e9669eb0f8449cf1b412ec2a998ea6c243c94a",
+        "sections/404.liquid": "e7face83b5d81375fc108484821081da98fd6de94888c9be0a44603f79fa1cf8",
         "templates/404.json": "abbf5619593bbac63138004f189fff901f3029c5912a25dfb0bb0ee1a98e7936",
         "layout/theme.liquid": "7b03e164b8723c237f3950d039fa3da437a1269b13e2fb71f1fadd5dadc24bcf",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
@@ -20,7 +20,7 @@
         "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
-        "assets/tailwind.output.css": "080aca29d2ea5c03f01fb68e38e150b24572900571c85736d377166b8d4a1b93",
+        "assets/tailwind.output.css": "7174d9f7dae4d12aa6605612dcbf7267193e8027c251c8fcc05b3b8d4e32147b",
         "locales/en.default.json": "46800aa450559f35052a51e4c7f5c96766b5fbcb358130246a7e8ceecaa07356"
     },
     "artifacts": {
@@ -29,8 +29,8 @@
         "w1440-side.jpg": "865f7f23befcfc36b7b4804e27b5ad4503d3e30577cfba5d4b94a94ae416ff1a",
         "w1440-overlay.jpg": "5dbc7f175d8ac85c85dd9549c0a157a6e83f20108396de5c85068d86778c2185",
         "w1440-diff.jpg": "4dc22a855396b82e128c72a6238bcd17a7608b581522200b43637bb2cfd8d8a6",
-        "w1024-live.jpg": "60d94579a6737d18596b5906ce5c125993dae0f1f7c5edf9d701b8721b30300c",
-        "w768-live.jpg": "cdfc1c883209566a33952dd2491f06252285e50caf873214b0575cd8c9fefe01",
+        "w1024-live.jpg": "d8ab8729491034500a9b4be0a2a39e83950b427e3448d63836476b5a527380e8",
+        "w768-live.jpg": "dab1bfd5ee20f5fabb02b813f77de7137ed31c8880ff1d7c879aa3cc5a471db2",
         "w375-live.jpg": "24b56b453059ce1a5ef59f575cec0ba9a5b7e15d5ba1651a7c679368dc3d0e98"
     },
     "widths": [
@@ -235,7 +235,7 @@
                 {
                     "name": "numeral",
                     "live": {
-                        "x": 35.5,
+                        "x": 30.9,
                         "y": 152.9,
                         "width": 277.3,
                         "height": 115.2
@@ -244,7 +244,7 @@
                 {
                     "name": "slash",
                     "live": {
-                        "x": 321.6,
+                        "x": 315.5,
                         "y": 201.1,
                         "width": 35.1,
                         "height": 58.1
@@ -253,7 +253,7 @@
                 {
                     "name": "caption",
                     "live": {
-                        "x": 374.4,
+                        "x": 366.6,
                         "y": 206.1,
                         "width": 116.4,
                         "height": 55.4
@@ -262,7 +262,7 @@
                 {
                     "name": "copy",
                     "live": {
-                        "x": 35.5,
+                        "x": 30.9,
                         "y": 339,
                         "width": 376.1,
                         "height": 68.5
@@ -271,7 +271,7 @@
                 {
                     "name": "primary cta",
                     "live": {
-                        "x": 35.5,
+                        "x": 30.9,
                         "y": 460.7,
                         "width": 199.2,
                         "height": 44
@@ -280,7 +280,7 @@
                 {
                     "name": "secondary cta",
                     "live": {
-                        "x": 261.3,
+                        "x": 256.6,
                         "y": 460.7,
                         "width": 216.2,
                         "height": 44
@@ -318,7 +318,7 @@
                 {
                     "name": "numeral",
                     "live": {
-                        "x": 30.9,
+                        "x": 23.2,
                         "y": 112.8,
                         "width": 204.6,
                         "height": 85
@@ -327,7 +327,7 @@
                 {
                     "name": "slash",
                     "live": {
-                        "x": 243.3,
+                        "x": 233.2,
                         "y": 147.2,
                         "width": 25.9,
                         "height": 42.9
@@ -336,7 +336,7 @@
                 {
                     "name": "caption",
                     "live": {
-                        "x": 284.6,
+                        "x": 271,
                         "y": 147.3,
                         "width": 95.3,
                         "height": 44.8
@@ -345,7 +345,7 @@
                 {
                     "name": "copy",
                     "live": {
-                        "x": 30.9,
+                        "x": 23.2,
                         "y": 259.7,
                         "width": 277.6,
                         "height": 44.8
@@ -354,7 +354,7 @@
                 {
                     "name": "primary cta",
                     "live": {
-                        "x": 30.9,
+                        "x": 23.2,
                         "y": 350.9,
                         "width": 170.4,
                         "height": 44
@@ -363,7 +363,7 @@
                 {
                     "name": "secondary cta",
                     "live": {
-                        "x": 30.9,
+                        "x": 23.2,
                         "y": 418.1,
                         "width": 181,
                         "height": 44
@@ -473,5 +473,5 @@
             ]
         }
     ],
-    "integrity": "792bafa31d7c6e0a07f564db2b2782a033f2b7610321d7e64faf802620cc619a"
+    "integrity": "cc5c61356a487b755aacd218e3bd3f0e5313d2b0547ed7e0547905a3a4af9b7e"
 }

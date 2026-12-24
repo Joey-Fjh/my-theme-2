@@ -9,7 +9,8 @@ icon
 skip link
 ========================================================= */
 @utility skip-link {
-    @apply fixed start-4 top-4 bg-theme-bg px-step-s py-step-xs copy-m text-theme-text;
+    @apply fixed start-4 top-4 flex items-center bg-theme-bg px-step-s py-step-xs copy-m text-theme-text;
+    min-height: 4.4rem;
     z-index: var(--z-layer-skip-link);
     transform: translateY(calc(-100% - 2rem));
 
@@ -68,7 +69,7 @@ field
     background-color: transparent;
     color: currentColor;
 
-    @media (width < theme(--breakpoint-tablet)) {
+    @media (width < theme(--breakpoint-tablet)), not ((hover: hover) and (pointer: fine)) {
         /* lint-allow settings-chain-css-typography: iOS Safari zoom floor for native fields */
         font-size: max(16px, calc(var(--font-body-scale) * var(--type-step-0)));
     }

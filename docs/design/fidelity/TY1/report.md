@@ -1,6 +1,6 @@
 # Fidelity report — TY1
 
-Generated 2026-12-24T07:54:01.854Z from `docs/design/fidelity/TY1/spec.json` against `docs/design/inputs/home-desktop.png` at http://127.0.0.1:9292/.
+Generated 2026-12-24T08:53:53.671Z from `docs/design/fidelity/TY1/spec.json` against `docs/design/inputs/home-desktop.png` at http://127.0.0.1:9292/.
 
 Spec hash `56e3e74a4fecad2bb0181fb26eb1eb432f834ac91806904fcfe40810039316f6`. Design image hash `186f8d3c712a715f7dd624f174ea165b57298a85145562c9de692ab93958145d`.
 

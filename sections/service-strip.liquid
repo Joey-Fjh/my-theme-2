@@ -503,9 +503,16 @@
             white-space: normal;
         }
 
+        /* Equal columns, except that none is narrower than its longest word. */
         .service-strip--compact .service-strip__grid {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            display: flex;
+            flex-wrap: wrap;
             min-height: 0;
+        }
+
+        .service-strip--compact .service-strip__item {
+            flex: 1 1 0;
+            min-width: min-content;
         }
 
         .service-strip--compact .service-strip__item + .service-strip__item::before {
@@ -523,8 +530,10 @@
             height: 2.2rem;
         }
 
+        /* The limit lets a word longer than the whole strip break. */
         .service-strip--compact .service-strip__title {
-            max-width: none;
+            max-width: calc(100cqi - 2 * var(--spacing-step-xs));
+            word-break: normal;
             line-height: calc(var(--font-body-line-height) * 0.88);
         }
     }

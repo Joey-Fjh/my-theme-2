@@ -524,6 +524,15 @@
         color: rgb(var(--color-foreground));
     }
 
+    @media not ((hover: hover) and (pointer: fine)) {
+        .contact-form__control {
+            font-size: max(
+                var(--font-input-floor),
+                calc(var(--font-body-scale) * var(--type-step--1))
+            );
+        }
+    }
+
     .contact-form__control::placeholder {
         color: var(--color-subtle);
         opacity: 1;

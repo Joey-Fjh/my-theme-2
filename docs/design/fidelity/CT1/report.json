@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "CT1",
-    "generatedAt": "2026-12-24T07:52:16.002Z",
+    "generatedAt": "2026-12-24T08:51:34.217Z",
     "spec": "docs/design/fidelity/CT1/spec.json",
     "design": "docs/design/inputs/cart-desktop.png",
     "designHash": "0f79988bcc4e805a425c5400659eba0c7ecf23111d8bf2fb4cfe7aaf1f29f98e",
@@ -10,13 +10,13 @@
     "diffThreshold": 48,
     "specHash": "39c244b80d238af0a825db468addf991a48be6b969019759a191718dd72256ad",
     "sources": {
-        "sections/cart.liquid": "f943d06b08b397f32f9e99049358324420b64e7eec1011e2d223676da11d9617",
+        "sections/cart.liquid": "6d2554b6c181f2e5dc187935d91ecec08b626b2956efa2b2861d811d802ecec0",
         "assets/cart-page.js": "4713ecf3b5df8d4f67846afbc15b6694edf16cac6745728c6bda6fb309feb0b0",
         "templates/cart.json": "2c797a34acaecd2359b5456904903b68be1a282db68f76e375e9f6c71a3b72ed",
         "layout/theme.liquid": "7b03e164b8723c237f3950d039fa3da437a1269b13e2fb71f1fadd5dadc24bcf",
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
-        "snippets/quantity-selector.liquid": "c49e398744c9a778438a2da53a044e1cc5741378fe207c89273ed43c5b12716d",
+        "snippets/quantity-selector.liquid": "7337ff2e7578a702587553315ecd8439a389ec9d605bc4194044ead813dbab2d",
         "snippets/unit-price.liquid": "7293700f5ae57eef36160423fcb57117dd3587e5472cc478a7899d2e7d68ebde",
         "snippets/product-tax-note.liquid": "d00a31c75f4e62881e24ac6c37b355c66e9ca6c2ccac51c7e7362c132df93fdc",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
@@ -27,7 +27,7 @@
         "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
-        "assets/tailwind.output.css": "080aca29d2ea5c03f01fb68e38e150b24572900571c85736d377166b8d4a1b93",
+        "assets/tailwind.output.css": "7174d9f7dae4d12aa6605612dcbf7267193e8027c251c8fcc05b3b8d4e32147b",
         "locales/en.default.json": "46800aa450559f35052a51e4c7f5c96766b5fbcb358130246a7e8ceecaa07356"
     },
     "artifacts": {
@@ -816,5 +816,5 @@
             ]
         }
     ],
-    "integrity": "374038337dd275c2ed80b074b22f3ce37290739841c8f797ff341d8c01569b3e"
+    "integrity": "15fc006701a16f5f60ffa057119c26f9cf7a6bc662f312494b57f0b9bbf57f1e"
 }

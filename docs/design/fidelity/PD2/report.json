@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "PD2",
-    "generatedAt": "2026-12-24T07:53:00.839Z",
+    "generatedAt": "2026-12-24T09:09:31.296Z",
     "spec": "docs/design/fidelity/PD2/spec.json",
     "design": "docs/design/inputs/product-desktop.png",
     "designHash": "1bd1f6584cad044cd8a5cee9c6fd1fb446dce98cd214227d5da5a9a1b21ced15",
@@ -11,7 +11,7 @@
     "specHash": "50828afc6bc07bbfcef290a0f9a1c040608f0e946e4ba35357c9b7cf52be6422",
     "sources": {
         "templates/product.json": "82a8e0af1c78366d40e59d10c50af36e598fcd49bcdd17c15871a1de796074af",
-        "sections/service-strip.liquid": "e4895a1cdcc162ed9ffdfa7299fccce09c08990ee05749734462cb5b0a99ee84",
+        "sections/service-strip.liquid": "8acb58ad360987390851893b27baeca9a4ed5ebff486d8576465282b84fa5952",
         "sections/product-story.liquid": "3867137bb9bcb5cf889f47490ff0a5c86067846873eb913b0c1fe8c8f5ac3cb5",
         "sections/product-specs.liquid": "946c5f0df6d4ba23b65a68abddd0e77d9433502db1efada8f8c128ae108bebe4",
         "sections/frame-geometry.liquid": "5f612fe63cf22aae48ecd4cd632817a4adfd002141b38e0e7a8c3a76532b591a",
@@ -20,9 +20,9 @@
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
         "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
-        "assets/tailwind.output.css": "080aca29d2ea5c03f01fb68e38e150b24572900571c85736d377166b8d4a1b93",
+        "assets/tailwind.output.css": "7174d9f7dae4d12aa6605612dcbf7267193e8027c251c8fcc05b3b8d4e32147b",
         "locales/en.default.json": "46800aa450559f35052a51e4c7f5c96766b5fbcb358130246a7e8ceecaa07356",
-        "locales/en.default.schema.json": "85f1f8fe4d9d8022a2386d9fd5fea054142c455de7e5139d559e4896dea9a698"
+        "locales/en.default.schema.json": "42f4572e255ece5a5350478084c59076c3f04be71084da0d64565bcddbfa112a"
     },
     "artifacts": {
         "w1440-live.jpg": "3a5f6289bdc2f263b3817a023a8642d8ccc59b19a1def5f5d4a1b19c0b7515cd",
@@ -762,5 +762,5 @@
             ]
         }
     ],
-    "integrity": "d31ac2613c3537432e3e156b246b69114d739310c24632f0706a03d88c00c576"
+    "integrity": "47c1014df5b7475376af6cb3c0867885c1538f9473bd338596f2cb1f5f6d423e"
 }

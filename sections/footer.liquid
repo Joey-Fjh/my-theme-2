@@ -821,6 +821,18 @@
         transition: color var(--motion-duration-fast) var(--motion-ease-default);
     }
 
+    @media not ((hover: hover) and (pointer: fine)) {
+        .footer__legal-list {
+            row-gap: 0;
+        }
+
+        .footer__legal-link {
+            min-width: 4.4rem;
+            min-height: 4.4rem;
+            justify-content: center;
+        }
+    }
+
     .footer__social-divider {
         display: block;
         width: 1px;
@@ -1065,7 +1077,13 @@
         .footer__legal-list {
             justify-content: center;
             column-gap: var(--spacing-step-l);
-            row-gap: var(--spacing-step-xs);
+            row-gap: 0;
+        }
+
+        .footer__legal-link {
+            min-width: 4.4rem;
+            min-height: 4.4rem;
+            justify-content: center;
         }
 
         .footer__social-divider {

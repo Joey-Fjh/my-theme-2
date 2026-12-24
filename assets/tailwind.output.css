@@ -202,6 +202,8 @@
     position: fixed;
     inset-inline-start: calc(var(--spacing) * 4);
     top: calc(var(--spacing) * 4);
+    display: flex;
+    align-items: center;
     background-color: rgb(var(--color-background));
     padding-inline: clamp(0.6rem, 0.4343rem + 0.442vw, 1rem);
     padding-block: clamp(0.45rem, 0.3257rem + 0.331vw, 0.75rem);
@@ -213,6 +215,7 @@
     word-break: break-word;
     font-size: calc(var(--font-body-scale) * var(--type-step-0));
     color: rgb(var(--color-foreground));
+    min-height: 4.4rem;
     z-index: var(--z-layer-skip-link);
     transform: translateY(calc(-100% - 2rem));
     &:focus, &:focus-visible {
@@ -354,7 +357,7 @@
     border: 1px solid rgb(var(--color-border));
     background-color: transparent;
     color: currentColor;
-    @media (width < 48rem) {
+    @media (width < 48rem), not ((hover: hover) and (pointer: fine)) {
       font-size: max(16px, calc(var(--font-body-scale) * var(--type-step-0)));
     }
     &::placeholder {
@@ -382,7 +385,7 @@
     border: 1px solid rgb(var(--color-border));
     background-color: transparent;
     color: currentColor;
-    @media (width < 48rem) {
+    @media (width < 48rem), not ((hover: hover) and (pointer: fine)) {
       font-size: max(16px, calc(var(--font-body-scale) * var(--type-step-0)));
     }
     &::placeholder {

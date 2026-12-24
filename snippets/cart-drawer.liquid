@@ -609,6 +609,15 @@
         appearance: textfield;
     }
 
+    @media not ((hover: hover) and (pointer: fine)) {
+        .cart-drawer__stepper-input {
+            font-size: max(
+                var(--font-input-floor),
+                calc(var(--font-body-scale) * var(--type-step-0))
+            );
+        }
+    }
+
     .cart-drawer__stepper-input::-webkit-inner-spin-button,
     .cart-drawer__stepper-input::-webkit-outer-spin-button {
         appearance: none;

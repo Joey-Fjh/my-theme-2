@@ -237,7 +237,7 @@
         position: relative;
         z-index: 3;
         padding-block-start: 15.65cqi;
-        padding-inline-start: var(--spacing-step-2xl);
+        padding-inline-start: clamp(var(--spacing-step-xl), 3.16cqi, var(--spacing-step-2xl));
         max-width: 52cqi;
     }
 
@@ -266,7 +266,7 @@
         flex-shrink: 0;
         width: 3.59cqi;
         height: 5.95cqi;
-        margin-inline-start: var(--spacing-related);
+        margin-inline-start: clamp(var(--spacing-step-2xs), 0.75cqi, var(--spacing-step-s));
         margin-block-end: var(--spacing-related);
         color: rgb(var(--color-accent-background));
     }
@@ -284,7 +284,7 @@
         display: inline-flex;
         flex-direction: column;
         flex-shrink: 0;
-        margin-inline-start: var(--spacing-step-l);
+        margin-inline-start: clamp(var(--spacing-step-m), 1.65cqi, var(--spacing-step-l));
         margin-block-end: var(--spacing-step-xs);
         font-weight: var(--font-heading-weight-regular);
         text-transform: uppercase;

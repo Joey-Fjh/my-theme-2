@@ -1107,17 +1107,26 @@
         color: rgb(var(--color-foreground));
     }
 
+    /* The label keeps its longest word whole; the value wraps instead. */
+    .cart-summary__row-label,
+    .cart-summary__row-muted {
+        overflow-wrap: break-word;
+        word-break: normal;
+    }
+
     .cart-summary__row--subtotal {
         height: 5.626cqi;
         padding-block-start: var(--spacing-step-m);
     }
 
     .cart-summary__row--shipping {
-        height: 4.201cqi;
+        min-height: 4.201cqi;
+        padding-block: var(--spacing-step-2xs);
     }
 
     .cart-summary__row--tax {
-        height: 4.876cqi;
+        min-height: 4.876cqi;
+        padding-block: var(--spacing-step-2xs);
         border-block-end: 1px solid var(--color-line);
     }
 
@@ -1127,7 +1136,7 @@
 
     .cart-summary__row-muted {
         color: var(--color-text-muted);
-        white-space: nowrap;
+        text-align: end;
     }
 
     .cart-summary__discounts {
