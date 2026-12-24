@@ -498,6 +498,23 @@ test('the locked-channel console exception matches that exact message only', () 
     }
 });
 
+test('the shop.app framing exception matches that message only', () => {
+    const config = JSON.parse(fs.readFileSync(path.join(__dirname, 'layout-check.config.json'), 'utf8'));
+    const message =
+        'Framing \'https://shop.app/\' violates the following Content Security Policy directive: "frame-ancestors https://joey-new-store.myshopify.com https://joey-new-sto';
+    const issue = (text, check = 'runtime') => ({ check, selector: consoleRuntimeSelector(text) });
+
+    assert.equal(isExcepted(issue(message), config), true);
+    assert.equal(isExcepted(issue(message, 'clipped-text'), config), false);
+    for (const other of [
+        message.replace('https://shop.app/', 'https://example.com/'),
+        message.replace('frame-ancestors', 'frame-src'),
+        "Refused to load the script 'https://shop.app/x.js'",
+    ]) {
+        assert.equal(isExcepted(issue(other), config), false, other);
+    }
+});
+
 test('config exception without reason fails validation', () => {
     assert.throws(
         () => validateConfig({ exceptions: [{ selector: '#x', checks: ['page-margin'] }] }),

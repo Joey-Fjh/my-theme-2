@@ -44,6 +44,11 @@
             "urlPattern": "**://shop.app/**",
             "checks": ["runtime"],
             "reason": "Dev-proxy behaviour: shop.app 403 on the 127.0.0.1 origin; absent through ?preview_theme_id=."
+        },
+        {
+            "selector": "console:Framing 'https://shop.app/' violates the following Content Security Policy directive: \"frame-ancestors https://joey-new-store.myshopify.com https://joey-new-sto",
+            "checks": ["runtime"],
+            "reason": "Local-host behaviour: shop.app allows framing by the store's own domains, not by 127.0.0.1. Exact message only (normalized to 160 characters), so another store needs its own entry."
         }
     ]
 }

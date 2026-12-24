@@ -14,18 +14,6 @@ The user reports a page, a width and what is wrong; round 1 pages first (`docs/p
 
 None reported. The user checks all pages once, at the final browser pass (user, 2026-12-23).
 
-### CI fails on a harness test on Linux
-
-Status: awaiting user · Opened: 2026-12-23 · Updated: 2026-12-23
-
-The CI runs sampled from 2026-12-01 to 2026-12-22 all fail on one test, "lint:fidelity walks real commits, including merge conflict resolutions" in `.agents/tools/harness/harness.test.mjs`: its merge commit aborts with "empty commit message" on the Linux runner. The same tests pass locally on Windows, and the theme's own checks pass. Leaning: fix the test. It is harness code, so the user approves it first.
-
-### `test:layout` exception for the `shop.app` console message
-
-Status: awaiting user · Opened: 2026-12-23 · Updated: 2026-12-23
-
-`test:layout` exits 1 on every page because of one console message, `Framing 'https://shop.app/' violates …`, raised only on the local host (SP1, D4). The existing exception in `layout-check.config.json` matches HTTP issues only. Options: add an exception that matches this message only, or keep checking `newIssues` by hand in each batch. Leaning: add it, in its own commit. It is validator configuration, so the user approves it first.
-
 ## Pending migration
 
 None. The seven lines approved on 2026-12-03 moved to their targets in HM1.
