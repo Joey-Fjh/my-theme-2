@@ -1,53 +1,113 @@
 {%- liquid
     assign heading_text = section.settings.heading | strip
-    assign has_cards = false
-    if section.blocks.size > 0
-        assign has_cards = true
+    assign block_count = section.blocks.size
+    assign filled_count = 0
+    for block in section.blocks
+        assign check_title = block.settings.title | strip
+        if check_title != blank or block.settings.image != blank
+            assign filled_count = filled_count | plus: 1
+        endif
+    endfor
+
+    assign section_is_blank = false
+    if filled_count == 0
+        assign section_is_blank = true
     endif
+
+    assign show_blank_blocks = false
+    if section_is_blank or request.design_mode
+        assign show_blank_blocks = true
+    endif
+
+    if section_is_blank and heading_text == blank
+        assign heading_text = 'sections.support-cards.examples.heading' | t
+    endif
+
+    assign sc_t1 = 'sections.support-cards.examples.card_1_title' | t
+    assign sc_t2 = 'sections.support-cards.examples.card_2_title' | t
+    assign sc_t3 = 'sections.support-cards.examples.card_3_title' | t
+    assign example_titles = sc_t1 | append: '||' | append: sc_t2 | append: '||' | append: sc_t3 | split: '||'
 -%}
 
-{%- if heading_text != blank or has_cards or request.design_mode -%}
-    <section
-        data-section-id="{{ section.id }}"
-        class="section support-cards color-{{ section.settings.color_scheme }}"
-        style="
-            --section-padding-top: {{ section.settings.padding_top }}px;
-            --section-padding-bottom: {{ section.settings.padding_bottom }}px;
-        "
-        {% if heading_text != blank %}
-            aria-labelledby="SupportCardsHeading-{{ section.id }}"
-        {% else %}
-            aria-label="{{ 'sections.support-cards.accessibility.region' | t }}"
-        {% endif %}
-    >
-        <div class="support-cards__container">
-            <div class="support-cards__inner">
-                <div class="support-cards__intro">
-                    <span class="support-cards__bracket" aria-hidden="true"></span>
-                    {%- if heading_text != blank -%}
-                        <h2
-                            id="SupportCardsHeading-{{ section.id }}"
-                            class="support-cards__heading title-l title-wordmark @max-[124rem]/support-cards-frame:title-m @max-[124rem]/support-cards-frame:title-wordmark @max-[48rem]/support-cards-frame:title-l @max-[48rem]/support-cards-frame:title-wordmark"
-                        >
-                            {{- heading_text | escape | newline_to_br -}}
-                        </h2>
-                    {%- endif -%}
-                    <span class="support-cards__dash" aria-hidden="true"></span>
-                </div>
+<section
+    data-section-id="{{ section.id }}"
+    class="section support-cards color-{{ section.settings.color_scheme }}"
+    style="
+        --section-padding-top: {{ section.settings.padding_top }}px;
+        --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+    "
+    {% if heading_text != blank %}
+        aria-labelledby="SupportCardsHeading-{{ section.id }}"
+    {% else %}
+        aria-label="{{ 'sections.support-cards.accessibility.region' | t }}"
+    {% endif %}
+>
+    <div class="support-cards__container">
+        <div class="support-cards__inner">
+            <div class="support-cards__intro">
+                <span class="support-cards__bracket" aria-hidden="true"></span>
+                {%- if heading_text != blank -%}
+                    <h2
+                        id="SupportCardsHeading-{{ section.id }}"
+                        class="support-cards__heading title-l title-wordmark @max-[124rem]/support-cards-frame:title-m @max-[124rem]/support-cards-frame:title-wordmark @max-[48rem]/support-cards-frame:title-l @max-[48rem]/support-cards-frame:title-wordmark"
+                    >
+                        {{- heading_text | escape | newline_to_br -}}
+                    </h2>
+                {%- endif -%}
+                <span class="support-cards__dash" aria-hidden="true"></span>
+            </div>
 
-                {%- if has_cards -%}
-                    <div class="support-cards__grid">
-                        {%- for block in section.blocks -%}
-                            {%- liquid
-                                assign card_title = block.settings.title | strip
-                                assign card_url = block.settings.link
-                                assign card_image = block.settings.image
-                                assign card_alt = card_image.alt | default: card_title | escape
-                                assign is_card_link = false
-                                if card_url != blank and card_title != blank
-                                    assign is_card_link = true
-                                endif
-                            -%}
+            <div class="support-cards__grid">
+                {%- if block_count == 0 -%}
+                    {%- for idx in (1..3) -%}
+                        {%- liquid
+                            assign ex_idx = idx | minus: 1 | modulo: example_titles.size
+                            assign ph_key = 'product-' | append: idx
+                        -%}
+                        <div class="support-cards__card">
+                            <div class="support-cards__media" aria-hidden="true">
+                                {% render 'image',
+                                    aspect_ratio: 'landscape',
+                                    mode: 'frame',
+                                    fit: 'cover',
+                                    placeholder_key: ph_key,
+                                    placeholder_style: 'plain',
+                                    wrapper_class: 'support-cards__media-image'
+                                %}
+                            </div>
+                            <div class="support-cards__footer">
+                                <span class="support-cards__title label-m @max-[116rem]/support-cards-frame:label-s @max-[76rem]/support-cards-frame:copy-m">
+                                    {{- example_titles[ex_idx] -}}
+                                </span>
+                                <span class="support-cards__arrow" aria-hidden="true">
+                                    {%- render 'icons',
+                                        icon: 'icon-arrow-right',
+                                        size: 'sm',
+                                        class: 'support-cards__arrow-svg'
+                                    -%}
+                                </span>
+                            </div>
+                        </div>
+                    {%- endfor -%}
+                {%- else -%}
+                    {%- for block in section.blocks -%}
+                        {%- liquid
+                            assign card_title = block.settings.title | strip
+                            assign card_url = block.settings.link
+                            assign card_image = block.settings.image
+                            assign card_alt = card_image.alt | default: card_title | escape
+                            assign is_card_filled = false
+                            if card_title != blank or card_image != blank
+                                assign is_card_filled = true
+                            endif
+                            assign is_card_link = false
+                            if card_url != blank and card_title != blank
+                                assign is_card_link = true
+                            endif
+                            assign ph_num = forloop.index | minus: 1 | modulo: 6 | plus: 1
+                            assign ph_key = 'product-' | append: ph_num
+                        -%}
+                        {%- if is_card_filled -%}
                             {%- if is_card_link -%}
                                 <a
                                     class="support-cards__card support-cards__card--link"
@@ -113,17 +173,39 @@
                                     </div>
                                 </div>
                             {%- endif -%}
-                        {%- endfor -%}
-                    </div>
-                {%- elsif request.design_mode -%}
-                    <p class="support-cards__empty copy-m">
-                        {{- 'sections.support-cards.placeholders.empty' | t -}}
-                    </p>
+                        {%- elsif show_blank_blocks -%}
+                            {%- assign ex_idx = forloop.index0 | modulo: example_titles.size -%}
+                            <div class="support-cards__card" {{ block.shopify_attributes }}>
+                                <div class="support-cards__media" aria-hidden="true">
+                                    {% render 'image',
+                                        aspect_ratio: 'landscape',
+                                        mode: 'frame',
+                                        fit: 'cover',
+                                        placeholder_key: ph_key,
+                                        placeholder_style: 'plain',
+                                        wrapper_class: 'support-cards__media-image'
+                                    %}
+                                </div>
+                                <div class="support-cards__footer">
+                                    <span class="support-cards__title label-m @max-[116rem]/support-cards-frame:label-s @max-[76rem]/support-cards-frame:copy-m">
+                                        {{- example_titles[ex_idx] -}}
+                                    </span>
+                                    <span class="support-cards__arrow" aria-hidden="true">
+                                        {%- render 'icons',
+                                            icon: 'icon-arrow-right',
+                                            size: 'sm',
+                                            class: 'support-cards__arrow-svg'
+                                        -%}
+                                    </span>
+                                </div>
+                            </div>
+                        {%- endif -%}
+                    {%- endfor -%}
                 {%- endif -%}
             </div>
         </div>
-    </section>
-{%- endif -%}
+    </div>
+</section>
 
 {% stylesheet %}
     .section.support-cards {
@@ -251,12 +333,6 @@
     .support-cards__arrow-svg svg {
         width: 100%;
         height: 100%;
-    }
-
-    .support-cards__empty {
-        margin: 0;
-        padding-block: var(--spacing-step-m);
-        color: var(--color-subtle);
     }
 
     @container support-cards-frame (max-width: 76rem) {

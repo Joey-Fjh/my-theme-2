@@ -1,13 +1,21 @@
 {% doc %}
-    Static private product card block rendered per product via `closest.product`, or as a preview card
-    when `closest.product` is blank and `preview_index` is passed.
+    Static private product card block rendered per product via `closest.product`, or as an example card
+    when `preview_index` is passed. An example card ignores `closest.product`, which a product page
+    provides to every block.
 
-    @param {number} [preview_index] - 1-based preview slot (1..3) when rendering without a product.
+    @param {number} [preview_index] - 1-based example slot (1..3); pass it only for an example card.
     @param {number} [card_index] - 1-based card position (1..3) for mobile eyebrow and placeholder key.
 {% enddoc %}
 
+{%- liquid
+    assign card_product = closest.product
+    if preview_index != blank
+        assign card_product = null
+    endif
+-%}
+
 {%- render 'product-card',
-    product: closest.product,
+    product: card_product,
     preview_index: preview_index,
     card_index: card_index,
     show_badge: block.settings.show_badge,

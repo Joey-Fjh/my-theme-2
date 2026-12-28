@@ -1,5 +1,6 @@
 {%- liquid
     assign heading_text = section.settings.heading | strip
+    assign block_count = section.blocks.size
     assign visible_count = 0
     for block in section.blocks
         assign q_text = block.settings.question | strip
@@ -8,37 +9,81 @@
             assign visible_count = visible_count | plus: 1
         endif
     endfor
+
+    assign section_is_blank = false
+    if visible_count == 0
+        assign section_is_blank = true
+    endif
+
+    assign show_blank_blocks = false
+    if section_is_blank or request.design_mode
+        assign show_blank_blocks = true
+    endif
+
+    assign fq_q1 = 'sections.faq.examples.question_1' | t
+    assign fq_q2 = 'sections.faq.examples.question_2' | t
+    assign fq_q3 = 'sections.faq.examples.question_3' | t
+    assign example_questions = fq_q1 | append: '||' | append: fq_q2 | append: '||' | append: fq_q3 | split: '||'
+
+    assign fq_a1 = 'sections.faq.examples.answer_1' | t
+    assign fq_a2 = 'sections.faq.examples.answer_2' | t
+    assign fq_a3 = 'sections.faq.examples.answer_3' | t
+    assign example_answers = fq_a1 | append: '||' | append: fq_a2 | append: '||' | append: fq_a3 | split: '||'
 -%}
 
-{%- if visible_count > 0 or request.design_mode -%}
-    <div
-        data-section-id="{{ section.id }}"
-        class="section faq-section color-{{ section.settings.color_scheme }}{% if heading_text != blank %} faq-section--split{% endif %}"
-        style="
-            --section-padding-top: {{ section.settings.padding_top }}px;
-            --section-padding-bottom: {{ section.settings.padding_bottom }}px;
-        "
-    >
-        <div class="faq__frame">
-            {%- if heading_text != blank -%}
-                <h2 class="faq__title title-l title-wordmark">{{ heading_text | escape }}</h2>
-                <span class="faq__divider" aria-hidden="true"></span>
-            {%- endif -%}
-            {%- if visible_count > 0 -%}
-                <div class="faq__list">
-                    {%- for block in section.blocks -%}
-                        {%- liquid
-                            assign q_text = block.settings.question | strip
-                            assign a_text = block.settings.answer | strip_html | strip
-                            if q_text == blank or a_text == blank
-                                continue
-                            endif
+<div
+    data-section-id="{{ section.id }}"
+    class="section faq-section color-{{ section.settings.color_scheme }}{% if heading_text != blank %} faq-section--split{% endif %}"
+    style="
+        --section-padding-top: {{ section.settings.padding_top }}px;
+        --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+    "
+>
+    <div class="faq__frame">
+        {%- if heading_text != blank -%}
+            <h2 class="faq__title title-l title-wordmark">{{ heading_text | escape }}</h2>
+            <span class="faq__divider" aria-hidden="true"></span>
+        {%- endif -%}
+        <div class="faq__list">
+            {%- if block_count == 0 -%}
+                {%- for idx in (1..3) -%}
+                    {%- assign ex_idx = idx | minus: 1 | modulo: example_questions.size -%}
+                    <div class="faq__item faq__item--example">
+                        {% if heading_text != blank %}
+                            <h3 class="faq__heading title-s">
+                        {% else %}
+                            <h2 class="faq__heading title-l @max-[48rem]/faq-frame:title-xs">
+                        {% endif %}
+                        <span class="faq__trigger faq__trigger--static">
+                            <span class="faq__question">
+                                {{- example_questions[ex_idx] -}}
+                            </span>
+                        </span>
+                        {% if heading_text != blank %}</h3>{% else %}</h2>{% endif %}
+                        <div class="faq__body">
+                            <div class="faq__rule" aria-hidden="true"></div>
+                            <div class="faq__answer rte copy-xl @max-[48rem]/faq-frame:copy-s">
+                                <p>{{- example_answers[ex_idx] -}}</p>
+                            </div>
+                        </div>
+                    </div>
+                {%- endfor -%}
+            {%- else -%}
+                {%- for block in section.blocks -%}
+                    {%- liquid
+                        assign q_text = block.settings.question | strip
+                        assign a_text = block.settings.answer | strip_html | strip
+                        assign is_item_filled = false
+                        if q_text != blank and a_text != blank
+                            assign is_item_filled = true
+                        endif
 
-                            assign is_open = block.settings.open_by_default | default: false
-                            assign panel_id = 'FaqPanel-' | append: section.id | append: '-' | append: block.id
-                            assign link_label = block.settings.link_label | strip
-                            assign link_url = block.settings.link_url | strip
-                        -%}
+                        assign is_open = block.settings.open_by_default | default: false
+                        assign panel_id = 'FaqPanel-' | append: section.id | append: '-' | append: block.id
+                        assign link_label = block.settings.link_label | strip
+                        assign link_url = block.settings.link_url | strip
+                    -%}
+                    {%- if is_item_filled -%}
                         <div
                             class="faq__item"
                             x-data="accordion"
@@ -121,14 +166,33 @@
                                 </div>
                             </div>
                         </div>
-                    {%- endfor -%}
-                </div>
-            {%- else -%}
-                <p class="faq__editor-hint">{{- 'sections.faq.editor_empty' | t -}}</p>
+                    {%- elsif show_blank_blocks -%}
+                        {%- assign ex_idx = forloop.index0 | modulo: example_questions.size -%}
+                        <div class="faq__item faq__item--example" {{ block.shopify_attributes }}>
+                            {% if heading_text != blank %}
+                                <h3 class="faq__heading title-s">
+                            {% else %}
+                                <h2 class="faq__heading title-l @max-[48rem]/faq-frame:title-xs">
+                            {% endif %}
+                            <span class="faq__trigger faq__trigger--static">
+                                <span class="faq__question">
+                                    {{- example_questions[ex_idx] -}}
+                                </span>
+                            </span>
+                            {% if heading_text != blank %}</h3>{% else %}</h2>{% endif %}
+                            <div class="faq__body">
+                                <div class="faq__rule" aria-hidden="true"></div>
+                                <div class="faq__answer rte copy-xl @max-[48rem]/faq-frame:copy-s">
+                                    <p>{{- example_answers[ex_idx] -}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    {%- endif -%}
+                {%- endfor -%}
             {%- endif -%}
         </div>
     </div>
-{%- endif -%}
+</div>
 
 {% stylesheet %}
     .faq-section--split {
@@ -383,16 +447,8 @@
         height: 100%;
     }
 
-    .faq__editor-hint {
-        margin: 0;
-        padding-block: var(--spacing-step-l);
-        padding-inline: var(--spacing-step-l);
-        border: 1px solid var(--color-line);
-        font-family: var(--font-mono-family);
-        font-size: calc(var(--font-body-scale) * var(--type-step--1));
-        color: var(--color-subtle);
-        text-transform: uppercase;
-        letter-spacing: var(--font-caps-letter-spacing);
+    .faq__trigger--static {
+        cursor: default;
     }
 
     @container faq-frame (max-width: 48rem) {

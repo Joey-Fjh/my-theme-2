@@ -7,6 +7,7 @@
         assign is_inline = true
     endif
 
+    assign block_count = section.blocks.size
     assign visible_item_count = 0
     for block in section.blocks
         assign item_title_check = block.settings.title | strip
@@ -20,49 +21,101 @@
         endif
     endfor
 
-    assign has_any_content = false
-    if visible_item_count > 0
-        assign has_any_content = true
+    assign section_is_blank = false
+    if visible_item_count == 0
+        assign section_is_blank = true
+    endif
+
+    assign show_blank_blocks = false
+    if section_is_blank or request.design_mode
+        assign show_blank_blocks = true
+    endif
+
+    assign rendered_item_count = visible_item_count
+    if block_count == 0
+        assign rendered_item_count = 4
+    elsif show_blank_blocks
+        assign rendered_item_count = block_count
     endif
 
     assign lead_label = section.settings.lead_label | strip
+
+    assign ss_t1 = 'sections.service-strip.examples.item_1_title' | t
+    assign ss_t2 = 'sections.service-strip.examples.item_2_title' | t
+    assign ss_t3 = 'sections.service-strip.examples.item_3_title' | t
+    assign ss_t4 = 'sections.service-strip.examples.item_4_title' | t
+    assign example_titles = ss_t1 | append: '||' | append: ss_t2 | append: '||' | append: ss_t3 | append: '||' | append: ss_t4 | split: '||'
+
+    assign ss_d1 = 'sections.service-strip.examples.item_1_description' | t
+    assign ss_d2 = 'sections.service-strip.examples.item_2_description' | t
+    assign ss_d3 = 'sections.service-strip.examples.item_3_description' | t
+    assign ss_d4 = 'sections.service-strip.examples.item_4_description' | t
+    assign example_descriptions = ss_d1 | append: '||' | append: ss_d2 | append: '||' | append: ss_d3 | append: '||' | append: ss_d4 | split: '||'
+
+    assign example_icons = 'icon-eyewear,icon-prescription,icon-3d-model,icon-returns' | split: ','
 -%}
 
-{%- if has_any_content -%}
-    <section
-        data-section-id="{{ section.id }}"
-        class="section service-strip color-{{ section.settings.color_scheme }}{% if is_compact %} service-strip--compact{% elsif is_inline %} service-strip--inline{% endif %}{% if section.settings.show_frame_lines %} service-strip--framed{% endif %}"
-        style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
-        aria-label="{{ 'sections.service-strip.accessibility.region' | t }}"
-    >
-        <div class="service-strip__frame">
-            {%- if is_compact or is_inline -%}
-                <div
-                    class="service-strip__rule service-strip__rule--top"
-                    aria-hidden="true"
-                ></div>
-                {%- if is_compact -%}
-                    {%- render 'crosshair',
-                        x: '0.5px',
-                        y: '0.5px',
-                        class: 'service-strip__crosshair service-strip__corner'
-                    -%}
-                    {%- render 'crosshair',
-                        x: 'calc(100% - 0.5px)',
-                        y: '0.5px',
-                        class: 'service-strip__crosshair service-strip__corner'
-                    -%}
-                {%- endif -%}
-            {%- endif -%}
+<section
+    data-section-id="{{ section.id }}"
+    class="section service-strip color-{{ section.settings.color_scheme }}{% if is_compact %} service-strip--compact{% elsif is_inline %} service-strip--inline{% endif %}{% if section.settings.show_frame_lines %} service-strip--framed{% endif %}"
+    style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+    aria-label="{{ 'sections.service-strip.accessibility.region' | t }}"
+>
+    <div class="service-strip__frame">
+        {%- if is_compact or is_inline -%}
             <div
-                class="service-strip__inner{% if lead_label != blank %} service-strip__inner--with-lead{% endif %}{% if is_inline %} @max-[56rem]/service-strip-frame:[&_.service-strip\_\_title]:copy-s{% endif %}"
-            >
-                {%- if lead_label != blank -%}
-                    <p class="service-strip__lead note-l @max-[90rem]/service-strip-frame:note-m">
-                        {{- lead_label | escape -}}
-                    </p>
-                {%- endif -%}
-                <ul class="service-strip__grid" data-count="{{ visible_item_count }}" role="list">
+                class="service-strip__rule service-strip__rule--top"
+                aria-hidden="true"
+            ></div>
+            {%- if is_compact -%}
+                {%- render 'crosshair',
+                    x: '0.5px',
+                    y: '0.5px',
+                    class: 'service-strip__crosshair service-strip__corner'
+                -%}
+                {%- render 'crosshair',
+                    x: 'calc(100% - 0.5px)',
+                    y: '0.5px',
+                    class: 'service-strip__crosshair service-strip__corner'
+                -%}
+            {%- endif -%}
+        {%- endif -%}
+        <div
+            class="service-strip__inner{% if lead_label != blank %} service-strip__inner--with-lead{% endif %}{% if is_inline %} @max-[56rem]/service-strip-frame:[&_.service-strip\_\_title]:copy-s{% endif %}"
+        >
+            {%- if lead_label != blank -%}
+                <p class="service-strip__lead note-l @max-[90rem]/service-strip-frame:note-m">
+                    {{- lead_label | escape -}}
+                </p>
+            {%- endif -%}
+            <ul class="service-strip__grid" data-count="{{ rendered_item_count }}" role="list">
+                {%- if block_count == 0 -%}
+                    {%- for idx in (1..4) -%}
+                        {%- liquid
+                            assign ex_idx = idx | minus: 1 | modulo: example_titles.size
+                            assign ex_icon_file = example_icons[ex_idx]
+                        -%}
+                        <li class="service-strip__item">
+                            <div class="service-strip__card">
+                                {%- if ex_icon_file != blank -%}
+                                    <span class="service-strip__icon" aria-hidden="true">
+                                        {% render 'icons', icon: ex_icon_file, size: 'md' %}
+                                    </span>
+                                {%- endif -%}
+                                <div class="service-strip__copy">
+                                    <p class="service-strip__title {% if is_compact %}note-l @max-[90rem]/service-strip-frame:note-s{% else %}type-preset-custom{% endif %}">
+                                        {{- example_titles[ex_idx] -}}
+                                    </p>
+                                    {%- unless is_compact -%}
+                                        <p class="service-strip__desc copy-s">
+                                            {{- example_descriptions[ex_idx] -}}
+                                        </p>
+                                    {%- endunless -%}
+                                </div>
+                            </div>
+                        </li>
+                    {%- endfor -%}
+                {%- else -%}
                     {%- for block in section.blocks -%}
                         {%- liquid
                             assign item_title = block.settings.title | strip
@@ -149,24 +202,51 @@
                                     </div>
                                 {%- endif -%}
                             </li>
+                        {%- elsif show_blank_blocks -%}
+                            {%- liquid
+                                assign ex_idx = forloop.index0 | modulo: example_titles.size
+                                assign ex_icon_file = icon_file
+                                if ex_icon_file == blank
+                                    assign ex_icon_file = example_icons[ex_idx]
+                                endif
+                            -%}
+                            <li class="service-strip__item" {{ block.shopify_attributes }}>
+                                <div class="service-strip__card">
+                                    {%- if ex_icon_file != blank -%}
+                                        <span class="service-strip__icon" aria-hidden="true">
+                                            {% render 'icons', icon: ex_icon_file, size: 'md' %}
+                                        </span>
+                                    {%- endif -%}
+                                    <div class="service-strip__copy">
+                                        <p class="service-strip__title {% if is_compact %}note-l @max-[90rem]/service-strip-frame:note-s{% else %}type-preset-custom{% endif %}">
+                                            {{- example_titles[ex_idx] -}}
+                                        </p>
+                                        {%- unless is_compact -%}
+                                            <p class="service-strip__desc copy-s">
+                                                {{- example_descriptions[ex_idx] -}}
+                                            </p>
+                                        {%- endunless -%}
+                                    </div>
+                                </div>
+                            </li>
                         {%- endif -%}
                     {%- endfor -%}
-                </ul>
-            </div>
-            <div class="service-strip__rule" aria-hidden="true"></div>
-            {%- render 'crosshair',
-                x: '0.5px',
-                y: 'calc(100% - 0.5px)',
-                class: 'service-strip__crosshair service-strip__corner'
-            -%}
-            {%- render 'crosshair',
-                x: 'calc(100% - 0.5px)',
-                y: 'calc(100% - 0.5px)',
-                class: 'service-strip__crosshair service-strip__corner'
-            -%}
+                {%- endif -%}
+            </ul>
         </div>
-    </section>
-{%- endif -%}
+        <div class="service-strip__rule" aria-hidden="true"></div>
+        {%- render 'crosshair',
+            x: '0.5px',
+            y: 'calc(100% - 0.5px)',
+            class: 'service-strip__crosshair service-strip__corner'
+        -%}
+        {%- render 'crosshair',
+            x: 'calc(100% - 0.5px)',
+            y: 'calc(100% - 0.5px)',
+            class: 'service-strip__crosshair service-strip__corner'
+        -%}
+    </div>
+</section>
 
 {% stylesheet %}
     .service-strip__frame {

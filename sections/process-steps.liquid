@@ -2,11 +2,17 @@
     assign label_text = section.settings.label | strip
     assign title_text = section.settings.title | strip
 
-    assign has_steps = false
+    assign total_step_blocks = 0
+    assign filled_step_count = 0
     assign has_ctas = false
     for block in section.blocks
         if block.type == 'step'
-            assign has_steps = true
+            assign total_step_blocks = total_step_blocks | plus: 1
+            assign check_title = block.settings.title | strip
+            assign check_copy = block.settings.copy | strip
+            if check_title != blank or check_copy != blank
+                assign filled_step_count = filled_step_count | plus: 1
+            endif
         elsif block.type == 'cta'
             assign cta_label_check = block.settings.label | strip
             if cta_label_check != blank and block.settings.url != blank
@@ -15,134 +21,215 @@
         endif
     endfor
 
+    assign section_is_blank = false
+    if filled_step_count == 0 and has_ctas == false
+        assign section_is_blank = true
+    endif
+
+    assign show_blank_steps = false
+    if section_is_blank or request.design_mode
+        assign show_blank_steps = true
+    endif
+
+    assign has_steps = section_is_blank
+    if filled_step_count > 0
+        assign has_steps = true
+    elsif total_step_blocks > 0 and request.design_mode
+        assign has_steps = true
+    endif
+
+    if section_is_blank and label_text == blank and title_text == blank
+        assign label_text = 'sections.process-steps.examples.label' | t
+        assign title_text = 'sections.process-steps.examples.title' | t
+    endif
+
+    assign ps_t1 = 'sections.process-steps.examples.step_1_title' | t
+    assign ps_t2 = 'sections.process-steps.examples.step_2_title' | t
+    assign ps_t3 = 'sections.process-steps.examples.step_3_title' | t
+    assign ps_t4 = 'sections.process-steps.examples.step_4_title' | t
+    assign example_titles = ps_t1 | append: '||' | append: ps_t2 | append: '||' | append: ps_t3 | append: '||' | append: ps_t4 | split: '||'
+
+    assign ps_c1 = 'sections.process-steps.examples.step_1_copy' | t
+    assign ps_c2 = 'sections.process-steps.examples.step_2_copy' | t
+    assign ps_c3 = 'sections.process-steps.examples.step_3_copy' | t
+    assign ps_c4 = 'sections.process-steps.examples.step_4_copy' | t
+    assign example_copies = ps_c1 | append: '||' | append: ps_c2 | append: '||' | append: ps_c3 | append: '||' | append: ps_c4 | split: '||'
+
     assign has_header = false
     if label_text != blank or title_text != blank
         assign has_header = true
     endif
 -%}
 
-{%- if has_header or has_steps or has_ctas or request.design_mode -%}
-    <section
-        data-section-id="{{ section.id }}"
-        class="section process-steps color-{{ section.settings.color_scheme }}"
-        style="
-            --section-padding-top: {{ section.settings.padding_top }}px;
-            --section-padding-bottom: {{ section.settings.padding_bottom }}px;
-        "
-        {% if title_text != blank %}
-            aria-labelledby="ProcessStepsHeading-{{ section.id }}"
-        {% else %}
-            aria-label="{{ 'sections.process-steps.accessibility.region' | t }}"
-        {% endif %}
-    >
-        <div class="process-steps__container">
-            <div class="process-steps__frame">
-                <span class="process-steps__top-rule" aria-hidden="true"></span>
-                {%- render 'crosshair',
-                    x: '0',
-                    y: '0',
-                    size: 'sm',
-                    class: 'process-steps__crosshair'
-                -%}
-                {%- render 'crosshair',
-                    x: '100%',
-                    y: '0',
-                    size: 'sm',
-                    class: 'process-steps__crosshair'
-                -%}
+<section
+    data-section-id="{{ section.id }}"
+    class="section process-steps color-{{ section.settings.color_scheme }}"
+    style="
+        --section-padding-top: {{ section.settings.padding_top }}px;
+        --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+    "
+    {% if title_text != blank %}
+        aria-labelledby="ProcessStepsHeading-{{ section.id }}"
+    {% else %}
+        aria-label="{{ 'sections.process-steps.accessibility.region' | t }}"
+    {% endif %}
+>
+    <div class="process-steps__container">
+        <div class="process-steps__frame">
+            <span class="process-steps__top-rule" aria-hidden="true"></span>
+            {%- render 'crosshair',
+                x: '0',
+                y: '0',
+                size: 'sm',
+                class: 'process-steps__crosshair'
+            -%}
+            {%- render 'crosshair',
+                x: '100%',
+                y: '0',
+                size: 'sm',
+                class: 'process-steps__crosshair'
+            -%}
 
-                {%- if has_header -%}
-                    <div class="process-steps__header">
-                        {%- if label_text != blank -%}
-                            <p class="process-steps__label note-l @max-[109rem]/process-steps-frame:note-m @max-[91rem]/process-steps-frame:note-s">
-                                {{- label_text | escape -}}
-                            </p>
-                        {%- endif -%}
-                        {%- if title_text != blank -%}
-                            <h2
-                                id="ProcessStepsHeading-{{ section.id }}"
-                                class="process-steps__title title-xl title-wordmark @max-[125rem]/process-steps-frame:title-l @max-[125rem]/process-steps-frame:title-wordmark"
-                            >
-                                {{- title_text | escape -}}
-                            </h2>
-                        {%- endif -%}
-                    </div>
-                {%- endif -%}
+            {%- if has_header -%}
+                <div class="process-steps__header">
+                    {%- if label_text != blank -%}
+                        <p class="process-steps__label note-l @max-[109rem]/process-steps-frame:note-m @max-[91rem]/process-steps-frame:note-s">
+                            {{- label_text | escape -}}
+                        </p>
+                    {%- endif -%}
+                    {%- if title_text != blank -%}
+                        <h2
+                            id="ProcessStepsHeading-{{ section.id }}"
+                            class="process-steps__title title-xl title-wordmark @max-[125rem]/process-steps-frame:title-l @max-[125rem]/process-steps-frame:title-wordmark"
+                        >
+                            {{- title_text | escape -}}
+                        </h2>
+                    {%- endif -%}
+                </div>
+            {%- endif -%}
 
-                {%- if has_steps -%}
-                    <ol class="process-steps__timeline">
+            {%- if has_steps -%}
+                <ol class="process-steps__timeline">
+                    {%- if total_step_blocks == 0 -%}
+                        {%- for step_index in (1..4) -%}
+                            {%- assign ex_idx = step_index
+                                | minus: 1
+                                | modulo: example_titles.size
+                            -%}
+                            <li class="process-steps__step{% if step_index == 1 %} process-steps__step--first{% endif %}">
+                                <span
+                                    class="process-steps__dot{% if step_index == 1 %} process-steps__dot--active{% endif %}"
+                                    aria-hidden="true"
+                                ></span>
+                                <div class="process-steps__step-body">
+                                    <h3 class="process-steps__step-title title-s @max-[136rem]/process-steps-frame:title-xs">
+                                        {{- example_titles[ex_idx] -}}
+                                    </h3>
+                                    <p class="process-steps__step-copy copy-m @max-[116rem]/process-steps-frame:copy-s">
+                                        {{- example_copies[ex_idx] -}}
+                                    </p>
+                                </div>
+                            </li>
+                        {%- endfor -%}
+                    {%- else -%}
                         {%- assign step_index = 0 -%}
+                        {%- assign step_block_position = 0 -%}
                         {%- for block in section.blocks -%}
                             {%- if block.type == 'step' -%}
                                 {%- liquid
-                                    assign step_index = step_index | plus: 1
+                                    assign step_block_position = step_block_position | plus: 1
                                     assign step_title = block.settings.title | strip
                                     assign step_copy = block.settings.copy | strip
+                                    assign is_step_filled = false
+                                    if step_title != blank or step_copy != blank
+                                        assign is_step_filled = true
+                                    endif
                                 -%}
-                                <li
-                                    class="process-steps__step{% if step_index == 1 %} process-steps__step--first{% endif %}"
-                                    {{ block.shopify_attributes }}
-                                >
-                                    <span
-                                        class="process-steps__dot{% if step_index == 1 %} process-steps__dot--active{% endif %}"
-                                        aria-hidden="true"
-                                    ></span>
-                                    <div class="process-steps__step-body">
-                                        {%- if step_title != blank -%}
-                                            <h3 class="process-steps__step-title title-s @max-[136rem]/process-steps-frame:title-xs">
-                                                {{- step_title | escape -}}
-                                            </h3>
-                                        {%- endif -%}
-                                        {%- if step_copy != blank -%}
-                                            <p class="process-steps__step-copy copy-m @max-[116rem]/process-steps-frame:copy-s">
-                                                {{- step_copy | escape -}}
-                                            </p>
-                                        {%- endif -%}
-                                    </div>
-                                </li>
-                            {%- endif -%}
-                        {%- endfor -%}
-                    </ol>
-                {%- elsif request.design_mode -%}
-                    <p class="process-steps__empty copy-m">
-                        {{- 'sections.process-steps.placeholders.empty' | t -}}
-                    </p>
-                {%- endif -%}
-
-                {%- if has_ctas -%}
-                    <div class="process-steps__ctas">
-                        {%- for block in section.blocks -%}
-                            {%- if block.type == 'cta' -%}
-                                {%- liquid
-                                    assign cta_label = block.settings.label | strip
-                                    assign cta_url = block.settings.url
-                                -%}
-                                {%- if cta_label != blank and cta_url != blank -%}
-                                    <a
-                                        class="process-steps__cta"
-                                        href="{{ cta_url }}"
+                                {%- if is_step_filled -%}
+                                    {%- assign step_index = step_index | plus: 1 -%}
+                                    <li
+                                        class="process-steps__step{% if step_index == 1 %} process-steps__step--first{% endif %}"
                                         {{ block.shopify_attributes }}
                                     >
-                                        <span class="process-steps__cta-label label-m @max-[109rem]/process-steps-frame:label-s">
-                                            {{- cta_label | escape -}}
-                                        </span>
-                                        <span class="process-steps__cta-arrow" aria-hidden="true">
-                                            {%- render 'icons',
-                                                icon: 'icon-arrow-right',
-                                                size: 'sm',
-                                                class: 'process-steps__cta-arrow-svg'
-                                            -%}
-                                        </span>
-                                    </a>
+                                        <span
+                                            class="process-steps__dot{% if step_index == 1 %} process-steps__dot--active{% endif %}"
+                                            aria-hidden="true"
+                                        ></span>
+                                        <div class="process-steps__step-body">
+                                            {%- if step_title != blank -%}
+                                                <h3 class="process-steps__step-title title-s @max-[136rem]/process-steps-frame:title-xs">
+                                                    {{- step_title | escape -}}
+                                                </h3>
+                                            {%- endif -%}
+                                            {%- if step_copy != blank -%}
+                                                <p class="process-steps__step-copy copy-m @max-[116rem]/process-steps-frame:copy-s">
+                                                    {{- step_copy | escape -}}
+                                                </p>
+                                            {%- endif -%}
+                                        </div>
+                                    </li>
+                                {%- elsif show_blank_steps -%}
+                                    {%- liquid
+                                        assign step_index = step_index | plus: 1
+                                        assign ex_idx = step_block_position | minus: 1 | modulo: example_titles.size
+                                    -%}
+                                    <li
+                                        class="process-steps__step{% if step_index == 1 %} process-steps__step--first{% endif %}"
+                                        {{ block.shopify_attributes }}
+                                    >
+                                        <span
+                                            class="process-steps__dot{% if step_index == 1 %} process-steps__dot--active{% endif %}"
+                                            aria-hidden="true"
+                                        ></span>
+                                        <div class="process-steps__step-body">
+                                            <h3 class="process-steps__step-title title-s @max-[136rem]/process-steps-frame:title-xs">
+                                                {{- example_titles[ex_idx] -}}
+                                            </h3>
+                                            <p class="process-steps__step-copy copy-m @max-[116rem]/process-steps-frame:copy-s">
+                                                {{- example_copies[ex_idx] -}}
+                                            </p>
+                                        </div>
+                                    </li>
                                 {%- endif -%}
                             {%- endif -%}
                         {%- endfor -%}
-                    </div>
-                {%- endif -%}
-            </div>
+                    {%- endif -%}
+                </ol>
+            {%- endif -%}
+
+            {%- if has_ctas -%}
+                <div class="process-steps__ctas">
+                    {%- for block in section.blocks -%}
+                        {%- if block.type == 'cta' -%}
+                            {%- liquid
+                                assign cta_label = block.settings.label | strip
+                                assign cta_url = block.settings.url
+                            -%}
+                            {%- if cta_label != blank and cta_url != blank -%}
+                                <a
+                                    class="process-steps__cta"
+                                    href="{{ cta_url }}"
+                                    {{ block.shopify_attributes }}
+                                >
+                                    <span class="process-steps__cta-label label-m @max-[109rem]/process-steps-frame:label-s">
+                                        {{- cta_label | escape -}}
+                                    </span>
+                                    <span class="process-steps__cta-arrow" aria-hidden="true">
+                                        {%- render 'icons',
+                                            icon: 'icon-arrow-right',
+                                            size: 'sm',
+                                            class: 'process-steps__cta-arrow-svg'
+                                        -%}
+                                    </span>
+                                </a>
+                            {%- endif -%}
+                        {%- endif -%}
+                    {%- endfor -%}
+                </div>
+            {%- endif -%}
         </div>
-    </section>
-{%- endif -%}
+    </div>
+</section>
 
 {% stylesheet %}
     .section.process-steps {
@@ -361,12 +448,6 @@
     .process-steps__cta-arrow-svg svg {
         width: 100%;
         height: 100%;
-    }
-
-    .process-steps__empty {
-        margin: 0;
-        padding: var(--spacing-step-m) var(--spacing-step-xl);
-        color: var(--color-subtle);
     }
 
     @container process-steps-frame (max-width: 76rem) {

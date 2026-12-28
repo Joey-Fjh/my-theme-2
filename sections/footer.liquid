@@ -20,21 +20,14 @@
     assign brand_tagline_val = brand_tagline_raw | escape | newline_to_br
 
     assign link_block_count = 0
-    assign populated_link_columns = 0
     for block in section.blocks
         if block.type == 'link_column'
             assign link_block_count = link_block_count | plus: 1
-            assign check_menu = block.settings.menu
-            if check_menu != blank and check_menu.links != blank
-                assign populated_link_columns = populated_link_columns | plus: 1
-            endif
         endif
     endfor
 
     assign has_link_columns = false
-    if populated_link_columns > 0
-        assign has_link_columns = true
-    elsif request.design_mode and link_block_count > 0
+    if link_block_count > 0
         assign has_link_columns = true
     endif
 
@@ -73,6 +66,32 @@
     if settings.social_instagram_link != blank or settings.social_youtube_link != blank or settings.social_twitter_link != blank or settings.social_facebook_link != blank or settings.social_tiktok_link != blank or settings.social_pinterest_link != blank
         assign has_social_links = true
     endif
+
+    assign ft_h1 = 'sections.footer.examples.column_1_heading' | t
+    assign ft_h2 = 'sections.footer.examples.column_2_heading' | t
+    assign ft_h3 = 'sections.footer.examples.column_3_heading' | t
+    assign example_col_headings = ft_h1 | append: '||' | append: ft_h2 | append: '||' | append: ft_h3 | split: '||'
+
+    assign ft_c1_1 = 'sections.footer.examples.column_1_link_1' | t
+    assign ft_c1_2 = 'sections.footer.examples.column_1_link_2' | t
+    assign ft_c1_3 = 'sections.footer.examples.column_1_link_3' | t
+    assign ft_c1_4 = 'sections.footer.examples.column_1_link_4' | t
+    assign ft_c1_5 = 'sections.footer.examples.column_1_link_5' | t
+    assign example_col_1_links = ft_c1_1 | append: '||' | append: ft_c1_2 | append: '||' | append: ft_c1_3 | append: '||' | append: ft_c1_4 | append: '||' | append: ft_c1_5 | split: '||'
+
+    assign ft_c2_1 = 'sections.footer.examples.column_2_link_1' | t
+    assign ft_c2_2 = 'sections.footer.examples.column_2_link_2' | t
+    assign ft_c2_3 = 'sections.footer.examples.column_2_link_3' | t
+    assign ft_c2_4 = 'sections.footer.examples.column_2_link_4' | t
+    assign ft_c2_5 = 'sections.footer.examples.column_2_link_5' | t
+    assign example_col_2_links = ft_c2_1 | append: '||' | append: ft_c2_2 | append: '||' | append: ft_c2_3 | append: '||' | append: ft_c2_4 | append: '||' | append: ft_c2_5 | split: '||'
+
+    assign ft_c3_1 = 'sections.footer.examples.column_3_link_1' | t
+    assign ft_c3_2 = 'sections.footer.examples.column_3_link_2' | t
+    assign ft_c3_3 = 'sections.footer.examples.column_3_link_3' | t
+    assign ft_c3_4 = 'sections.footer.examples.column_3_link_4' | t
+    assign ft_c3_5 = 'sections.footer.examples.column_3_link_5' | t
+    assign example_col_3_links = ft_c3_1 | append: '||' | append: ft_c3_2 | append: '||' | append: ft_c3_3 | append: '||' | append: ft_c3_4 | append: '||' | append: ft_c3_5 | split: '||'
 -%}
 
 <footer
@@ -96,65 +115,97 @@
 
             {%- if has_link_columns -%}
                 <div class="footer__columns">
+                    {%- assign menu_col_index = 0 -%}
                     {%- for block in section.blocks -%}
                         {%- if block.type == 'link_column' -%}
-                            {%- assign links_menu = block.settings.menu -%}
-                            {%- if links_menu != blank and links_menu.links != blank -%}
-                                {%- assign col_heading_raw = block.settings.heading | strip -%}
-                                {%- assign panel_id = 'footer-col-panel-' | append: block.id -%}
-                                <div
-                                    class="footer__column"
-                                    x-data="accordion"
-                                    data-module-id="accordion"
-                                    data-initial-active="null"
-                                    :data-accordion-ready="true"
-                                    {{ block.shopify_attributes }}
-                                >
-                                    <h2 class="footer__heading title-xs">
-                                        <span class="footer__heading-text">
+                            {%- liquid
+                                assign menu_col_index = menu_col_index | plus: 1
+                                assign links_menu = block.settings.menu
+                                assign has_menu_links = false
+                                if links_menu != blank and links_menu.links != blank
+                                    assign has_menu_links = true
+                                endif
+                                assign col_heading_raw = block.settings.heading | strip
+                                assign col_heading_fallback = ''
+                                if col_heading_raw == blank and has_menu_links == false
+                                    if menu_col_index <= example_col_headings.size
+                                        assign col_heading_idx = menu_col_index | minus: 1
+                                        assign col_heading_fallback = example_col_headings[col_heading_idx]
+                                    else
+                                        assign col_heading_fallback = 'sections.footer.examples.column_heading' | t
+                                    endif
+                                endif
+                                assign example_links = '' | split: ','
+                                if has_menu_links == false
+                                    case menu_col_index
+                                        when 1
+                                            assign example_links = example_col_1_links
+                                        when 2
+                                            assign example_links = example_col_2_links
+                                        when 3
+                                            assign example_links = example_col_3_links
+                                    endcase
+                                endif
+                                assign panel_id = 'footer-col-panel-' | append: block.id
+                            -%}
+                            <div
+                                class="footer__column"
+                                x-data="accordion"
+                                data-module-id="accordion"
+                                data-initial-active="null"
+                                :data-accordion-ready="true"
+                                {{ block.shopify_attributes }}
+                            >
+                                <h2 class="footer__heading title-xs">
+                                    <span class="footer__heading-text">
+                                        {%- if col_heading_raw != blank -%}
+                                            {{- block.settings.heading -}}
+                                        {%- elsif has_menu_links -%}
+                                            {{- links_menu.title | escape -}}
+                                        {%- else -%}
+                                            {{- col_heading_fallback -}}
+                                        {%- endif -%}
+                                    </span>
+                                    <button
+                                        type="button"
+                                        class="footer__accordion-trigger"
+                                        data-index="0"
+                                        @click="toggle($el.dataset.index)"
+                                        :aria-expanded="isActive($el.dataset.index)"
+                                        aria-controls="{{ panel_id }}"
+                                    >
+                                        <span class="footer__accordion-label">
                                             {%- if col_heading_raw != blank -%}
-                                                {{- block.settings.heading -}}
-                                            {%- else -%}
+                                                {{- block.settings.heading | strip_html -}}
+                                            {%- elsif has_menu_links -%}
                                                 {{- links_menu.title | escape -}}
+                                            {%- else -%}
+                                                {{- col_heading_fallback -}}
                                             {%- endif -%}
                                         </span>
-                                        <button
-                                            type="button"
-                                            class="footer__accordion-trigger"
+                                        <span
+                                            class="footer__accordion-icon"
                                             data-index="0"
-                                            @click="toggle($el.dataset.index)"
-                                            :aria-expanded="isActive($el.dataset.index)"
-                                            aria-controls="{{ panel_id }}"
+                                            :class="isActive($el.dataset.index) && 'is-active'"
+                                            aria-hidden="true"
                                         >
-                                            <span class="footer__accordion-label">
-                                                {%- if col_heading_raw != blank -%}
-                                                    {{- block.settings.heading | strip_html -}}
-                                                {%- else -%}
-                                                    {{- links_menu.title | escape -}}
-                                                {%- endif -%}
-                                            </span>
-                                            <span
-                                                class="footer__accordion-icon"
-                                                data-index="0"
-                                                :class="isActive($el.dataset.index) && 'is-active'"
-                                                aria-hidden="true"
-                                            >
-                                                {% render 'icons',
-                                                    icon: 'icon-chevron-down',
-                                                    size: 'xs'
-                                                %}
-                                            </span>
-                                        </button>
-                                    </h2>
+                                            {% render 'icons',
+                                                icon: 'icon-chevron-down',
+                                                size: 'xs'
+                                            %}
+                                        </span>
+                                    </button>
+                                </h2>
 
-                                    <div
-                                        id="{{ panel_id }}"
-                                        class="footer__panel"
-                                        data-index="0"
-                                        :class="!isActive($el.dataset.index) && 'is-collapsed'"
-                                    >
-                                        <div class="footer__panel-inner">
-                                            <ul class="footer__list" role="list">
+                                <div
+                                    id="{{ panel_id }}"
+                                    class="footer__panel"
+                                    data-index="0"
+                                    :class="!isActive($el.dataset.index) && 'is-collapsed'"
+                                >
+                                    <div class="footer__panel-inner">
+                                        <ul class="footer__list" role="list">
+                                            {%- if has_menu_links -%}
                                                 {%- for link in links_menu.links -%}
                                                     <li class="footer__item">
                                                         <a
@@ -165,34 +216,30 @@
                                                         </a>
                                                     </li>
                                                 {%- endfor -%}
-                                            </ul>
-                                        </div>
+                                            {%- elsif example_links.size > 0 -%}
+                                                {%- for example_link in example_links -%}
+                                                    <li class="footer__item">
+                                                        <span class="footer__link copy-m">
+                                                            {{- example_link -}}
+                                                        </span>
+                                                    </li>
+                                                {%- endfor -%}
+                                            {%- else -%}
+                                                {%- for i in (1..4) -%}
+                                                    <li class="footer__item">
+                                                        <span class="footer__link copy-m">
+                                                            {{-
+                                                                'sections.footer.examples.link'
+                                                                | t: number: i
+                                                            -}}
+                                                        </span>
+                                                    </li>
+                                                {%- endfor -%}
+                                            {%- endif -%}
+                                        </ul>
                                     </div>
                                 </div>
-                            {%- elsif request.design_mode -%}
-                                {%- assign col_heading_raw = block.settings.heading | strip -%}
-                                <div
-                                    class="footer__column footer__column--preview"
-                                    {{ block.shopify_attributes }}
-                                >
-                                    <h2 class="footer__heading title-xs">
-                                        <span class="footer__heading-text">
-                                            {%- if col_heading_raw != blank -%}
-                                                {{- block.settings.heading -}}
-                                            {%- else -%}
-                                                {{- 'sections.footer.preview.column_heading' | t -}}
-                                            {%- endif -%}
-                                        </span>
-                                    </h2>
-                                    <ul class="footer__list" role="list" aria-hidden="true">
-                                        {%- for i in (1..4) -%}
-                                            <li class="footer__item">
-                                                <span class="footer__placeholder-bar"></span>
-                                            </li>
-                                        {%- endfor -%}
-                                    </ul>
-                                </div>
-                            {%- endif -%}
+                            </div>
                         {%- endif -%}
                     {%- endfor -%}
                 </div>
@@ -628,15 +675,8 @@
         transition: color var(--motion-duration-fast) var(--motion-ease-default);
     }
 
-    .footer__placeholder-bar {
-        display: block;
-        width: 70%;
-        height: 1rem;
-        background-color: var(--color-surface-muted);
-    }
-
     @media (hover: hover) and (pointer: fine) {
-        .footer__link:hover,
+        a.footer__link:hover,
         .footer__legal-link:hover,
         .footer__social-link:hover {
             color: rgb(var(--color-accent-background));

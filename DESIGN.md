@@ -141,7 +141,7 @@ Controls, inputs, cards, and technical panels are **square (`0px` radius)**. Cir
 
 ## Components
 
-Homepage sections follow the 2026-11-29 **Theme-block model**: each section owns color scheme, vertical padding, width mode, line system (rules, crosshairs, end markers, dimension lines, Hero arcs), and defining grid. Slots accept `@theme` blocks (free content) or static/private `_` blocks (fixed structure), nesting at most section → slot or `group` → content block. Shared defaults across sections: image-measured dimensions on the `1642px` canvas are `approx.`; images use `snippets/image.liquid`, icons use `snippets/icons.liquid`; unconfigured sections hide on the public storefront (minimal selectable shell/placeholder only in `request.design_mode`) except where a component defines its own fallback below (Header, Footer, and Hero's neutral ring or text-led layout), and never render merchant setup copy. Five-question classification: **Q1 (Dynamic)** add, remove, reorder, or repeat? (Yes → dynamic block; No → section setting or static block.) **Q2 (Reuse)** reused with the same meaning in two or more sections? (Yes → public `@theme` block; No → private `_block`.) **Q3 (Granularity)** always appears as a fixed group? (Yes → one block with settings.) **Q4 (Behavior/Data)** carries interactive behavior or structured domain data? (Yes → section-owned or dedicated block.) **Q5 (Layout safety)** arbitrary insertion breaks layout? (Yes → restrict accepted block types on the section/slot.)
+Homepage sections follow the 2026-11-29 **Theme-block model**: each section owns color scheme, vertical padding, width mode, line system (rules, crosshairs, end markers, dimension lines, Hero arcs), and defining grid. Slots accept `@theme` blocks (free content) or static/private `_` blocks (fixed structure), nesting at most section → slot or `group` → content block. Shared defaults across sections: image-measured dimensions on the `1642px` canvas are `approx.`; images use `snippets/image.liquid`, icons use `snippets/icons.liquid`; unconfigured sections show neutral example content, on the storefront as in the editor (user, 2026-12-27, after `my-theme-1`), unless a component defines its own fallback below; they never render merchant setup copy. Five-question classification: **Q1 (Dynamic)** add, remove, reorder, or repeat? (Yes → dynamic block; No → section setting or static block.) **Q2 (Reuse)** reused with the same meaning in two or more sections? (Yes → public `@theme` block; No → private `_block`.) **Q3 (Granularity)** always appears as a fixed group? (Yes → one block with settings.) **Q4 (Behavior/Data)** carries interactive behavior or structured domain data? (Yes → section-owned or dedicated block.) **Q5 (Layout safety)** arbitrary insertion breaks layout? (Yes → restrict accepted block types on the section/slot.)
 
 ### 1. Header
 
@@ -173,7 +173,7 @@ Homepage sections follow the 2026-11-29 **Theme-block model**: each section owns
 - **Media:** Tiles `mode: 'frame'`, `fit: 'cover'`: `wide` (`16:9`) wider tiles, `landscape` (`4:3`) narrower tiles (or all `landscape` on narrow/tablet for legibility).
 - **States:** Static default. Optional enhancement (deferred unless scoped): clicking/focusing an index row (`01`–`04`) highlights its tile with a cobalt outline without hiding others; no hover-only info.
 - **Blocks (Q1–Q5 → Result):** Q1 dynamic items (typically 4); Q2 section-specific tile + index + caption; Q3 number, label, photo, caption title/subtitle/corner = one block; Q4 paired data rendered to index + mosaic; Q5 `_material-item` only (max 4, or clean 2-col continuation). **Result:** Section owns header, lede, scheme, padding, rules, crosshairs; dynamic private `_material-item` blocks supply paired items.
-- **No-data:** No items → hide section live. Missing image → neutral framed placeholder in Theme Editor only; live keeps quiet paper surface with caption intact (or omits unconfigured tile).
+- **No-data:** No items → four tiles with this design's captions. Missing image → neutral placeholder art, caption intact.
 
 ### 5. Featured / Virtual Try-On Ready (`04 /`)
 
@@ -181,7 +181,7 @@ Homepage sections follow the 2026-11-29 **Theme-block model**: each section owns
 - **Media:** Packshots `mode: 'frame'`, `aspect_ratio: 'adapt'` (global `product_card_image_ratio` = `adapt`, fallback `landscape`), `fit: 'contain'` on the paper surface so full frame silhouettes never clip.
 - **States:** Card links (`VIEW DETAILS →`, title/image): cobalt default, underline/shift hover (`can-hover`), focus outline. Swatches, heart, Virtual Try-On badge are **flagged commerce capabilities** (see Commerce capabilities); omit when unbuilt/unscoped rather than rendering dead buttons.
 - **Blocks (Q1–Q5 → Result):** Q1 `product_list` / `collection` setting, or dynamic blocks if hand-curated with per-card overrides; Q2 reused across Featured/Collection/Search → shared `snippets/product-card.liquid` (or private `_featured-product` delegating to it); Q3 fixed product group (image, title, subtitle, price, link); Q4 backed by Shopify `product` objects, pricing, URLs, and future variant/swatch behavior → section + product-card snippet; Q5 product items only. **Result:** Section owns header, optional right note, `product_list` / `collection` (or `_featured-product` blocks), rules, crosshairs; cards render via `snippets/product-card.liquid`.
-- **No-data:** Empty selection/collection → hide section live (skeleton/placeholder cards in Editor only). Never render fake prices, ratings, or `"Select products in Theme Editor"` live.
+- **No-data:** Empty selection → three example cards (`Example product 1`, finish, placeholder art, price, swatches, details label), not clickable, without rating or try-on badge. One or two products → only those.
 
 ### 6. Service strip
 
@@ -189,7 +189,7 @@ Homepage sections follow the 2026-11-29 **Theme-block model**: each section owns
 - **Media:** Monochrome outline icons (`24–28px`, no raster ratios).
 - **States:** Static default; if an item is given an optional link in a future batch, it uses native link hover/focus states with a 48×48 CSS px touch target.
 - **Blocks (Q1–Q5 → Result):** Q1 dynamic promises (3–4); Q2 strip-specific (unless PDP-reused later); Q3 icon + title + subtitle = one block (`icon`, `title`, `description`); Q4 presentational copy/icon; Q5 `_service-item` only (recommended max 4). **Result:** Section owns grid, vertical dividers between items, bottom rule, end crosshairs; dynamic private `_service-item` blocks supply items.
-- **No-data:** Zero non-blank titles → hide section live; omit blank descriptions. Omit `VIRTUAL TRY-ON` in default preset unless try-on is live (see Commerce capabilities).
+- **No-data:** No filled item → `Fit`, `Lenses`, `Shipping`, `Returns`; omit blank descriptions. Omit `VIRTUAL TRY-ON` in default preset unless try-on is live (see Commerce capabilities).
 
 ### 7. Optician Endorsement (`05 /`)
 
@@ -197,8 +197,7 @@ Homepage sections follow the 2026-11-29 **Theme-block model**: each section owns
 - **Media:** Portrait `mode: 'frame'`, `aspect_ratio: 'portrait'` (`4:5`), `fit: 'cover'` (or bottom-anchored `contain` for top-breaking cut-out).
 - **States:** Static editorial quote; no interactive controls.
 - **Blocks (Q1–Q5 → Result):** Q1 single curated quote, body, attribution, and portrait → Section settings (or fixed static blocks); Q2 unique frosted card → no `@theme` blocks; Q3 fixed unit; Q4 `<figure>`, `<blockquote>`, `<figcaption>` → section-owned; Q5 no `@theme` blocks. **Result:** Section settings own all fields (`section_number`, `kicker`, `quote`, `body`, `author_name`, `author_role`, `portrait`, `color_scheme`, `padding_top`, `padding_bottom`) plus the frosted panel frame and editorial wash.
-- **No-data:** Blank `quote` or `author_name` → **hide entire section live** (neutral preview in Editor only). Blank `portrait` with valid quote/author → text-only collapse (`--text-only`).
-  - **Counterexample (defect to eliminate):** Current `sections/optician-endorsement.liquid` (via `locales/en.default.json`) renders `"OPTICIAN ENDORSEMENT PENDING."` and `"Add a verified optical specialist quotation and attribution in Theme Editor."` live when `section_number`/`kicker` is pre-filled in `templates/index.json` without a quote.
+- **No-data:** Blank `quote` → obvious placeholder text (`Endorsement quote text.`, `Author name`), never a realistic name or title. Blank `portrait` with valid quote/author → text-only collapse (`--text-only`).
 
 ### 8. Footer
 
@@ -206,7 +205,7 @@ Homepage sections follow the 2026-11-29 **Theme-block model**: each section owns
 - **Media:** Optional logo `mode: 'natural'`, `aspect_ratio: 'adapt'`, `fit: 'contain'`.
 - **States:** Links: ink default, cobalt/underline hover, focus ring. Email: `1px` `--color-line` border on paper, cobalt/ink focus outline, `scheme-1-error-*` / `scheme-1-success-*` feedback. Submit: `#2320ED` with `#FCFCFC` arrow, darkened/ink hover (`can-hover`), focus outline, disabled/submitting state.
 - **Blocks (Q1–Q5 → Result):** Q1 dynamic columns; Q2 footer-specific `_footer-brand`, `_footer-menu`, `_footer-newsletter` (or retained section blocks until migration); Q3 one block per column group (heading + `link_list`, or heading + description + customer form); Q4 `{% form 'customer' %}` (unverified in this session without Shopify Dev MCP) and `link_list`; Q5 footer column blocks only. **Result:** Section owns top/lower rules, 5-col grid, copyright, legal/policy links, social icons; dynamic private blocks supply brand, menus, newsletter.
-- **No-data:** No menus → render brand + copyright cleanly without empty columns. Omit unassigned social links; newsletter renders only when enabled and scoped.
+- **No-data:** Column without a menu → this design's link names as plain text. Omit unassigned social links; newsletter renders only when enabled and scoped.
 
 ## Responsive behavior
 
@@ -330,9 +329,9 @@ Follows `docs/references/architecture/motion-architecture.md`:
 - **Do** keep all structural lines (frame, rules, crosshairs, overhangs, dimension lines, Hero arcs) on enclosing section frames, never content blocks.
 - **Do** keep `#2320ED` sparse and purposeful (selected states, dimension callouts, Hero arcs, section slashes, actionable links).
 - **Do** keep copy, labels, and schema strings in locale keys, and live text live (never bake headings/specs/CTAs into images).
-- **Do** hide unconfigured sections on storefront and restrict neutral placeholders to `request.design_mode`.
+- **Do** show unconfigured sections with this design's layout and copy as example content, not clickable, without ratings, real names or service promises.
 - **Don't** render merchant setup copy (`"OPTICIAN ENDORSEMENT PENDING."`, `"Add a verified ... in Theme Editor."`) on the public storefront.
-- **Don't** invent brand hex values, font files, or commerce features beyond the decisions in Commerce capabilities, and never render sample ratings, prices, or try-on claims without real data.
+- **Don't** invent brand hex values, font files, or commerce features beyond the decisions in Commerce capabilities, and never render sample ratings, realistic sample products, or try-on claims without real data.
 - **Don't** round standard buttons, inputs, or product cards; keep square geometry outside circular Hero/swatch/badge shapes and the isolated Endorsement panel.
 - **Don't** bypass the settings-to-token chain with raw hex values or literal type sizes in section CSS.
 

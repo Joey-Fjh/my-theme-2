@@ -2,48 +2,78 @@
     Renders a single Material & Detail mosaic tile with a responsive cover image (or placeholder)
     and an optional overlaid two-line caption positioned by `caption_position`.
 
-    @param {object} block - The `material_item` block object (provides `settings` and `shopify_attributes`).
-    @param {number} [fallback_index] - 1-based position used when `block.settings.index_label` is blank.
+    @param {object} [block] - The `material_item` block object (provides `settings` and `shopify_attributes`).
+    @param {number} [fallback_index] - 1-based position used when `block.settings.index_label` is blank or for example tiles.
+    @param {boolean} [is_example] - Render neutral example content with placeholder art.
+    @param {string} [example_caption_title] - Example caption heading passed by the section.
+    @param {string} [example_caption_subtitle] - Example caption subtitle passed by the section.
+    @param {string} [example_caption_position] - Example caption position when no block is present.
 
     @example
     {% render 'material-tile', block: block, fallback_index: forloop.index %}
 {% enddoc %}
 
 {%- liquid
-    assign item_index_label = block.settings.index_label | strip
+    assign tile_index = fallback_index | default: 1 | plus: 0
+    if tile_index < 1
+        assign tile_index = 1
+    endif
+    assign placeholder_num = tile_index | minus: 1 | modulo: 6 | plus: 1
+    assign placeholder_key = 'collection-' | append: placeholder_num
+
+    assign item_index_label = ''
+    if block != blank
+        assign item_index_label = block.settings.index_label | strip
+    endif
     if item_index_label == blank and fallback_index != blank
-        assign item_index_label = fallback_index | prepend: '0'
+        assign item_index_label = tile_index | prepend: '0'
     endif
 
-    assign cap_title = block.settings.caption_title | strip
-    if cap_title == blank
-        assign cap_title = block.settings.title | strip
-    endif
-    assign cap_sub = block.settings.subtitle | strip
-
-    assign item_has_caption = false
-    if cap_title != blank or cap_sub != blank
-        assign item_has_caption = true
-    endif
-
-    assign item_alt = ''
-    if block.settings.image != blank
-        if block.settings.image.alt != blank
-            assign item_alt = block.settings.image.alt | escape
-        elsif item_has_caption == false
-            assign item_alt = block.settings.title | strip | escape
+    if is_example
+        assign cap_title = example_caption_title | strip
+        assign cap_sub = example_caption_subtitle | strip
+        assign item_has_caption = false
+        if cap_title != blank or cap_sub != blank
+            assign item_has_caption = true
         endif
-    endif
+        assign item_alt = ''
+        assign caption_pos = example_caption_position | default: 'top_start'
+        if block != blank and block.settings.caption_position != blank
+            assign caption_pos = block.settings.caption_position
+        endif
+    else
+        assign cap_title = block.settings.caption_title | strip | escape
+        if cap_title == blank
+            assign cap_title = block.settings.title | strip | escape
+        endif
+        assign cap_sub = block.settings.subtitle | strip | escape
 
-    assign caption_pos = block.settings.caption_position | default: 'top_start'
+        assign item_has_caption = false
+        if cap_title != blank or cap_sub != blank
+            assign item_has_caption = true
+        endif
+
+        assign item_alt = ''
+        if block.settings.image != blank
+            if block.settings.image.alt != blank
+                assign item_alt = block.settings.image.alt | escape
+            elsif item_has_caption == false
+                assign item_alt = block.settings.title | strip | escape
+            endif
+        endif
+
+        assign caption_pos = block.settings.caption_position | default: 'top_start'
+    endif
 -%}
 
 <figure
     class="material-detail__tile"
     data-caption-position="{{ caption_pos }}"
-    {{ block.shopify_attributes }}
+    {% if block != blank %}
+        {{- block.shopify_attributes -}}
+    {% endif %}
 >
-    {%- if block.settings.image != blank -%}
+    {%- if is_example == false and block.settings.image != blank -%}
         {% render 'image',
             image: block.settings.image,
             mode: 'frame',
@@ -58,7 +88,7 @@
         {% render 'image',
             aspect_ratio: 'landscape',
             mode: 'frame',
-            placeholder_key: 'collection-1',
+            placeholder_key: placeholder_key,
             placeholder_style: 'plain',
             wrapper_class: 'material-detail__media'
         %}
@@ -71,12 +101,12 @@
                     {%- if item_index_label != blank -%}
                         {{- item_index_label | escape }} /
                     {% endif -%}
-                    {{- cap_title | escape -}}
+                    {{- cap_title -}}
                 </span>
             {%- endif -%}
             {%- if cap_sub != blank -%}
                 <span class="material-detail__caption-sub">
-                    {{- cap_sub | escape -}}
+                    {{- cap_sub -}}
                 </span>
             {%- endif -%}
         </figcaption>

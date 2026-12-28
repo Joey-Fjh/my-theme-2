@@ -1096,6 +1096,11 @@
         padding: 0;
     }
 
+    .header__account shopify-account::part(signed-out-avatar):focus-visible {
+        outline: 2px solid rgb(var(--color-foreground));
+        outline-offset: 2px;
+    }
+
     .header__account-icon {
         display: inline-flex;
         align-items: center;
@@ -1458,6 +1463,11 @@
         width: 4.4rem;
         height: 4.4rem;
         padding: 0;
+    }
+
+    .header__drawer-account shopify-account::part(signed-out-avatar):focus-visible {
+        outline: 2px solid rgb(var(--color-foreground));
+        outline-offset: 2px;
     }
 
     .header__drawer-utilities .localization-switcher {

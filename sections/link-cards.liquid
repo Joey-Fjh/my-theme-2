@@ -1,42 +1,108 @@
 {%- liquid
-    assign has_cards = false
-    if section.blocks.size > 0
-        assign has_cards = true
+    assign block_count = section.blocks.size
+    assign filled_count = 0
+    for block in section.blocks
+        assign check_title = block.settings.title | strip
+        assign check_copy = block.settings.copy | strip
+        if check_title != blank or check_copy != blank
+            assign filled_count = filled_count | plus: 1
+        endif
+    endfor
+
+    assign section_is_blank = false
+    if filled_count == 0
+        assign section_is_blank = true
     endif
+
+    assign show_blank_blocks = false
+    if section_is_blank or request.design_mode
+        assign show_blank_blocks = true
+    endif
+
+    assign lc_t1 = 'sections.link-cards.examples.card_1_title' | t
+    assign lc_t2 = 'sections.link-cards.examples.card_2_title' | t
+    assign lc_t3 = 'sections.link-cards.examples.card_3_title' | t
+    assign lc_t4 = 'sections.link-cards.examples.card_4_title' | t
+    assign example_titles = lc_t1 | append: '||' | append: lc_t2 | append: '||' | append: lc_t3 | append: '||' | append: lc_t4 | split: '||'
+
+    assign lc_c1 = 'sections.link-cards.examples.card_1_copy' | t
+    assign lc_c2 = 'sections.link-cards.examples.card_2_copy' | t
+    assign lc_c3 = 'sections.link-cards.examples.card_3_copy' | t
+    assign lc_c4 = 'sections.link-cards.examples.card_4_copy' | t
+    assign example_copies = lc_c1 | append: '||' | append: lc_c2 | append: '||' | append: lc_c3 | append: '||' | append: lc_c4 | split: '||'
+
+    assign example_icons = 'icon-eyewear,icon-frame-focus,icon-cube,icon-leaf' | split: ','
 -%}
 
-{%- if has_cards or request.design_mode -%}
-    <section
-        data-section-id="{{ section.id }}"
-        class="section link-cards color-{{ section.settings.color_scheme }}"
-        style="
-            --section-padding-top: {{ section.settings.padding_top }}px;
-            --section-padding-bottom: {{ section.settings.padding_bottom }}px;
-        "
-        aria-label="{{ 'sections.link-cards.accessibility.region' | t }}"
-    >
-        <div class="link-cards__container">
-            <div class="link-cards__frame">
-                {%- if has_cards -%}
-                    <div class="link-cards__grid">
-                        {%- for block in section.blocks -%}
-                            {%- liquid
-                                assign card_title = block.settings.title | strip
-                                assign card_copy = block.settings.copy | strip
-                                assign card_url = block.settings.url
-                                assign card_icon = block.settings.icon | default: 'none'
-                                assign icon_file = ''
-                                case card_icon
-                                    when 'eyewear'
-                                        assign icon_file = 'icon-eyewear'
-                                    when 'frame_focus'
-                                        assign icon_file = 'icon-frame-focus'
-                                    when 'cube'
-                                        assign icon_file = 'icon-cube'
-                                    when 'leaf'
-                                        assign icon_file = 'icon-leaf'
-                                endcase
-                            -%}
+<section
+    data-section-id="{{ section.id }}"
+    class="section link-cards color-{{ section.settings.color_scheme }}"
+    style="
+        --section-padding-top: {{ section.settings.padding_top }}px;
+        --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+    "
+    aria-label="{{ 'sections.link-cards.accessibility.region' | t }}"
+>
+    <div class="link-cards__container">
+        <div class="link-cards__frame">
+            <div class="link-cards__grid">
+                {%- if block_count == 0 -%}
+                    {%- for idx in (1..4) -%}
+                        {%- liquid
+                            assign ex_idx = idx | minus: 1 | modulo: example_titles.size
+                            assign ex_icon_file = example_icons[ex_idx]
+                        -%}
+                        <div class="link-cards__card">
+                            <span class="link-cards__icon" aria-hidden="true">
+                                {%- if ex_icon_file != blank -%}
+                                    {%- render 'icons',
+                                        icon: ex_icon_file,
+                                        size: 'md',
+                                        class: 'link-cards__icon-svg'
+                                    -%}
+                                {%- endif -%}
+                            </span>
+                            <span class="link-cards__body">
+                                <span class="link-cards__title copy-xl @max-[124rem]/link-cards-frame:copy-l @max-[99rem]/link-cards-frame:copy-m">
+                                    {{- example_titles[ex_idx] -}}
+                                </span>
+                                <span class="link-cards__copy copy-m @max-[112rem]/link-cards-frame:copy-s">
+                                    {{- example_copies[ex_idx] -}}
+                                </span>
+                            </span>
+                            <span class="link-cards__arrow" aria-hidden="true">
+                                {%- render 'icons',
+                                    icon: 'icon-arrow-right',
+                                    size: 'sm',
+                                    class: 'link-cards__arrow-svg'
+                                -%}
+                            </span>
+                        </div>
+                    {%- endfor -%}
+                {%- else -%}
+                    {%- for block in section.blocks -%}
+                        {%- liquid
+                            assign card_title = block.settings.title | strip
+                            assign card_copy = block.settings.copy | strip
+                            assign card_url = block.settings.url
+                            assign card_icon = block.settings.icon | default: 'none'
+                            assign is_card_filled = false
+                            if card_title != blank or card_copy != blank
+                                assign is_card_filled = true
+                            endif
+                            assign icon_file = ''
+                            case card_icon
+                                when 'eyewear'
+                                    assign icon_file = 'icon-eyewear'
+                                when 'frame_focus'
+                                    assign icon_file = 'icon-frame-focus'
+                                when 'cube'
+                                    assign icon_file = 'icon-cube'
+                                when 'leaf'
+                                    assign icon_file = 'icon-leaf'
+                            endcase
+                        -%}
+                        {%- if is_card_filled -%}
                             {%- if card_url != blank and card_title != blank -%}
                                 <a
                                     class="link-cards__card link-cards__card--link"
@@ -74,10 +140,7 @@
                                     </span>
                                 </a>
                             {%- else -%}
-                                <div
-                                    class="link-cards__card"
-                                    {{ block.shopify_attributes }}
-                                >
+                                <div class="link-cards__card" {{ block.shopify_attributes }}>
                                     <span class="link-cards__icon" aria-hidden="true">
                                         {%- if icon_file != blank -%}
                                             {%- render 'icons',
@@ -101,31 +164,61 @@
                                     </span>
                                 </div>
                             {%- endif -%}
-                        {%- endfor -%}
-                    </div>
-                {%- elsif request.design_mode -%}
-                    <p class="link-cards__empty copy-m">
-                        {{- 'sections.link-cards.placeholders.empty' | t -}}
-                    </p>
+                        {%- elsif show_blank_blocks -%}
+                            {%- liquid
+                                assign ex_idx = forloop.index0 | modulo: example_titles.size
+                                assign ex_icon_file = icon_file
+                                if ex_icon_file == blank
+                                    assign ex_icon_file = example_icons[ex_idx]
+                                endif
+                            -%}
+                            <div class="link-cards__card" {{ block.shopify_attributes }}>
+                                <span class="link-cards__icon" aria-hidden="true">
+                                    {%- if ex_icon_file != blank -%}
+                                        {%- render 'icons',
+                                            icon: ex_icon_file,
+                                            size: 'md',
+                                            class: 'link-cards__icon-svg'
+                                        -%}
+                                    {%- endif -%}
+                                </span>
+                                <span class="link-cards__body">
+                                    <span class="link-cards__title copy-xl @max-[124rem]/link-cards-frame:copy-l @max-[99rem]/link-cards-frame:copy-m">
+                                        {{- example_titles[ex_idx] -}}
+                                    </span>
+                                    <span class="link-cards__copy copy-m @max-[112rem]/link-cards-frame:copy-s">
+                                        {{- example_copies[ex_idx] -}}
+                                    </span>
+                                </span>
+                                <span class="link-cards__arrow" aria-hidden="true">
+                                    {%- render 'icons',
+                                        icon: 'icon-arrow-right',
+                                        size: 'sm',
+                                        class: 'link-cards__arrow-svg'
+                                    -%}
+                                </span>
+                            </div>
+                        {%- endif -%}
+                    {%- endfor -%}
                 {%- endif -%}
-
-                <span class="link-cards__rule" aria-hidden="true"></span>
-                {%- render 'crosshair',
-                    x: '0',
-                    y: '100%',
-                    size: 'sm',
-                    class: 'link-cards__crosshair'
-                -%}
-                {%- render 'crosshair',
-                    x: '100%',
-                    y: '100%',
-                    size: 'sm',
-                    class: 'link-cards__crosshair'
-                -%}
             </div>
+
+            <span class="link-cards__rule" aria-hidden="true"></span>
+            {%- render 'crosshair',
+                x: '0',
+                y: '100%',
+                size: 'sm',
+                class: 'link-cards__crosshair'
+            -%}
+            {%- render 'crosshair',
+                x: '100%',
+                y: '100%',
+                size: 'sm',
+                class: 'link-cards__crosshair'
+            -%}
         </div>
-    </section>
-{%- endif -%}
+    </div>
+</section>
 
 {% stylesheet %}
     .section.link-cards {
@@ -256,12 +349,6 @@
 
     .link-cards__crosshair {
         z-index: 3;
-    }
-
-    .link-cards__empty {
-        margin: 0;
-        padding-block: var(--spacing-step-m);
-        color: var(--color-subtle);
     }
 
     @container link-cards-frame (max-width: 76rem) {

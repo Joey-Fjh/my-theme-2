@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "FT1",
-    "generatedAt": "2026-12-28T06:44:10.674Z",
+    "generatedAt": "2026-12-28T09:07:49.237Z",
     "spec": "docs/design/fidelity/FT1/spec.json",
     "design": "docs/design/inputs/home-desktop.png",
     "designHash": "186f8d3c712a715f7dd624f174ea165b57298a85145562c9de692ab93958145d",
@@ -10,7 +10,7 @@
     "diffThreshold": 48,
     "specHash": "6ba648d95d917990187db7e62dcdbddc1c84e9ed17410d4f263160c3a290865f",
     "sources": {
-        "sections/footer.liquid": "bbc0aec3451662575c0a45a1a3615bf7122c4c843a62e9cf0e65d3babcc33df1",
+        "sections/footer.liquid": "e4e4584ae9aaabdd5ef4e4e1c27255648f4e44ae5e01acf213188eaff7f9123f",
         "snippets/accordion.liquid": "a3e84d5c35356447aaf413be6bbf854d77511b5aea25aa3055768790005b8509",
         "assets/accordion.js": "1c7795fc3e437eeb2079d0e8dcd77a250e3fb087323642e6a6df0db33c584151",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
@@ -24,18 +24,18 @@
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
         "assets/tailwind.output.css": "7174d9f7dae4d12aa6605612dcbf7267193e8027c251c8fcc05b3b8d4e32147b",
-        "locales/en.default.json": "c8d45ea519c20c3d6a7ff690cf2e446c9b1933e4c06851065249b100d6e9e448",
+        "locales/en.default.json": "b8dd926de3edce86926b78c19060fc016ad2d73942dfa36438249032f14e5719",
         "locales/en.default.schema.json": "65fa95e91bd95228c9cbf1b27a04a54d134236d47a991b3fea3e6f6219cb1898"
     },
     "artifacts": {
-        "w1440-live.jpg": "7e8682a44b721eb06af7b67c321fda7ce54c695f2e71e815ea4aa0eed1d745cc",
+        "w1440-live.jpg": "1ed52fcdc7ffa281469688650bf4c1cb97f9fcc51942a64c64d596e345b81954",
         "w1440-design.jpg": "9621507029638f9a9bc7534e9976d979fa6c395c7c05a6ebe34fdacb5fdf921e",
-        "w1440-side.jpg": "dfcb617cfe1a53590a6942669350559f60e3655b42ead5ad23e092e1b2d4dad7",
-        "w1440-overlay.jpg": "88689fa7fe96d2b2f4d7c58a5c47b86297e16cca3f78ff9d6914ccd5fb70627c",
-        "w1440-diff.jpg": "6fc9c78ef011c1d6323e078cc5d94f33a0e212008d445af894cf306bce4b9865",
-        "w1024-live.jpg": "9d34ee2781ad370a3c2e0baea0fb7568123024503eb3aca02a398eaa1e199e63",
-        "w768-live.jpg": "3563922a2231aebfb16bdce47fa8ad5047cfe350b09f3a0d52d2676fc0189ba2",
-        "w375-live.jpg": "7481e7931bae63ac5d8368fbaf54693f907c3ada0467bc200bd9690d6c9801e8"
+        "w1440-side.jpg": "c1a1a2fce8699caead1440328fab02cbb1f121fce58ba76fea4758c334b9701d",
+        "w1440-overlay.jpg": "e323b9c9b8b769382ced0e34bc2f3503b3cd09cfa034f0fba3239b131b0b2678",
+        "w1440-diff.jpg": "38c90de29aafcb81068474fae0714dde23ef3585ba4bc16f3db2b535e4ef7f94",
+        "w1024-live.jpg": "00b923a5d7fdf449f5ed932399d9565eca79dd841cc564248b2688ef7488c6b2",
+        "w768-live.jpg": "35fce8657cbf5a0bac94254ce3d4e2e95260e428c671c803db6521c8c166d7eb",
+        "w375-live.jpg": "c1b2faffc53b1eec1470d7191e2d9d81db646676b8e861f3dd4b6c723fb1fd22"
     },
     "widths": [
         {
@@ -52,9 +52,9 @@
                 "width": 1371,
                 "height": 258
             },
-            "masks": 4,
-            "diffRatio": 0.0725,
-            "comparedPixels": 317503,
+            "masks": 5,
+            "diffRatio": 0.0693,
+            "comparedPixels": 290175,
             "horizontalOverflow": false,
             "measures": [
                 {
@@ -227,7 +227,24 @@
                 },
                 {
                     "name": "support heading",
-                    "missing": true
+                    "live": {
+                        "x": 739.1,
+                        "y": 20,
+                        "width": 75.1,
+                        "height": 17.6
+                    },
+                    "design": {
+                        "x": 739.2,
+                        "y": 26.2,
+                        "width": 71.3,
+                        "height": 10.8
+                    },
+                    "delta": {
+                        "x": -0.1,
+                        "y": -6.2,
+                        "width": 3.8,
+                        "height": 6.8
+                    }
                 },
                 {
                     "name": "newsletter heading",
@@ -370,7 +387,7 @@
             "mode": "capture",
             "frame": {
                 "width": 917,
-                "height": 268.96875
+                "height": 270.078125
             },
             "horizontalOverflow": false,
             "measures": [
@@ -396,7 +413,7 @@
                     "name": "bottom rule",
                     "live": {
                         "x": 0,
-                        "y": 204,
+                        "y": 205.1,
                         "width": 917,
                         "height": 1
                     }
@@ -448,7 +465,12 @@
                 },
                 {
                     "name": "support heading",
-                    "missing": true
+                    "live": {
+                        "x": 508.4,
+                        "y": 17.7,
+                        "width": 75.1,
+                        "height": 17.6
+                    }
                 },
                 {
                     "name": "newsletter heading",
@@ -490,7 +512,7 @@
                     "name": "copyright",
                     "live": {
                         "x": 0,
-                        "y": 227,
+                        "y": 228.2,
                         "width": 302.8,
                         "height": 15.4
                     }
@@ -499,7 +521,7 @@
                     "name": "legal",
                     "live": {
                         "x": 818.4,
-                        "y": 223.5,
+                        "y": 224.7,
                         "width": 98.6,
                         "height": 22.4
                     }
@@ -519,7 +541,7 @@
             "mode": "capture",
             "frame": {
                 "width": 721,
-                "height": 372.828125
+                "height": 421.453125
             },
             "horizontalOverflow": false,
             "measures": [
@@ -545,7 +567,7 @@
                     "name": "bottom rule",
                     "live": {
                         "x": 0,
-                        "y": 307.8,
+                        "y": 356.5,
                         "width": 721,
                         "height": 1
                     }
@@ -597,7 +619,12 @@
                 },
                 {
                     "name": "support heading",
-                    "missing": true
+                    "live": {
+                        "x": 491,
+                        "y": 188.3,
+                        "width": 75.1,
+                        "height": 17.6
+                    }
                 },
                 {
                     "name": "newsletter heading",
@@ -639,7 +666,7 @@
                     "name": "copyright",
                     "live": {
                         "x": 0,
-                        "y": 331.2,
+                        "y": 379.8,
                         "width": 302.8,
                         "height": 15.4
                     }
@@ -648,7 +675,7 @@
                     "name": "legal",
                     "live": {
                         "x": 622.4,
-                        "y": 327.7,
+                        "y": 376.3,
                         "width": 98.6,
                         "height": 22.4
                     }
@@ -668,7 +695,7 @@
             "mode": "capture",
             "frame": {
                 "width": 328,
-                "height": 427.75
+                "height": 476.75
             },
             "horizontalOverflow": false,
             "measures": [
@@ -694,7 +721,7 @@
                     "name": "bottom rule",
                     "live": {
                         "x": 0,
-                        "y": 278.2,
+                        "y": 327.2,
                         "width": 328,
                         "height": 1
                     }
@@ -721,7 +748,7 @@
                     "name": "dash",
                     "live": {
                         "x": -16,
-                        "y": -3191.1,
+                        "y": -3194.9,
                         "width": 0,
                         "height": 0
                     }
@@ -730,7 +757,7 @@
                     "name": "shop heading",
                     "live": {
                         "x": -16,
-                        "y": -3191.1,
+                        "y": -3194.9,
                         "width": 0,
                         "height": 0
                     }
@@ -739,20 +766,25 @@
                     "name": "about heading",
                     "live": {
                         "x": -16,
-                        "y": -3191.1,
+                        "y": -3194.9,
                         "width": 0,
                         "height": 0
                     }
                 },
                 {
                     "name": "support heading",
-                    "missing": true
+                    "live": {
+                        "x": -16,
+                        "y": -3194.9,
+                        "width": 0,
+                        "height": 0
+                    }
                 },
                 {
                     "name": "newsletter heading",
                     "live": {
                         "x": 0,
-                        "y": 134,
+                        "y": 183,
                         "width": 119.2,
                         "height": 17.4
                     }
@@ -761,7 +793,7 @@
                     "name": "newsletter copy",
                     "live": {
                         "x": 0,
-                        "y": 157.4,
+                        "y": 206.4,
                         "width": 325,
                         "height": 44.8
                     }
@@ -770,7 +802,7 @@
                     "name": "email input",
                     "live": {
                         "x": 0,
-                        "y": 211.2,
+                        "y": 260.2,
                         "width": 272,
                         "height": 50.5
                     }
@@ -779,7 +811,7 @@
                     "name": "submit",
                     "live": {
                         "x": 272,
-                        "y": 211.2,
+                        "y": 260.2,
                         "width": 56,
                         "height": 50.5
                     }
@@ -788,7 +820,7 @@
                     "name": "copyright",
                     "live": {
                         "x": 11.1,
-                        "y": 291.2,
+                        "y": 340.2,
                         "width": 305.8,
                         "height": 15.5
                     }
@@ -797,7 +829,7 @@
                     "name": "legal",
                     "live": {
                         "x": 114.2,
-                        "y": 365.8,
+                        "y": 414.8,
                         "width": 99.6,
                         "height": 44
                     }
@@ -813,5 +845,5 @@
             ]
         }
     ],
-    "integrity": "4662f4ead93b197bc50eee0c1930cfcadfaaa26963b7a1b538b0aad1aa264d2b"
+    "integrity": "8dbd32912c522ccb47fab1549c5d69b9cb6368c450a53d8ab319c230376f3075"
 }

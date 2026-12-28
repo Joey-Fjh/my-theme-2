@@ -617,6 +617,13 @@
         cursor: pointer;
     }
 
+    .frame-geometry__info-btn::after {
+        position: absolute;
+        /* At least 2.6rem wide, also where the button itself scales down with the section. */
+        inset: min(-0.6rem, calc((100% - 2.6rem) / 2));
+        content: '';
+    }
+
     .frame-geometry__info-panel {
         position: absolute;
         z-index: var(--z-layer-popover);

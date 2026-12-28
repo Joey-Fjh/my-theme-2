@@ -242,6 +242,7 @@
         "product": {
             "add_to_cart": "Add to Cart",
             "added_to_cart": "Added to cart!",
+            "example_title_numbered": "Example product {{ index }}",
             "sold_out": "Sold out",
             "on_sale": "Sale",
             "price": {
@@ -364,8 +365,27 @@
                 "pinterest": "Pinterest",
                 "pinterest_short": "PI"
             },
-            "preview": {
-                "column_heading": "Links"
+            "examples": {
+                "column_heading": "Links",
+                "column_1_heading": "Shop",
+                "column_1_link_1": "All Eyewear",
+                "column_1_link_2": "Sunglasses",
+                "column_1_link_3": "Optical (Rx)",
+                "column_1_link_4": "New Arrivals",
+                "column_1_link_5": "Bestsellers",
+                "column_2_heading": "About",
+                "column_2_link_1": "Our Story",
+                "column_2_link_2": "Design Philosophy",
+                "column_2_link_3": "Materials & Tech",
+                "column_2_link_4": "Sustainability",
+                "column_2_link_5": "Journal",
+                "column_3_heading": "Support",
+                "column_3_link_1": "Fit & Sizing",
+                "column_3_link_2": "Prescription (Rx)",
+                "column_3_link_3": "Shipping & Delivery",
+                "column_3_link_4": "Returns & Exchanges",
+                "column_3_link_5": "FAQ",
+                "link": "Link {{ number }}"
             }
         },
         "optician-endorsement": {
@@ -376,7 +396,7 @@
             "attribution_prefix": "— {{ author }}",
             "preview": {
                 "section_number": "05",
-                "kicker": "Section label",
+                "kicker": "OPTICIAN ENDORSEMENT",
                 "quote": "Endorsement quote text.",
                 "body": "Supporting commentary text appears here.",
                 "author_name": "Author name",
@@ -387,31 +407,31 @@
             "accessibility": {
                 "region": "Featured frames"
             },
-            "preview": {
-                "card_1_title": "AL-01 VECTOR",
-                "card_1_subtitle": "Crystal Clear",
-                "card_1_price": "$420",
-                "card_1_rating": "4.8",
-                "card_1_rating_count": "126",
-                "card_2_title": "AL-02 ARC",
-                "card_2_subtitle": "Cobalt Translucent",
-                "card_2_price": "$450",
-                "card_2_rating": "4.9",
-                "card_2_rating_count": "210",
-                "card_3_title": "AL-03 LAYR",
-                "card_3_subtitle": "Smoke Grey",
-                "card_3_price": "$450",
-                "card_3_rating": "4.7",
-                "card_3_rating_count": "98",
-                "swatch_crystal_clear": "Crystal Clear",
-                "swatch_smoke_grey": "Smoke Grey",
-                "swatch_cobalt_translucent": "Cobalt Translucent",
-                "swatch_matte_black": "Matte Black"
+            "examples": {
+                "subtitle_crystal_clear": "Crystal Clear",
+                "subtitle_cobalt_translucent": "Cobalt Translucent",
+                "subtitle_smoke_grey": "Smoke Grey"
             }
         },
         "service-strip": {
             "accessibility": {
                 "region": "Storefront services"
+            },
+            "examples": {
+                "item_1_title": "Fit",
+                "item_1_description": "How our frames fit.",
+                "item_2_title": "Lenses",
+                "item_2_description": "About our lenses.",
+                "item_3_title": "Shipping",
+                "item_3_description": "How orders are delivered.",
+                "item_4_title": "Returns",
+                "item_4_description": "How returns work."
+            }
+        },
+        "help-banner": {
+            "examples": {
+                "heading": "Still need help?",
+                "copy": "Contact our support team for personalized assistance."
             }
         },
         "cart-recommendations": {
@@ -454,35 +474,74 @@
             "accessibility": {
                 "region": "Material and detail"
             },
-            "placeholders": {
-                "empty": "Add at least one material detail item block to display Material & Detail."
+            "examples": {
+                "heading": "MATERIAL & DETAIL",
+                "intro": "A CLOSER LOOK AT THE LAYERS, MATERIALS, AND PRECISION BEHIND EACH FRAME.",
+                "item_1_title": "ACETATE LAYERING",
+                "item_1_caption_title": "LAYERED ACETATE",
+                "item_1_caption_subtitle": "(CRYSTAL CLEAR)",
+                "item_2_title": "PRECISION HINGE",
+                "item_2_caption_title": "PRECISION HINGE",
+                "item_2_caption_subtitle": "(HINGE DETAIL)",
+                "item_3_title": "SCULPTURAL PROFILE",
+                "item_3_caption_title": "SCULPTURAL PROFILE",
+                "item_3_caption_subtitle": "(FRONT VIEW)",
+                "item_4_title": "OPTICAL CLARITY",
+                "item_4_caption_title": "MATERIAL DEPTH",
+                "item_4_caption_subtitle": "(COBALT TRANSLUCENT)"
             }
         },
         "faq": {
-            "editor_empty": "Add question blocks to display frequently asked questions."
+            "examples": {
+                "question_1": "How do I choose the right frame size?",
+                "answer_1": "Each frame lists three key measurements: lens width, bridge width, and temple length. Compare these numbers to a pair you already wear.",
+                "question_2": "How should I care for acetate frames?",
+                "answer_2": "Rinse them with lukewarm water and dry them with a soft, clean cloth.",
+                "question_3": "How long does shipping take?",
+                "answer_3": "Delivery times appear here."
+            }
         },
         "link-cards": {
             "accessibility": {
                 "region": "Brand story links"
             },
-            "placeholders": {
-                "empty": "Add card blocks to display link cards."
+            "examples": {
+                "card_1_title": "OUR STORY",
+                "card_1_copy": "Born from a shared interest in architecture, design, and better eyewear.",
+                "card_2_title": "DESIGN PHILOSOPHY",
+                "card_2_copy": "A balance of structure, perception, and everyday wearability.",
+                "card_3_title": "MATERIALS & TECH",
+                "card_3_copy": "Acetate, refined constructions, and optical precision.",
+                "card_4_title": "SUSTAINABILITY",
+                "card_4_copy": "How we think about materials and lifecycles."
             }
         },
         "process-steps": {
             "accessibility": {
                 "region": "Our process"
             },
-            "placeholders": {
-                "empty": "Add step blocks to display the process timeline."
+            "examples": {
+                "label": "OUR PROCESS",
+                "title": "FROM IDEA TO ICON",
+                "step_1_title": "CONCEPT",
+                "step_1_copy": "Define the vision and design language.",
+                "step_2_title": "MATERIAL STUDY",
+                "step_2_copy": "Explore acetate, metals, and optical details.",
+                "step_3_title": "PROTOTYPE",
+                "step_3_copy": "Test, refine, and perfect the fit and feel.",
+                "step_4_title": "REFINEMENT",
+                "step_4_copy": "A considered frame, ready for everyday life."
             }
         },
         "support-cards": {
             "accessibility": {
                 "region": "Frequent support"
             },
-            "placeholders": {
-                "empty": "Add card blocks to display support topics."
+            "examples": {
+                "heading": "FREQUENT\nSUPPORT",
+                "card_1_title": "ORDERS & SHIPPING",
+                "card_2_title": "RETURNS & EXCHANGES",
+                "card_3_title": "PRODUCT & FIT"
             }
         },
         "main-page-contact": {

@@ -5,124 +5,252 @@
     assign lede_text = section.settings.intro | strip
     assign heading_id = 'MaterialDetailHeading-' | append: section.id
 
+    assign filled_item_count = 0
     assign index_item_count = 0
     for block in section.blocks
-        if block.settings.title != blank
+        assign block_title_check = block.settings.title | strip
+        if block_title_check != blank or block.settings.image != blank
+            assign filled_item_count = filled_item_count | plus: 1
+        endif
+        if block_title_check != blank
             assign index_item_count = index_item_count | plus: 1
         endif
     endfor
+
+    assign section_is_blank = false
+    if filled_item_count == 0
+        assign section_is_blank = true
+    endif
+
+    assign show_blank_blocks = false
+    if section_is_blank or request.design_mode
+        assign show_blank_blocks = true
+    endif
+
+    assign rendered_tile_count = filled_item_count
+    if block_count == 0
+        assign rendered_tile_count = 4
+    elsif show_blank_blocks
+        assign rendered_tile_count = block_count
+    endif
+
+    assign show_example_index = false
+    if section_is_blank
+        assign show_example_index = true
+    elsif index_item_count == 0 and request.design_mode
+        assign show_example_index = true
+    endif
+
+    if section_is_blank and heading_text == blank
+        # section-header.liquid escapes title_val, and Shopify's t filter already returns HTML-escaped text.
+        assign heading_text = 'sections.material-detail.examples.heading' | t | replace: '&amp;', '&'
+    endif
+    # Merchant text is escaped here; the t filter already returns escaped text.
+    assign lede_text = lede_text | escape
+    if section_is_blank and lede_text == blank
+        assign lede_text = 'sections.material-detail.examples.intro' | t
+    endif
+
+    assign md_t1 = 'sections.material-detail.examples.item_1_title' | t
+    assign md_t2 = 'sections.material-detail.examples.item_2_title' | t
+    assign md_t3 = 'sections.material-detail.examples.item_3_title' | t
+    assign md_t4 = 'sections.material-detail.examples.item_4_title' | t
+    assign example_titles = md_t1 | append: '||' | append: md_t2 | append: '||' | append: md_t3 | append: '||' | append: md_t4 | split: '||'
+
+    assign md_ct1 = 'sections.material-detail.examples.item_1_caption_title' | t
+    assign md_ct2 = 'sections.material-detail.examples.item_2_caption_title' | t
+    assign md_ct3 = 'sections.material-detail.examples.item_3_caption_title' | t
+    assign md_ct4 = 'sections.material-detail.examples.item_4_caption_title' | t
+    assign example_caption_titles = md_ct1 | append: '||' | append: md_ct2 | append: '||' | append: md_ct3 | append: '||' | append: md_ct4 | split: '||'
+
+    assign md_cs1 = 'sections.material-detail.examples.item_1_caption_subtitle' | t
+    assign md_cs2 = 'sections.material-detail.examples.item_2_caption_subtitle' | t
+    assign md_cs3 = 'sections.material-detail.examples.item_3_caption_subtitle' | t
+    assign md_cs4 = 'sections.material-detail.examples.item_4_caption_subtitle' | t
+    assign example_caption_subtitles = md_cs1 | append: '||' | append: md_cs2 | append: '||' | append: md_cs3 | append: '||' | append: md_cs4 | split: '||'
+
+    assign example_caption_positions = 'top_start,top_start,bottom_start,bottom_end' | split: ','
 -%}
 
-{%- if block_count > 0 -%}
-    <section
-        data-section-id="{{ section.id }}"
-        class="section material-detail color-{{ section.settings.color_scheme }}"
-        {% if heading_text != blank or section_number != blank %}
-            aria-labelledby="{{ heading_id }}"
-        {% else %}
-            aria-label="{{ 'sections.material-detail.accessibility.region' | t }}"
-        {% endif %}
-    >
-        <div class="material-detail__frame">
-            <div class="material-detail__layout">
-                <div class="material-detail__sidebar">
-                    <div class="material-detail__head">
-                        {%- render 'section-header',
-                            number: section_number,
-                            title: heading_text,
-                            layout: 'stack',
-                            scope: 'material-detail',
-                            heading_id: heading_id
-                        -%}
-                        {%- render 'crosshair',
-                            x: '-0.5px',
-                            y: 'calc(100% + 0.5px)',
-                            class: 'material-detail__crosshair material-detail__corner material-detail__mobile-mark'
-                        -%}
-                        {%- render 'crosshair',
-                            x: 'calc(100% + 0.5px)',
-                            y: 'calc(100% + 0.5px)',
-                            class: 'material-detail__crosshair material-detail__corner material-detail__mobile-mark'
-                        -%}
-                    </div>
+<section
+    data-section-id="{{ section.id }}"
+    class="section material-detail color-{{ section.settings.color_scheme }}"
+    {% if heading_text != blank or section_number != blank %}
+        aria-labelledby="{{ heading_id }}"
+    {% else %}
+        aria-label="{{ 'sections.material-detail.accessibility.region' | t }}"
+    {% endif %}
+>
+    <div class="material-detail__frame">
+        <div class="material-detail__layout">
+            <div class="material-detail__sidebar">
+                <div class="material-detail__head">
+                    {%- render 'section-header',
+                        number: section_number,
+                        title: heading_text,
+                        layout: 'stack',
+                        scope: 'material-detail',
+                        heading_id: heading_id
+                    -%}
+                    {%- render 'crosshair',
+                        x: '-0.5px',
+                        y: 'calc(100% + 0.5px)',
+                        class: 'material-detail__crosshair material-detail__corner material-detail__mobile-mark'
+                    -%}
+                    {%- render 'crosshair',
+                        x: 'calc(100% + 0.5px)',
+                        y: 'calc(100% + 0.5px)',
+                        class: 'material-detail__crosshair material-detail__corner material-detail__mobile-mark'
+                    -%}
+                </div>
 
-                    <div class="material-detail__panel">
-                        {%- if lede_text != blank -%}
-                            <p class="material-detail__lede type-preset-h4">
-                                {{- lede_text | escape | newline_to_br -}}
-                            </p>
-                        {%- endif -%}
+                <div class="material-detail__panel">
+                    {%- if lede_text != blank -%}
+                        <p class="material-detail__lede type-preset-h4">
+                            {{- lede_text | newline_to_br -}}
+                        </p>
+                    {%- endif -%}
 
-                        {%- if index_item_count > 0 -%}
-                            <span class="material-detail__dash" aria-hidden="true"></span>
-                            <ol class="material-detail__index">
+                    {%- if index_item_count > 0 or show_example_index -%}
+                        <span class="material-detail__dash" aria-hidden="true"></span>
+                        <ol class="material-detail__index">
+                            {%- if block_count == 0 -%}
+                                {%- for idx in (1..4) -%}
+                                    {%- assign ex_idx = idx
+                                        | minus: 1
+                                        | modulo: example_titles.size
+                                    -%}
+                                    <li class="material-detail__index-item note-m @max-[96rem]/material-detail:note-s">
+                                        <span class="material-detail__index-num">
+                                            {{- idx | prepend: '0' -}}
+                                        </span>
+                                        <span class="material-detail__index-label">
+                                            {{- example_titles[ex_idx] -}}
+                                        </span>
+                                    </li>
+                                {%- endfor -%}
+                            {%- else -%}
+                                {%- assign index_tile_number = 0 -%}
                                 {%- for block in section.blocks -%}
                                     {%- liquid
-                                        assign item_index_label = block.settings.index_label | strip
-                                        if item_index_label == blank
-                                            assign item_index_label = forloop.index | prepend: '0'
-                                        endif
                                         assign index_title_val = block.settings.title | strip
+                                        assign is_block_filled = false
+                                        if index_title_val != blank or block.settings.image != blank
+                                            assign is_block_filled = true
+                                        endif
+                                        # Count every tile the mosaic renders, so both numbers match.
+                                        if is_block_filled or show_blank_blocks
+                                            assign index_tile_number = index_tile_number | plus: 1
+                                        endif
+                                        assign render_index_row = false
+                                        if index_title_val != blank
+                                            assign render_index_row = true
+                                        elsif show_example_index
+                                            assign render_index_row = true
+                                        elsif request.design_mode and is_block_filled == false
+                                            assign render_index_row = true
+                                        endif
                                     -%}
-                                    {%- if index_title_val != blank -%}
+                                    {%- if render_index_row -%}
+                                        {%- liquid
+                                            assign item_index_label = block.settings.index_label | strip
+                                            if item_index_label == blank
+                                                assign item_index_label = index_tile_number | prepend: '0'
+                                            endif
+                                            assign index_title_val = index_title_val | escape
+                                            if index_title_val == blank
+                                                assign ex_idx = forloop.index0 | modulo: example_titles.size
+                                                assign index_title_val = example_titles[ex_idx]
+                                            endif
+                                        -%}
                                         <li class="material-detail__index-item note-m @max-[96rem]/material-detail:note-s">
                                             <span class="material-detail__index-num">
                                                 {{- item_index_label | escape -}}
                                             </span>
                                             <span class="material-detail__index-label">
-                                                {{- index_title_val | escape -}}
+                                                {{- index_title_val -}}
                                             </span>
                                         </li>
                                     {%- endif -%}
                                 {%- endfor -%}
-                            </ol>
-                        {%- endif -%}
+                            {%- endif -%}
+                        </ol>
+                    {%- endif -%}
 
-                        {%- render 'crosshair',
-                            x: '-0.5px',
-                            y: 'calc(100% + 0.5px)',
-                            class: 'material-detail__crosshair material-detail__corner material-detail__mobile-mark'
-                        -%}
-                        {%- render 'crosshair',
-                            x: 'calc(100% + 0.5px)',
-                            y: 'calc(100% + 0.5px)',
-                            class: 'material-detail__crosshair material-detail__corner material-detail__mobile-mark'
-                        -%}
-                    </div>
-                </div>
-
-                <div
-                    class="material-detail__mosaic [&_figcaption]:note-m @max-[96rem]/material-detail:[&_figcaption]:note-s"
-                    data-count="{{ block_count }}"
-                >
-                    {%- for block in section.blocks -%}
-                        {%- render 'material-tile', block: block, fallback_index: forloop.index -%}
-                    {%- endfor -%}
+                    {%- render 'crosshair',
+                        x: '-0.5px',
+                        y: 'calc(100% + 0.5px)',
+                        class: 'material-detail__crosshair material-detail__corner material-detail__mobile-mark'
+                    -%}
+                    {%- render 'crosshair',
+                        x: 'calc(100% + 0.5px)',
+                        y: 'calc(100% + 0.5px)',
+                        class: 'material-detail__crosshair material-detail__corner material-detail__mobile-mark'
+                    -%}
                 </div>
             </div>
 
-            {%- render 'crosshair',
-                x: '-0.5px',
-                y: 'calc(100% + 0.5px)',
-                class: 'material-detail__crosshair material-detail__corner'
-            -%}
-            {%- render 'crosshair',
-                x: 'calc(100% + 0.5px)',
-                y: 'calc(100% + 0.5px)',
-                class: 'material-detail__crosshair material-detail__corner'
-            -%}
+            <div
+                class="material-detail__mosaic [&_figcaption]:note-m @max-[96rem]/material-detail:[&_figcaption]:note-s"
+                data-count="{{ rendered_tile_count }}"
+            >
+                {%- if block_count == 0 -%}
+                    {%- for idx in (1..4) -%}
+                        {%- assign ex_idx = idx | minus: 1 | modulo: example_titles.size -%}
+                        {%- render 'material-tile',
+                            fallback_index: idx,
+                            is_example: true,
+                            example_caption_title: example_caption_titles[ex_idx],
+                            example_caption_subtitle: example_caption_subtitles[ex_idx],
+                            example_caption_position: example_caption_positions[ex_idx]
+                        -%}
+                    {%- endfor -%}
+                {%- else -%}
+                    {%- assign rendered_tile_index = 0 -%}
+                    {%- for block in section.blocks -%}
+                        {%- liquid
+                            assign tile_title_check = block.settings.title | strip
+                            assign is_tile_filled = false
+                            if tile_title_check != blank or block.settings.image != blank
+                                assign is_tile_filled = true
+                            endif
+                        -%}
+                        {%- if is_tile_filled -%}
+                            {%- assign rendered_tile_index = rendered_tile_index | plus: 1 -%}
+                            {%- render 'material-tile',
+                                block: block,
+                                fallback_index: rendered_tile_index,
+                                is_example: false
+                            -%}
+                        {%- elsif show_blank_blocks -%}
+                            {%- assign rendered_tile_index = rendered_tile_index | plus: 1 -%}
+                            {%- assign ex_idx = forloop.index0 | modulo: example_titles.size -%}
+                            {%- render 'material-tile',
+                                block: block,
+                                fallback_index: rendered_tile_index,
+                                is_example: true,
+                                example_caption_title: example_caption_titles[ex_idx],
+                                example_caption_subtitle: example_caption_subtitles[ex_idx],
+                                example_caption_position: example_caption_positions[ex_idx]
+                            -%}
+                        {%- endif -%}
+                    {%- endfor -%}
+                {%- endif -%}
+            </div>
         </div>
-    </section>
-{%- elsif request.design_mode -%}
-    <section
-        data-section-id="{{ section.id }}"
-        class="section material-detail color-{{ section.settings.color_scheme }}"
-    >
-        <div class="material-detail__frame material-detail__empty">
-            <p class="copy-m">{{ 'sections.material-detail.placeholders.empty' | t }}</p>
-        </div>
-    </section>
-{%- endif -%}
+
+        {%- render 'crosshair',
+            x: '-0.5px',
+            y: 'calc(100% + 0.5px)',
+            class: 'material-detail__crosshair material-detail__corner'
+        -%}
+        {%- render 'crosshair',
+            x: 'calc(100% + 0.5px)',
+            y: 'calc(100% + 0.5px)',
+            class: 'material-detail__crosshair material-detail__corner'
+        -%}
+    </div>
+</section>
 
 {% stylesheet %}
     .section.material-detail {
@@ -139,11 +267,6 @@
         position: relative;
         border-inline: 1px solid var(--md-line);
         border-block-end: 1px solid var(--md-line);
-    }
-
-    .material-detail__empty {
-        padding: var(--spacing-section);
-        text-align: center;
     }
 
     .material-detail__frame .material-detail__corner {
@@ -276,7 +399,7 @@
 
     .material-detail__index-label {
         min-width: 0;
-        white-space: nowrap;
+        overflow-wrap: break-word;
     }
 
     /* Vertical hairline segments right of each index row (item 12) */
@@ -483,11 +606,6 @@
 
         .material-detail__index-num {
             padding-block-end: var(--spacing-step-3xs);
-        }
-
-        .material-detail__index-label {
-            white-space: normal;
-            overflow-wrap: break-word;
         }
 
         .material-detail__mosaic,

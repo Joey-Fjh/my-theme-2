@@ -9,106 +9,110 @@
         assign has_image = true
     endif
 
-    assign show_media = false
-    if has_image or request.design_mode
-        assign show_media = true
+    assign has_content = false
+    if heading_text != blank or copy_text != blank or has_image
+        assign has_content = true
+    elsif cta_url != blank and cta_label != blank
+        assign has_content = true
     endif
 
-    assign has_content = false
-    if heading_text != blank or copy_text != blank or cta_url != blank
-        assign has_content = true
+    assign show_media = false
+    if has_content == false
+        assign heading_text = 'sections.help-banner.examples.heading' | t
+        assign copy_text = 'sections.help-banner.examples.copy' | t
+        assign show_media = true
+    elsif has_image or request.design_mode
+        assign show_media = true
     endif
 
     assign image_alt = section.settings.image.alt | default: heading_text | escape
     assign heading_id = 'HelpBannerHeading-' | append: section.id
 -%}
 
-{%- if has_content or request.design_mode -%}
-    <section
-        data-section-id="{{ section.id }}"
-        class="section help-banner color-{{ section.settings.color_scheme }}"
-        style="
-            --section-padding-top: {{ section.settings.padding_top }}px;
-            --section-padding-bottom: {{ section.settings.padding_bottom }}px;
-        "
-        {% if heading_text != blank %}
-            aria-labelledby="{{ heading_id }}"
-        {% endif %}
-    >
-        <div class="help-banner__frame">
-            <div
-                class="help-banner__panel{% unless show_media %} help-banner__panel--text-only{% endunless %}"
-            >
-                <span
-                    class="help-banner__bracket help-banner__bracket--tl"
-                    aria-hidden="true"
-                ></span>
-                <span
-                    class="help-banner__bracket help-banner__bracket--br"
-                    aria-hidden="true"
-                ></span>
+<section
+    data-section-id="{{ section.id }}"
+    class="section help-banner color-{{ section.settings.color_scheme }}"
+    style="
+        --section-padding-top: {{ section.settings.padding_top }}px;
+        --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+    "
+    {% if heading_text != blank %}
+        aria-labelledby="{{ heading_id }}"
+    {% endif %}
+>
+    <div class="help-banner__frame">
+        <div
+            class="help-banner__panel{% unless show_media %} help-banner__panel--text-only{% endunless %}"
+        >
+            <span
+                class="help-banner__bracket help-banner__bracket--tl"
+                aria-hidden="true"
+            ></span>
+            <span
+                class="help-banner__bracket help-banner__bracket--br"
+                aria-hidden="true"
+            ></span>
 
-                {%- render 'crosshair', class: 'help-banner__mark help-banner__mark--bottom' -%}
-                {%- render 'crosshair', class: 'help-banner__mark help-banner__mark--top' -%}
+            {%- render 'crosshair', class: 'help-banner__mark help-banner__mark--bottom' -%}
+            {%- render 'crosshair', class: 'help-banner__mark help-banner__mark--top' -%}
 
-                <div class="help-banner__content">
-                    {%- if heading_text != blank -%}
-                        <h2
-                            id="{{ heading_id }}"
-                            class="help-banner__heading title-2xl title-wordmark @max-[119rem]/help-banner-frame:title-xl @max-[119rem]/help-banner-frame:title-wordmark @max-[88rem]/help-banner-frame:title-l @max-[88rem]/help-banner-frame:title-wordmark"
-                        >
-                            {{- heading_text | escape -}}
-                        </h2>
-                    {%- endif -%}
+            <div class="help-banner__content">
+                {%- if heading_text != blank -%}
+                    <h2
+                        id="{{ heading_id }}"
+                        class="help-banner__heading title-2xl title-wordmark @max-[119rem]/help-banner-frame:title-xl @max-[119rem]/help-banner-frame:title-wordmark @max-[88rem]/help-banner-frame:title-l @max-[88rem]/help-banner-frame:title-wordmark"
+                    >
+                        {{- heading_text | escape -}}
+                    </h2>
+                {%- endif -%}
 
-                    {%- if copy_text != blank -%}
-                        <p class="help-banner__copy copy-xl @max-[122rem]/help-banner-frame:copy-l @max-[97rem]/help-banner-frame:copy-m @max-[78rem]/help-banner-frame:copy-s">
-                            {{- copy_text | escape -}}
-                        </p>
-                    {%- endif -%}
+                {%- if copy_text != blank -%}
+                    <p class="help-banner__copy copy-xl @max-[122rem]/help-banner-frame:copy-l @max-[97rem]/help-banner-frame:copy-m @max-[78rem]/help-banner-frame:copy-s">
+                        {{- copy_text | escape -}}
+                    </p>
+                {%- endif -%}
 
-                    {%- if cta_url != blank and cta_label != blank -%}
-                        <a
-                            href="{{ cta_url }}"
-                            class="help-banner__cta label-m @max-[98rem]/help-banner-frame:label-s"
-                        >
-                            <span>{{- cta_label | escape -}}</span>
-                            {%- render 'icons',
-                                icon: 'icon-arrow-right',
-                                size: 'sm',
-                                class: 'help-banner__cta-arrow'
-                            -%}
-                        </a>
-                    {%- endif -%}
-                </div>
-
-                {%- if show_media -%}
-                    <div class="help-banner__media">
-                        {%- if has_image -%}
-                            {%- render 'image',
-                                image: section.settings.image,
-                                mode: 'frame',
-                                fit: 'cover',
-                                loading: 'lazy',
-                                alt: image_alt,
-                                widths: '360,540,720,960,1200',
-                                sizes: '(min-width: 1024px) 44vw, 100vw',
-                                wrapper_class: 'help-banner__image'
-                            -%}
-                        {%- else -%}
-                            {%- render 'image',
-                                mode: 'frame',
-                                placeholder_key: 'lifestyle-1',
-                                placeholder_style: 'plain',
-                                wrapper_class: 'help-banner__image'
-                            -%}
-                        {%- endif -%}
-                    </div>
+                {%- if has_content and cta_url != blank and cta_label != blank -%}
+                    <a
+                        href="{{ cta_url }}"
+                        class="help-banner__cta label-m @max-[98rem]/help-banner-frame:label-s"
+                    >
+                        <span>{{- cta_label | escape -}}</span>
+                        {%- render 'icons',
+                            icon: 'icon-arrow-right',
+                            size: 'sm',
+                            class: 'help-banner__cta-arrow'
+                        -%}
+                    </a>
                 {%- endif -%}
             </div>
+
+            {%- if show_media -%}
+                <div class="help-banner__media">
+                    {%- if has_image -%}
+                        {%- render 'image',
+                            image: section.settings.image,
+                            mode: 'frame',
+                            fit: 'cover',
+                            loading: 'lazy',
+                            alt: image_alt,
+                            widths: '360,540,720,960,1200',
+                            sizes: '(min-width: 1024px) 44vw, 100vw',
+                            wrapper_class: 'help-banner__image'
+                        -%}
+                    {%- else -%}
+                        {%- render 'image',
+                            mode: 'frame',
+                            placeholder_key: 'lifestyle-1',
+                            placeholder_style: 'plain',
+                            wrapper_class: 'help-banner__image'
+                        -%}
+                    {%- endif -%}
+                </div>
+            {%- endif -%}
         </div>
-    </section>
-{%- endif -%}
+    </div>
+</section>
 
 {% stylesheet %}
     .help-banner__frame {
