@@ -17,28 +17,32 @@
                 "link_column_p3mUrU": {
                     "type": "link_column",
                     "settings": {
-                        "heading": "Catalog",
-                        "menu": ""
+                        "heading": "Shop",
+                        "menu": "main-menu"
                     }
                 },
                 "link_column_JgBtkH": {
                     "type": "link_column",
                     "settings": {
-                        "heading": "Pages",
-                        "menu": ""
+                        "heading": "About",
+                        "menu": "footer"
                     }
                 },
                 "link_column_UCePDM": {
                     "type": "link_column",
                     "settings": {
-                        "heading": "Social",
+                        "heading": "Support",
                         "menu": ""
                     }
                 }
             },
             "block_order": ["link_column_p3mUrU", "link_column_JgBtkH", "link_column_UCePDM"],
             "settings": {
-                "color_scheme": "scheme-1"
+                "color_scheme": "scheme-1",
+                "brand_heading": "AXIS / LAYR",
+                "brand_tagline": "ARCHITECTURAL EYEWEAR\nFOR A MODERN WORLD.",
+                "newsletter_heading": "STAY IN FOCUS",
+                "newsletter_description": "Subscribe for new releases, exclusive drops, and optical insights."
             }
         }
     },
