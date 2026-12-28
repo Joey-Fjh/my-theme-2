@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "AB1",
-    "generatedAt": "2026-12-24T08:52:21.289Z",
+    "generatedAt": "2026-12-28T06:43:49.470Z",
     "spec": "docs/design/fidelity/AB1/spec.json",
     "design": "docs/design/inputs/page-about-desktop.png",
     "designHash": "0042dcd3ba47fba8db0effb632f20305eebf66707420957ce5cc63e314dd11a4",
@@ -14,7 +14,7 @@
         "sections/brand-hero.liquid": "7f722616bff537b0c6e5d8c7e74e3acf579b7e83840465ab7179bdf44c6364c4",
         "sections/link-cards.liquid": "668ed6dc67c5eb1ac706e91c3c07ba0f6c1339e57b16a321ad2d55ffd32946da",
         "sections/process-steps.liquid": "ef3411ae96d2d82d64395c394e64db9722b0eb90371e4493decdb27d0c9b1c71",
-        "sections/optician-endorsement.liquid": "632c1c3179a4440fb4cffc10cbf893167a64aa490c5d16cee0f140c93f7b9b3f",
+        "sections/optician-endorsement.liquid": "c854a884059ee6a23fd2c3d5480362fe02b8c95125956b1ecb9704803f80fc88",
         "sections/password.liquid": "83e8033b853f6acd8819374e583557eec622961abe8581c8ea893e50c53a6b88",
         "snippets/ring-stage.liquid": "5ebe30b66762f7087a9de1e2167298ebce4b134ea5911424b55924fd35295f6b",
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
@@ -29,18 +29,18 @@
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
         "assets/tailwind.output.css": "7174d9f7dae4d12aa6605612dcbf7267193e8027c251c8fcc05b3b8d4e32147b",
-        "locales/en.default.json": "46800aa450559f35052a51e4c7f5c96766b5fbcb358130246a7e8ceecaa07356",
-        "locales/en.default.schema.json": "42f4572e255ece5a5350478084c59076c3f04be71084da0d64565bcddbfa112a"
+        "locales/en.default.json": "c8d45ea519c20c3d6a7ff690cf2e446c9b1933e4c06851065249b100d6e9e448",
+        "locales/en.default.schema.json": "65fa95e91bd95228c9cbf1b27a04a54d134236d47a991b3fea3e6f6219cb1898"
     },
     "artifacts": {
-        "w1440-live.jpg": "0598529a31a48190af6a33678065c8201b716477333300a420d7087588e11458",
+        "w1440-live.jpg": "8de3692173fab264e07b07d50b1d47de27f8a7ce5d81b9a38938a6525dd5b5e6",
         "w1440-design.jpg": "8be1533c1e4b19132ac6eb8c7b8a0992c95351ef0b5a800ae459ac3fb45c8b5e",
-        "w1440-side.jpg": "30cfe64c8b570917e842932c340cd73e708c3b227a1abdd41355fb0749e78a1d",
-        "w1440-overlay.jpg": "28034c619d3665d44779fbc4671089a2dd75871fc617580b31b53658cfef61d1",
-        "w1440-diff.jpg": "ae344b430065f6d3ec1f93c3671bbc3ba5dd4c4bad61fcbe54f3e4547735980a",
-        "w1024-live.jpg": "6f491284a2a48b88618f31dd763ab45a3a7a4193f83d8a5788d69862673bd936",
-        "w768-live.jpg": "2420cb423799a546379aabf72631e033551315c82e6a038c21281c817e4159e6",
-        "w375-live.jpg": "4cccc279d98bf07a273951412c56110ac138adbd5360f3e0324aa920b9eb9407"
+        "w1440-side.jpg": "b6bbdcf3ca107061882fea41f4fe29ede5e1cbeca5ffd140dba17184d0c50b48",
+        "w1440-overlay.jpg": "a0fdcbb3a5a25f5a36c2bf38081421cfc7346bdff6a3af4a978057e345e9cd43",
+        "w1440-diff.jpg": "82a0121ccea9b4d21c1db315d9469ffb2834312767fb90eb3a77fc9aaf9ce7a4",
+        "w1024-live.jpg": "e22a415b1bbf081a7f2c54019e94b009f45b05c993d6771531a1e614bf310d8f",
+        "w768-live.jpg": "cb7236d3dc4750fe5a4b16ac0312deda001ff40229a83e17ef13a3a08b8134d4",
+        "w375-live.jpg": "c1393f3845f886ea2f49b9942dd892daf9f689abeb83606f4b98a25424cebb26"
     },
     "widths": [
         {
@@ -58,7 +58,7 @@
                 "height": 1963
             },
             "masks": 3,
-            "diffRatio": 0.0938,
+            "diffRatio": 0.0943,
             "comparedPixels": 2174190,
             "horizontalOverflow": false,
             "measures": [
@@ -470,7 +470,7 @@
             "mode": "capture",
             "frame": {
                 "width": 753,
-                "height": 1584.921875
+                "height": 1615.890625
             },
             "horizontalOverflow": false,
             "measures": [
@@ -561,14 +561,14 @@
                         "x": 16,
                         "y": 919,
                         "width": 721,
-                        "height": 176.5
+                        "height": 207.5
                     }
                 },
                 {
                     "name": "first dot",
                     "live": {
                         "x": 16,
-                        "y": 1226.5,
+                        "y": 1257.5,
                         "width": 16,
                         "height": 16
                     }
@@ -577,7 +577,7 @@
                     "name": "cta 1",
                     "live": {
                         "x": 16,
-                        "y": 1427,
+                        "y": 1458,
                         "width": 721,
                         "height": 48
                     }
@@ -586,7 +586,7 @@
                     "name": "cta 2",
                     "live": {
                         "x": 16,
-                        "y": 1490.5,
+                        "y": 1521.5,
                         "width": 721,
                         "height": 48
                     }
@@ -598,7 +598,7 @@
             "mode": "capture",
             "frame": {
                 "width": 360,
-                "height": 1498.09375
+                "height": 1522.09375
             },
             "horizontalOverflow": false,
             "measures": [
@@ -689,14 +689,14 @@
                         "x": 16,
                         "y": 891.6,
                         "width": 328,
-                        "height": 145
+                        "height": 169
                     }
                 },
                 {
                     "name": "first dot",
                     "live": {
                         "x": 16,
-                        "y": 1137.3,
+                        "y": 1161.3,
                         "width": 16,
                         "height": 16
                     }
@@ -705,7 +705,7 @@
                     "name": "cta 1",
                     "live": {
                         "x": 16,
-                        "y": 1354.1,
+                        "y": 1378.1,
                         "width": 328,
                         "height": 48
                     }
@@ -714,7 +714,7 @@
                     "name": "cta 2",
                     "live": {
                         "x": 16,
-                        "y": 1414.1,
+                        "y": 1438.1,
                         "width": 328,
                         "height": 48
                     }
@@ -722,5 +722,5 @@
             ]
         }
     ],
-    "integrity": "53d240bd522b72fe5f8cc0aab3132f03d22ba4c8aa317e2155611a3c42567f47"
+    "integrity": "d47f8cd790553fa479d05142811a210a71b3065a78a27c629c60c3f039693dc5"
 }

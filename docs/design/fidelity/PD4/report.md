@@ -1,6 +1,6 @@
 # Fidelity report — PD4
 
-Generated 2026-12-24T15:24:18.508Z from `docs/design/fidelity/PD4/spec.json` against `docs/design/inputs/product-desktop.png` at http://127.0.0.1:9292/products/casual-knitted-shirt3.
+Generated 2026-12-28T06:43:53.141Z from `docs/design/fidelity/PD4/spec.json` against `docs/design/inputs/product-desktop.png` at http://127.0.0.1:9292/products/casual-knitted-shirt3.
 
 Spec hash `7b7544e81ccd87c90d0254dce8d250b6cdd7c9678a0439ca06f0cf5b87466df4`. Design image hash `1bd1f6584cad044cd8a5cee9c6fd1fb446dce98cd214227d5da5a9a1b21ced15`.
 

@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "PD4",
-    "generatedAt": "2026-12-24T15:24:18.508Z",
+    "generatedAt": "2026-12-28T06:43:53.141Z",
     "spec": "docs/design/fidelity/PD4/spec.json",
     "design": "docs/design/inputs/product-desktop.png",
     "designHash": "1bd1f6584cad044cd8a5cee9c6fd1fb446dce98cd214227d5da5a9a1b21ced15",
@@ -15,7 +15,7 @@
         "sections/product-recommendations.liquid": "7d95791c02aa6391b0b7d6e5f4230d897e50f0aa282f7438525b86c283abf713",
         "assets/product-recommendations.js": "90513ed576aa5d7fb32eec8de33f32ed698f855c99bf51ec7251e0b7e4ab77a4",
         "snippets/scripts.liquid": "9bf1895f6ed62c9d2d6730a137e154f40599e652c8742861a15e185f80db859c",
-        "sections/optician-endorsement.liquid": "632c1c3179a4440fb4cffc10cbf893167a64aa490c5d16cee0f140c93f7b9b3f",
+        "sections/optician-endorsement.liquid": "c854a884059ee6a23fd2c3d5480362fe02b8c95125956b1ecb9704803f80fc88",
         "snippets/product-card.liquid": "5d58c6dcfbc2efa0e070e22a148d3f8d40bbc677d716e7db1726f199e3f54163",
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
@@ -26,14 +26,14 @@
         "locales/en.default.schema.json": "65fa95e91bd95228c9cbf1b27a04a54d134236d47a991b3fea3e6f6219cb1898"
     },
     "artifacts": {
-        "w1440-live.jpg": "2872fa25948dd642dc993cc8fd133ba525d3cd4000740948ba5de6215c7dd7a4",
-        "w1440-design.jpg": "7d34769f94ada3fd006725aeed9628f444d03e41b8dea88c8791cf3e9fe6762e",
-        "w1440-side.jpg": "05aa238f63317be6a3f235d51a620806f4de6659f6aec792e7d46a14ee4e6907",
-        "w1440-overlay.jpg": "10e2b92d521ab955e8790dd1c8e082f940ebdff82575741a59ea41cc4c231fa6",
-        "w1440-diff.jpg": "8d6a05c221340a0c895b0ba4b2427cde1bdf2cc9653ccfaabe1fc6422fd1ef56",
-        "w1024-live.jpg": "a68181683297855121ef9e403ad3cfee56a54e27769a0632665549dd326ddd59",
-        "w768-live.jpg": "8c1d518b0fd1ffd37ded60fe12a5917b5e053c32eb4b4afdd0945dbc494fd1fe",
-        "w375-live.jpg": "8fcd6562c4cd973c6f875989fd56276948b00ab618072ab8ec4260327c816115"
+        "w1440-live.jpg": "f0165fb752c27128f6a2af6d4d16e20d844d414116ad3f4ee854973840ec4a80",
+        "w1440-design.jpg": "79a5002182697acd98792b58cae3b641e1eba56c81e0a16a2d88710d9aaf955c",
+        "w1440-side.jpg": "1adcec136317096aa81aff3eb6685476a4e3e763cce7c048d10a1eb6f79e8d78",
+        "w1440-overlay.jpg": "a5b3c0d82cb7302c8f987024313ff52d5bc2981cc0de0ec3785b9f9821f69188",
+        "w1440-diff.jpg": "fe01e661c9aa4a6e6d0f13b13730b88a9972823fda88511aceef400e6c0d8953",
+        "w1024-live.jpg": "3d62378e97d763394eaf37b5bb3a64b8911f4dd01c1c1b21ae0798726178f8ce",
+        "w768-live.jpg": "27fd4864e3d639d1a639bd74362db50badc4d357cf3548db9cc4b433399266c5",
+        "w375-live.jpg": "f862bca450b2c1f234b75371c6fb79c42eb343e4b085b429ae581ce25ebd8ba4"
     },
     "widths": [
         {
@@ -386,7 +386,7 @@
                         "x": 0,
                         "y": 638.3,
                         "width": 721,
-                        "height": 306.8
+                        "height": 337.7
                     }
                 }
             ]
@@ -469,11 +469,11 @@
                         "x": 0,
                         "y": 456.2,
                         "width": 328,
-                        "height": 336.4
+                        "height": 360.4
                     }
                 }
             ]
         }
     ],
-    "integrity": "08311a5c7c7bcd8d53370e86b11ad24283ec0dd8fe36bb67b41852236ce506d3"
+    "integrity": "6eae6b05668e2e487b1d053a15cb8a52fbf4f1416d06377b722c8ef5eccc457f"
 }

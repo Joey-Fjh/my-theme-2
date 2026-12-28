@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "FT1",
-    "generatedAt": "2026-12-24T09:27:19.545Z",
+    "generatedAt": "2026-12-28T06:44:10.674Z",
     "spec": "docs/design/fidelity/FT1/spec.json",
     "design": "docs/design/inputs/home-desktop.png",
     "designHash": "186f8d3c712a715f7dd624f174ea165b57298a85145562c9de692ab93958145d",
@@ -10,7 +10,7 @@
     "diffThreshold": 48,
     "specHash": "6ba648d95d917990187db7e62dcdbddc1c84e9ed17410d4f263160c3a290865f",
     "sources": {
-        "sections/footer.liquid": "51da7a7f8f12ad55a70f7c7198402f5c105b1abf1b9d707d0e861f3da98e2352",
+        "sections/footer.liquid": "bbc0aec3451662575c0a45a1a3615bf7122c4c843a62e9cf0e65d3babcc33df1",
         "snippets/accordion.liquid": "a3e84d5c35356447aaf413be6bbf854d77511b5aea25aa3055768790005b8509",
         "assets/accordion.js": "1c7795fc3e437eeb2079d0e8dcd77a250e3fb087323642e6a6df0db33c584151",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
@@ -23,19 +23,19 @@
         "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
-        "assets/tailwind.output.css": "080aca29d2ea5c03f01fb68e38e150b24572900571c85736d377166b8d4a1b93",
-        "locales/en.default.json": "46800aa450559f35052a51e4c7f5c96766b5fbcb358130246a7e8ceecaa07356",
-        "locales/en.default.schema.json": "42f4572e255ece5a5350478084c59076c3f04be71084da0d64565bcddbfa112a"
+        "assets/tailwind.output.css": "7174d9f7dae4d12aa6605612dcbf7267193e8027c251c8fcc05b3b8d4e32147b",
+        "locales/en.default.json": "c8d45ea519c20c3d6a7ff690cf2e446c9b1933e4c06851065249b100d6e9e448",
+        "locales/en.default.schema.json": "65fa95e91bd95228c9cbf1b27a04a54d134236d47a991b3fea3e6f6219cb1898"
     },
     "artifacts": {
-        "w1440-live.jpg": "20f30378199598a81d398e62f7aa056214d3f77f90e47b73f00bb8c9cb8299c7",
+        "w1440-live.jpg": "7e8682a44b721eb06af7b67c321fda7ce54c695f2e71e815ea4aa0eed1d745cc",
         "w1440-design.jpg": "9621507029638f9a9bc7534e9976d979fa6c395c7c05a6ebe34fdacb5fdf921e",
-        "w1440-side.jpg": "bfa6741d8596ccd29165a734c35ef39b585b733953fa962fddd4e7aed897c029",
-        "w1440-overlay.jpg": "adca35cf2b204d4040693e3815b662954bf776529beca556bdbe144240588be0",
-        "w1440-diff.jpg": "70def665118d6806e3f967848bd8bd720b81e636712f5145029c55a64de9967c",
-        "w1024-live.jpg": "942224747f301fd722a553be87a23b27448240a613cd10cd31831c0c3ea30634",
-        "w768-live.jpg": "f6233fa2c746b07efa55af35a3660232adc65d1322ee942394f60c7469e61538",
-        "w375-live.jpg": "989bbf347444ae9f633cca7f746156210386b7c5900abccec2a5aad00e4f9e65"
+        "w1440-side.jpg": "dfcb617cfe1a53590a6942669350559f60e3655b42ead5ad23e092e1b2d4dad7",
+        "w1440-overlay.jpg": "88689fa7fe96d2b2f4d7c58a5c47b86297e16cca3f78ff9d6914ccd5fb70627c",
+        "w1440-diff.jpg": "6fc9c78ef011c1d6323e078cc5d94f33a0e212008d445af894cf306bce4b9865",
+        "w1024-live.jpg": "9d34ee2781ad370a3c2e0baea0fb7568123024503eb3aca02a398eaa1e199e63",
+        "w768-live.jpg": "3563922a2231aebfb16bdce47fa8ad5047cfe350b09f3a0d52d2676fc0189ba2",
+        "w375-live.jpg": "7481e7931bae63ac5d8368fbaf54693f907c3ada0467bc200bd9690d6c9801e8"
     },
     "widths": [
         {
@@ -48,13 +48,13 @@
             },
             "clip": {
                 "x": 54,
-                "y": 2755,
+                "y": 3222,
                 "width": 1371,
                 "height": 258
             },
-            "masks": 2,
-            "diffRatio": 0.0782,
-            "comparedPixels": 345122,
+            "masks": 4,
+            "diffRatio": 0.0725,
+            "comparedPixels": 317503,
             "horizontalOverflow": false,
             "measures": [
                 {
@@ -125,7 +125,7 @@
                     "live": {
                         "x": 0,
                         "y": 30,
-                        "width": 330.5,
+                        "width": 215.1,
                         "height": 34.4
                     },
                     "design": {
@@ -137,25 +137,93 @@
                     "delta": {
                         "x": -0.9,
                         "y": -7,
-                        "width": 122.9,
+                        "width": 7.5,
                         "height": 9.1
                     }
                 },
                 {
                     "name": "tagline",
-                    "missing": true
+                    "live": {
+                        "x": 0,
+                        "y": 84.4,
+                        "width": 215.1,
+                        "height": 44.8
+                    },
+                    "design": {
+                        "x": 0.9,
+                        "y": 96.6,
+                        "width": 204.9,
+                        "height": 30.7
+                    },
+                    "delta": {
+                        "x": -0.9,
+                        "y": -12.2,
+                        "width": 10.2,
+                        "height": 14.1
+                    }
                 },
                 {
                     "name": "dash",
-                    "missing": true
+                    "live": {
+                        "x": 0,
+                        "y": 149.2,
+                        "width": 24,
+                        "height": 1.5
+                    },
+                    "design": {
+                        "x": 0.9,
+                        "y": 154.3,
+                        "width": 23.5,
+                        "height": 0.9
+                    },
+                    "delta": {
+                        "x": -0.9,
+                        "y": -5.1,
+                        "width": 0.5,
+                        "height": 0.6
+                    }
                 },
                 {
                     "name": "shop heading",
-                    "missing": true
+                    "live": {
+                        "x": 333,
+                        "y": 20,
+                        "width": 44.4,
+                        "height": 17.6
+                    },
+                    "design": {
+                        "x": 333,
+                        "y": 26.2,
+                        "width": 41.5,
+                        "height": 10.8
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": -6.2,
+                        "width": 2.9,
+                        "height": 6.8
+                    }
                 },
                 {
                     "name": "about heading",
-                    "missing": true
+                    "live": {
+                        "x": 522.5,
+                        "y": 20,
+                        "width": 56.2,
+                        "height": 17.6
+                    },
+                    "design": {
+                        "x": 522.6,
+                        "y": 26.2,
+                        "width": 53.2,
+                        "height": 10.8
+                    },
+                    "delta": {
+                        "x": -0.1,
+                        "y": -6.2,
+                        "width": 3,
+                        "height": 6.8
+                    }
                 },
                 {
                     "name": "support heading",
@@ -163,19 +231,87 @@
                 },
                 {
                     "name": "newsletter heading",
-                    "missing": true
+                    "live": {
+                        "x": 978.3,
+                        "y": 20,
+                        "width": 119.3,
+                        "height": 17.6
+                    },
+                    "design": {
+                        "x": 980.1,
+                        "y": 26.2,
+                        "width": 122.7,
+                        "height": 10.8
+                    },
+                    "delta": {
+                        "x": -1.8,
+                        "y": -6.2,
+                        "width": -3.4,
+                        "height": 6.8
+                    }
                 },
                 {
                     "name": "newsletter copy",
-                    "missing": true
+                    "live": {
+                        "x": 978.3,
+                        "y": 47.6,
+                        "width": 325,
+                        "height": 44.8
+                    },
+                    "design": {
+                        "x": 980.1,
+                        "y": 52.3,
+                        "width": 322.2,
+                        "height": 37
+                    },
+                    "delta": {
+                        "x": -1.8,
+                        "y": -4.7,
+                        "width": 2.8,
+                        "height": 7.8
+                    }
                 },
                 {
                     "name": "email input",
-                    "missing": true
+                    "live": {
+                        "x": 978.3,
+                        "y": 112.4,
+                        "width": 298.7,
+                        "height": 50.5
+                    },
+                    "design": {
+                        "x": 978.3,
+                        "y": 110.1,
+                        "width": 298.7,
+                        "height": 50.5
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": 2.3,
+                        "width": 0,
+                        "height": 0
+                    }
                 },
                 {
                     "name": "submit",
-                    "missing": true
+                    "live": {
+                        "x": 1277,
+                        "y": 112.4,
+                        "width": 56,
+                        "height": 50.5
+                    },
+                    "design": {
+                        "x": 1277,
+                        "y": 110.1,
+                        "width": 56,
+                        "height": 50.5
+                    },
+                    "delta": {
+                        "x": 0,
+                        "y": 2.3,
+                        "width": 0,
+                        "height": 0
+                    }
                 },
                 {
                     "name": "copyright",
@@ -234,7 +370,7 @@
             "mode": "capture",
             "frame": {
                 "width": 917,
-                "height": 258
+                "height": 268.96875
             },
             "horizontalOverflow": false,
             "measures": [
@@ -260,7 +396,7 @@
                     "name": "bottom rule",
                     "live": {
                         "x": 0,
-                        "y": 193,
+                        "y": 204,
                         "width": 917,
                         "height": 1
                     }
@@ -270,25 +406,45 @@
                     "live": {
                         "x": 0,
                         "y": 26.6,
-                        "width": 320.4,
+                        "width": 208.7,
                         "height": 33.3
                     }
                 },
                 {
                     "name": "tagline",
-                    "missing": true
+                    "live": {
+                        "x": 0,
+                        "y": 77.6,
+                        "width": 211.3,
+                        "height": 67.2
+                    }
                 },
                 {
                     "name": "dash",
-                    "missing": true
+                    "live": {
+                        "x": 0,
+                        "y": 162.5,
+                        "width": 24,
+                        "height": 1.5
+                    }
                 },
                 {
                     "name": "shop heading",
-                    "missing": true
+                    "live": {
+                        "x": 229.1,
+                        "y": 17.7,
+                        "width": 44.4,
+                        "height": 17.6
+                    }
                 },
                 {
                     "name": "about heading",
-                    "missing": true
+                    "live": {
+                        "x": 359.4,
+                        "y": 17.7,
+                        "width": 56.2,
+                        "height": 17.6
+                    }
                 },
                 {
                     "name": "support heading",
@@ -296,25 +452,45 @@
                 },
                 {
                     "name": "newsletter heading",
-                    "missing": true
+                    "live": {
+                        "x": 673,
+                        "y": 17.7,
+                        "width": 119.3,
+                        "height": 17.6
+                    }
                 },
                 {
                     "name": "newsletter copy",
-                    "missing": true
+                    "live": {
+                        "x": 673,
+                        "y": 44.2,
+                        "width": 244,
+                        "height": 67.2
+                    }
                 },
                 {
                     "name": "email input",
-                    "missing": true
+                    "live": {
+                        "x": 673,
+                        "y": 129.1,
+                        "width": 188,
+                        "height": 50.5
+                    }
                 },
                 {
                     "name": "submit",
-                    "missing": true
+                    "live": {
+                        "x": 861,
+                        "y": 129.1,
+                        "width": 56,
+                        "height": 50.5
+                    }
                 },
                 {
                     "name": "copyright",
                     "live": {
                         "x": 0,
-                        "y": 216.1,
+                        "y": 227,
                         "width": 302.8,
                         "height": 15.4
                     }
@@ -323,7 +499,7 @@
                     "name": "legal",
                     "live": {
                         "x": 818.4,
-                        "y": 212.6,
+                        "y": 223.5,
                         "width": 98.6,
                         "height": 22.4
                     }
@@ -343,7 +519,7 @@
             "mode": "capture",
             "frame": {
                 "width": 721,
-                "height": 143.546875
+                "height": 372.828125
             },
             "horizontalOverflow": false,
             "measures": [
@@ -369,7 +545,7 @@
                     "name": "bottom rule",
                     "live": {
                         "x": 0,
-                        "y": 78.5,
+                        "y": 307.8,
                         "width": 721,
                         "height": 1
                     }
@@ -379,25 +555,45 @@
                     "live": {
                         "x": 0,
                         "y": 23.2,
-                        "width": 310.3,
+                        "width": 202.3,
                         "height": 32.1
                     }
                 },
                 {
                     "name": "tagline",
-                    "missing": true
+                    "live": {
+                        "x": 0,
+                        "y": 70.8,
+                        "width": 215.1,
+                        "height": 44.8
+                    }
                 },
                 {
                     "name": "dash",
-                    "missing": true
+                    "live": {
+                        "x": 0,
+                        "y": 131.1,
+                        "width": 24,
+                        "height": 1.5
+                    }
                 },
                 {
                     "name": "shop heading",
-                    "missing": true
+                    "live": {
+                        "x": 0,
+                        "y": 188.3,
+                        "width": 44.4,
+                        "height": 17.6
+                    }
                 },
                 {
                     "name": "about heading",
-                    "missing": true
+                    "live": {
+                        "x": 245.5,
+                        "y": 188.3,
+                        "width": 56.2,
+                        "height": 17.6
+                    }
                 },
                 {
                     "name": "support heading",
@@ -405,25 +601,45 @@
                 },
                 {
                     "name": "newsletter heading",
-                    "missing": true
+                    "live": {
+                        "x": 372.1,
+                        "y": 23.2,
+                        "width": 119.3,
+                        "height": 17.6
+                    }
                 },
                 {
                     "name": "newsletter copy",
-                    "missing": true
+                    "live": {
+                        "x": 372.1,
+                        "y": 48.5,
+                        "width": 325,
+                        "height": 44.8
+                    }
                 },
                 {
                     "name": "email input",
-                    "missing": true
+                    "live": {
+                        "x": 372.1,
+                        "y": 108.8,
+                        "width": 292.9,
+                        "height": 50.5
+                    }
                 },
                 {
                     "name": "submit",
-                    "missing": true
+                    "live": {
+                        "x": 665,
+                        "y": 108.8,
+                        "width": 56,
+                        "height": 50.5
+                    }
                 },
                 {
                     "name": "copyright",
                     "live": {
                         "x": 0,
-                        "y": 101.9,
+                        "y": 331.2,
                         "width": 302.8,
                         "height": 15.4
                     }
@@ -432,7 +648,7 @@
                     "name": "legal",
                     "live": {
                         "x": 622.4,
-                        "y": 98.4,
+                        "y": 327.7,
                         "width": 98.6,
                         "height": 22.4
                     }
@@ -452,7 +668,7 @@
             "mode": "capture",
             "frame": {
                 "width": 328,
-                "height": 209.390625
+                "height": 427.75
             },
             "horizontalOverflow": false,
             "measures": [
@@ -478,7 +694,7 @@
                     "name": "bottom rule",
                     "live": {
                         "x": 0,
-                        "y": 59.8,
+                        "y": 278.2,
                         "width": 328,
                         "height": 1
                     }
@@ -488,25 +704,45 @@
                     "live": {
                         "x": 0,
                         "y": 22.5,
-                        "width": 222.2,
+                        "width": 142.3,
                         "height": 25.3
                     }
                 },
                 {
                     "name": "tagline",
-                    "missing": true
+                    "live": {
+                        "x": 0,
+                        "y": 53.8,
+                        "width": 149.3,
+                        "height": 31.1
+                    }
                 },
                 {
                     "name": "dash",
-                    "missing": true
+                    "live": {
+                        "x": -16,
+                        "y": -3191.1,
+                        "width": 0,
+                        "height": 0
+                    }
                 },
                 {
                     "name": "shop heading",
-                    "missing": true
+                    "live": {
+                        "x": -16,
+                        "y": -3191.1,
+                        "width": 0,
+                        "height": 0
+                    }
                 },
                 {
                     "name": "about heading",
-                    "missing": true
+                    "live": {
+                        "x": -16,
+                        "y": -3191.1,
+                        "width": 0,
+                        "height": 0
+                    }
                 },
                 {
                     "name": "support heading",
@@ -514,25 +750,45 @@
                 },
                 {
                     "name": "newsletter heading",
-                    "missing": true
+                    "live": {
+                        "x": 0,
+                        "y": 134,
+                        "width": 119.2,
+                        "height": 17.4
+                    }
                 },
                 {
                     "name": "newsletter copy",
-                    "missing": true
+                    "live": {
+                        "x": 0,
+                        "y": 157.4,
+                        "width": 325,
+                        "height": 44.8
+                    }
                 },
                 {
                     "name": "email input",
-                    "missing": true
+                    "live": {
+                        "x": 0,
+                        "y": 211.2,
+                        "width": 272,
+                        "height": 50.5
+                    }
                 },
                 {
                     "name": "submit",
-                    "missing": true
+                    "live": {
+                        "x": 272,
+                        "y": 211.2,
+                        "width": 56,
+                        "height": 50.5
+                    }
                 },
                 {
                     "name": "copyright",
                     "live": {
                         "x": 11.1,
-                        "y": 72.8,
+                        "y": 291.2,
                         "width": 305.8,
                         "height": 15.5
                     }
@@ -541,7 +797,7 @@
                     "name": "legal",
                     "live": {
                         "x": 114.2,
-                        "y": 147.4,
+                        "y": 365.8,
                         "width": 99.6,
                         "height": 44
                     }
@@ -557,5 +813,5 @@
             ]
         }
     ],
-    "integrity": "490663373c8cd61b1199a99e2248e2add1c1d06d33aacd9315ebe385788871c0"
+    "integrity": "4662f4ead93b197bc50eee0c1930cfcadfaaa26963b7a1b538b0aad1aa264d2b"
 }
