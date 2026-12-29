@@ -2,7 +2,7 @@
 
 Official Shopify theme for the AXIS / LAYR eyewear storefront, derived from the internal Skeleton-based theme.
 
-Project identity and scope are recorded in [docs/project.md](docs/project.md). The [Shopify design draft](DESIGN.md) and the [homepage frame and global settings](docs/agent/board.md#homepage-frame-and-global-settings) are ready for review. Repository rules and validation commands are in [AGENTS.md](AGENTS.md).
+Project identity and scope are recorded in [docs/project.md](docs/project.md). The design language is in [DESIGN.md](DESIGN.md). Repository rules and validation commands are in [AGENTS.md](AGENTS.md).
 
 ## Requirements
 
@@ -89,7 +89,8 @@ Get-Item CLAUDE.md, .claude\skills | Select-Object Name, LinkType, Target
 
 Each client keeps its hook config and a thin adapter in its own directory: `.claude/settings.json` with `.claude/claude-hook.mjs`, `.codex/config.toml` with `.codex/codex-hook.mjs`, and, where Gemini (Antigravity) requires it, `.agents/hooks.json` with `.agents/gemini-hook.mjs`. The decisions live in `.agents/tools/harness/core.mjs`.
 
-- **Claude Code** keeps asks and fails open: a broken hook never blocks the client.
+- **Claude Code** keeps asks. Its write and command guards fail open: when a guard errors, the tool call goes ahead.
+- **All clients:** a Stop hook whose input is readable but whose checks fail to run blocks once, and not again in the turn it continued. When its input cannot be read, it lets the turn end and names the reason on stderr, because blocking could loop.
 - **Codex** turns every ask into a deny, and its guards fail closed.
 - **Codex** runs a changed hook entry only after you trust it again (`/hooks`, then `t`), and must be started at the repository root.
 - **Gemini (Antigravity)** reads `AGENTS.md`, the skills in `.agents/skills/`, workspace hooks from `.agents/hooks.json` (behind folder trust) and MCP servers from `.agents/plugins/project-mcp/`. Hints about the changed files arrive through `PreInvocation`, only when they change. Its guards fail closed and its Stop hook continues the turn with `{"decision":"continue"}`. Antigravity runs these hook commands from `.agents/` itself, so `hooks.json` calls `node gemini-hook.mjs`; the adapter takes the repository root from the payload. Its file tools observed on Windows are `write_file` and `edit_file` (argument `Path`). A forum report says Stop hooks may not fire in the Antigravity IDE on Windows; `lint:records` and `lint:fidelity` in CI are the hook-independent backstop.
@@ -143,7 +144,7 @@ Lighthouse audits a Shopify development store with a published product and colle
 
 ## Theme delivery
 
-Review the [design draft](DESIGN.md) before mapping values, preparing a preset or implementing theme sections. See [Design to delivery](docs/references/style-system/design-to-delivery.md).
+[Design to delivery](docs/references/style-system/design-to-delivery.md) describes the way from a design to settings and sections.
 
 The Shopify GitHub integration can connect a branch of `Joey-Fjh/my-theme-2` to a theme. When connected, Shopify syncs branch changes and sends theme editor and code editor saves back as "Update from Shopify" commits. Pull before pushing. Include a current `assets/tailwind.output.css` in commits that change the Tailwind sources or content inputs. [Shopify GitHub integration](https://shopify.dev/docs/storefronts/themes/tools/github)
 

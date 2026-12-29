@@ -784,6 +784,21 @@ test('guards deny empty stdin and a missing root; Claude stays fail-open', () =>
             const codex = output(runAdapter(CODEX_HOOK, 'preToolUse', stdin, stateDir));
             assert.equal(codex.hookSpecificOutput.permissionDecision, 'deny', JSON.stringify(stdin));
         }
+        for (const [payload, reason] of [
+            [{ cwd: REPO, tool_input: { command: 'git status' } }, /tool call has no name/],
+            [{ cwd: REPO, tool_name: 'Bash' }, /Bash has no command/],
+            [{ cwd: REPO, tool_name: 'Bash', tool_input: {} }, /Bash has no command/],
+            ...[[], '   ', ['', ''], [null, null]].map((command) => [
+                { cwd: REPO, tool_name: 'Bash', tool_input: { command } },
+                /Bash has no command/,
+            ]),
+        ]) {
+            const denied = output(runAdapter(CODEX_HOOK, 'preToolUse', payload, stateDir));
+            assert.equal(denied?.hookSpecificOutput.permissionDecision, 'deny', JSON.stringify(payload));
+            assert.match(denied.hookSpecificOutput.permissionDecisionReason, reason);
+        }
+        // A named tool the guard does not cover still runs.
+        assert.equal(output(runAdapter(CODEX_HOOK, 'preToolUse', { cwd: REPO, tool_name: 'view_image' }, stateDir)), null);
         const codexPatch = { tool_name: 'apply_patch', tool_input: { command: SNIPPET_PATCH } };
         const codex = output(runAdapter(CODEX_HOOK, 'preToolUse', codexPatch, stateDir));
         assert.equal(codex.hookSpecificOutput.permissionDecision, 'deny');
@@ -1532,6 +1547,7 @@ test('gemini adapter maps pre, session start, stop and errors onto Antigravity d
         assert.equal(pre({ name: 'view_file', args: { AbsolutePath: path.join(root, 'README.md') } }), 'allow');
         assert.equal(pre({ name: 'write_to_file', args: {} }), 'deny', 'matched tool without a target');
         assert.equal(pre({ name: 'run_command', args: {} }), 'deny', 'matched tool without a command');
+        assert.equal(pre({ name: 'run_command', args: { CommandLine: '   ' } }), 'deny', 'blank command');
         assert.equal(runGemini('preToolUse', base, stateDir).decision, 'deny', 'no tool call');
         assert.equal(runGemini('preToolUse', null, stateDir).decision, 'deny', 'empty stdin');
 
@@ -1617,19 +1633,48 @@ test('lint:records requires the report once a fidelity plan has execution entrie
     }
 });
 
-test('a Stop that cannot run its checks continues the turn once in Claude and Codex', () => {
+test('a Stop with readable input that cannot run its checks continues the turn once in Claude and Codex', () => {
     const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'harness-state-'));
     try {
         for (const script of [HOOK, CODEX_HOOK]) {
-            const blocked = output(runAdapter(script, 'stop', '{', stateDir));
-            assert.equal(blocked?.decision, 'block', `${path.basename(script)} malformed stdin`);
-            assert.match(blocked.reason, /malformed stdin/);
+            // Not a Git repository: the input is read, the check cannot run.
+            const payload = { cwd: stateDir, session_id: 's' };
+            const blocked = output(runAdapter(script, 'stop', payload, stateDir));
+            assert.equal(blocked?.decision, 'block', path.basename(script));
+            assert.match(blocked.reason, /not a git repository/i);
+            // In a continued turn an error lets the turn stop, so it cannot loop.
+            const continued = output(
+                runAdapter(script, 'stop', { ...payload, stop_hook_active: true }, stateDir),
+            );
+            assert.equal(continued, null, path.basename(script));
         }
-        // In a continued turn an error lets the turn stop, so it cannot loop.
-        const continued = output(
-            runAdapter(CODEX_HOOK, 'stop', { stop_hook_active: true, session_id: 's' }, stateDir),
-        );
-        assert.equal(continued, null);
+    } finally {
+        removeRepo(stateDir);
+    }
+});
+
+test('a Stop whose input cannot be read never blocks, in all three clients', () => {
+    const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'harness-state-'));
+    try {
+        for (const [script, allowed] of [
+            [HOOK, null],
+            [CODEX_HOOK, null],
+            [GEMINI_HOOK, { decision: 'stop' }],
+        ]) {
+            for (const [stdin, reason] of [
+                ['{', /malformed stdin/],
+                ['', /empty stdin/],
+                ['[1]', /empty stdin/],
+            ]) {
+                // Twice in a row: a client that repeats the bad input must not loop.
+                for (const attempt of [1, 2]) {
+                    const label = `${path.basename(script)} ${JSON.stringify(stdin)} attempt ${attempt}`;
+                    const result = runAdapter(script, 'stop', stdin, stateDir);
+                    assert.deepEqual(output(result), allowed, label);
+                    assert.match(result.stderr, reason, label);
+                }
+            }
+        }
     } finally {
         removeRepo(stateDir);
     }

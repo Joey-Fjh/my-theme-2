@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Claude Code hook adapter: maps Claude Code hook events onto the harness core and the
 // core's decisions onto Claude Code's hook output. No rule logic lives here.
-// Errors fail open (exit 0, no output), so a broken hook never blocks this client.
+// The write and command guards fail open: an error exits 0 without output, so the tool call goes
+// ahead. A Stop with readable input whose checks fail to run blocks once, and not again in the
+// turn it continued; a Stop whose input cannot be read never blocks (see runHook in core.mjs).
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {

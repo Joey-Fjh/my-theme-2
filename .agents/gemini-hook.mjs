@@ -68,7 +68,7 @@ function pre(input) {
     }
     if (SHELL_TOOLS.has(tool)) {
         const command = firstArg(args, COMMAND_ARGS);
-        if (!command) return { decision: 'deny', reason: `harness: ${tool} has no command argument` };
+        if (!command.trim()) return { decision: 'deny', reason: `harness: ${tool} has no command argument` };
         return decision(checkShell(root(input), command));
     }
     return { decision: 'allow' };

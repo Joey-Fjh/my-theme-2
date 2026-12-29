@@ -18,7 +18,8 @@ Updated: 2026-12-29. This section states where the project stands; finished batc
 
 - Every page and overlay with a design input is built. The style is unified on typography roles and spacing steps, and numbered settings are split into blocks.
 - The required commerce features are built. Unit price, line and order discounts, a filled pickup answer and the installments banner are not proven with store data.
-- Next: write the harness back to the mother template, in a session of that repository (user, 2026-12-29); then the discussion of product cards and motion, the user's browser pass, phone width first, and the product page on product metafields; then the open lines on the [backlog](agent/backlog.md). Content and service claims are checked before launch.
+- The harness is complete and is also in the mother template (`my-skeleton-theme`, `main` at 76d8f75).
+- Next: the discussion of product cards and motion, the user's browser pass, phone width first, and the product page on product metafields; then the open lines on the [backlog](agent/backlog.md). Content and service claims are checked before launch.
 
 ## Decisions in force
 
@@ -46,4 +47,4 @@ Behaviour
 Working method
 
 - The coordinator decides small design points. Only execution and review hand-offs, merchant files and commits interrupt the user. The user does one browser pass when the work is nearly done.
-- `my-theme-1` is the model for blank sections and the harness; Horizon is a reference for block organization only. Harness fixes go back to the mother template later.
+- `my-theme-1` is the model for blank sections and the harness; Horizon is a reference for block organization only. A generic harness fix goes to the mother template as well.

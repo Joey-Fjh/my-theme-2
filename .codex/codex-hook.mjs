@@ -70,9 +70,16 @@ function permission({ decision, reason }) {
     return decision === 'allow' ? null : deny(reason);
 }
 
+// Fail closed on a payload the guard cannot read: no tool name, or a guarded tool without the
+// command it needs.
 function preToolUse(input) {
-    const tool = input.tool_name || '';
-    if (tool === 'Bash') return permission(checkShell(root(input), command(input.tool_input)));
+    const tool = input.tool_name;
+    if (typeof tool !== 'string' || !tool) return deny('codex-hook: tool call has no name');
+    if (tool === 'Bash') {
+        const text = command(input.tool_input);
+        if (typeof text !== 'string' || !text.trim()) return deny('codex-hook: Bash has no command argument');
+        return permission(checkShell(root(input), text));
+    }
     if (tool !== 'apply_patch') return null;
     const edits = patchEdits(command(input.tool_input));
     if (edits.length === 0) return deny('codex-hook: no apply_patch target paths found.');

@@ -611,7 +611,7 @@ export function parseInput(buffer) {
     if (!text) return {};
     try {
         const value = JSON.parse(text);
-        return value && typeof value === 'object' ? value : {};
+        return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
     } catch {
         throw new Error('malformed stdin');
     }
@@ -622,17 +622,19 @@ export function parseInput(buffer) {
 // `guardEvents`, `denyOutput(reason)` is written as well, so a guard fails closed. With a
 // `denyOutput`, an empty payload on a guard event is an error too.
 // `stop` maps the client's Stop event: { event, continued(input), block(reason), allow() }.
-// The policy lives here: a Stop that cannot run its checks blocks (continues the turn) unless
-// the turn is already continued, so an error never loops; `input` is {} when stdin could not
-// be read. The adapter only says how its client spells "continued", "block" and "allow".
+// The policy lives here. A Stop whose input is readable but whose checks fail to run blocks
+// (continues the turn) unless the turn is already continued. A Stop whose input is malformed or
+// empty never blocks: nothing says whether the turn was already continued, so blocking could
+// loop; stderr names the reason. The adapter only says how its client spells "continued",
+// "block" and "allow".
 export function runHook({ label, handlers, guardEvents = new Set(), denyOutput = null, stop = null }) {
     const event = process.argv[2];
-    const fail = (message, input = {}) => {
+    const fail = (message, input = null) => {
         console.error(`${label}: ${message}`);
         const reason = `${label}: ${message}`;
         let output = null;
         if (denyOutput && guardEvents.has(event)) output = denyOutput(reason);
-        else if (stop && event === stop.event) output = stop.continued(input) ? stop.allow?.() : stop.block(reason);
+        else if (stop && event === stop.event) output = !input || stop.continued(input) ? stop.allow?.() : stop.block(reason);
         if (output) process.stdout.write(JSON.stringify(output));
     };
     const handler = handlers[event];
@@ -643,7 +645,8 @@ export function runHook({ label, handlers, guardEvents = new Set(), denyOutput =
     } catch (error) {
         return fail(error.message);
     }
-    if (denyOutput && guardEvents.has(event) && Object.keys(input).length === 0) {
+    const needsInput = (denyOutput && guardEvents.has(event)) || (stop && event === stop.event);
+    if (needsInput && Object.keys(input).length === 0) {
         return fail('empty stdin');
     }
     try {
