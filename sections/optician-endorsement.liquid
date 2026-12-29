@@ -81,6 +81,7 @@
     endif
 
     assign portrait_alt = section.settings.portrait.alt | strip | escape
+    assign panel_height = section.settings.panel_height | default: 'proportional'
 -%}
 
 {%- if has_required_content or is_example -%}
@@ -95,7 +96,7 @@
         {% endif %}
     >
         <div class="endorsement__frame">
-            <div class="endorsement__panel{% unless show_media_slot %} endorsement__panel--text-only{% endunless %}">
+            <div class="endorsement__panel{% unless show_media_slot %} endorsement__panel--text-only{% endunless %}{% if panel_height == 'content' %} endorsement__panel--fit-content{% endif %}">
                 <span class="endorsement__pin endorsement__pin--tl" aria-hidden="true"></span>
                 <span class="endorsement__pin endorsement__pin--tr" aria-hidden="true"></span>
                 <span class="endorsement__pin endorsement__pin--bl" aria-hidden="true"></span>
@@ -236,6 +237,10 @@
 
     .endorsement__panel--text-only {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .endorsement__panel--fit-content {
+        min-height: 0;
     }
 
     .endorsement__pin {
@@ -503,6 +508,22 @@
             "id": "color_scheme",
             "label": "t:sections.optician-endorsement.settings.color_scheme",
             "default": "scheme-1"
+        },
+        {
+            "type": "select",
+            "id": "panel_height",
+            "label": "t:sections.optician-endorsement.settings.panel_height",
+            "options": [
+                {
+                    "value": "proportional",
+                    "label": "t:sections.optician-endorsement.options.panel_height.proportional"
+                },
+                {
+                    "value": "content",
+                    "label": "t:sections.optician-endorsement.options.panel_height.content"
+                }
+            ],
+            "default": "proportional"
         },
         {
             "type": "header",

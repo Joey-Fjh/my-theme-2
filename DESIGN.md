@@ -196,7 +196,7 @@ Homepage sections follow the 2026-11-29 **Theme-block model**: each section owns
 - **Anatomy & grid:** `485px`-tall rounded (`16–20px`) frosted white panel inset in frame: `1px` border, soft elevation, 4 decorative metallic corner pins, bottom-right blue-violet wash; 2-col split (`minmax(22rem, 32%) minmax(0, 1fr)`, `32%` / `68%`) with generous text padding. Left: B&W optician portrait in clear frames, crown meeting/overflowing top edge. Right: `05 / OPTICIAN ENDORSEMENT` mono kicker, italic uppercase pull quote (`“A RARE BALANCE OF / FORM, FIT, AND OPTICAL PRECISION.”`), body, mono attribution (`— DR. ELEANOR PARK, O.D.` / `OPTOMETRIST & EYEWEAR SPECIALIST`).
 - **Media:** Portrait `mode: 'frame'`, `aspect_ratio: 'portrait'` (`4:5`), `fit: 'cover'` (or bottom-anchored `contain` for top-breaking cut-out).
 - **States:** Static editorial quote; no interactive controls.
-- **Blocks (Q1–Q5 → Result):** Q1 single curated quote, body, attribution, and portrait → Section settings (or fixed static blocks); Q2 unique frosted card → no `@theme` blocks; Q3 fixed unit; Q4 `<figure>`, `<blockquote>`, `<figcaption>` → section-owned; Q5 no `@theme` blocks. **Result:** Section settings own all fields (`section_number`, `kicker`, `quote`, `body`, `author_name`, `author_role`, `portrait`, `color_scheme`, `padding_top`, `padding_bottom`) plus the frosted panel frame and editorial wash.
+- **Blocks (Q1–Q5 → Result):** Q1 single curated quote, body, attribution, and portrait → Section settings (or fixed static blocks); Q2 unique frosted card → no `@theme` blocks; Q3 fixed unit; Q4 `<figure>`, `<blockquote>`, `<figcaption>` → section-owned; Q5 no `@theme` blocks. **Result:** Section settings own all fields (`section_number`, `kicker`, `quote`, `body`, `author_name`, `author_role`, `portrait`, `panel_height`, `color_scheme`, `padding_top`, `padding_bottom`) plus the frosted panel frame and editorial wash.
 - **No-data:** Blank `quote` → obvious placeholder text (`Endorsement quote text.`, `Author name`), never a realistic name or title. Blank `portrait` with valid quote/author → text-only collapse (`--text-only`).
 
 ### 8. Footer
@@ -304,7 +304,7 @@ No design images exist yet; these await their own design batches. When scoped, c
 | **Loading** | Reserve image box via `aspect-ratio` (no CLS). Native links (Hero CTA, `VIEW DETAILS →`) have no interim spinner; async actions (newsletter, cart, future filters) use `.spinner` from `tailwind/tailwind.animates.css`. |
 | **Error** | `scheme-1-error-background` (`#FEF2F2`) + `scheme-1-error-foreground` (`#991B1B`) with actionable copy adjacent to field/control. |
 | **Success** | `scheme-1-success-background` (`#ECFDF5`) + `scheme-1-success-foreground` (`#065F46`) with concise confirmation adjacent to form/control. |
-| **Empty** | Never show merchant setup copy live. Hide sections missing required data on storefront; neutral selectable placeholders only in `request.design_mode`. Omit blank optional fields without empty gaps. |
+| **Empty** | Sections without content show example content; product-data sections hide when a real product has none. Never show merchant setup copy live. Omit blank optional fields with no gap. |
 
 ## Motion
 

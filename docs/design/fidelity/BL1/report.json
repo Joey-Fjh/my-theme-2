@@ -1,16 +1,16 @@
 {
     "tool": "fidelity/1",
     "batch": "BL1",
-    "generatedAt": "2026-12-28T06:44:10.317Z",
+    "generatedAt": "2026-12-29T06:48:15.432Z",
     "spec": "docs/design/fidelity/BL1/spec.json",
     "design": "docs/design/inputs/blog-desktop.png",
     "designHash": "ed144f16f627114d1e55b2260baff6928e9fca969fdefeb056e3dd07561353a9",
-    "baseUrl": "http://127.0.0.1:9292",
+    "baseUrl": "http://127.0.0.1:9293",
     "url": "/blogs/news",
     "diffThreshold": 48,
     "specHash": "4d9bfbf3a1ebd8e1bf54a9adcf3ece0f7cbc603671def56f449127ecfb012a46",
     "sources": {
-        "templates/blog.json": "af8f00a38461bdb561f4ae57c43a2afadfd753e97581fe6bce2f8cb96f8c77f8",
+        "templates/blog.json": "2ba3b7dd0746906df5374182f39cbeb21f4cc966e535fca210b2a6c9d2e40316",
         "sections/blog.liquid": "9d692fadd719d694787743158e7505ddcd1e85eb4145dcb9a4f1d9495f9978a4",
         "snippets/article-card.liquid": "ca2915e79521cb68135f8d58161ed04dca29198e190935d6306f15d5cddb299f",
         "assets/blog-tabs.js": "7f6051fc4cb043b5ea4887c0766979dc4d3d751b8f5698aaf956c315a7e25f29",
@@ -18,8 +18,8 @@
         "sections/brand-hero.liquid": "7f722616bff537b0c6e5d8c7e74e3acf579b7e83840465ab7179bdf44c6364c4",
         "snippets/ring-stage.liquid": "5ebe30b66762f7087a9de1e2167298ebce4b134ea5911424b55924fd35295f6b",
         "snippets/pagination.liquid": "6b3bb6e4334cda2565743eb138380611729872ebdc6e5080d3fa59a333f444b2",
-        "sections/service-strip.liquid": "8acb58ad360987390851893b27baeca9a4ed5ebff486d8576465282b84fa5952",
-        "sections/optician-endorsement.liquid": "c854a884059ee6a23fd2c3d5480362fe02b8c95125956b1ecb9704803f80fc88",
+        "sections/service-strip.liquid": "d10d3ad4c974df63d500f58d7e5424d8359c8e3d95f106a51c1aa67f3f2b174b",
+        "sections/optician-endorsement.liquid": "8ad048810681c6224e26d0bc6fd4cc33d78d9da6d76539e3706f3eb70d786abf",
         "snippets/crosshair.liquid": "840c67bdf229ac49bb9acc098bd782d692acd88762f75359005c63335548f2b8",
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
@@ -34,18 +34,18 @@
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
         "assets/tailwind.output.css": "7174d9f7dae4d12aa6605612dcbf7267193e8027c251c8fcc05b3b8d4e32147b",
-        "locales/en.default.json": "c8d45ea519c20c3d6a7ff690cf2e446c9b1933e4c06851065249b100d6e9e448",
-        "locales/en.default.schema.json": "65fa95e91bd95228c9cbf1b27a04a54d134236d47a991b3fea3e6f6219cb1898"
+        "locales/en.default.json": "b8dd926de3edce86926b78c19060fc016ad2d73942dfa36438249032f14e5719",
+        "locales/en.default.schema.json": "a9b09198edc72fd856fb6a3698621829fa69fd14f7e00f39fb486934b66e5192"
     },
     "artifacts": {
-        "w1440-live.jpg": "77e966d961b444d51d72bcd1ecfc417b992df3a0465a779d71fdb707dab29964",
+        "w1440-live.jpg": "1c3968bea532440decf0fac02abedc018e4f7d7c4825e88b12e9315f657b875f",
         "w1440-design.jpg": "214bc6c5b3323cc07f2deb561f85eddbf5d777bdcde1d64a00a3ba13a0618242",
-        "w1440-side.jpg": "12296f0aa32f9d910d4337b969502da13483606844422c2336c41d4b1c307620",
-        "w1440-overlay.jpg": "8dcbf0c6df350a95af3e25cc432bc2775c0a81287c156beecfa593caefbef33d",
-        "w1440-diff.jpg": "c4f4c0c9af23378e4dfa1dd58ea8b38aa1240b3ad41aa44524f9c88769698d7c",
-        "w1024-live.jpg": "6ee57bffacec9311f55b4e90e24ebb34b9db160370b70b92c119efced4964609",
-        "w768-live.jpg": "358be30e7bae26d869d0c7f78bbc9cb97b1ddcea8bbef696e7280494f29d755d",
-        "w375-live.jpg": "fa81efbd47b9b94601704adcba88020e00281e0bf38dda6033ac7c7a1424ef32"
+        "w1440-side.jpg": "ebcefeee989ac17db0c88ce49ff8ab5d4e53f2ba60321aa1b34ace6393b983ba",
+        "w1440-overlay.jpg": "3c819a3269ac58db21fc13cc1887c09ee6e5b9f3a1f75f8eeb84c6a1a0520653",
+        "w1440-diff.jpg": "072c793fd949be30bf6fb3b3f3baba7f2fc8d9d530522b7729a9e6dd218b3185",
+        "w1024-live.jpg": "8b8da825c5029408547cbb729f4fb108febec3a408196143a485f0506f5463dd",
+        "w768-live.jpg": "c98d1346967835d3526f935fd82e0f116bfe8d04d64de752450f6f2c96f5ad4d",
+        "w375-live.jpg": "fa274326bded9086e6436f96b80b8fe93576fefc202ab745588ba438b27ab940"
     },
     "widths": [
         {
@@ -54,7 +54,7 @@
             "scale": 1.0509,
             "frame": {
                 "width": 1425,
-                "height": 2297.109375
+                "height": 2207.078125
             },
             "clip": {
                 "x": 0,
@@ -63,7 +63,7 @@
                 "height": 1988
             },
             "masks": 21,
-            "diffRatio": 0.0877,
+            "diffRatio": 0.0876,
             "comparedPixels": 1053882,
             "horizontalOverflow": false,
             "measures": [
@@ -325,7 +325,7 @@
                         "x": 16,
                         "y": 1884.1,
                         "width": 1393,
-                        "height": 389
+                        "height": 299
                     },
                     "design": {
                         "x": 13.7,
@@ -337,7 +337,7 @@
                         "x": 2.3,
                         "y": 162.8,
                         "width": -2.6,
-                        "height": 146.2
+                        "height": 56.2
                     }
                 }
             ]
@@ -727,5 +727,5 @@
             ]
         }
     ],
-    "integrity": "ee42e693844c864d281e5bd4b794ccd24459400dec0667767a80c0c9265cc5ae"
+    "integrity": "b44bc4d13326aab474fb680c57b8e4f1115d421572ed1d19e935c4d0516eea45"
 }

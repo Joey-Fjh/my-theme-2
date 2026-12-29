@@ -677,6 +677,7 @@
             },
             "settings": {
                 "color_scheme": "Color scheme",
+                "panel_height": "Panel height",
                 "section_number": "Section number",
                 "kicker": "Kicker",
                 "quote": "Quote",
@@ -686,6 +687,12 @@
                 "portrait": "Portrait image",
                 "padding_top": "Padding top",
                 "padding_bottom": "Padding bottom"
+            },
+            "options": {
+                "panel_height": {
+                    "proportional": "Proportional",
+                    "content": "Fit content"
+                }
             },
             "presets": {
                 "optician_endorsement": "Optician endorsement"

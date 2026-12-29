@@ -1,12 +1,12 @@
 # Fidelity report — BL1
 
-Generated 2026-12-28T06:44:10.317Z from `docs/design/fidelity/BL1/spec.json` against `docs/design/inputs/blog-desktop.png` at http://127.0.0.1:9292/blogs/news.
+Generated 2026-12-29T06:48:15.432Z from `docs/design/fidelity/BL1/spec.json` against `docs/design/inputs/blog-desktop.png` at http://127.0.0.1:9293/blogs/news.
 
 Spec hash `4d9bfbf3a1ebd8e1bf54a9adcf3ece0f7cbc603671def56f449127ecfb012a46`. Design image hash `ed144f16f627114d1e55b2260baff6928e9fca969fdefeb056e3dd07561353a9`.
 
 | Width | Mode | Diff ratio | Frame (CSS px) | Horizontal overflow |
 | --- | --- | --- | --- | --- |
-| 1440 | compare | 0.0877 | 1425×2297 | no |
+| 1440 | compare | 0.0876 | 1425×2207 | no |
 | 1024 | capture | — | 1009×1748 | no |
 | 768 | capture | — | 753×3270 | no |
 | 375 | capture | — | 360×2238 | no |
@@ -27,6 +27,6 @@ Spec hash `4d9bfbf3a1ebd8e1bf54a9adcf3ece0f7cbc603671def56f449127ecfb012a46`. De
 | cell 4 | 0 | 86.3 | -0.2 | 41.3 |
 | card image 1 | -1.6 | 92.5 | 2.4 | -0.1 |
 | pagination current | 5.3 | 122.4 | 17.9 | 9 |
-| journal panel | 2.3 | 162.8 | -2.6 | 146.2 |
+| journal panel | 2.3 | 162.8 | -2.6 | 56.2 |
 
 The diff ratio is evidence, not a verdict: an AI or raster design differs from live rendering in fonts and antialiasing. Judge the overlays item by item against the inventory, and list what could not be matched.
