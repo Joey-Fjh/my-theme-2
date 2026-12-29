@@ -96,6 +96,8 @@
         assign title_roles = 'title-4xl title-wordmark @max-[104rem]/listing-hero:title-3xl @max-[104rem]/listing-hero:title-wordmark @max-[82rem]/listing-hero:title-2xl @max-[82rem]/listing-hero:title-wordmark @max-[48rem]/listing-hero:title-3xl @max-[48rem]/listing-hero:title-wordmark'
     elsif request.page_type == 'list-collections'
         assign title_roles = 'title-2xl title-wordmark @max-[137.7rem]/listing-hero:title-xl @max-[137.7rem]/listing-hero:title-wordmark @max-[106.2rem]/listing-hero:title-l @max-[106.2rem]/listing-hero:title-wordmark @max-[82.1rem]/listing-hero:title-m @max-[82.1rem]/listing-hero:title-wordmark @max-[48rem]/listing-hero:title-l @max-[37rem]/listing-hero:title-m'
+    elsif request.page_type == 'search'
+        assign title_roles = 'title-2xl title-wordmark @max-[134rem]/listing-hero:title-xl @max-[134rem]/listing-hero:title-wordmark @max-[103rem]/listing-hero:title-l @max-[103rem]/listing-hero:title-wordmark @max-[68rem]/listing-hero:title-m @max-[68rem]/listing-hero:title-wordmark @max-[48rem]/listing-hero:title-l'
     else
         assign title_roles = 'title-2xl title-wordmark @max-[122rem]/listing-hero:title-xl @max-[122rem]/listing-hero:title-wordmark @max-[94rem]/listing-hero:title-l @max-[94rem]/listing-hero:title-wordmark @max-[68rem]/listing-hero:title-m @max-[68rem]/listing-hero:title-wordmark @max-[48rem]/listing-hero:title-l'
     endif

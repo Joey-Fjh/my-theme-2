@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "CO1",
-    "generatedAt": "2026-12-29T07:07:13.295Z",
+    "generatedAt": "2026-12-29T07:22:17.241Z",
     "spec": "docs/design/fidelity/CO1/spec.json",
     "design": "docs/design/inputs/collection-desktop.png",
     "designHash": "e150ae745a8175b674b382999bec58754d25201f8daaff73400d40be31637664",
@@ -12,7 +12,7 @@
     "sources": {
         "templates/collection.json": "755378aae419f2d2dc17c926f46e26dc98378af51e697eadb5de71e7d591f131",
         "sections/collection.liquid": "5671b4c8afe6d7acc714afa99ba68dc8e8e76e54cc8284204d531606d38b81a5",
-        "snippets/listing-hero.liquid": "e9230d2a780f54cc2e4c737e39870002e7676ee10448e602c22f968b7a7b8d46",
+        "snippets/listing-hero.liquid": "2e2b904c009d0896d3af6ff20289ee2d1605c3d9a7dbd2cad9b4d5f51a52ca09",
         "snippets/listing-tabs.liquid": "c4c43fc0e9321752438788038b50bbf6c657fb8ba504f7124a584e8422ff5116",
         "snippets/listing-sort.liquid": "b91dc5712def5e406f518a74a4ca75ef00695c15da8846d9346d06411eeea158",
         "snippets/listing-grid.liquid": "bb06ae2a696bb505d47dc53ecfc2be7d10d4b90612ba81321bea3b72a7e59039",
@@ -31,7 +31,7 @@
         "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
-        "assets/tailwind.output.css": "7174d9f7dae4d12aa6605612dcbf7267193e8027c251c8fcc05b3b8d4e32147b",
+        "assets/tailwind.output.css": "4c7ba625b9a5bb165fa4e62b695242d0ea00a3f6af8b0b40ab11562c5931277f",
         "locales/en.default.json": "b8dd926de3edce86926b78c19060fc016ad2d73942dfa36438249032f14e5719",
         "locales/en.default.schema.json": "a9b09198edc72fd856fb6a3698621829fa69fd14f7e00f39fb486934b66e5192"
     },
@@ -597,5 +597,5 @@
             ]
         }
     ],
-    "integrity": "e77e4fb70ae0a0382c323ae67da6cf4679e24d69af1a81626ab02d8690c2d2a7"
+    "integrity": "96c479b632b073d3e8dd4d821ecfcd9b9e9db9fb492023bf2d9d619da95d7765"
 }

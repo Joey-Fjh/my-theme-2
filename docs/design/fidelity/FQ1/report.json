@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "FQ1",
-    "generatedAt": "2026-12-29T07:08:42.850Z",
+    "generatedAt": "2026-12-29T07:22:45.452Z",
     "spec": "docs/design/fidelity/FQ1/spec.json",
     "design": "docs/design/inputs/faq-desktop.png",
     "designHash": "6e56559f5a8c0b46aa068b2fe37f301700786292c92e855f7c31ab5b65dff22d",
@@ -14,7 +14,7 @@
         "sections/faq.liquid": "444ba61a72cfcf1c4d9a1860eb78dcc47ee21b66e15976db7dfa8281179554d6",
         "sections/help-banner.liquid": "14a151c6bfd5f46e63989c05ee605b79285d75693dda30bc455c19abdf975d87",
         "sections/service-strip.liquid": "fd15ee17ff165b3bd3a4f2ba14a31b0411e543ceaef1b6626c434d210da879f4",
-        "snippets/listing-hero.liquid": "e9230d2a780f54cc2e4c737e39870002e7676ee10448e602c22f968b7a7b8d46",
+        "snippets/listing-hero.liquid": "2e2b904c009d0896d3af6ff20289ee2d1605c3d9a7dbd2cad9b4d5f51a52ca09",
         "snippets/accordion.liquid": "a3e84d5c35356447aaf413be6bbf854d77511b5aea25aa3055768790005b8509",
         "assets/accordion.js": "1c7795fc3e437eeb2079d0e8dcd77a250e3fb087323642e6a6df0db33c584151",
         "templates/page.faq.json": "3e3d0e620e3124c32c2e8c3773c74beb78a45391479efa0ffb3df73eab81af89",
@@ -32,7 +32,7 @@
         "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
-        "assets/tailwind.output.css": "7174d9f7dae4d12aa6605612dcbf7267193e8027c251c8fcc05b3b8d4e32147b",
+        "assets/tailwind.output.css": "4c7ba625b9a5bb165fa4e62b695242d0ea00a3f6af8b0b40ab11562c5931277f",
         "locales/en.default.json": "b8dd926de3edce86926b78c19060fc016ad2d73942dfa36438249032f14e5719"
     },
     "artifacts": {
@@ -629,5 +629,5 @@
             ]
         }
     ],
-    "integrity": "4df4ffd11a47a177cd5b5c910ca315ad79443ebd13eb1fea6998ccc4c9893005"
+    "integrity": "b9fc926f00725482f4f26b560a3c0ebfc0ceb886432af9cec039db815d6a4679"
 }
