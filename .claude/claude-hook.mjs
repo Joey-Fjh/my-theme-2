@@ -14,6 +14,7 @@ import {
     routeHints,
     runHook,
     stopCheck,
+    worktreeHints,
 } from '../.agents/tools/harness/core.mjs';
 
 const FILE_TOOLS = new Set(['Edit', 'Write', 'NotebookEdit']);
@@ -60,6 +61,9 @@ function pre(input) {
 }
 
 function post(input) {
+    if (SHELL_TOOLS.has(input.tool_name || '')) {
+        return context('PostToolUse', worktreeHints(root(input), input.session_id));
+    }
     if (!FILE_TOOLS.has(input.tool_name || '')) return null;
     const edit = { path: filePath(input.tool_input), added: added(input.tool_input) };
     return context('PostToolUse', routeHints(root(input), input.session_id, [edit]));

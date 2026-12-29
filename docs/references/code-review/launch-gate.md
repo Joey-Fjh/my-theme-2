@@ -27,6 +27,8 @@ Accessibility is a project quality requirement for every retained or explicitly 
 
 During launch review, verify user-facing controls, navigation, forms, dialogs, drawers, filters, search, cart, product media, and checkout-adjacent flows remain keyboard-operable, named, and understandable. Icon-only controls need translated accessible names. Dynamic status updates need appropriate live-region semantics when needed. Hidden UI must not retain reachable focus. Content access must not depend on animation, hover-only interaction, pointer dragging, or mouse-only controls.
 
+Run `npm.cmd run test:a11y` against the running storefront, then go through the main flows with the keyboard only. Axe finds only part of the problems, so a clean run is not a pass by itself.
+
 Inspect touched interactive surfaces; do not treat accessibility as optional polish.
 
 ## Cleanup Safety

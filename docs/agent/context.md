@@ -4,4 +4,4 @@ Holds the plan currently under execution and its status. Nothing else. Unresolve
 
 Last updated: 2026-12-29.
 
-No plan is under execution.
+No plan under execution.

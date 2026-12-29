@@ -2,6 +2,10 @@
     "merchant": ["config/settings_data.json", "templates/*.json", "sections/*-group.json"],
     "merchantGuardFrom": "63a049bcdb4273793723851a6c31c7d970a04835",
     "fidelityGuardFrom": "1bdff34da46022899f125a6b0d1ed2c731eea613",
+    "fidelityGate": {
+        "enabled": true,
+        "paths": ["sections/**/*.liquid", "blocks/**/*.liquid"]
+    },
     "preapproved": [
         "lint:theme",
         "lint:liquid-syntax",
@@ -22,17 +26,58 @@
                 "sections/**/*.liquid",
                 "snippets/**/*.liquid",
                 "blocks/**/*.liquid",
-                "templates/**/*.liquid",
-                "config/settings_schema.json"
+                "templates/**/*.liquid"
             ],
             "validators": ["lint:theme", "test:theme-check", "lint:liquid-syntax", "lint:compat"],
             "fast": ["lint:theme", "lint:liquid-syntax"],
-            "tier": "Ask",
-            "stylesheetTier": "Show",
+            "tier": "Show",
             "pointers": [
                 "docs/references/style-system/css-architecture.md",
                 "docs/references/architecture/abstraction-boundaries.md"
-            ]
+            ],
+            "mcp": ["shopify-dev-mcp"]
+        },
+        {
+            "id": "schema",
+            "paths": [
+                "layout/**/*.liquid",
+                "sections/**/*.liquid",
+                "snippets/**/*.liquid",
+                "blocks/**/*.liquid",
+                "templates/**/*.liquid",
+                "config/settings_schema.json"
+            ],
+            "diff": "\"(?:type|id|settings|blocks|presets|default|options)\"\\s*:",
+            "validators": ["lint:theme", "test:theme-check", "lint:i18n"],
+            "fast": ["lint:theme"],
+            "tier": "Ask",
+            "pointers": ["docs/references/architecture/theme-blocks.md"],
+            "mcp": ["shopify-dev-mcp"]
+        },
+        {
+            "id": "buying",
+            "paths": [
+                "sections/product.liquid",
+                "sections/quick-view.liquid",
+                "sections/cart*.liquid",
+                "sections/pickup-availability.liquid",
+                "snippets/cart*.liquid",
+                "snippets/buy-buttons.liquid",
+                "snippets/price.liquid",
+                "snippets/unit-price.liquid",
+                "snippets/payment-terms.liquid",
+                "snippets/product-variant-picker.liquid",
+                "snippets/quantity-*.liquid",
+                "snippets/gift-card*.liquid",
+                "snippets/quick-view-dialog.liquid",
+                "templates/gift_card.liquid"
+            ],
+            "validators": ["lint:theme", "test:a11y"],
+            "fast": ["lint:theme"],
+            "tier": "Ask",
+            "stylesheetTier": "Show",
+            "pointers": ["docs/references/code-review/launch-gate.md"],
+            "mcp": ["shopify-dev-mcp", "chrome-devtools"]
         },
         {
             "id": "locales",
@@ -56,20 +101,21 @@
         {
             "id": "javascript",
             "paths": ["assets/*.js"],
-            "validators": ["lint:compat", "lint:theme"],
+            "validators": ["lint:compat", "lint:theme", "test:a11y"],
             "fast": ["lint:theme"],
             "tier": "Ask",
             "pointers": [
                 "docs/references/architecture/javascript-runtime.md",
                 "docs/references/code-review/browser-compatibility.md"
-            ]
+            ],
+            "mcp": ["chrome-devtools"]
         },
         {
             "id": "image",
             "paths": ["snippets/image.liquid"],
             "validators": ["lint:theme"],
             "fast": ["lint:theme"],
-            "tier": "Ask",
+            "tier": "Show",
             "pointers": ["docs/references/style-system/image-display-contract.md"]
         },
         {
@@ -77,9 +123,9 @@
             "paths": ["blocks/**/*.liquid", "sections/custom-section.liquid"],
             "validators": ["lint:theme"],
             "fast": ["lint:theme"],
-            "tier": "Ask",
-            "stylesheetTier": "Show",
-            "pointers": ["docs/references/architecture/theme-blocks.md"]
+            "tier": "Show",
+            "pointers": ["docs/references/architecture/theme-blocks.md"],
+            "mcp": ["shopify-dev-mcp"]
         },
         {
             "id": "motion",
@@ -105,7 +151,8 @@
                 ".agents/skills/gsap-scrolltrigger/SKILL.md",
                 ".agents/skills/gsap-timeline/SKILL.md",
                 ".agents/skills/gsap-performance/SKILL.md"
-            ]
+            ],
+            "mcp": ["context7"]
         },
         {
             "id": "rules",
@@ -122,8 +169,27 @@
             ],
             "validators": ["lint:doc-paths", "doctor:agent"],
             "fast": ["lint:doc-paths"],
-            "tier": "Ask",
+            "tier": "Show",
             "pointers": ["docs/references/code-review/launch-gate.md"]
+        },
+        {
+            "id": "validator-code",
+            "paths": [
+                ".agents/tools/**",
+                ".agents/skills/*/scripts/**",
+                ".agents/*.mjs",
+                ".agents/hooks.json",
+                ".claude/*.mjs",
+                ".claude/settings.json",
+                ".codex/*.mjs",
+                ".codex/config.toml",
+                "package.json",
+                ".github/**"
+            ],
+            "validators": ["lint:doc-paths", "doctor:agent"],
+            "fast": ["lint:doc-paths"],
+            "tier": "Ask",
+            "pointers": [".agents/roles/verifier.md"]
         },
         {
             "id": "design",
@@ -163,8 +229,8 @@
             "validators": ["fidelity"],
             "fast": [],
             "tier": "Show",
-            "fidelity": true,
-            "pointers": [".agents/skills/design-fidelity/SKILL.md"]
+            "pointers": [".agents/skills/design-fidelity/SKILL.md"],
+            "mcp": ["chrome-devtools"]
         },
         {
             "id": "harness",
@@ -195,6 +261,14 @@
             "fast": [],
             "tier": "Ask",
             "pointers": ["AGENTS.md"]
+        },
+        {
+            "id": "a11y-tool",
+            "paths": [".agents/tools/a11y-check/**"],
+            "validators": ["test:a11y-tool"],
+            "fast": [],
+            "tier": "Ask",
+            "pointers": [".agents/tools/a11y-check/a11y-check.config.json"]
         }
     ]
 }

@@ -23,6 +23,7 @@ import {
     requireRoot,
     runHook,
     stopCheck,
+    worktreeHints,
 } from './tools/harness/core.mjs';
 
 const FILE_TOOLS = new Set([
@@ -91,10 +92,23 @@ function stop(input) {
     return { decision: 'stop' };
 }
 
-// PostToolUse is not registered in hooks.json: Antigravity's PostToolUse output is always {},
-// so it cannot carry the route hints the other clients receive.
+// Before each model call: the plan pointer if SessionStart did not give it, and hints for files
+// changed since the last call. Injected steps stay in the history, so nothing new injects nothing.
+function preInvocation(input) {
+    const text = [
+        planContext(root(input), input.conversationId),
+        worktreeHints(root(input), input.conversationId),
+    ]
+        .filter(Boolean)
+        .join('\n');
+    return text ? { injectSteps: [{ systemMessage: { systemMessage: text } }] } : {};
+}
+
+// PostToolUse is not registered in hooks.json: its output can only replace the tool's result,
+// so the route hints go through PreInvocation (antigravity.google/docs/hooks).
 export const handlers = {
     sessionStart,
+    preInvocation,
     preToolUse: pre,
     stop,
 };

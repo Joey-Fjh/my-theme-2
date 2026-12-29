@@ -18,7 +18,7 @@ Updated: 2026-12-29. This section states where the project stands; finished batc
 
 - Every page and overlay with a design input is built. The style is unified on typography roles and spacing steps, and numbered settings are split into blocks.
 - The required commerce features are built. Unit price, line and order discounts, a filled pickup answer and the installments banner are not proven with store data.
-- Next: the user's browser pass, phone width first; then the product page on product metafields; then the open lines on the [backlog](agent/backlog.md). Content and service claims are checked before launch.
+- Next: write the harness back to the mother template, in a session of that repository (user, 2026-12-29); then the discussion of product cards and motion, the user's browser pass, phone width first, and the product page on product metafields; then the open lines on the [backlog](agent/backlog.md). Content and service claims are checked before launch.
 
 ## Decisions in force
 

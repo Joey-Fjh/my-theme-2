@@ -73,7 +73,7 @@ function writeFiles(root, files) {
 
 function records(boardBody) {
     return {
-        'docs/agent/board.md': `# Board\n\nLast updated: ${DATE}\n\n## Open decisions\n\n- None.\n\n## Pending migration\n\n- **\`AGENTS.md\`:** note.\n\n## Evidence\n\n## Deferred ideas\n\n${boardBody || ''}`,
+        'docs/agent/board.md': `# Board\n\nLast updated: ${DATE}\n\n## Open decisions\n\n- None.\n\n## Evidence\n\n## Deferred ideas\n\n${boardBody || ''}`,
         'docs/agent/backlog.md': `# Backlog\n\nLast updated: ${DATE}\n\n## Area\n\n- Item. Source: test. Surface: none.\n`,
         'docs/agent/context.md': `# Context\n\nLast updated: ${DATE}\n\n## Batch Test\n\n${PLAN_BODY}`,
     };
@@ -95,7 +95,7 @@ function removeRepo(root) {
 test('prompt emits the plan pointer once per session', () => {
     const root = initRepo({
         'docs/agent/context.md': `# Context\n\nLast updated: ${DATE}\n\n## Batch Demo\n\n**Status:** authorized.\n`,
-        'docs/agent/board.md': `# Board\n\nLast updated: ${DATE}\n\n## Topics\n\n### Newer\n\nStatus: discussing · Opened: 2026-10-20 · Updated: 2026-10-22\n\n### Older\n\nStatus: awaiting user · Opened: 2026-10-01 · Updated: 2026-10-05\n\n## Pending migration\n`,
+        'docs/agent/board.md': `# Board\n\nLast updated: ${DATE}\n\n## Topics\n\n### Newer\n\nStatus: discussing · Opened: 2026-10-20 · Updated: 2026-10-22\n\n### Older\n\nStatus: awaiting user · Opened: 2026-10-01 · Updated: 2026-10-05\n`,
         'docs/agent/backlog.md': `# Backlog\n\nLast updated: ${DATE}\n\n## Area\n\n- Item. Source: test. Surface: none.\n`,
     });
     const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'harness-state-'));
@@ -161,7 +161,7 @@ test('pre asks for subagents, merchant edits, and merchant shell writes', () => 
         ]) {
             assert.equal(ask('Bash', { command }), null, command);
         }
-        assert.equal(ask('Edit', { file_path: 'sections/main-product.liquid' }), null);
+        assert.equal(ask('Edit', { file_path: 'sections/product.liquid' }), null);
         const absolute = path.join(REPO, 'templates', 'index.json');
         assert.equal(
             ask('Edit', { file_path: absolute }).hookSpecificOutput.permissionDecision,
@@ -178,7 +178,7 @@ test('post points out lint:theme once for a liquid edit', () => {
         cwd: REPO,
         session_id: 'post',
         tool_name: 'Edit',
-        tool_input: { file_path: 'sections/main-product.liquid', new_string: 'hello' },
+        tool_input: { file_path: 'sections/product.liquid', new_string: 'hello' },
     };
     try {
         const first = output(runHook('post', payload, stateDir));
@@ -186,6 +186,32 @@ test('post points out lint:theme once for a liquid edit', () => {
         assert.equal(output(runHook('post', payload, stateDir)), null);
     } finally {
         removeRepo(stateDir);
+    }
+});
+
+test('a shell edit gives the same hint as an edit tool, once, in Claude and Codex', () => {
+    const files = records();
+    files['sections/demo.liquid'] = '<p>v1</p>\n';
+    files['sections/dirty.liquid'] = '<p>v1</p>\n';
+    for (const [hook, promptEvent, postEvent] of [
+        [HOOK, 'prompt', 'post'],
+        [CODEX_HOOK, 'prompt', 'postToolUse'],
+    ]) {
+        const root = initRepo(files);
+        const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'harness-state-'));
+        const run = (event) =>
+            output(runAdapter(hook, event, { cwd: root, session_id: 'shell', tool_name: 'Bash', tool_input: { command: 'x' } }, stateDir));
+        try {
+            fs.writeFileSync(path.join(root, 'sections/dirty.liquid'), '<p>changed before the session</p>\n');
+            run(promptEvent);
+            assert.equal(run(postEvent), null, 'nothing changed since the session started');
+            fs.writeFileSync(path.join(root, 'sections/demo.liquid'), '<p>version two</p>\n');
+            assert.match(run(postEvent).hookSpecificOutput.additionalContext, /Route liquid matches sections\/demo\.liquid/);
+            assert.equal(run(postEvent), null, 'once per session');
+        } finally {
+            removeRepo(root);
+            removeRepo(stateDir);
+        }
     }
 });
 
@@ -322,14 +348,17 @@ test('routes.json matches package scripts, pointers, validation commands, and me
     assert.equal(tierOf('assets/base.css'), 'Show');
     assert.equal(tierOf('tailwind/tailwind.input.css'), 'Show');
     assert.equal(tierOf('locales/en.default.json'), 'Show');
-    assert.equal(tierOf('sections/main-product.liquid'), 'Ask');
+    assert.equal(tierOf('sections/product.liquid'), 'Ask');
+    assert.equal(tierOf('sections/hero.liquid'), 'Show');
+    assert.equal(tierOf('AGENTS.md'), 'Show');
+    assert.equal(tierOf('.agents/tools/harness/core.mjs'), 'Ask');
     assert.equal(tierOf('assets/cart.js'), 'Ask');
     assert.equal(tierOf('package.json'), 'Ask');
-    assert.ok(owed('sections/main-product.liquid').has('lint:compat'));
+    assert.ok(owed('sections/product.liquid').has('lint:compat'));
     assert.ok(owed('assets/base.css').has('scan:compat'));
     assert.ok(!owed('package.json').has('lint') && !owed('package.json').has('test'));
     assert.ok(routesFor('blocks/text.liquid').some((route) => route.id === 'theme-blocks'));
-    assert.equal(tierOf('blocks/text.liquid'), 'Ask');
+    assert.equal(tierOf('blocks/text.liquid'), 'Show');
     assert.ok(routesFor('assets/motion-gsap.js').some((route) => route.id === 'gsap'));
     assert.ok(routesFor('DESIGN.md').some((route) => route.id === 'design'));
     assert.equal(tierOf('DESIGN.md'), 'Show');
@@ -383,7 +412,7 @@ test('preapproved validators are read-only scripts allowed only by exact rules',
 
 test('board topics need a status line with an allowed status and ordered dates', () => {
     const board = (topics) =>
-        `# Board\n\nLast updated: ${DATE}\n\n## Topics\n\n${topics}\n## Pending migration\n\n- **\`AGENTS.md\`:** note.\n`;
+        `# Board\n\nLast updated: ${DATE}\n\n## Topics\n\n${topics}\n`;
     const cases = [
         ['well-formed', '### A\n\nStatus: discussing · Opened: 2026-10-01 · Updated: 2026-10-02\n\nEvidence.\n', null],
         ['no status line', '### A\n\nEvidence first.\n', /topic "A": needs "Status:/],
@@ -407,7 +436,6 @@ test('board topics need a status line with an allowed status and ordered dates',
             } else {
                 assert.equal(run.status, 0, `${name}: ${run.stdout}`);
                 assert.match(run.stdout, /board topics: 1/);
-                assert.match(run.stdout, /pending migration lines: 1/);
                 assert.doesNotMatch(run.stdout, /words|baseline/);
             }
         } finally {
@@ -416,32 +444,32 @@ test('board topics need a status line with an allowed status and ordered dates',
     }
 });
 
-test('stop hints Show for a stylesheet-only Liquid diff and Ask for a markup diff', () => {
+test('stop hints Show for a stylesheet-only Liquid diff and Ask for a markup diff in a buying file', () => {
     const liquid = '<div class="demo">Hi</div>\n\n{% stylesheet %}\n  .demo { color: red; }\n  .demo span { margin: 0; }\n{% endstylesheet %}\n';
     const schema = '[{ "name": "{% stylesheet %}" },\n{ "default": true },\n{ "name": "{% endstylesheet %}" }]\n';
     const files = records();
-    files['sections/demo.liquid'] = liquid;
+    files['sections/cart.liquid'] = liquid;
     files['config/settings_schema.json'] = schema;
     const root = initRepo(files);
     const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'harness-state-'));
-    const target = path.join(root, 'sections/demo.liquid');
+    const target = path.join(root, 'sections/cart.liquid');
     const tierOf = () =>
         output(runHook('stop', { cwd: root, session_id: 'tier' }, stateDir))?.systemMessage || '';
     try {
         tierOf();
         fs.writeFileSync(target, liquid.replace('red', 'blue'));
-        assert.equal(stylesheetOnly(root, 'sections/demo.liquid'), true);
+        assert.equal(stylesheetOnly(root, 'sections/cart.liquid'), true);
         assert.match(tierOf(), /Review tier: Show\./);
 
         fs.writeFileSync(target, liquid.replace('  .demo span { margin: 0; }\n', ''));
-        assert.equal(stylesheetOnly(root, 'sections/demo.liquid'), true, 'removed line inside');
+        assert.equal(stylesheetOnly(root, 'sections/cart.liquid'), true, 'removed line inside');
 
         fs.writeFileSync(target, liquid.replace('Hi', 'Hello').replace('red', 'blue'));
-        assert.equal(stylesheetOnly(root, 'sections/demo.liquid'), false);
+        assert.equal(stylesheetOnly(root, 'sections/cart.liquid'), false);
         assert.match(tierOf(), /Review tier: Ask\./);
 
         fs.writeFileSync(target, liquid.replace('{% endstylesheet %}\n', '{% endstylesheet %}\n<p></p>\n'));
-        assert.equal(stylesheetOnly(root, 'sections/demo.liquid'), false, 'markup after the block');
+        assert.equal(stylesheetOnly(root, 'sections/cart.liquid'), false, 'markup after the block');
 
         // Schema stays Ask even when its strings look like stylesheet tags.
         fs.writeFileSync(target, liquid);
@@ -891,7 +919,7 @@ const REPORT = 'docs/design/fidelity/T/report.json';
 const ARTIFACT = 'docs/design/fidelity/T/w1440-live.jpg';
 const DESIGN = 'docs/design/inputs/t.png';
 const DESIGN_BYTES = Buffer.from('design image bytes');
-const SPEC_TEXT = `{"batch":"T","design":"${DESIGN}","compareWidths":[1440]}`;
+const SPEC_TEXT = `{"batch":"T","design":"${DESIGN}","compareWidths":[1440],"sources":["sections/demo.liquid"]}`;
 // The plan's field value for a spec, as npm.cmd run fidelity -- <spec> --lock prints it.
 const LOCKED = (spec = SPEC, text = SPEC_TEXT) => `\`${spec}\` · lock \`${specLock(text)}\``;
 // The other images a compare width writes; the live capture is ARTIFACT.
@@ -911,7 +939,7 @@ function toolReport(files) {
                 .filter((relative) => relative.endsWith('.liquid'))
                 .map((relative) => [relative, sourceHash(files[relative])]),
         ),
-        widths: [{ width: 1440, mode: 'compare', diffRatio: 0.05 }],
+        widths: [{ width: 1440, mode: 'compare', diffRatio: 0.05, comparedPixels: 100 }],
         artifacts: {
             'w1440-live.jpg': sha256(files[ARTIFACT] || JPEG),
             ...Object.fromEntries(OTHER_ARTIFACTS.map((file) => [path.posix.basename(file), sha256(JPEG)])),
@@ -975,11 +1003,17 @@ test('fidelity gate: visual edits need a plan field and a verified current run',
         assert.deepEqual(gate(['docs/readme.md']), []);
         assert.deepEqual(gate(['assets/tailwind.output.css']), [], 'generated CSS is not a visual source');
         assert.deepEqual(gate(['assets/vendor-swiper.min.css']), [], 'vendor CSS is not a visual source');
-        assert.ok(gate(['assets/gift-card.css']).length > 0, 'gift-card.css is visual');
-        assert.ok(gate(['assets/new-section.css']).length > 0, 'a new authored stylesheet is visual');
+        for (const shared of ['assets/base.css', 'tailwind/tailwind.input.css', 'locales/en.default.json', 'snippets/icons.liquid'])
+            assert.deepEqual(gate([shared]), [], `${shared} is shared, not a section or block`);
 
         writeFiles(root, { 'docs/agent/context.md': '# Context\n\nNo plan under execution.\n' });
         assert.match(gate()[0], /no plan/);
+        assert.deepEqual(gate(['sections/unlisted.liquid']), [], 'no spec lists it and no plan builds it');
+        assert.deepEqual(
+            worktreeFailures(root, ['sections/demo.liquid'], visualGlobs({ fidelityGate: { enabled: false, paths: ['sections/**'] } }, globToRegExp)),
+            [],
+            'the switch turns the gate off',
+        );
         writeFiles(root, { 'docs/agent/context.md': context(null) });
         assert.match(gate()[0], /needs a \*\*Fidelity:\*\* field/);
         writeFiles(root, { 'docs/agent/context.md': context('n/a — —') });
@@ -1087,10 +1121,10 @@ test('fidelity gate: visual edits need a plan field and a verified current run',
 
         writeFiles(root, {
             'sections/demo.liquid': files['sections/demo.liquid'],
-            'snippets/extra.liquid': 'x',
+            'sections/extra.liquid': 'x',
         });
         assert.ok(
-            gate(['sections/demo.liquid', 'snippets/extra.liquid']).some((line) =>
+            gate(['sections/demo.liquid', 'sections/extra.liquid']).some((line) =>
                 /extra\.liquid changed but no verified report lists them/.test(line),
             ),
         );
@@ -1180,8 +1214,11 @@ test('fidelity gate: commits need a verified report for their own files, or a re
     assert.equal(commit(['sections/gone.liquid', REPORT], files).length, 1, 'new report, no parent version');
     assert.deepEqual(commit(['sections/gone.liquid'], files, 'removed unused section'), []);
     assert.equal(commit(['sections/gone.liquid'], files, '。。。').length, 1, 'CJK punctuation is not a reason');
-    // A new authored stylesheet is a visual source.
-    assert.equal(commit(['assets/new-section.css'], { 'assets/new-section.css': 'a{}' }).length, 1);
+    // Shared styles need no evidence, and neither does a section no spec lists.
+    assert.deepEqual(commit(['assets/new-section.css'], { 'assets/new-section.css': 'a{}' }), []);
+    const unlisted = { sha: 'abcdef1234567', subject: 's', paths: ['sections/demo.liquid'], show: show(files), trailer: '' };
+    assert.deepEqual(commitFailures({ ...unlisted, isListed: () => false }, FIDELITY_GLOBS), []);
+    assert.equal(commitFailures({ ...unlisted, isListed: () => true }, FIDELITY_GLOBS).length, 1);
 
     // FL1: the committed design image must be the one the run read.
     const withImage = (bytes) =>
@@ -1322,6 +1359,8 @@ test('fidelity gate: a pre-FL1 parent report still covers a deleted file (review
 test('lint:fidelity walks real commits, including merge conflict resolutions', () => {
     const files = records();
     files['sections/demo.liquid'] = '<div>v1</div>\n';
+    files['sections/unlisted.liquid'] = '<div>v1</div>\n';
+    files[SPEC] = SPEC_TEXT;
     const root = initRepo(files);
     const guard = path.join(REPO, '.agents', 'tools', 'fidelity-guard.mjs');
     const run = (range) =>
@@ -1335,9 +1374,28 @@ test('lint:fidelity walks real commits, including merge conflict resolutions', (
     try {
         git(root, ['branch', '-M', 'main']);
         const base = head();
+        fs.writeFileSync(path.join(root, 'sections/unlisted.liquid'), '<div>v2</div>\n');
+        git(root, ['commit', '-am', 'section without a spec']);
+        let result = run(`${base}..HEAD`);
+        assert.equal(result.status, 0, result.stderr);
+        // Dropping the file from the spec in the same commit does not escape the guard.
+        writeFiles(root, { 'sections/demo.liquid': '<div>v2</div>\n', [SPEC]: SPEC_TEXT.replace('demo', 'other') });
+        git(root, ['commit', '-am', 'visual with a loosened spec']);
+        assert.equal(run(`${base}..HEAD`).status, 1, 'the parent spec still lists the file');
+        // Another spelling of the path in the spec, or a spec that is not JSON, does not escape it.
+        for (const spec of ['{"sources":["./sections/demo.liquid"]}', '{"sources":[\n']) {
+            git(root, ['reset', '--hard', base]);
+            writeFiles(root, { [SPEC]: spec });
+            git(root, ['commit', '-am', 'spec']);
+            const parent = head();
+            fs.writeFileSync(path.join(root, 'sections/demo.liquid'), '<div>v2</div>\n');
+            git(root, ['commit', '-am', 'visual without evidence']);
+            assert.equal(run(`${parent}..HEAD`).status, 1, spec);
+        }
+        git(root, ['reset', '--hard', base]);
         fs.writeFileSync(path.join(root, 'sections/demo.liquid'), '<div>v2</div>\n');
         git(root, ['commit', '-am', 'visual without evidence']);
-        let result = run(`${base}..HEAD`);
+        result = run(`${base}..HEAD`);
         assert.equal(result.status, 1, result.stdout);
         assert.match(result.stderr, /sections\/demo\.liquid changed without fidelity evidence/);
 
@@ -1374,6 +1432,18 @@ test('lint:fidelity walks real commits, including merge conflict resolutions', (
         git(root, ['commit', '-m', 'visual with evidence']);
         result = run(`${base}..HEAD`);
         assert.equal(result.status, 0, result.stderr);
+        // The same evidence with another spelling of the source path.
+        for (const spelled of ['sections/./demo.liquid', 'sections\\demo.liquid']) {
+            git(root, ['reset', '--hard', base]);
+            const report = JSON.parse(toolReport(evidence));
+            report.sources = { [spelled]: report.sources['sections/demo.liquid'] };
+            report.integrity = reportIntegrity(report);
+            writeFiles(root, { ...evidence, [REPORT]: JSON.stringify(report) });
+            git(root, ['add', '-A']);
+            git(root, ['commit', '-m', 'visual with evidence, other spelling']);
+            result = run(`${base}..HEAD`);
+            assert.equal(result.status, 0, result.stderr);
+        }
         // The design image is replaced while the report still names the old one.
         const mark = head();
         writeFiles(root, { [DESIGN]: Buffer.from('another design'), 'sections/demo.liquid': '<div>v4</div>\n' });
@@ -1391,6 +1461,7 @@ test('lint:fidelity walks real commits, including merge conflict resolutions', (
 test('stop catches a second visual edit after a continuation, without looping', () => {
     const files = records();
     files['sections/demo.liquid'] = '<div class="demo">v1</div>\n';
+    files[SPEC] = SPEC_TEXT;
     const root = initRepo(files);
     const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'harness-state-'));
     try {
@@ -1427,11 +1498,12 @@ function runGemini(event, payload, stateDir) {
 
 test('gemini adapter maps pre, session start, stop and errors onto Antigravity decisions', () => {
     const hooks = JSON.parse(fs.readFileSync(path.join(REPO, '.agents', 'hooks.json'), 'utf8'));
-    for (const event of ['SessionStart', 'PreToolUse', 'Stop']) assert.ok(hooks.harness[event], event);
+    for (const event of ['SessionStart', 'PreInvocation', 'PreToolUse', 'Stop']) assert.ok(hooks.harness[event], event);
     assert.equal(hooks.harness.PostToolUse, undefined, 'PostToolUse output cannot carry hints');
     const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'harness-state-'));
     const files = records();
     files['sections/demo.liquid'] = '<div class="demo">v1</div>\n';
+    files[SPEC] = SPEC_TEXT;
     const root = initRepo(files);
     try {
         const base = { workspacePaths: [root], conversationId: 'gem' };
@@ -1452,7 +1524,7 @@ test('gemini adapter maps pre, session start, stop and errors onto Antigravity d
         const matcher = new RegExp(`^(?:${hooks.harness.PreToolUse[0].matcher})$`);
         for (const name of ['run_command', 'write_file', 'edit_file']) assert.match(name, matcher);
         // Antigravity runs hook commands from .agents/, so commands name the adapter relative to it.
-        for (const event of ['SessionStart', 'PreToolUse', 'Stop']) {
+        for (const event of ['SessionStart', 'PreInvocation', 'PreToolUse', 'Stop']) {
             const entries = hooks.harness[event].flatMap((entry) => entry.hooks || [entry]);
             for (const { command } of entries) assert.match(command, /^node gemini-hook\.mjs \w+$/, event);
         }
@@ -1465,6 +1537,13 @@ test('gemini adapter maps pre, session start, stop and errors onto Antigravity d
 
         const started = runGemini('sessionStart', base, stateDir);
         assert.equal(typeof started.injectSteps[0].systemMessage.systemMessage, 'string');
+        // PreInvocation: silent without a change, then one hint for a changed file.
+        assert.deepEqual(runGemini('preInvocation', base, stateDir), {});
+        fs.writeFileSync(path.join(root, 'sections/hint.liquid'), '<p>new</p>\n');
+        const hinted = runGemini('preInvocation', base, stateDir);
+        assert.match(hinted.injectSteps[0].systemMessage.systemMessage, /Route liquid matches sections\/hint\.liquid.*MCP: shopify-dev-mcp/);
+        assert.deepEqual(runGemini('preInvocation', base, stateDir), {}, 'no repeat');
+        fs.rmSync(path.join(root, 'sections/hint.liquid'));
 
         assert.equal(runGemini('stop', base, stateDir).decision, 'stop');
         fs.writeFileSync(path.join(root, 'sections/demo.liquid'), '<div class="demo">v2</div>\n');

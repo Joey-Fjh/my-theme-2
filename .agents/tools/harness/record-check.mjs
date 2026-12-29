@@ -91,14 +91,10 @@ export function checkRecords(root) {
 
     const boardPath = path.join(root, 'docs/agent/board.md');
     const boardText = fs.existsSync(boardPath) ? readText(root, 'docs/agent/board.md') : '';
-    const pending = sectionBody(boardText, 'Pending migration')
-        .split('\n')
-        .filter((line) => line.startsWith('- ')).length;
     const topics = boardTopics(boardText);
 
     notes.push(`board topics: ${topics.length}`);
-    notes.push(`pending migration lines: ${pending}`);
-    return { failures, notes, topics, pending };
+    return { failures, notes, topics };
 }
 
 function checkBoard(text, failures) {

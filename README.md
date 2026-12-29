@@ -92,11 +92,11 @@ Each client keeps its hook config and a thin adapter in its own directory: `.cla
 - **Claude Code** keeps asks and fails open: a broken hook never blocks the client.
 - **Codex** turns every ask into a deny, and its guards fail closed.
 - **Codex** runs a changed hook entry only after you trust it again (`/hooks`, then `t`), and must be started at the repository root.
-- **Gemini (Antigravity)** reads `AGENTS.md`, the skills in `.agents/skills/`, workspace hooks from `.agents/hooks.json` (behind folder trust) and MCP servers from `.agents/plugins/project-mcp/`. Its guards fail closed and its Stop hook continues the turn with `{"decision":"continue"}`. Antigravity runs these hook commands from `.agents/` itself, so `hooks.json` calls `node gemini-hook.mjs`; the adapter takes the repository root from the payload. Its file tools observed on Windows are `write_file` and `edit_file` (argument `Path`). A forum report says Stop hooks may not fire in the Antigravity IDE on Windows; `lint:records` and `lint:fidelity` in CI are the hook-independent backstop.
+- **Gemini (Antigravity)** reads `AGENTS.md`, the skills in `.agents/skills/`, workspace hooks from `.agents/hooks.json` (behind folder trust) and MCP servers from `.agents/plugins/project-mcp/`. Hints about the changed files arrive through `PreInvocation`, only when they change. Its guards fail closed and its Stop hook continues the turn with `{"decision":"continue"}`. Antigravity runs these hook commands from `.agents/` itself, so `hooks.json` calls `node gemini-hook.mjs`; the adapter takes the repository root from the payload. Its file tools observed on Windows are `write_file` and `edit_file` (argument `Path`). A forum report says Stop hooks may not fire in the Antigravity IDE on Windows; `lint:records` and `lint:fidelity` in CI are the hook-independent backstop.
 
 ### Design fidelity
 
-Visual batches built against a design follow the `design-fidelity` skill: a confirmed detail inventory, then `npm.cmd run fidelity -- docs/design/fidelity/AL-H1/spec.json` (the AL-H1 Hero spec as the worked example) with `shopify theme dev` running. It writes side-by-side, overlay and diff images plus `report.md` next to the spec. Changing a section, block, snippet, layout, `tailwind/` stylesheet or authored `assets/*.css` file then needs a fresh report named by the plan, or a `Fidelity: <reason>` commit trailer when there is no design target; the end-of-turn check and `npm.cmd run lint:fidelity` in CI enforce it.
+Visual batches built against a design follow the `design-fidelity` skill: a confirmed detail inventory, then `npm.cmd run fidelity -- docs/design/fidelity/AL-H1/spec.json` (the AL-H1 Hero spec as the worked example) with `shopify theme dev` running. It writes side-by-side, overlay and diff images plus `report.md` next to the spec. Changing a section or block that a spec lists then needs a fresh report named by the plan, or a `Fidelity: <reason>` commit trailer; the end-of-turn check and `npm.cmd run lint:fidelity` in CI enforce it. `fidelityGate` in `.agents/tools/harness/routes.json` sets the covered paths and switches the gate on or off.
 
 ### MCP servers
 
@@ -125,6 +125,7 @@ npm.cmd test                    # Validators, Liquid syntax guard, Theme Check
 npm.cmd run test:theme-check    # Shopify Theme Check only
 npm.cmd run doctor:agent        # Verify CLAUDE.md / .claude/skills symlinks, matching MCP lists, ruleset checks against job names
 npm.cmd run test:layout-harness # Layout-check fixture suite (Chrome required; no dev server)
+npm.cmd run test:a11y           # Accessibility scan with axe (Chrome + shopify:dev); pages and drawers in .agents/tools/a11y-check/a11y-check.config.json
 npm.cmd run test:layout         # Storefront layout scan (Chrome + shopify:dev). Optional LAYOUT_INJECT_STYLE for local regression CSS probes.
 ```
 

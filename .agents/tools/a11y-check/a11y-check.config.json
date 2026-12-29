@@ -1,0 +1,52 @@
+{
+    "notes": "Base URL and pages come from the layout-check config. states open an overlay before the check. An exception names a rule, a selector prefix and a reason.",
+    "widths": [
+        390,
+        1440
+    ],
+    "states": [
+        {
+            "key": "menu-drawer",
+            "page": "home",
+            "width": 390,
+            "click": ".header__menu-trigger",
+            "waitFor": ".header__drawer-trigger"
+        },
+        {
+            "key": "mega-menu",
+            "page": "home",
+            "width": 1440,
+            "click": "#HeaderMenu-all-category",
+            "waitFor": ".mega-menu__item"
+        },
+        {
+            "key": "filters-drawer",
+            "page": "collection-all",
+            "width": 390,
+            "click": ".collection-page__filter-trigger",
+            "waitFor": "dialog[open]"
+        },
+        {
+            "key": "quick-view",
+            "page": "collection-all",
+            "width": 1440,
+            "click": ".product-card__quick-view",
+            "waitFor": "dialog[open] form"
+        },
+        {
+            "key": "search-drawer",
+            "page": "home",
+            "width": 390,
+            "click": "[data-dialog-target=search-drawer]",
+            "waitFor": "dialog[open]"
+        },
+        {
+            "key": "cart-drawer",
+            "page": "home",
+            "width": 390,
+            "click": "[data-module-id=header-cart]",
+            "waitFor": "dialog[open]"
+        }
+    ],
+    "exceptions": []
+}

@@ -30,7 +30,7 @@ For features and for how a section looks with no data and default settings, look
 
 Write `spec.json` next to the inventory ([format](references/spec-format.md)). Map the live frame selector to the design frame box. Add masks for regions that cannot match (live header copy, merchant content), fills for slots the store has no content for yet (inject the design's own crop, browser only), measures for the elements the inventory pins, and every source file the evidence covers.
 
-Every inventory item with a size carries a [`snap`](references/spec-format.md#token-snaps) on its `measure` entry. Give the CSS property and the original design pixels for each font size or spacing measurement. Select the container for a gap. Keep `designBox` for geometry.
+Every inventory item with a size carries a [`snap`](references/spec-format.md#token-snaps) on its `measure` entry. Give the CSS property and the original design pixels for each font size or spacing measurement. Select the container for a gap. Keep `designBox` for geometry. Mark a text item with [`text`](references/spec-format.md), so the letters are measured and not the width of their box.
 
 ## 3. Build, then loop
 
@@ -49,9 +49,11 @@ Every inventory item with a size carries a [`snap`](references/spec-format.md#to
 
 ## What the harness checks
 
-- End of turn (every client with hooks): when `visual`-route files changed (layout, section, snippet and block Liquid, `tailwind/` and authored `assets/*.css`), the plan under execution needs `**Fidelity:**`. The named report must verify: written by the tool, every spec width with its images (real JPEGs), spec, source and design image hashes matching the current files, and the spec still matching the plan's lock. A parked plan's exemption never covers the active plan.
+The gate covers the files under `fidelityGate.paths` in `.agents/tools/harness/routes.json` (sections and blocks); `enabled: false` switches it off. A file that no committed spec lists in `sources` needs no report and no exemption. Shared CSS, snippets and locales rely on `test:layout` and on the reviewer.
+
+- End of turn (every client with hooks): when a covered file changed, the plan under execution needs `**Fidelity:**`. The named report must verify: written by the tool, every spec width with its images (real JPEGs), spec, source and design image hashes matching the current files, and the spec still matching the plan's lock. A plan that names a spec covers every section and block it changes. A parked plan's exemption never covers the active plan.
 - `lint:records`: a `**Fidelity:**` spec path must exist and carry a lock that still matches it, and its report must exist once execution has started.
-- `lint:fidelity` in CI (hook-independent): each commit that changes a visual file must also commit a `report.json` taken against exactly that commit's files and committed design image, or carry a `Fidelity: <reason>` trailer. When that commit's `context.md` locks the spec, the report's spec must match the lock. A deleted visual file is covered only by the re-run report of the batch whose spec listed it.
+- `lint:fidelity` in CI (hook-independent): each commit that changes a covered file must also commit a `report.json` taken against exactly that commit's files and committed design image, or carry a `Fidelity: <reason>` trailer. When that commit's `context.md` locks the spec, the report's spec must match the lock. A deleted file is covered only by the re-run report of the batch whose spec listed it.
 - The checks stop skipped, partial, stale and hand-edited evidence, a swapped design image, and a spec loosened during the batch. They cannot stop a deliberate forgery that re-implements the tool, or an edit to the lock in `context.md` (it shows in the diff). The overlays, the reviewer and the user's browser pass still decide.
 
 Verifiers re-run the tool themselves and inspect the overlays; they never inherit the implementer's report.

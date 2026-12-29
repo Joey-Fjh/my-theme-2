@@ -248,7 +248,7 @@ GSAP is optional narrative choreography only. The vendored runtime loads on dema
 | Core | `base.js`, `events.js` |
 | Adapter | `alpine.adapter.js` |
 | Cart contract | `cart.contract.js` |
-| Feature modules | `accordion.js`, `buy-buttons.js`, `cart-page.js`, `dropdown.js`, `localization-switcher.js`, `product-gallery.js`, `quantity-selector.js`, `section-pagination.js`, `variant-picker.js` — each holds its Alpine factory and `define()` call |
+| Feature modules | `accordion.js`, `buy-buttons.js`, `cart-page.js`, `dropdown.js`, `gift-card-recipient.js`, `localization-switcher.js`, `payment-terms.js`, `pickup-availability.js`, `product-gallery.js`, `quantity-selector.js`, `section-pagination.js`, `variant-picker.js` — each holds its Alpine factory and `define()` call |
 | Alpine stores | `alpine.store.cart.js` |
 | HTTP and section refresh | `https.js` |
 | Shared utilities | `utils.js`, `quantity-constraints.js` |

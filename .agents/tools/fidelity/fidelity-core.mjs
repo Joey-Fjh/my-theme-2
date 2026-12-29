@@ -156,6 +156,8 @@ export function validateSpec(spec) {
                 errors.push(`${label} needs a selector and a designBox`);
             if (key === 'measure' && (typeof item.name !== 'string' || typeof item.selector !== 'string'))
                 errors.push(`${label} needs a name and a selector`);
+            if (key === 'measure' && item.text !== undefined && typeof item.text !== 'boolean')
+                errors.push(`${label}.text must be true or false`);
             if (key === 'measure' && item.snap !== undefined)
                 validateSnap(item.snap, `${label}.snap`, errors);
             for (const boxKey of BOX_KEYS) {
@@ -303,6 +305,35 @@ export function captureRegions(frameBox, frameRect, scale, pad = [0, 0]) {
             width: Math.round(live.width),
             height: Math.round(live.height),
         },
+    };
+}
+
+/**
+ * Cuts the capture region to what the live page can show and takes the same strip off the design
+ * crop, so both sides keep one scale. `page` is { width, height } in CSS pixels. Returns
+ * { design, live, cut } where `cut` is the strip per side in CSS pixels, or null when nothing
+ * is cut.
+ */
+export function fitRegions({ design, live }, page, scale) {
+    const left = Math.max(0, -live.x);
+    const top = Math.max(0, -live.y);
+    const right = Math.max(0, live.x + live.width - page.width);
+    const bottom = Math.max(0, live.y + live.height - page.height);
+    if (!(left || top || right || bottom)) return { design, live, cut: null };
+    return {
+        design: [
+            design[0] + left / scale,
+            design[1] + top / scale,
+            design[2] - right / scale,
+            design[3] - bottom / scale,
+        ],
+        live: {
+            x: live.x + left,
+            y: live.y + top,
+            width: live.width - left - right,
+            height: live.height - top - bottom,
+        },
+        cut: { left, top, right, bottom },
     };
 }
 
@@ -485,6 +516,9 @@ export function verifyReport(report, { specText, read, readBinary, reportDir, re
     const compare = report.widths.filter((w) => w.mode === 'compare');
     if (compare.length === 0 || compare.some((w) => typeof w.diffRatio !== 'number'))
         problems.push('report has no compare width with a measured diff ratio');
+    for (const { width, comparedPixels } of compare) {
+        if (!(comparedPixels > 0)) problems.push(`width ${width} compared no pixels (are the masks covering everything?)`);
+    }
     // `legacyDesign` (only for a parent commit's report in the deletion rule) accepts a report
     // written before design hashing; a report that carries the fields is still checked.
     const legacy = legacyDesign && report.designHash === undefined;
@@ -543,11 +577,26 @@ function widthProblems(report, spec) {
         if (mode === 'compare' && typeof result.diffRatio !== 'number') problems.push(`width ${width} has no diff ratio`);
         const missing = widthArtifacts(width, mode).filter((name) => !(name in report.artifacts));
         if (missing.length) problems.push(`width ${width} lists no ${missing.join(', ')}`);
+        if (mode === 'compare') problems.push(...textProblems(result, spec));
     }
     return problems;
 }
 
-/** Measured box of a live element relative to the frame, compared with its design box. */
+// A text measure exists to prove the size of the text, so one without a result proves nothing.
+// The tool writes one result per `measure` item, in the spec's order.
+function textProblems({ width, measures }, spec) {
+    if (!Array.isArray(spec.measure)) return [];
+    return spec.measure.flatMap((item, index) => {
+        if (!item?.text) return [];
+        const result = Array.isArray(measures) ? measures[index] : undefined;
+        return result?.name === item.name && result.live ? [] : [`width ${width} did not measure the text "${item.name}"`];
+    });
+}
+
+/**
+ * Measured box of a live element relative to the frame, compared with its design box. A text
+ * measure compares x and width only: the live height is the line box, the design's is the ink.
+ */
 export function compareMeasure(item, liveRect, frameRect, frameBox, scale) {
     const live = {
         x: +(liveRect.x - frameRect.x).toFixed(1),
@@ -569,7 +618,11 @@ export function compareMeasure(item, liveRect, frameRect, frameBox, scale) {
         width: +(live.width - target.width).toFixed(1),
         height: +(live.height - target.height).toFixed(1),
     };
-    return { name: item.name, live, design: target, delta };
+    if (item.text) {
+        delete delta.y;
+        delete delta.height;
+    }
+    return { name: item.name, live, design: target, delta, ...(item.text ? { text: true } : {}) };
 }
 
 /**

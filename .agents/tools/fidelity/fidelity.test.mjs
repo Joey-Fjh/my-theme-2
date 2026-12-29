@@ -12,6 +12,7 @@ import {
     designScale,
     designToLive,
     diffPixels,
+    fitRegions,
     firstErrorLine,
     focusTargetHoldsFocus,
     nearestSteps,
@@ -264,6 +265,27 @@ test('design boxes scale to live coordinates', () => {
     assert.deepEqual(regions.live, { x: 0, y: 15, width: 520, height: 260 });
 });
 
+test('fitRegions cuts the same strip from the design and the live page, keeping one scale', () => {
+    const regions = captureRegions([100, 0, 500, 200], { x: 16, y: 10 }, 0.5, [91, 0]);
+    const inside = fitRegions(regions, { width: 2000, height: 2000 }, 0.5);
+    assert.deepEqual(inside.cut, { left: 29, top: 0, right: 0, bottom: 0 });
+    const both = fitRegions(regions, { width: 230, height: 100 }, 0.5);
+    assert.equal(both.live.x, 0);
+    assert.equal(both.live.width, 230);
+    assert.equal(both.live.height, 90);
+    assert.ok(Math.abs((both.design[2] - both.design[0]) * 0.5 - both.live.width) <= 1);
+    assert.ok(Math.abs((both.design[3] - both.design[1]) * 0.5 - both.live.height) <= 1);
+    const fits = captureRegions([0, 0, 100, 100], { x: 50, y: 50 }, 1, [10, 10]);
+    assert.equal(fitRegions(fits, { width: 500, height: 500 }, 1).cut, null);
+});
+
+test('a text measure compares x and width only, and text must be a boolean', () => {
+    const item = { name: 'Label', selector: '.a', text: true, designBox: [0, 0, 100, 20] };
+    const result = compareMeasure(item, { x: 0, y: 5, width: 91, height: 30 }, { x: 0, y: 0 }, [0, 0, 400, 200], 1);
+    assert.deepEqual(result.delta, { x: 0, width: -9 });
+    assert.ok(validateSpec({ measure: [{ ...item, text: 'yes' }] }).some((error) => /text must be true or false/.test(error)));
+});
+
 test('diffPixels counts luminance differences above the threshold, outside masks', () => {
     const w = 4;
     const h = 2;
@@ -404,7 +426,7 @@ test('verifyReport accepts a real run and rejects forged, stale or edited eviden
             designHash: files['d.png'] ? sha256(files['d.png']) : undefined,
             sources: { 'a.liquid': sourceHash('one') },
             widths: [
-                { width: 1440, mode: 'compare', diffRatio: 0.05 },
+                { width: 1440, mode: 'compare', diffRatio: 0.05, comparedPixels: 100 },
                 { width: 375, mode: 'capture' },
             ],
             artifacts: { ...allArtifacts },
@@ -416,9 +438,29 @@ test('verifyReport accepts a real run and rejects forged, stale or edited eviden
     const opts = { specText: files['spec.json'], read, readBinary, reportDir: 'dir', requireArtifacts: true };
     assert.deepEqual(verifyReport(build(), opts), []);
     // Review 2 F1: a report trimmed to fewer widths than the spec asks for, in CI as well.
-    const oneWidth = build({ widths: [{ width: 1440, mode: 'compare', diffRatio: 0.05 }] });
+    const oneWidth = build({ widths: [{ width: 1440, mode: 'compare', diffRatio: 0.05, comparedPixels: 100 }] });
     assert.ok(verifyReport(oneWidth, opts).some((p) => /width 375 is missing/.test(p)));
     assert.ok(verifyReport(oneWidth, { ...opts, requireArtifacts: false }).some((p) => /width 375 is missing/.test(p)));
+    // A run that compared nothing: every pixel masked.
+    assert.equal(diffPixels(new Uint8ClampedArray(4), new Uint8ClampedArray(4), 1, 1, [{ x: 0, y: 0, width: 1, height: 1 }], 48).compared, 0);
+    for (const comparedPixels of [0, undefined]) {
+        const masked = build({ widths: [{ width: 1440, mode: 'compare', diffRatio: 0, comparedPixels }, { width: 375, mode: 'capture' }] });
+        assert.ok(verifyReport(masked, opts).some((p) => /compared no pixels/.test(p)));
+    }
+    // A text measure without a result.
+    const textSpec = JSON.stringify({ ...JSON.parse(files['spec.json']), measure: [{ name: 'Label', selector: '.a', text: true }] });
+    const measured = (measures) =>
+        verifyReport(
+            build({
+                specHash: sourceHash(textSpec),
+                widths: [{ width: 1440, mode: 'compare', diffRatio: 0.05, comparedPixels: 100, measures }, { width: 375, mode: 'capture' }],
+            }),
+            { ...opts, specText: textSpec },
+        );
+    assert.deepEqual(measured([{ name: 'Label', live: { x: 0, y: 0, width: 9, height: 9 } }]), []);
+    for (const measures of [undefined, [], [{ name: 'Label', missing: true }]]) {
+        assert.ok(measured(measures).some((p) => /did not measure the text "Label"/.test(p)));
+    }
     // A width without its artifacts listed.
     const { ['w1440-overlay.jpg']: _overlay, ...noOverlay } = allArtifacts;
     assert.ok(verifyReport(build({ artifacts: noOverlay }), { ...opts, requireArtifacts: false }).some((p) => /w1440-overlay\.jpg/.test(p)));

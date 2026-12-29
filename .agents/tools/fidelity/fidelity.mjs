@@ -32,6 +32,7 @@ import {
     designScale,
     designToLive,
     diffPixels,
+    fitRegions,
     firstErrorLine,
     openStepAction,
     openStepErrorMessage,
@@ -321,12 +322,34 @@ async function openSection(browser, url, width, spec, imagePage, designUrl) {
     return { context, page, opened };
 }
 
-async function pageRect(page, selector, property) {
+// With `text`, the box around the element's rendered text runs instead of its border box, so a
+// wide element does not hide text that is too small.
+async function pageRect(page, selector, property, text = false) {
     return page.evaluate(
-        ({ selector, property }) => {
+        ({ selector, property, text }) => {
             const node = document.querySelector(selector);
             if (!node) return null;
-            const r = node.getBoundingClientRect();
+            const textRect = () => {
+                const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+                const range = document.createRange();
+                const boxes = [];
+                while (walker.nextNode()) {
+                    if (!walker.currentNode.data.trim()) continue;
+                    range.selectNodeContents(walker.currentNode);
+                    boxes.push(...[...range.getClientRects()].filter((b) => b.width > 0 && b.height > 0));
+                }
+                if (!boxes.length) return null;
+                const left = Math.min(...boxes.map((b) => b.left));
+                const top = Math.min(...boxes.map((b) => b.top));
+                return {
+                    left,
+                    top,
+                    width: Math.max(...boxes.map((b) => b.right)) - left,
+                    height: Math.max(...boxes.map((b) => b.bottom)) - top,
+                };
+            };
+            const r = text ? textRect() : node.getBoundingClientRect();
+            if (!r) return null;
             const rect = {
                 x: r.left + scrollX,
                 y: r.top + scrollY,
@@ -336,7 +359,7 @@ async function pageRect(page, selector, property) {
             if (property) rect.computed = getComputedStyle(node).getPropertyValue(property);
             return rect;
         },
-        { selector, property },
+        { selector, property, text },
     );
 }
 
@@ -396,14 +419,12 @@ async function runCompare(browser, spec, width, outDir, imagePage, designUrl) {
         const frameBox = spec.frame.designBox;
         const frameRect = await pageRect(page, spec.frame.selector);
         const scale = designScale(frameBox, frameRect.width);
-        const { design, live } = captureRegions(frameBox, frameRect, scale, spec.pad || [0, 0]);
-        const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
-        const clip = {
-            x: Math.max(0, live.x),
-            y: Math.max(0, live.y),
-            width: Math.min(live.width, pageWidth - Math.max(0, live.x)),
-            height: live.height,
-        };
+        const pageSize = await page.evaluate(() => ({
+            width: document.documentElement.scrollWidth,
+            height: document.documentElement.scrollHeight,
+        }));
+        const regions = captureRegions(frameBox, frameRect, scale, spec.pad || [0, 0]);
+        const { design, live: clip, cut } = fitRegions(regions, pageSize, scale);
         const capture = await page.screenshot({ clip, fullPage: true, type: 'png' });
         const liveUrl = `data:image/png;base64,${capture.toString('base64')}`;
         const designCrop = await cropDesign(imagePage, designUrl, design, clip.width, clip.height);
@@ -430,6 +451,7 @@ async function runCompare(browser, spec, width, outDir, imagePage, designUrl) {
             masks,
             threshold: spec.diffThreshold ?? DEFAULT_DIFF_THRESHOLD,
         });
+        if (composed.compared === 0) throw new FatalError(`The masks cover the whole region at ${width}px: nothing was compared.`);
         const prefix = path.join(outDir, `w${width}`);
         writeDataUrl(`${prefix}-live.jpg`, composed.live);
         writeDataUrl(`${prefix}-design.jpg`, designCrop);
@@ -442,7 +464,9 @@ async function runCompare(browser, spec, width, outDir, imagePage, designUrl) {
             : null;
         const measures = [];
         for (const item of spec.measure || []) {
-            const rect = await pageRect(page, item.selector, item.snap?.property);
+            const rect = await pageRect(page, item.selector, item.snap?.property, item.text);
+            if (!rect && item.text)
+                throw new FatalError(`measure "${item.name}" (${item.selector}) shows no text at ${width}px`);
             const measure = rect
                 ? compareMeasure(item, rect, frameRect, frameBox, scale)
                 : { name: item.name, missing: true };
@@ -459,6 +483,7 @@ async function runCompare(browser, spec, width, outDir, imagePage, designUrl) {
             scale: +scale.toFixed(4),
             frame: { width: frameRect.width, height: frameRect.height },
             clip,
+            ...(cut ? { cut } : {}),
             masks: masks.length,
             diffRatio: +composed.ratio.toFixed(4),
             comparedPixels: composed.compared,
@@ -489,7 +514,7 @@ async function runCapture(browser, spec, width, outDir, imagePage, designUrl) {
         );
         const measures = [];
         for (const item of spec.measure || []) {
-            const r = await pageRect(page, item.selector);
+            const r = await pageRect(page, item.selector, undefined, item.text);
             measures.push(
                 r
                     ? { name: item.name, live: { x: +(r.x - rect.x).toFixed(1), y: +(r.y - rect.y).toFixed(1), width: +r.width.toFixed(1), height: +r.height.toFixed(1) } }
@@ -555,11 +580,18 @@ function writeMarkdown(file, report) {
     ];
     const compare = report.widths.filter((w) => w.mode === 'compare');
     for (const w of compare) {
+        if (w.cut)
+            lines.push(
+                `At ${w.width} the padded region leaves the page (CSS px: left ${w.cut.left}, top ${w.cut.top}, right ${w.cut.right}, bottom ${w.cut.bottom}). The same strip is cut from the design.`,
+                '',
+            );
         lines.push(...snapTable(w));
+        const absent = w.measures.filter((m) => m.missing).map((m) => m.name);
+        if (absent.length) lines.push(`Not measured at ${w.width} (element not on the page): ${absent.join(', ')}.`, '');
         const rows = w.measures.filter((m) => m.delta);
         if (!rows.length) continue;
         lines.push(`## Measured against the design at ${w.width}`, '', '| Element | Δx | Δy | Δwidth | Δheight |', '| --- | --- | --- | --- | --- |');
-        for (const m of rows) lines.push(`| ${m.name} | ${m.delta.x} | ${m.delta.y} | ${m.delta.width} | ${m.delta.height} |`);
+        for (const m of rows) lines.push(`| ${m.name}${m.text ? ' (text)' : ''} | ${m.delta.x} | ${m.delta.y ?? '—'} | ${m.delta.width} | ${m.delta.height ?? '—'} |`);
         lines.push('');
     }
     const withOpen = report.widths.filter((w) => w.open?.length);
@@ -635,6 +667,8 @@ async function main() {
         for (const width of spec.compareWidths) {
             widths.push(await runCompare(browser, { ...spec, url }, width, outDir, imagePage, designUrl));
             console.log(`compare ${width}: diff ${widths.at(-1).diffRatio}`);
+            const absent = widths.at(-1).measures.filter((m) => m.missing).map((m) => m.name);
+            if (absent.length) console.log(`  not measured: ${absent.join(', ')}`);
         }
         for (const width of spec.captureWidths || []) {
             widths.push(await runCapture(browser, { ...spec, url }, width, outDir, imagePage, designUrl));

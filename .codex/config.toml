@@ -38,7 +38,7 @@ command = "node .codex/codex-hook.mjs preToolUse"
 timeout = 30
 
 [[hooks.PostToolUse]]
-matcher = "^apply_patch$"
+matcher = "^(Bash|apply_patch)$"
 [[hooks.PostToolUse.hooks]]
 type = "command"
 command = "node .codex/codex-hook.mjs postToolUse"

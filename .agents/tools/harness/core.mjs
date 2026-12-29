@@ -209,6 +209,8 @@ export function planContext(root, sessionId) {
     const state = readState(file);
     if (state.prompted) return null;
     state.prompted = true;
+    // Baseline for worktreeHints: files already changed when the session starts give no hint.
+    state.worktree = worktreeSnapshot(root);
     writeState(file, state);
     return [planPointer(root), boardPointer(root)].filter(Boolean).join('\n');
 }
@@ -307,11 +309,12 @@ export function routeHints(root, sessionId, edits) {
             seen.add(route.id);
             const validators = (route.validators || []).join(', ') || 'none';
             const pointers = (route.pointers || []).join(', ') || 'none';
+            const mcp = route.mcp?.length ? ` MCP: ${route.mcp.join(', ')}.` : '';
             const tier = route.stylesheetTier
                 ? `${route.tier} (${route.stylesheetTier} when only the {% stylesheet %} block changes)`
                 : route.tier;
             lines.push(
-                `Route ${route.id} matches ${relative}. Validators: ${validators}. Review tier: ${tier}. Pointers: ${pointers}.`,
+                `Route ${route.id} matches ${relative}. Validators: ${validators}. Review tier: ${tier}. Pointers: ${pointers}.${mcp}`,
             );
         }
     }
@@ -319,6 +322,37 @@ export function routeHints(root, sessionId, edits) {
     state.pointed = [...seen];
     writeState(file, state);
     return lines.join('\n');
+}
+
+// Size and time of every file that differs from HEAD; null when Git cannot answer.
+function worktreeSnapshot(root) {
+    try {
+        return Object.fromEntries(
+            changedFiles(root).map((relative) => {
+                const stat = fs.statSync(path.join(root, relative), { throwIfNoEntry: false });
+                return [relative, stat ? `${stat.size}:${stat.mtimeMs}` : 'gone'];
+            }),
+        );
+    } catch {
+        return null;
+    }
+}
+
+// Route hints for files that changed since the last look, however they were edited. For edits
+// made through a shell, and for clients whose edit events cannot carry a hint.
+export function worktreeHints(root, sessionId) {
+    const file = statePath(root, sessionId);
+    const state = readState(file);
+    const current = worktreeSnapshot(root);
+    if (!current) return null;
+    const before = state.worktree;
+    state.worktree = current;
+    writeState(file, state);
+    if (!before) return null;
+    const edits = Object.keys(current)
+        .filter((relative) => current[relative] !== before[relative])
+        .map((relative) => ({ path: relative, added: addedLines(root, relative) }));
+    return edits.length ? routeHints(root, sessionId, edits) : null;
 }
 
 function git(root, args) {

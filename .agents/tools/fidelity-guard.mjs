@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Fails when a commit in the range changes a visual source (routes.json routes with
-// `fidelity: true`) without fidelity evidence for that commit: a docs/design/fidelity/<batch>/
-// report.json changed in the same commit whose recorded source hashes match the commit's
-// files, or a non-empty `Fidelity: <reason>` trailer. Hook-independent backstop for every
+// Fails when a commit in the range changes a section or block that a fidelity spec lists
+// (`fidelityGate` in routes.json, which can switch the guard off) without fidelity evidence for
+// that commit: a docs/design/fidelity/<batch>/report.json changed in the same commit whose
+// recorded source hashes match the commit's files, or a non-empty `Fidelity: <reason>` trailer. Hook-independent backstop for every
 // client. Usage: node .agents/tools/fidelity-guard.mjs [--range <a>..<b>]
 // With no --range, reads GITHUB_EVENT_NAME and GITHUB_EVENT_PATH like lint:merchant.
 // Commits reachable from routes.json `fidelityGuardFrom` predate the rule and are skipped.
@@ -10,7 +10,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { commitFailures, visualGlobs } from './harness/fidelity-gate.mjs';
+import { commitFailures, normalizeRepoPath, specSources, visualGlobs } from './harness/fidelity-gate.mjs';
 import { globToRegExp } from './harness/core.mjs';
 import { rangeFromGithubEvent } from './merchant-guard.mjs';
 
@@ -70,6 +70,35 @@ function listCommits(root, range, since) {
     return commits;
 }
 
+// The files listed by the specs at `rev`, or null when a spec there is not valid JSON. One
+// `git grep` prints every spec line as "<rev>:<path>\0<line>"; it exits 1 when there is no spec.
+function listedAt(root, rev) {
+    const args = ['grep', '-z', '-e', '', rev, '--', ':(glob)docs/design/fidelity/*/spec.json'];
+    const output = runGit(root, args, undefined, { allowFail: true });
+    const specs = new Map();
+    for (const line of (output || '').split('\n')) {
+        const cut = line.indexOf('\0');
+        if (cut === -1) continue;
+        const name = line.slice(0, cut);
+        specs.set(name, `${specs.get(name) || ''}${line.slice(cut + 1)}\n`);
+    }
+    try {
+        return new Set([...specs.values()].flatMap(specSources));
+    } catch {
+        return null;
+    }
+}
+
+// Whether a spec at the commit or its parent lists the file. Both count, so a commit cannot
+// escape by dropping the file from its spec. An unreadable spec counts as listing every file.
+function specLister(root, sha) {
+    let listed;
+    return (relative) => {
+        listed ??= [sha, `${sha}^`].map((rev) => listedAt(root, rev));
+        return listed.some((sources) => sources === null || sources.has(relative));
+    };
+}
+
 function listPaths(root, sha) {
     return runGit(root, ['diff-tree', '-z', '-c', '--root', '--no-commit-id', '--name-only', '-r', sha])
         .split('\0')
@@ -90,21 +119,24 @@ export function collectFidelityViolations(root, range) {
     const globs = visualGlobs(routes, globToRegExp);
     const failures = [];
     for (const commit of listCommits(root, range, routes.fidelityGuardFrom)) {
-        const show = (relative) => runGit(root, ['show', `${commit.sha}:${relative}`], undefined, { allowFail: true });
-        // First parent (null for a root commit); used to tie a deleted file to its batch's report.
-        const showParent = (relative) =>
-            runGit(root, ['show', `${commit.sha}^:${relative}`], undefined, { allowFail: true });
+        // Git knows one spelling of a path; a spec may use another ("./", "\\"). The first parent
+        // (none for a root commit) ties a deleted file to its batch's report.
+        const at = (rev, relative) => `${rev}:${normalizeRepoPath(relative)}`;
+        const parent = `${commit.sha}^`;
+        const showText = (rev) => (relative) => runGit(root, ['show', at(rev, relative)], undefined, { allowFail: true });
+        const showBytes = (rev) => (relative) => showBinary(root, at(rev, relative));
         failures.push(
             ...commitFailures(
                 {
                     sha: commit.sha,
                     subject: commit.subject,
                     paths: listPaths(root, commit.sha),
-                    show,
-                    showParent,
-                    showBinary: (relative) => showBinary(root, `${commit.sha}:${relative}`),
-                    showParentBinary: (relative) => showBinary(root, `${commit.sha}^:${relative}`),
+                    show: showText(commit.sha),
+                    showParent: showText(parent),
+                    showBinary: showBytes(commit.sha),
+                    showParentBinary: showBytes(parent),
                     trailer: trailerReason(root, commit.body),
+                    isListed: specLister(root, commit.sha),
                 },
                 globs,
             ),

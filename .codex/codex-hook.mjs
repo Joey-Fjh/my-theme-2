@@ -20,6 +20,7 @@ import {
     routeHints,
     runHook,
     stopCheck,
+    worktreeHints,
 } from '../.agents/tools/harness/core.mjs';
 
 const PATCH_HEADER = /^\*\*\* (?:Add File|Update File|Delete File|Move to): (.+?)\s*$/;
@@ -84,6 +85,9 @@ function preToolUse(input) {
 }
 
 function postToolUse(input) {
+    if (input.tool_name === 'Bash') {
+        return context('PostToolUse', worktreeHints(root(input), input.session_id));
+    }
     if (input.tool_name !== 'apply_patch') return null;
     const edits = patchEdits(command(input.tool_input));
     return context('PostToolUse', routeHints(root(input), input.session_id, edits));
