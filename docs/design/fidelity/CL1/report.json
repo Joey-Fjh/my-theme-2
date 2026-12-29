@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "CL1",
-    "generatedAt": "2026-12-24T09:09:58.844Z",
+    "generatedAt": "2026-12-29T07:07:57.894Z",
     "spec": "docs/design/fidelity/CL1/spec.json",
     "design": "docs/design/inputs/collections-desktop.png",
     "designHash": "7bc92328a4da26b80882a2192ea56c50b040babeace5446ae046813f4c38f896",
@@ -11,9 +11,9 @@
     "specHash": "85e265942c0cb99d744c9f46a6e677b9b9617578816def3626df0fc5c1140ede",
     "sources": {
         "sections/collections.liquid": "54a786eb06962d1cd9e3ecd8a08dabe6f3655931e9aec2619f23f83803f99fc9",
-        "snippets/listing-hero.liquid": "2d1482956efc13ab1244241dbc4323f33ba16643b23e3162862274527cda602e",
+        "snippets/listing-hero.liquid": "e9230d2a780f54cc2e4c737e39870002e7676ee10448e602c22f968b7a7b8d46",
         "snippets/pagination.liquid": "6b3bb6e4334cda2565743eb138380611729872ebdc6e5080d3fa59a333f444b2",
-        "sections/service-strip.liquid": "8acb58ad360987390851893b27baeca9a4ed5ebff486d8576465282b84fa5952",
+        "sections/service-strip.liquid": "fd15ee17ff165b3bd3a4f2ba14a31b0411e543ceaef1b6626c434d210da879f4",
         "templates/list-collections.json": "a651cd282d947cd1989af0be2edfb51eb6693c8b6867bd6c2f524673170af5a9",
         "layout/theme.liquid": "7b03e164b8723c237f3950d039fa3da437a1269b13e2fb71f1fadd5dadc24bcf",
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
@@ -30,17 +30,17 @@
         "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
         "assets/tailwind.output.css": "7174d9f7dae4d12aa6605612dcbf7267193e8027c251c8fcc05b3b8d4e32147b",
-        "locales/en.default.json": "46800aa450559f35052a51e4c7f5c96766b5fbcb358130246a7e8ceecaa07356"
+        "locales/en.default.json": "b8dd926de3edce86926b78c19060fc016ad2d73942dfa36438249032f14e5719"
     },
     "artifacts": {
-        "w1440-live.jpg": "748b08af9d1d0d5a553fdc6c78a1842f0733e47d6ad718c02dc6e877b33c45ec",
+        "w1440-live.jpg": "531da5fa80b496e61dca393e89bed1bc03907de1f3dc53f738dd01bd26bbbd49",
         "w1440-design.jpg": "1ffc77ab8de1486f9ecb2d4ac342edf815265aeb824914eaa1be19dba6eb9004",
-        "w1440-side.jpg": "7a10d475da1d888fa814894e0618700628b7db816cb8d2762db8ceb2ca3fa2c0",
-        "w1440-overlay.jpg": "bc355bcd569cd6855b4ddf17f813bb81d71d5ec64afabeb13634bcf1dd67b191",
-        "w1440-diff.jpg": "6abb700931f67763db229f4c06fa223467546cbbedd8dd46e136dc285bdd9c43",
-        "w1024-live.jpg": "b2c6ac2e25cd9b1641a5409bf0f3e010977787fbfdc4de598ed97f232e8a75fa",
-        "w768-live.jpg": "2fc80e89f730d742936cfb89f6b65daf95169c274c8a46ef3bdbf896e23d0cce",
-        "w375-live.jpg": "0304e7832bd6432c0c422fb8e7faa50ce6138529039fc7cf9745bebe73fe99f1"
+        "w1440-side.jpg": "da4283df6e4596e5f5f84b85ef923df283b2568457da66aa2f40e7198e852c7b",
+        "w1440-overlay.jpg": "6c3c6714cc8d0a50a16626b2f72b10670116a770a3645643be7281873b39488c",
+        "w1440-diff.jpg": "59bf97697808ba5ce790eaf43f9f4d9ee971a761d4143f4e52d0ae5251d9a916",
+        "w1024-live.jpg": "75cde9f626f6020d7e8a6c9e9c371fb62cdf0fbd3d4553cc500de1d382c07feb",
+        "w768-live.jpg": "ea100cb2a44b69471b03c0445e93f0efe936ebea9ee892e0d517667ed771e33a",
+        "w375-live.jpg": "428189f601fc61831ba30e812ddca3dc012008c31c87b8777d4d330cc23adb89"
     },
     "widths": [
         {
@@ -58,7 +58,7 @@
                 "height": 1754
             },
             "masks": 27,
-            "diffRatio": 0.0394,
+            "diffRatio": 0.0401,
             "comparedPixels": 1084750,
             "horizontalOverflow": false,
             "measures": [
@@ -546,8 +546,8 @@
                 {
                     "name": "banner label",
                     "live": {
-                        "x": 24.3,
-                        "y": 22.7,
+                        "x": 16.5,
+                        "y": 15.5,
                         "width": 147.9,
                         "height": 36.6
                     }
@@ -555,8 +555,8 @@
                 {
                     "name": "banner dash",
                     "live": {
-                        "x": 24.9,
-                        "y": 58,
+                        "x": 16.5,
+                        "y": 59.8,
                         "width": 17.3,
                         "height": 2
                     }
@@ -564,8 +564,8 @@
                 {
                     "name": "banner title",
                     "live": {
-                        "x": 23.7,
-                        "y": 82.8,
+                        "x": 16.5,
+                        "y": 77.3,
                         "width": 213.5,
                         "height": 25.8
                     }
@@ -573,19 +573,19 @@
                 {
                     "name": "banner subtitle",
                     "live": {
-                        "x": 23.5,
-                        "y": 120.5,
-                        "width": 276.9,
+                        "x": 16.5,
+                        "y": 108.8,
+                        "width": 285.9,
                         "height": 54.7
                     }
                 },
                 {
                     "name": "banner cta",
                     "live": {
-                        "x": 22.7,
-                        "y": 201.8,
-                        "width": 275.2,
-                        "height": 28.7
+                        "x": 16.5,
+                        "y": 179,
+                        "width": 251.9,
+                        "height": 44
                     }
                 },
                 {
@@ -664,9 +664,9 @@
                     "name": "strip lead",
                     "live": {
                         "x": 23.2,
-                        "y": 993.4,
-                        "width": 209.6,
-                        "height": 15.6
+                        "y": 985.6,
+                        "width": 186.6,
+                        "height": 31.2
                     }
                 }
             ]
@@ -818,5 +818,5 @@
             ]
         }
     ],
-    "integrity": "85242f07f73e4285b6053441ae9caef0451074772ae26fef2163566edd92c85c"
+    "integrity": "15846d809b2aba085f52edf77e188df608821ee974770b1e96f2c65a64e0964a"
 }

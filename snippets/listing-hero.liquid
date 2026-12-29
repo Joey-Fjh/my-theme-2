@@ -627,6 +627,95 @@
         }
     }
 
+    /* Narrow desktop layout: the text no longer shrinks with the container,
+       so the copy runs in normal flow and sets the height. */
+    @container listing-hero (48rem < width <= 90rem) {
+        .listing-hero:not(.listing-hero--breadcrumb) .listing-hero__inner {
+            height: auto;
+            min-height: 35.988cqi;
+        }
+
+        .listing-hero:not(.listing-hero--breadcrumb) .listing-hero__inner .listing-hero__copy {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            height: auto;
+            min-height: 0;
+            padding-block: var(--spacing-step-l);
+            padding-inline: var(--spacing-step-l) var(--spacing-step-xs);
+        }
+
+        .listing-hero:not(.listing-hero--breadcrumb) .listing-hero__copy > * {
+            position: static;
+            max-width: 100%;
+            margin-inline: 0;
+            white-space: normal;
+        }
+
+        .listing-hero:not(.listing-hero--breadcrumb) .listing-hero__copy .listing-hero__dash {
+            margin-block-start: var(--spacing-step-s);
+        }
+
+        .listing-hero:not(.listing-hero--breadcrumb) .listing-hero__copy .listing-hero__title,
+        .listing-hero:not(.listing-hero--breadcrumb) .listing-hero__copy .listing-hero__cta {
+            margin-block-start: var(--spacing-step-l);
+        }
+
+        .listing-hero:not(.listing-hero--breadcrumb) .listing-hero__copy .listing-hero__subtitle,
+        .listing-hero:not(.listing-hero--breadcrumb) .listing-hero__copy .listing-hero__meta {
+            margin-block-start: var(--spacing-step-xs);
+        }
+
+        .listing-hero:not(.listing-hero--breadcrumb) .listing-hero__copy .listing-hero__cta {
+            min-width: 0;
+            height: auto;
+            min-height: 4.4rem;
+            padding-inline: var(--spacing-step-m);
+        }
+    }
+
+    @container listing-hero (48rem < width <= 60rem) {
+        .listing-hero:not(.listing-hero--breadcrumb)
+            .listing-hero__media
+            .listing-hero__annotation-secondary {
+            inset-block: auto var(--spacing-step-s);
+        }
+
+        .listing-hero--breadcrumb .listing-hero__inner {
+            height: auto;
+            min-height: 41.049cqi;
+        }
+
+        /* The second annotation starts at 37.6cqi. */
+        .listing-hero--breadcrumb .listing-hero__copy {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            width: 37cqi;
+            height: auto;
+            padding-block: var(--spacing-step-l);
+            padding-inline-start: var(--spacing-step-s);
+        }
+
+        .listing-hero--breadcrumb .listing-hero__copy > * {
+            position: static;
+            max-width: 100%;
+        }
+
+        .listing-hero--breadcrumb .listing-hero__breadcrumb-rule {
+            margin-block-start: var(--spacing-step-xs);
+        }
+
+        .listing-hero--breadcrumb .listing-hero__title,
+        .listing-hero--breadcrumb .listing-hero__dash {
+            margin-block-start: var(--spacing-step-l);
+        }
+
+        .listing-hero--breadcrumb .listing-hero__subtitle {
+            margin-block-start: var(--spacing-step-xs);
+        }
+    }
+
     @container listing-hero (max-width: 48rem) {
         .listing-hero__inner {
             display: grid;

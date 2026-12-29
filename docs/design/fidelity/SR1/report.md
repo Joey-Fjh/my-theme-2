@@ -1,14 +1,14 @@
 # Fidelity report — SR1
 
-Generated 2026-12-24T15:24:18.932Z from `docs/design/fidelity/SR1/spec.json` against `docs/design/inputs/search-desktop.png` at http://127.0.0.1:9292/search?q=shirt&type=product.
+Generated 2026-12-29T07:08:22.151Z from `docs/design/fidelity/SR1/spec.json` against `docs/design/inputs/search-desktop.png` at http://127.0.0.1:9292/search?q=shirt&type=product.
 
 Spec hash `1a9abbf6502e9098072036b4187185879ce0cdb71cc3ae5f991d1e737491b8de`. Design image hash `04fdce454919425ead0ccc72025035fa75a9a593fc2c673100c685f22968c359`.
 
 | Width | Mode | Diff ratio | Frame (CSS px) | Horizontal overflow |
 | --- | --- | --- | --- | --- |
-| 1440 | compare | 0.0568 | 1425×2897 | no |
+| 1440 | compare | 0.0576 | 1425×2897 | no |
 | 1024 | capture | — | 1009×3599 | no |
-| 768 | capture | — | 753×3407 | no |
+| 768 | capture | — | 753×3388 | no |
 | 375 | capture | — | 360×2322 | no |
 
 ## Measured against the design at 1440
