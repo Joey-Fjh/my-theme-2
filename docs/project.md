@@ -19,7 +19,7 @@ Updated: 2026-12-29. This section states where the project stands; finished batc
 - Every page and overlay with a design input is built. The style is unified on typography roles and spacing steps, and numbered settings are split into blocks.
 - The required commerce features are built. Unit price, line and order discounts, a filled pickup answer and the installments banner are not proven with store data.
 - The harness is complete and is also in the mother template (`my-skeleton-theme`, `main` at 76d8f75).
-- Next: the discussion of product cards and motion, the user's browser pass, phone width first, and the product page on product metafields; then the open lines on the [backlog](agent/backlog.md). Content and service claims are checked before launch.
+- Next: one product card for the whole theme with global settings, then its swatches and hover image, the discussion of homepage motion, the user's browser pass, phone width first, and the product page on product metafields; then the open lines on the [backlog](agent/backlog.md). Content and service claims are checked before launch.
 
 ## Decisions in force
 
@@ -32,7 +32,7 @@ Products and content
 
 Design
 
-- The 1440 design images are the desktop target. A mobile image, where one exists, is the mobile target.
+- The design images are a style reference, on desktop and on a phone. Consistency across the site and the result with real products come first (user, 2026-12-30).
 - The `/collections` hero subtitle stays at 25 px at 1440, because a larger one collides with the CTA.
 - The geometry values listed in the `stylesheet-spacing` baseline stay raw. New ones need a reason.
 - The three annotation rows of the product and password pages are a limit, because a fourth crosses the ring.

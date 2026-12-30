@@ -176,46 +176,63 @@
 
                                                 <ul class="mega-menu__cards" role="list">
                                                     {%- for card_link in childlink.links -%}
-                                                        {%- liquid
-                                                            assign card_image = blank
-                                                            assign card_desc = blank
-                                                            if card_link.type == 'collection_link' and card_link.object != blank
-                                                                assign card_image = card_link.object.featured_image
-                                                                assign card_desc = card_link.object.description | strip_html | strip
-                                                            elsif card_link.type == 'product_link' and card_link.object != blank
-                                                                assign card_image = card_link.object.featured_media.preview_image | default: card_link.object.featured_media
-                                                                assign card_desc = card_link.object.description | strip_html | strip
-                                                            endif
-                                                        -%}
                                                         <li>
-                                                            <a
-                                                                class="mega-menu__card"
-                                                                href="{{ card_link.url }}"
-                                                                {% if card_link.current %}
-                                                                    aria-current="page"
-                                                                {% endif %}
-                                                            >
-                                                                <div class="mega-menu__card-media">
-                                                                    {%- render 'image',
-                                                                        image: card_image,
-                                                                        mode: 'frame',
-                                                                        aspect_ratio: 'portrait',
-                                                                        placeholder_key: 'product-1',
-                                                                        wrapper_class: 'mega-menu__card-image',
-                                                                        sizes: '(min-width: 1280px) 16vw, 24vw',
-                                                                        widths: '200,400,600',
-                                                                        alt: ''
-                                                                    -%}
-                                                                </div>
-                                                                <span class="mega-menu__card-title">
-                                                                    {{- card_link.title | escape -}}
-                                                                </span>
-                                                                {%- if card_desc != blank -%}
-                                                                    <span class="mega-menu__card-text">
-                                                                        {{- card_desc | escape -}}
+                                                            {%- if card_link.type == 'product_link'
+                                                                and card_link.object != blank
+                                                            -%}
+                                                                {%- render 'product-card',
+                                                                    product: card_link.object,
+                                                                    title: card_link.title,
+                                                                    format: 'compact',
+                                                                    compact_layout: 'stacked',
+                                                                    image_sizes: '(min-width: 1280px) 16vw, 24vw',
+                                                                    image_widths: '200,400,600',
+                                                                    current: card_link.current
+                                                                -%}
+                                                            {%- else -%}
+                                                                {%- liquid
+                                                                    assign card_image = blank
+                                                                    assign card_desc = blank
+                                                                    if card_link.type == 'collection_link' and card_link.object != blank
+                                                                        assign card_image = card_link.object.featured_image
+                                                                        assign card_desc = card_link.object.description | strip_html | strip
+                                                                    endif
+                                                                -%}
+                                                                <a
+                                                                    class="mega-menu__card"
+                                                                    href="{{ card_link.url }}"
+                                                                    {% if card_link.current %}
+                                                                        aria-current="page"
+                                                                    {% endif %}
+                                                                >
+                                                                    <div class="mega-menu__card-media">
+                                                                        {%- render 'image',
+                                                                            image: card_image,
+                                                                            mode: 'frame',
+                                                                            aspect_ratio: 'portrait',
+                                                                            placeholder_key: 'product-1',
+                                                                            wrapper_class: 'mega-menu__card-image',
+                                                                            sizes: '(min-width: 1280px) 16vw, 24vw',
+                                                                            widths: '200,400,600',
+                                                                            alt: ''
+                                                                        -%}
+                                                                    </div>
+                                                                    <span class="mega-menu__card-title">
+                                                                        {{-
+                                                                            card_link.title
+                                                                            | escape
+                                                                        -}}
                                                                     </span>
-                                                                {%- endif -%}
-                                                            </a>
+                                                                    {%- if card_desc != blank -%}
+                                                                        <span class="mega-menu__card-text">
+                                                                            {{-
+                                                                                card_desc
+                                                                                | escape
+                                                                            -}}
+                                                                        </span>
+                                                                    {%- endif -%}
+                                                                </a>
+                                                            {%- endif -%}
                                                         </li>
                                                     {%- endfor -%}
                                                 </ul>
@@ -254,46 +271,57 @@
 
                                         <ul class="mega-menu__cards" role="list">
                                             {%- for card_link in link.links -%}
-                                                {%- liquid
-                                                    assign card_image = blank
-                                                    assign card_desc = blank
-                                                    if card_link.type == 'collection_link' and card_link.object != blank
-                                                        assign card_image = card_link.object.featured_image
-                                                        assign card_desc = card_link.object.description | strip_html | strip
-                                                    elsif card_link.type == 'product_link' and card_link.object != blank
-                                                        assign card_image = card_link.object.featured_media.preview_image | default: card_link.object.featured_media
-                                                        assign card_desc = card_link.object.description | strip_html | strip
-                                                    endif
-                                                -%}
                                                 <li>
-                                                    <a
-                                                        class="mega-menu__card"
-                                                        href="{{ card_link.url }}"
-                                                        {% if card_link.current %}
-                                                            aria-current="page"
-                                                        {% endif %}
-                                                    >
-                                                        <div class="mega-menu__card-media">
-                                                            {%- render 'image',
-                                                                image: card_image,
-                                                                mode: 'frame',
-                                                                aspect_ratio: 'portrait',
-                                                                placeholder_key: 'product-1',
-                                                                wrapper_class: 'mega-menu__card-image',
-                                                                sizes: '(min-width: 1280px) 16vw, 24vw',
-                                                                widths: '200,400,600',
-                                                                alt: ''
-                                                            -%}
-                                                        </div>
-                                                        <span class="mega-menu__card-title">
-                                                            {{- card_link.title | escape -}}
-                                                        </span>
-                                                        {%- if card_desc != blank -%}
-                                                            <span class="mega-menu__card-text">
-                                                                {{- card_desc | escape -}}
+                                                    {%- if card_link.type == 'product_link'
+                                                        and card_link.object != blank
+                                                    -%}
+                                                        {%- render 'product-card',
+                                                            product: card_link.object,
+                                                            title: card_link.title,
+                                                            format: 'compact',
+                                                            compact_layout: 'stacked',
+                                                            image_sizes: '(min-width: 1280px) 16vw, 24vw',
+                                                            image_widths: '200,400,600',
+                                                            current: card_link.current
+                                                        -%}
+                                                    {%- else -%}
+                                                        {%- liquid
+                                                            assign card_image = blank
+                                                            assign card_desc = blank
+                                                            if card_link.type == 'collection_link' and card_link.object != blank
+                                                                assign card_image = card_link.object.featured_image
+                                                                assign card_desc = card_link.object.description | strip_html | strip
+                                                            endif
+                                                        -%}
+                                                        <a
+                                                            class="mega-menu__card"
+                                                            href="{{ card_link.url }}"
+                                                            {% if card_link.current %}
+                                                                aria-current="page"
+                                                            {% endif %}
+                                                        >
+                                                            <div class="mega-menu__card-media">
+                                                                {%- render 'image',
+                                                                    image: card_image,
+                                                                    mode: 'frame',
+                                                                    aspect_ratio: 'portrait',
+                                                                    placeholder_key: 'product-1',
+                                                                    wrapper_class: 'mega-menu__card-image',
+                                                                    sizes: '(min-width: 1280px) 16vw, 24vw',
+                                                                    widths: '200,400,600',
+                                                                    alt: ''
+                                                                -%}
+                                                            </div>
+                                                            <span class="mega-menu__card-title">
+                                                                {{- card_link.title | escape -}}
                                                             </span>
-                                                        {%- endif -%}
-                                                    </a>
+                                                            {%- if card_desc != blank -%}
+                                                                <span class="mega-menu__card-text">
+                                                                    {{- card_desc | escape -}}
+                                                                </span>
+                                                            {%- endif -%}
+                                                        </a>
+                                                    {%- endif -%}
                                                 </li>
                                             {%- endfor -%}
                                         </ul>

@@ -33,7 +33,7 @@
         { "name": "view all", "selector": ".mega-menu__view-all", "designBox": [68, 656, 353, 675] },
         { "name": "heading", "selector": ".mega-menu__heading", "designBox": [427, 162, 639, 182] },
         { "name": "explore all", "selector": ".mega-menu__explore", "designBox": [1072, 167, 1258, 181] },
-        { "name": "first card image", "selector": ".mega-menu__card-media", "designBox": [423, 232, 687, 583] },
+        { "name": "first card image", "selector": ".mega-menu__cards .product-card__media", "designBox": [423, 232, 687, 583] },
         { "name": "promo", "selector": ".mega-menu__promo", "designBox": [1299, 108, 1744, 789] },
         { "name": "promo heading", "selector": ".mega-menu__promo-heading", "designBox": [1369, 543, 1692, 568] },
         { "name": "promo button", "selector": ".mega-menu__promo-button", "designBox": [1368, 670, 1632, 720] }

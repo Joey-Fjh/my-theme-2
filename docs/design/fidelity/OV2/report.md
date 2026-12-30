@@ -1,12 +1,12 @@
 # Fidelity report — OV2
 
-Generated 2026-12-24T15:23:59.374Z from `docs/design/fidelity/OV2/spec.json` against `docs/design/inputs/overlay/search-overlay.png` at http://127.0.0.1:9292/search?q=shirt&type=product.
+Generated 2026-12-30T09:34:22.978Z from `docs/design/fidelity/OV2/spec.json` against `docs/design/inputs/overlay/search-overlay.png` at http://127.0.0.1:9292/search?q=shirt&type=product.
 
-Spec hash `a5010dc555a83170405eaf8a79c1f76fc86106b973448db00645abd8e2880082`. Design image hash `4431474b656b0778b137373bf439f2964d9a6252fba72cdac3e328d48328fdd0`.
+Spec hash `c9f7048a28eb7b53dbed0b1d16fe902666dd8dec1d248d55e3469618c3f78bd4`. Design image hash `4431474b656b0778b137373bf439f2964d9a6252fba72cdac3e328d48328fdd0`.
 
 | Width | Mode | Diff ratio | Frame (CSS px) | Horizontal overflow |
 | --- | --- | --- | --- | --- |
-| 1440 | compare | 0.0609 | 591×1000 | no |
+| 1440 | compare | 0.0608 | 591×1000 | no |
 | 768 | capture | — | 753×1000 | no |
 | 375 | capture | — | 360×1000 | no |
 
@@ -23,13 +23,13 @@ Spec hash `a5010dc555a83170405eaf8a79c1f76fc86106b973448db00645abd8e2880082`. De
 | first popular term | 0 | 27 | -3.1 | 5.4 |
 | products label | 0 | 20 | 5.4 | 10.4 |
 | view all | -8 | 9.5 | 14 | 33 |
-| first product image | 1 | 27.2 | 0.5 | -1.4 |
-| first product title | 0.5 | 28.2 | 78.2 | 8.5 |
+| first product image | 1 | 27.2 | -27 | -22 |
+| first product title | -27 | 53.1 | -3.3 | 0.6 |
 
 ## Open steps
 
-- 1440px: open[0] click `.header__search` (waitFor `.search-drawer__product`)
-- 768px: open[0] click `.header__search` (waitFor `.search-drawer__product`)
-- 375px: open[0] click `.header__search` (waitFor `.search-drawer__product`)
+- 1440px: open[0] click `.header__search` (waitFor `.search-drawer__products-list .product-card`)
+- 768px: open[0] click `.header__search` (waitFor `.search-drawer__products-list .product-card`)
+- 375px: open[0] click `.header__search` (waitFor `.search-drawer__products-list .product-card`)
 
 The diff ratio is evidence, not a verdict: an AI or raster design differs from live rendering in fonts and antialiasing. Judge the overlays item by item against the inventory, and list what could not be matched.

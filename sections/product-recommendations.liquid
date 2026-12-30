@@ -39,10 +39,7 @@
                             {%- render 'product-card',
                                 product: recommended_product,
                                 card_index: forloop.index,
-                                show_badge: false,
-                                show_rating: false,
-                                show_swatches: true,
-                                show_details: false
+                                row_below: 'none'
                             -%}
                         </li>
                     {%- endfor -%}
@@ -52,10 +49,7 @@
                             {%- render 'product-card',
                                 preview_index: index,
                                 card_index: index,
-                                show_badge: false,
-                                show_rating: false,
-                                show_swatches: true,
-                                show_details: false
+                                row_below: 'none'
                             -%}
                         </li>
                     {%- endfor -%}
@@ -93,59 +87,15 @@
     }
 
     .product-recommendations__item {
+        display: flex;
         min-width: 0;
-        min-height: 18.69cqi;
-        border: 1px solid var(--color-line);
-    }
-
-    .product-recommendations .product-card {
-        position: relative;
-        height: 100%;
-    }
-
-    .product-recommendations .product-card__mobile-label,
-    .product-recommendations .product-card__crosshair {
-        display: none;
-    }
-
-    .product-recommendations .product-card .product-card__media[data-image-mode] {
-        height: 10cqi;
-        aspect-ratio: auto;
-    }
-
-    .product-recommendations .product-card__details {
-        padding: 0 var(--spacing-step-l) var(--spacing-step-m);
-    }
-
-    .product-recommendations .product-card__price {
-        margin: 0;
-        color: rgb(var(--color-foreground));
-    }
-
-    .product-recommendations .product-card__title-link {
-        color: inherit;
-    }
-
-    .product-recommendations .product-card__title-link::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-    }
-
-    .product-recommendations .product-card__title-link:focus-visible {
-        outline: 2px solid rgb(var(--color-accent-background));
-        outline-offset: 2px;
     }
 
     @container product-recommendations (max-width: 82rem) {
-        .product-recommendations .product-card .product-card__media[data-image-mode] {
-            height: auto;
-            aspect-ratio: 4 / 3;
-        }
-
         .product-recommendations__grid {
             grid-auto-flow: column;
-            grid-auto-columns: 48%;
+            /* The minimum grows with the text size, so large text keeps a readable card. */
+            grid-auto-columns: max(48%, min(100%, 12rem));
             grid-template-columns: none;
             overflow-x: auto;
             overscroll-behavior-inline: contain;

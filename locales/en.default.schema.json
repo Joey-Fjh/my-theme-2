@@ -25,6 +25,40 @@
             "default_3": "Global Shipping",
             "default_4": "Easy Returns"
         },
+        "product_cards": {
+            "name": "Product cards",
+            "settings": {
+                "image_ratio": "Image ratio",
+                "show_swatches": "Show colour swatches",
+                "show_rating": "Show rating",
+                "show_quick_view": "Show quick view",
+                "show_status": "Show Sale and Sold out badges",
+                "show_subtitle": "Show colour or product type",
+                "show_badge": "Show badge for a product tag",
+                "badge_tag": "Product tag",
+                "badge_label": "Product tag badge label",
+                "link_label": "Link label",
+                "number_label": "Card number label"
+            },
+            "info": {
+                "number_label": "Shown after the card number when a card has no badge. Leave blank to hide the number.",
+                "link_label": "Leave blank to hide. The whole card still opens the product."
+            },
+            "options": {
+                "image_ratio": {
+                    "wide": "Wide",
+                    "landscape": "Landscape (4:3)",
+                    "square": "Square (1:1)",
+                    "portrait": "Portrait (4:5)"
+                }
+            },
+            "defaults": {
+                "badge_tag": "virtual-try-on",
+                "badge_label": "VIRTUAL TRY-ON",
+                "link_label": "VIEW DETAILS",
+                "number_label": "FRAME"
+            }
+        },
         "logo": {
             "name": "Logo",
             "logo_label": "Logo",
@@ -360,22 +394,7 @@
             }
         },
         "_product-card": {
-            "name": "Product card",
-            "settings": {
-                "show_badge": "Show badge",
-                "badge_tag": "Badge product tag",
-                "badge_label": "Badge label",
-                "show_rating": "Show rating",
-                "show_swatches": "Show colour swatches",
-                "link_label": "Link label",
-                "mobile_label": "Mobile card label"
-            },
-            "defaults": {
-                "badge_tag": "virtual-try-on",
-                "badge_label": "VIRTUAL TRY-ON",
-                "link_label": "VIEW DETAILS",
-                "mobile_label": "FRAME"
-            }
+            "name": "Product card"
         },
         "_hero-annotation": {
             "name": "Annotation row",

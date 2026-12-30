@@ -413,33 +413,13 @@
                 <ul class="cart-drawer__recs-list" role="list">
                     {%- for rec_product in recommendations.products limit: 2 -%}
                         <li class="cart-drawer__rec-card">
-                            <a
-                                class="cart-drawer__rec-media"
-                                href="{{ rec_product.url }}"
-                                tabindex="-1"
-                                aria-hidden="true"
-                            >
-                                {%- render 'image',
-                                    image: rec_product.featured_media.preview_image,
-                                    mode: 'frame',
-                                    aspect_ratio: 'landscape',
-                                    fit: 'contain',
-                                    placeholder_key: 'product-1',
-                                    wrapper_class: 'cart-drawer__rec-image',
-                                    sizes: '180px',
-                                    widths: '180,360',
-                                    alt: ''
-                                -%}
-                            </a>
-                            <a class="cart-drawer__rec-title type-preset-custom" href="{{ rec_product.url }}">
-                                {{- rec_product.title | escape -}}
-                            </a>
-                            <div class="cart-drawer__rec-price price-l max-desktop:price-m">
-                                {%- render 'price',
-                                    product: rec_product,
-                                    money_format: 'money_without_trailing_zeros'
-                                -%}
-                            </div>
+                            {%- render 'product-card',
+                                product: rec_product,
+                                format: 'compact',
+                                compact_layout: 'stacked',
+                                image_sizes: '180px',
+                                image_widths: '180,360'
+                            -%}
                             {%- if rec_product.variants.size == 1 and rec_product.available -%}
                                 <button
                                     type="button"
@@ -942,7 +922,11 @@
 
     .cart-drawer__recs-list {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        /* Two columns; large text drops to one, so a price keeps its digits on one line. */
+        grid-template-columns: repeat(
+            auto-fill,
+            minmax(min(100%, max(12rem, (100% - var(--spacing-group)) / 2)), 1fr)
+        );
         gap: var(--spacing-group);
         list-style: none;
         padding: 0;
@@ -950,51 +934,14 @@
     }
 
     .cart-drawer__rec-card {
+        --product-card-border: 0;
         display: flex;
         flex-direction: column;
+        gap: var(--spacing-tight);
         min-width: 0;
-        padding: var(--spacing-step-s);
+        padding-block-end: var(--spacing-step-s);
         border: 1px solid var(--color-line);
         background-color: rgb(var(--color-background));
-    }
-
-    .cart-drawer__rec-media {
-        display: block;
-        width: 100%;
-        height: 7.2rem;
-        background-color: var(--color-surface-muted);
-        overflow: hidden;
-    }
-
-    .cart-drawer__rec-image {
-        width: 100%;
-        height: 100%;
-        aspect-ratio: auto;
-    }
-
-    .cart-drawer__rec-title {
-        --font-preset-custom-family: var(--font-heading-family);
-        --font-preset-custom-style: var(--font-heading-style);
-        --font-preset-custom-weight: var(--font-heading-weight);
-        --font-preset-custom-scale: var(--font-heading-scale);
-        --font-preset-custom-step: var(--type-step-1);
-        --font-preset-custom-cap: var(--font-heading-cap-1);
-        --font-preset-custom-tracking: var(--font-heading-letter-spacing);
-        --font-preset-custom-tracking-factor: var(--font-heading-tracking-factor-1);
-        display: inline-flex;
-        align-items: center;
-        min-height: 4.4rem;
-        margin-block-start: 0;
-        line-height: calc(var(--font-heading-line-height) * 1.05);
-        color: rgb(var(--color-foreground));
-        text-decoration: none;
-        overflow-wrap: break-word;
-    }
-
-    .cart-drawer__rec-price {
-        margin: var(--spacing-tight) 0 var(--spacing-tight);
-        line-height: var(--font-heading-line-height);
-        color: rgb(var(--color-foreground));
     }
 
     .cart-drawer__rec-add {
@@ -1002,8 +949,7 @@
         align-items: center;
         justify-content: center;
         align-self: center;
-        width: min(100%, 14.5rem);
-        margin-inline-start: var(--spacing-step-3xs);
+        width: min(calc(100% - var(--spacing-step-s) * 2), 14.5rem);
         min-height: 4.4rem;
         margin-block-start: auto;
         padding: 0 var(--spacing-step-s);

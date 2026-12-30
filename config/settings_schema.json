@@ -1657,5 +1657,96 @@
                 "default": "t:config.quick_view.default_4"
             }
         ]
+    },
+    {
+        "name": "t:config.product_cards.name",
+        "settings": [
+            {
+                "type": "select",
+                "id": "product_card_image_ratio",
+                "label": "t:config.product_cards.settings.image_ratio",
+                "options": [
+                    {
+                        "value": "wide",
+                        "label": "t:config.product_cards.options.image_ratio.wide"
+                    },
+                    {
+                        "value": "landscape",
+                        "label": "t:config.product_cards.options.image_ratio.landscape"
+                    },
+                    {
+                        "value": "square",
+                        "label": "t:config.product_cards.options.image_ratio.square"
+                    },
+                    {
+                        "value": "portrait",
+                        "label": "t:config.product_cards.options.image_ratio.portrait"
+                    }
+                ],
+                "default": "landscape"
+            },
+            {
+                "type": "text",
+                "id": "product_card_number_label",
+                "label": "t:config.product_cards.settings.number_label",
+                "info": "t:config.product_cards.info.number_label",
+                "default": "t:config.product_cards.defaults.number_label"
+            },
+            {
+                "type": "checkbox",
+                "id": "product_card_show_status",
+                "label": "t:config.product_cards.settings.show_status",
+                "default": true
+            },
+            {
+                "type": "checkbox",
+                "id": "product_card_show_badge",
+                "label": "t:config.product_cards.settings.show_badge",
+                "default": true
+            },
+            {
+                "type": "text",
+                "id": "product_card_badge_tag",
+                "label": "t:config.product_cards.settings.badge_tag",
+                "default": "t:config.product_cards.defaults.badge_tag"
+            },
+            {
+                "type": "text",
+                "id": "product_card_badge_label",
+                "label": "t:config.product_cards.settings.badge_label",
+                "default": "t:config.product_cards.defaults.badge_label"
+            },
+            {
+                "type": "checkbox",
+                "id": "product_card_show_quick_view",
+                "label": "t:config.product_cards.settings.show_quick_view",
+                "default": true
+            },
+            {
+                "type": "checkbox",
+                "id": "product_card_show_subtitle",
+                "label": "t:config.product_cards.settings.show_subtitle",
+                "default": true
+            },
+            {
+                "type": "checkbox",
+                "id": "product_card_show_rating",
+                "label": "t:config.product_cards.settings.show_rating",
+                "default": true
+            },
+            {
+                "type": "checkbox",
+                "id": "product_card_show_swatches",
+                "label": "t:config.product_cards.settings.show_swatches",
+                "default": true
+            },
+            {
+                "type": "text",
+                "id": "product_card_link_label",
+                "label": "t:config.product_cards.settings.link_label",
+                "info": "t:config.product_cards.info.link_label",
+                "default": "t:config.product_cards.defaults.link_label"
+            }
+        ]
     }
 ]

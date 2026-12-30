@@ -12,6 +12,8 @@ Confirmed by the user on 2026-12-02, with D2–D10 accepted as proposed ("可以
 
 The dev store has no eyewear products, and the section has no products selected. So desktop fidelity is judged on the preview cards (D3), with the design crops injected into the empty images.
 
+
+**Changed by the user on 2026-12-30 (PC1):** product cards look the same on every page, so this section no longer follows its own drawing for the image area. The image is 4:3 on plain paper instead of about 2.5:1, nothing covers it, and the three cards are equally wide. The line above the image holds the badge or `01 / FRAME` and the quick view icon, where the design draws the badge and the heart. Text and image share one inset. At 1440 the cards are 118.6 design px taller, and title, swatches and link sit 117 to 120 design px lower; the diff ratio is 0.1821 (0.0499 before). That report is the new baseline. The evidence of items 8, 9, 11, 12, 16 and 17 below dates from before this change.
 ## Desktop (fidelity target at 1440)
 
 | # | Detail | Design position / size (design px) | Intended or noise | Evidence at acceptance |
@@ -27,13 +29,13 @@ The dev store has no eyewear products, and the section has no products selected.
 | 9 | Badge, top left: cobalt cube icon + `VIRTUAL TRY-ON`, mono uppercase cobalt | `[173, 2500, 346, 2520]` | intended; see D4 | Matched (`report.md`: Δx `1`, Δy `-0.2`, Δw `-0.6`, Δh `0`; badge box `[174.2, 2499.8, 346.4, 2519.7]`, cube icon `20.0 × 20.0` design px via `icon-3d-model.svg`) |
 | 10 | Heart icon, top right | `[571, 2502, 596, 2525]` | see D5 | Unmatched per D5 (no built-in Shopify wishlist; dead heart button omitted) |
 | 11 | Product image, contained, centred, on paper | `[176, 2587, 594, 2708]` | intended | Matched (`w1440-overlay.jpg`: `mode: 'frame', fit: 'contain', loading: 'lazy'` via `snippets/image.liquid`) |
-| 12 | Card title `AL-01 VECTOR`: bold uppercase sans | `[172, 2747, 334, 2765]` | intended | Matched (`report.md`: Δx `1.9`, Δy `-0.6`, Δw `-1.8`, Δh `1.7`; Range `[174.2, 2741.9, 334.1, 2768.6]`) |
+| 12 | Card title `AL-01 VECTOR`: bold uppercase sans | `[172, 2747, 334, 2765]` | intended | Matched (`report.md` after PC1: Δx `1.4`, Δy `-2.5`, Δw `62` preview copy, Δh `5.8` due to PC1 task 5a raising `line-height` from `0.935` to `1.1` = `22px` so two-line titles do not touch; glyphs remain aligned on `w1440-overlay.jpg`) |
 | 13 | Subtitle `Crystal Clear`: regular sans, sentence case, muted | `[171, 2779, 279, 2795]` | intended; see D8 | Matched (`w1440-overlay.jpg`: sentence-case muted subtitle directly under title) |
 | 14 | Rating: five filled stars + `4.8 (126)` | row `y 2824–2840`, from `x 173` | see D6 | Matched (`w1440-overlay.jpg`: five `assets/icon-star.svg` stars `x 175.1–264.6`, `y 2823.3–2838.8`, rating text Range `[282.1, 2821.7, 358.8, 2839.5]` vs `282` design px, with sr-only accessible text) |
 | 15 | Price `$420`: bold sans, right-aligned on the rating row | `[542, 2822, 598, 2842]` | intended | Matched on preview (`w1440-overlay.jpg`); live product price format uses Shopify `money` per D10 (see Unmatched) |
-| 16 | Colour swatches: four circles, the selected one ringed | `[170, 2878, 322, 2912]` | see D7 | Matched (`report.md`: Δx `1.9`, Δy `-0.7`, Δw `1.8`, Δh `-0.1`; display-only list with sr-only colour names) |
-| 17 | `VIEW DETAILS →`: cobalt mono uppercase link, right-aligned on the swatch row | `[458, 2890, 598, 2903]` | intended | Matched (`report.md`: Δx `-1.6`, Δy `-0.7`, Δw `0.7`, Δh `-0.3`; Range text `[456.2, 2885.8, 566.7, 2903.6]` + `icon-arrow-right.svg`) |
-| 18 | Card inner inset about 34 left and right | from card edges | intended | Matched (`w1440-overlay.jpg`: `2.29cqi` start / `2.02cqi` end inner card insets) |
+| 16 | Colour swatches: four circles, the selected one ringed | `[170, 2878, 322, 2912]` | see D7 | Matched (`report.md` after PC1: Δx `3.2`, Δy `0.3`, Δw `4.8`, Δh `0`; display-only list with sr-only colour names) |
+| 17 | `VIEW DETAILS →`: cobalt mono uppercase link, right-aligned on the swatch row | `[458, 2890, 598, 2903]` | intended | Matched (`report.md` after PC1: Δx `-1.5`, Δy `-1`, Δw `0.6`, Δh `-0.2`; flex footer + `icon-arrow-right.svg`) |
+| 18 | Card inner inset about 34 left and right | from card edges | intended | Matched (`w1440-overlay.jpg` after PC1: `var(--spacing-step-xl)` start / `calc(var(--spacing-step-xl) * 0.9)` end inner card insets in `snippets/product-card.liquid`) |
 | 19 | Soft shadows and glow under the frames | images | noise (AI rendering) | |
 | 20 | Letterform defects (`Cobalt Translucent`, `VIEW DETAILS` glyphs) | cards | noise (AI rendering; real copy comes from products and settings) | |
 
@@ -76,3 +78,4 @@ The dev store has no eyewear products, and the section has no products selected.
 | 7 (note line 1) | The design draws `TRY ON VIRTUALLY` with wider tracking (ends at `1544` design px vs live `1514`) than line 2 (`SEE THE FIT IN REAL TIME.`, live `1589` vs `1590`), so both lines keep one shared style. | user, 2026-12-02 |
 | 10 | Heart icon omitted (D5): Shopify has no built-in wishlist, and a non-functional heart button would be an accessibility defect. | user, 2026-12-02 |
 | 15 (price format) | Live product cards use Shopify's `money` filter so store currency settings control formatting rather than hardcoding whole dollars (D10). | user, 2026-12-02 |
+| 8, 9, 11, 12, 16, 17 (height and position) | The shared card uses a 4:3 image for every kind of product, which moves the rows below it down. | user, 2026-12-30 |

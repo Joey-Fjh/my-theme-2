@@ -11,7 +11,7 @@
     "open": [
         {
             "click": ".header__search",
-            "waitFor": ".search-drawer__product"
+            "waitFor": ".search-drawer__products-list .product-card"
         }
     ],
     "masks": [
@@ -30,8 +30,8 @@
         { "name": "first popular term", "selector": ".search-drawer__popular-term", "designBox": [889, 381, 1018, 396] },
         { "name": "products label", "selector": ".search-drawer__products-label", "designBox": [889, 571, 1068, 583] },
         { "name": "view all", "selector": ".search-drawer__view-all", "designBox": [1271, 567, 1354, 578] },
-        { "name": "first product image", "selector": ".search-drawer__product-media", "designBox": [888, 629, 1075, 771] },
-        { "name": "first product title", "selector": ".search-drawer__product-title", "designBox": [1096, 643, 1251, 660] },
+        { "name": "first product image", "selector": ".search-drawer__products-list .product-card__media", "designBox": [888, 629, 1075, 771] },
+        { "name": "first product title", "selector": ".search-drawer__products-list .product-card__compact-title", "designBox": [1096, 643, 1251, 660] },
         { "name": "tips", "selector": ".search-drawer__tips" }
     ],
     "sources": [

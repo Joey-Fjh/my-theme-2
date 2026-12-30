@@ -1,23 +1,30 @@
 {% doc %}
-    Renders a single reusable eyewear product card from parameters only (live product or preview slot).
-    Supports optional badge (D4), contained image, title, subtitle (D8), SVG star rating (D6),
-    formatted price (D10), display-only colour swatches (D7), and details link. No wishlist heart (D5).
+    Renders the shared theme product card controlled by global "Product cards" theme settings.
+    Owns typography, colours, spacing, order, badges, quick view position, and focus styles.
+    Hosts own only the grid, gaps, and layout choice via `row_below` / `compact_layout` and
+    optional custom properties:
+    - `--product-card-border` (default `1px solid var(--color-line)`)
+    - `--product-card-border-block` (overrides top/bottom border when a host frame draws them)
+    - `--product-card-crosshairs` (default `block` in row mode; set `none` when host draws corner marks)
+
+    Formats:
+    - `full` (default): top line (badges or the `0N / LABEL` number, quick view), contained image, title, subtitle, rating left / price right,
+      swatches left / details link right. Switches to row layout below
+      `row_below`. Narrow tiles (`<= 24rem` card width) use the row's smaller title/price scale.
+    - `compact`: image, non-heading title, subtitle, price (default `money` format). No swatches,
+      rating, badge, or quick view. Supports `row` (with arrow) and `stacked` arrangements.
 
     @param {object} [product] - Shopify product object. When blank, renders preview copy for `preview_index`.
+    @param {string} [format] - Card format: `'full'` (default) or `'compact'`.
+    @param {string} [title] - Replaces the product title, for hosts with their own label such as a menu link. Default: `product.title`.
+    @param {string} [compact_layout] - Compact arrangement: `'stacked'` (default) or `'row'` (with arrow).
     @param {number} [preview_index] - 1-based preview slot (1..3) used when `product` is blank.
-    @param {number} [card_index] - 1-based card position (1..4) for mobile `0N / FRAME` label and placeholder key.
-    @param {boolean} [show_badge] - Show the top-left badge when eligible (default: true).
-    @param {string} [badge_tag] - Product tag required for badge display on live products (default: 'virtual-try-on').
-    @param {string} [badge_label] - Badge text (falls back to locale default).
-    @param {boolean} [show_rating] - Show the rating row when rating data exists (default: true).
-    @param {boolean} [show_swatches] - Show display-only colour swatches when colour options exist (default: true).
-    @param {boolean} [show_details] - Show the decorative details label (default: true).
-    @param {boolean} [show_quick_view] - Show the quick view link on live cards (default: true).
-    @param {string} [link_label] - Details link text (falls back to locale default).
-    @param {string} [mobile_label] - Mobile card eyebrow suffix (default: 'FRAME').
-    @param {boolean} [show_eyebrow] - Show the desktop `0N / NAME` mono eyebrow (default: false).
-    @param {string} [eyebrow_label] - Optional desktop eyebrow label (defaults to product title).
-    @param {string} [layout] - Optional layout modifier, e.g. `'row'` (adds `product-card--row`).
+    @param {number} [card_index] - 1-based card position for the row card `0N / LABEL` counter and placeholder key. Counts past 4.
+    @param {string} [row_below] - Host container (`product-card-host`) threshold below which a full card switches from tile to row: `'48rem'` (default), `'96rem'`, or `'none'` (always tile).
+    @param {string} [image_sizes] - Optional `sizes` override passed to `snippets/image.liquid` for compact cards.
+    @param {string} [image_widths] - Optional `widths` override passed to `snippets/image.liquid` for compact cards.
+    @param {string} [image_loading] - Optional `'lazy'` (default) or `'eager'` loading attribute for compact cards.
+    @param {boolean} [current] - Adds `aria-current="page"` on compact card links when true.
     @param {string} [block_attributes] - Optional `block.shopify_attributes` string applied to the card root.
 
     @example
@@ -25,14 +32,13 @@
         product: closest.product,
         preview_index: preview_index,
         card_index: card_index,
-        show_badge: block.settings.show_badge,
-        badge_tag: block.settings.badge_tag,
-        badge_label: block.settings.badge_label,
-        show_rating: block.settings.show_rating,
-        show_swatches: block.settings.show_swatches,
-        link_label: block.settings.link_label,
-        mobile_label: block.settings.mobile_label,
+        row_below: '96rem',
         block_attributes: block.shopify_attributes
+    %}
+    {% render 'product-card',
+        product: suggestion,
+        format: 'compact',
+        compact_layout: 'row'
     %}
 {% enddoc %}
 
@@ -42,46 +48,86 @@
         assign is_preview = false
     endif
 
+    assign resolved_format = format | default: 'full' | strip
+    if resolved_format != 'compact'
+        assign resolved_format = 'full'
+    endif
+
+    assign resolved_compact_layout = compact_layout | default: 'stacked' | strip
+    if resolved_compact_layout != 'row'
+        assign resolved_compact_layout = 'stacked'
+    endif
+
+    assign resolved_row_below = row_below | default: '48rem' | strip
+    unless resolved_row_below == '96rem' or resolved_row_below == 'none'
+        assign resolved_row_below = '48rem'
+    endunless
+
     assign raw_index = card_index | default: preview_index | default: 1 | plus: 0
     if raw_index < 1
         assign raw_index = 1
     endif
-    assign eyebrow_prefix = raw_index | append: ''
+    assign number_prefix = raw_index | append: ''
     if raw_index < 10
-        assign eyebrow_prefix = '0' | append: eyebrow_prefix
+        assign number_prefix = '0' | append: number_prefix
     endif
 
-    assign slot_num = card_index | default: preview_index | default: 1 | plus: 0
-    if slot_num < 1 or slot_num > 4
+    assign slot_num = raw_index
+    if slot_num > 4
         assign slot_num = 1
     endif
-    assign slot_prefix = slot_num | prepend: '0'
     assign ph_key = 'product-' | append: slot_num
 
-    assign card_class = 'product-card'
-    if layout == 'row'
-        assign card_class = card_class | append: ' product-card--row'
+    assign image_ratio_setting = settings.product_card_image_ratio | default: 'landscape' | strip
+    assign image_aspect_param = image_ratio_setting
+    unless image_ratio_setting == 'landscape' or image_ratio_setting == 'square' or image_ratio_setting == 'portrait'
+        assign image_ratio_setting = 'wide'
+        assign image_aspect_param = 'landscape'
+    endunless
+
+    assign compact_image_aspect = image_aspect_param
+    if image_ratio_setting == 'wide'
+        assign compact_image_aspect = 'landscape'
     endif
 
-    assign badge_text = badge_label | strip
-    if badge_text == blank
-        assign badge_text = 'snippets.product-card.labels.badge' | t
+    assign show_badge_setting = settings.product_card_show_badge
+    if show_badge_setting == null
+        assign show_badge_setting = true
     endif
 
-    assign link_text = link_label | strip
-    if link_text == blank
-        assign link_text = 'snippets.product-card.labels.view_details' | t
+    assign show_rating_setting = settings.product_card_show_rating
+    if show_rating_setting == null
+        assign show_rating_setting = true
     endif
 
-    assign mobile_eyebrow = mobile_label | strip
-    if mobile_eyebrow == blank
-        assign mobile_eyebrow = 'snippets.product-card.labels.mobile_card' | t
+    assign show_swatches_setting = settings.product_card_show_swatches
+    if show_swatches_setting == null
+        assign show_swatches_setting = true
     endif
 
-    assign badge_tag_check = badge_tag | strip | downcase
-    if badge_tag_check == blank
-        assign badge_tag_check = 'virtual-try-on'
+    assign show_status_setting = settings.product_card_show_status
+    if show_status_setting == null
+        assign show_status_setting = true
     endif
+
+    assign show_subtitle_setting = settings.product_card_show_subtitle
+    if show_subtitle_setting == null
+        assign show_subtitle_setting = true
+    endif
+
+    assign show_quick_view_setting = settings.product_card_show_quick_view
+    if show_quick_view_setting == null
+        assign show_quick_view_setting = true
+    endif
+
+    # A blank text hides its part, so there is no fallback copy here.
+    assign badge_text = settings.product_card_badge_label | strip
+
+    assign link_text = settings.product_card_link_label | strip
+
+    assign number_label_text = settings.product_card_number_label | strip
+
+    assign badge_tag_check = settings.product_card_badge_tag | strip | downcase
 
     assign render_badge = false
     assign status_badge_label = ''
@@ -123,14 +169,14 @@
                 assign preview_swatch_colors = '#E8EBEF,#A6AAB2,#143CE8,#141518' | split: ','
         endcase
 
-        if show_swatches and preview_swatch_colors.size > 0
+        if show_swatches_setting and preview_swatch_colors.size > 0
             assign render_swatches = true
         endif
     else
-        assign card_title = product.title | strip
+        assign card_title = title | default: product.title | strip
         assign card_url = product.url
         assign card_price = product.price | money
-        assign card_image = product.featured_image
+        assign card_image = product.featured_image | default: product.featured_media.preview_image
         if card_image != blank
             assign card_alt = card_image.alt | default: card_title | escape
         endif
@@ -156,7 +202,7 @@
             endif
         endif
 
-        if show_badge
+        if show_badge_setting and badge_text != blank and badge_tag_check != blank
             for tag in product.tags
                 assign tag_lower = tag | strip | downcase
                 if tag_lower == badge_tag_check
@@ -181,7 +227,7 @@
             assign card_subtitle = product.type | strip
         endif
 
-        if show_rating and product.metafields.reviews.rating.value != blank and product.metafields.reviews.rating_count != blank
+        if show_rating_setting and product.metafields.reviews.rating.value != blank and product.metafields.reviews.rating_count != blank
             assign rating_val = product.metafields.reviews.rating.value.rating | default: product.metafields.reviews.rating.value
             assign rating_count = product.metafields.reviews.rating_count.value | default: product.metafields.reviews.rating_count
             if rating_val != blank and rating_count != blank
@@ -190,7 +236,7 @@
             endif
         endif
 
-        if show_swatches and color_option != blank and color_option.values.size > 0
+        if show_swatches_setting and color_option != blank and color_option.values.size > 0
             for value in color_option.values
                 if value.swatch.color != blank or value.swatch.image != blank
                     assign render_swatches = true
@@ -199,218 +245,274 @@
             endfor
         endif
     endif
-    assign resolved_eyebrow = eyebrow_label | strip
-    if resolved_eyebrow == blank
-        assign resolved_eyebrow = card_title
+
+    unless show_status_setting
+        assign status_badge_label = ''
+    endunless
+
+    unless show_subtitle_setting
+        assign card_subtitle = ''
+    endunless
+
+    # The top line stays on every card while any setting can fill it, so images align across a row.
+    assign render_top = false
+    if number_label_text != blank or show_status_setting or show_badge_setting or show_quick_view_setting
+        assign render_top = true
     endif
 
     assign render_details = false
-    if show_details != false
-        if card_url != blank or is_preview
-            assign render_details = true
-        endif
+    if link_text != blank and card_url != blank
+        assign render_details = true
+    elsif link_text != blank and is_preview
+        assign render_details = true
+    endif
+
+    assign resolved_image_sizes = image_sizes | default: '(min-width: 1024px) 180px, 32vw'
+    assign resolved_image_widths = image_widths | default: '180,240,375,560'
+    assign resolved_image_loading = image_loading | default: 'lazy'
+    assign compact_tag = 'div'
+    if card_url != blank
+        assign compact_tag = 'a'
     endif
 -%}
 
-<article class="{{ card_class }}" {{ block_attributes }}>
-    {%- if show_eyebrow -%}
-        <p class="product-card__eyebrow" aria-hidden="true">
-            <span>{{- eyebrow_prefix -}}</span>
-            <span class="product-card__eyebrow-slash">/</span>
-            <span class="product-card__eyebrow-label">{{- resolved_eyebrow | escape -}}</span>
-        </p>
-    {%- endif -%}
-    {%- render 'crosshair',
-        x: '-0.5px',
-        y: '-0.5px',
-        size: 'sm',
-        class: 'product-card__crosshair'
-    -%}
-    {%- render 'crosshair',
-        x: 'calc(100% + 0.5px)',
-        y: 'calc(100% + 0.5px)',
-        size: 'sm',
-        class: 'product-card__crosshair'
-    -%}
-    <p class="product-card__mobile-label" aria-hidden="true">
-        <span>{{ slot_prefix }}</span>
-        <span class="product-card__mobile-slash">/</span>
-        <span>{{ mobile_eyebrow | escape }}</span>
-    </p>
-
-    {%- if render_badge -%}
-        <p class="product-card__badge">
-            <span class="product-card__badge-icon" aria-hidden="true">
-                {%- render 'icons', icon: 'icon-3d-model', size: 'xs' -%}
-            </span>
-            <span class="product-card__badge-text">{{ badge_text | escape }}</span>
-        </p>
-    {%- endif -%}
-
-    {%- if card_image != blank -%}
-        {% render 'image',
-            image: card_image,
-            mode: 'frame',
-            fit: 'contain',
-            loading: 'lazy',
-            alt: card_alt,
-            widths: '360,540,720,960,1200',
-            sizes: '(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 44vw',
-            wrapper_class: 'product-card__media'
-        %}
-    {%- else -%}
-        {% render 'image',
-            aspect_ratio: 'landscape',
-            mode: 'frame',
-            placeholder_key: ph_key,
-            placeholder_style: 'plain',
-            wrapper_class: 'product-card__media'
-        %}
-    {%- endif -%}
-
-    {%- if status_badge_label != blank -%}
-        <span class="product-card__status">
-            <span class="product-card__status-badge product-card__status-badge--{{ status_badge_type }} note-s">
-                {{- status_badge_label | escape -}}
-            </span>
-        </span>
-    {%- endif -%}
-
-    {%- if show_quick_view != false and card_url != blank -%}
-        <a
-            class="product-card__quick-view"
-            href="{{ card_url | escape }}"
-            aria-label="{{ 'snippets.product-card.accessibility.quick_view' | t: title: card_title }}"
-            aria-haspopup="dialog"
-            x-data="dialogTrigger"
-            data-module-id="dialog"
-            data-dialog-target="quick-view"
-            data-dialog-update-opener
-            data-product-title="{{ card_title | escape }}"
-            @click="onTriggerClick($event)"
-        >
-            {%- render 'icons', icon: 'icon-eye', size: 'sm' -%}
-        </a>
-    {%- endif -%}
-
-    <div class="product-card__details">
-        <div class="product-card__head">
-            <h3 class="product-card__title">
-                {%- if card_url != blank -%}
-                    <a class="product-card__title-link" href="{{ card_url }}">
-                        {{- card_title | escape -}}
-                    </a>
-                {%- else -%}
-                    {{- card_title | escape -}}
-                {%- endif -%}
-            </h3>
-            {%- if card_subtitle != blank -%}
-                <p class="product-card__subtitle">{{ card_subtitle | escape }}</p>
+{%- if resolved_format == 'compact' -%}
+    <{{ compact_tag }}
+        class="product-card product-card--compact"
+        data-card-format="compact"
+        data-compact-layout="{{ resolved_compact_layout }}"
+        data-image-ratio="{{ image_ratio_setting }}"
+        {% if card_url != blank %}
+            href="{{ card_url }}"
+        {% endif %}
+        {% if current and card_url != blank %}
+            aria-current="page"
+        {% endif %}
+        {{ block_attributes }}
+    >
+        <div class="product-card__compact-media">
+            {%- if card_image != blank -%}
+                {% render 'image',
+                    image: card_image,
+                    aspect_ratio: compact_image_aspect,
+                    mode: 'frame',
+                    fit: 'contain',
+                    loading: resolved_image_loading,
+                    alt: '',
+                    widths: resolved_image_widths,
+                    sizes: resolved_image_sizes,
+                    wrapper_class: 'product-card__media'
+                %}
+            {%- else -%}
+                {% render 'image',
+                    aspect_ratio: compact_image_aspect,
+                    mode: 'frame',
+                    placeholder_key: ph_key,
+                    placeholder_style: 'plain',
+                    wrapper_class: 'product-card__media'
+                %}
             {%- endif -%}
         </div>
 
-        <div class="product-card__metrics{% if render_rating %} product-card__metrics--with-rating{% endif %}">
-            {%- if render_rating -%}
-                <div class="product-card__rating">
-                    <span class="product-card__stars" aria-hidden="true">
-                        {%- for star_i in (1..5) -%}
-                            {%- render 'icons',
-                                icon: 'icon-star',
-                                size: 'xs',
-                                class: 'product-card__star'
-                            -%}
-                        {%- endfor -%}
-                    </span>
-                    <span class="product-card__rating-text" aria-hidden="true">
-                        {{- rating_val }} ({{ rating_count }})
-                    </span>
-                    <span class="sr-only">{{ rating_aria | escape }}</span>
-                </div>
+        <div class="product-card__compact-details">
+            <span class="product-card__compact-title">{{ card_title | escape }}</span>
+            {%- if card_subtitle != blank -%}
+                <span class="product-card__compact-subtitle copy-s">
+                    {{- card_subtitle | escape -}}
+                </span>
             {%- endif -%}
-
             {%- if is_preview -%}
                 {%- if card_price != blank -%}
-                    <p class="product-card__price">{{ card_price }}</p>
+                    <span class="product-card__compact-price price-m">{{ card_price }}</span>
                 {%- endif -%}
             {%- else -%}
-                {%- render 'price', product: product, class: 'product-card__price' -%}
+                {%- render 'price',
+                    product: product,
+                    class: 'product-card__compact-price price-m'
+                -%}
             {%- endif -%}
         </div>
 
-        <div class="product-card__footer">
-            {%- if render_swatches -%}
+        {%- if resolved_compact_layout == 'row' -%}
+            {%- render 'icons',
+                icon: 'icon-arrow-right',
+                size: 'xs',
+                class: 'product-card__compact-arrow'
+            -%}
+        {%- endif -%}
+    </{{ compact_tag }}>
+{%- else -%}
+    <article
+        class="product-card"
+        data-card-format="full"
+        data-row-below="{{ resolved_row_below }}"
+        data-image-ratio="{{ image_ratio_setting }}"
+        {{ block_attributes }}
+    >
+        {%- render 'crosshair',
+            x: '-0.5px',
+            y: '-0.5px',
+            size: 'sm',
+            class: 'product-card__crosshair'
+        -%}
+        {%- render 'crosshair',
+            x: 'calc(100% + 0.5px)',
+            y: 'calc(100% + 0.5px)',
+            size: 'sm',
+            class: 'product-card__crosshair'
+        -%}
+        {%- if render_top -%}
+            <div class="product-card__top">
+                <div class="product-card__flags">
+                    {%- if status_badge_label != blank -%}
+                        <span class="product-card__status-badge product-card__status-badge--{{ status_badge_type }} note-s">
+                            {{- status_badge_label | escape -}}
+                        </span>
+                    {%- endif -%}
+                    {%- if render_badge -%}
+                        <p class="product-card__badge note-m">
+                            <span class="product-card__badge-icon" aria-hidden="true">
+                                {%- render 'icons', icon: 'icon-3d-model', size: 'xs' -%}
+                            </span>
+                            <span class="product-card__badge-text">
+                                {{- badge_text | escape -}}
+                            </span>
+                        </p>
+                    {%- endif -%}
+                    {%- if status_badge_label == blank
+                        and render_badge == false
+                        and number_label_text != blank
+                    -%}
+                        <p class="product-card__number note-s" aria-hidden="true">
+                            {{- number_prefix }} / {{ number_label_text | escape -}}
+                        </p>
+                    {%- endif -%}
+                </div>
+                {%- if show_quick_view_setting and card_url != blank -%}
+                    <a
+                        class="product-card__quick-view"
+                        href="{{ card_url | escape }}"
+                        aria-label="{{ 'snippets.product-card.accessibility.quick_view' | t: title: card_title }}"
+                        aria-haspopup="dialog"
+                        x-data="dialogTrigger"
+                        data-module-id="dialog"
+                        data-dialog-target="quick-view"
+                        data-dialog-update-opener
+                        data-product-title="{{ card_title | escape }}"
+                        @click="onTriggerClick($event)"
+                    >
+                        {%- render 'icons', icon: 'icon-eye', size: 'sm' -%}
+                    </a>
+                {%- endif -%}
+            </div>
+        {%- endif -%}
+
+        <div class="product-card__media-area">
+            {%- if card_image != blank -%}
+                {% render 'image',
+                    image: card_image,
+                    aspect_ratio: image_aspect_param,
+                    mode: 'frame',
+                    fit: 'contain',
+                    loading: 'lazy',
+                    alt: card_alt,
+                    widths: '360,540,720,960,1200',
+                    sizes: '(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 44vw',
+                    wrapper_class: 'product-card__media'
+                %}
+            {%- else -%}
+                {% render 'image',
+                    aspect_ratio: image_aspect_param,
+                    mode: 'frame',
+                    placeholder_key: ph_key,
+                    placeholder_style: 'plain',
+                    wrapper_class: 'product-card__media'
+                %}
+            {%- endif -%}
+        </div>
+
+        <div class="product-card__details">
+            <div class="product-card__head">
+                <h3 class="product-card__title">
+                    {%- if card_url != blank -%}
+                        <a class="product-card__title-link" href="{{ card_url }}">
+                            {{- card_title | escape -}}
+                        </a>
+                    {%- else -%}
+                        {{- card_title | escape -}}
+                    {%- endif -%}
+                </h3>
+                {%- if card_subtitle != blank -%}
+                    <p class="product-card__subtitle copy-m">{{ card_subtitle | escape }}</p>
+                {%- endif -%}
+            </div>
+
+            <div class="product-card__metrics{% if render_rating %} product-card__metrics--with-rating{% endif %}">
+                {%- if render_rating -%}
+                    <div class="product-card__rating">
+                        <span class="product-card__stars" aria-hidden="true">
+                            {%- for star_i in (1..5) -%}
+                                {%- render 'icons',
+                                    icon: 'icon-star',
+                                    size: 'xs',
+                                    class: 'product-card__star'
+                                -%}
+                            {%- endfor -%}
+                        </span>
+                        <span class="product-card__rating-text note-m" aria-hidden="true">
+                            {{- rating_val }} ({{ rating_count }})
+                        </span>
+                        <span class="sr-only">{{ rating_aria | escape }}</span>
+                    </div>
+                {%- endif -%}
+
                 {%- if is_preview -%}
-                    <ul class="product-card__swatches" aria-hidden="true">
-                        {%- for sw_color in preview_swatch_colors limit: 4 -%}
-                            <li class="product-card__swatch{% if forloop.first %} product-card__swatch--selected{% endif %}">
-                                <span
-                                    class="product-card__swatch-dot"
-                                    style="--swatch-color: {{ sw_color | escape }}"
-                                ></span>
-                            </li>
-                        {%- endfor -%}
-                    </ul>
+                    {%- if card_price != blank -%}
+                        <p class="product-card__price price-l">{{ card_price }}</p>
+                    {%- endif -%}
                 {%- else -%}
-                    <ul class="product-card__swatches" role="list">
-                        {%- assign rendered_swatches = 0 -%}
-                        {%- for value in color_option.values -%}
-                            {%- liquid
-                                assign sw_name = value | strip
-                                assign is_selected_val = false
-                                if value.selected or sw_name == selected_color
-                                    assign is_selected_val = true
-                                endif
-                                assign sw_color = ''
-                                assign sw_img = ''
-                                if value.swatch.color != blank
-                                    assign sw_color = value.swatch.color
-                                elsif value.swatch.image != blank
-                                    assign sw_img = value.swatch.image | image_url: width: 64
-                                endif
-                                assign has_swatch_data = false
-                                if sw_color != blank or sw_img != blank
-                                    assign has_swatch_data = true
-                                endif
-                            -%}
-                            {%- if is_selected_val and has_swatch_data -%}
-                                {%- assign rendered_swatches = rendered_swatches | plus: 1 -%}
-                                <li class="product-card__swatch product-card__swatch--selected">
+                    {%- render 'price', product: product, class: 'product-card__price price-l' -%}
+                {%- endif -%}
+            </div>
+
+            <div class="product-card__footer">
+                {%- if render_swatches -%}
+                    {%- if is_preview -%}
+                        <ul class="product-card__swatches" aria-hidden="true">
+                            {%- for sw_color in preview_swatch_colors limit: 4 -%}
+                                <li class="product-card__swatch{% if forloop.first %} product-card__swatch--selected{% endif %}">
                                     <span
                                         class="product-card__swatch-dot"
-                                        {% if sw_color != blank %}
-                                            style="--swatch-color: {{ sw_color | escape }}"
-                                        {% else %}
-                                            style="--swatch-image: url('{{ sw_img }}')"
-                                        {% endif %}
-                                        aria-hidden="true"
+                                        style="--swatch-color: {{ sw_color | escape }}"
                                     ></span>
-                                    <span class="sr-only">{{ sw_name | escape }}</span>
                                 </li>
-                                {%- break -%}
-                            {%- endif -%}
-                        {%- endfor -%}
-                        {%- for value in color_option.values -%}
-                            {%- if rendered_swatches >= 4 -%}
-                                {%- break -%}
-                            {%- endif -%}
-                            {%- liquid
-                                assign sw_name = value | strip
-                                assign is_selected_val = false
-                                if value.selected or sw_name == selected_color
-                                    assign is_selected_val = true
-                                endif
-                                assign sw_color = ''
-                                assign sw_img = ''
-                                if value.swatch.color != blank
-                                    assign sw_color = value.swatch.color
-                                elsif value.swatch.image != blank
-                                    assign sw_img = value.swatch.image | image_url: width: 64
-                                endif
-                            -%}
-                            {%- if is_selected_val == false -%}
-                                {%- if sw_color != blank or sw_img != blank -%}
+                            {%- endfor -%}
+                        </ul>
+                    {%- else -%}
+                        <ul class="product-card__swatches" role="list">
+                            {%- assign rendered_swatches = 0 -%}
+                            {%- for value in color_option.values -%}
+                                {%- liquid
+                                    assign sw_name = value | strip
+                                    assign is_selected_val = false
+                                    if value.selected or sw_name == selected_color
+                                        assign is_selected_val = true
+                                    endif
+                                    assign sw_color = ''
+                                    assign sw_img = ''
+                                    if value.swatch.color != blank
+                                        assign sw_color = value.swatch.color
+                                    elsif value.swatch.image != blank
+                                        assign sw_img = value.swatch.image | image_url: width: 64
+                                    endif
+                                    assign has_swatch_data = false
+                                    if sw_color != blank or sw_img != blank
+                                        assign has_swatch_data = true
+                                    endif
+                                -%}
+                                {%- if is_selected_val and has_swatch_data -%}
                                     {%- assign rendered_swatches = rendered_swatches | plus: 1 -%}
-                                    <li class="product-card__swatch">
+                                    <li class="product-card__swatch product-card__swatch--selected">
                                         <span
                                             class="product-card__swatch-dot"
                                             {% if sw_color != blank %}
@@ -422,114 +524,170 @@
                                         ></span>
                                         <span class="sr-only">{{ sw_name | escape }}</span>
                                     </li>
+                                    {%- break -%}
                                 {%- endif -%}
-                            {%- endif -%}
-                        {%- endfor -%}
-                    </ul>
+                            {%- endfor -%}
+                            {%- for value in color_option.values -%}
+                                {%- if rendered_swatches >= 4 -%}
+                                    {%- break -%}
+                                {%- endif -%}
+                                {%- liquid
+                                    assign sw_name = value | strip
+                                    assign is_selected_val = false
+                                    if value.selected or sw_name == selected_color
+                                        assign is_selected_val = true
+                                    endif
+                                    assign sw_color = ''
+                                    assign sw_img = ''
+                                    if value.swatch.color != blank
+                                        assign sw_color = value.swatch.color
+                                    elsif value.swatch.image != blank
+                                        assign sw_img = value.swatch.image | image_url: width: 64
+                                    endif
+                                -%}
+                                {%- if is_selected_val == false -%}
+                                    {%- if sw_color != blank or sw_img != blank -%}
+                                        {%- assign rendered_swatches = rendered_swatches
+                                            | plus: 1
+                                        -%}
+                                        <li class="product-card__swatch">
+                                            <span
+                                                class="product-card__swatch-dot"
+                                                {% if sw_color != blank %}
+                                                    style="--swatch-color: {{ sw_color | escape }}"
+                                                {% else %}
+                                                    style="--swatch-image: url('{{ sw_img }}')"
+                                                {% endif %}
+                                                aria-hidden="true"
+                                            ></span>
+                                            <span class="sr-only">{{ sw_name | escape }}</span>
+                                        </li>
+                                    {%- endif -%}
+                                {%- endif -%}
+                            {%- endfor -%}
+                        </ul>
+                    {%- endif -%}
                 {%- endif -%}
-            {%- endif -%}
 
-            {%- if render_details -%}
-                <span class="product-card__link" aria-hidden="true">
-                    <span class="product-card__link-text">{{ link_text | escape }}</span>
-                    {%- render 'icons',
-                        icon: 'icon-arrow-right',
-                        size: 'xs',
-                        class: 'product-card__link-arrow'
-                    -%}
-                </span>
-            {%- endif -%}
+                {%- if render_details -%}
+                    <span class="product-card__link label-s label-mono" aria-hidden="true">
+                        <span class="product-card__link-text">{{ link_text | escape }}</span>
+                        {%- render 'icons',
+                            icon: 'icon-arrow-right',
+                            size: 'xs',
+                            class: 'product-card__link-arrow'
+                        -%}
+                    </span>
+                {%- endif -%}
+            </div>
         </div>
-    </div>
-</article>
+    </article>
+{%- endif -%}
 
 {% stylesheet %}
-    .product-card__quick-view {
-        position: absolute;
-        z-index: 4;
-        inset-block-start: 0;
-        inset-inline-end: 0;
-        display: grid;
-        place-items: center;
-        width: 4.4rem;
-        height: 4.4rem;
-        color: rgb(var(--color-foreground));
-        background: rgb(var(--color-background));
-        border-radius: 50%;
-    }
-
-    .product-card__quick-view:is(:hover, :focus-visible) {
-        color: rgb(var(--color-accent-background));
-    }
-
-    .product-card__quick-view:focus-visible {
-        outline: 2px solid currentColor;
-        outline-offset: -2px;
-    }
-
-    .listing-grid .product-card__quick-view {
-        inset-block-start: calc(
-            4cqi + var(--font-heading-line-height) * clamp(1rem, 1.15cqi, 1.5rem)
+    /* Base full tile card — modelled on FF1, normal flow, self-contained container queries. */
+    .product-card {
+        --pc-accent: rgb(var(--color-accent-background));
+        --pc-line: var(--color-line);
+        container-type: inline-size;
+        container-name: product-card;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-height: 100%;
+        min-width: 0;
+        border: var(--product-card-border, 1px solid var(--pc-line));
+        border-block: var(
+            --product-card-border-block,
+            var(--product-card-border, 1px solid var(--pc-line))
         );
-        inset-inline-end: 2.2cqi;
+        background-color: rgb(var(--color-background));
     }
 
-    @container collection-grid (min-width: 80.01rem) {
-        .collection-page__body--with-filters .product-card__quick-view {
-            inset-block-start: calc(
-                2.9cqi + var(--font-heading-line-height) * clamp(1rem, 1.15cqi, 1.5rem)
-            );
-            inset-inline-end: 1.9cqi;
-        }
+    .product-card__crosshair {
+        display: none;
     }
 
-    .featured-frames .product-card__quick-view {
-        inset-block-start: 4.9258cqi;
-        inset-inline-end: 1.4845cqi;
+    /* Own line above the image: number or badges at the start, quick view at the end. Nothing covers the image. */
+    .product-card__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-related);
+        min-height: 4.4rem;
+        padding-inline: var(--spacing-step-l);
+        padding-block-start: var(--spacing-step-2xs);
     }
 
-    .cart-recommendations .product-card__quick-view {
-        inset-block-start: 1.2cqi;
-        inset-inline-end: 1.2cqi;
+    .product-card__flags {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--spacing-tight) var(--spacing-related);
+        min-width: 0;
     }
 
-    @container (max-width: 80rem) {
-        .listing-grid .product-card__quick-view {
-            inset-block-start: calc(3.8rem + var(--font-heading-line-height) * 1.2rem);
-            inset-inline-end: 2rem;
-        }
+    .product-card__number {
+        margin: 0;
+        line-height: var(--font-heading-line-height);
+        color: var(--color-subtle);
     }
 
-    @container (max-width: 48rem) {
-        .listing-grid .product-card__quick-view {
-            grid-area: 1 / 1 / 2 / 2;
-            /* Centre the media's 42% wide, 4:3 frame when the copy is taller. */
-            inset-block-start: max(0rem, 50% - (100cqi - 3rem) * 0.42 * 0.375);
-            inset-inline-end: 0;
-        }
+    .product-card__media-area {
+        flex-shrink: 0;
+        padding: var(--spacing-step-l);
     }
 
-    @container (max-width: 96rem) {
-        .featured-frames .product-card__quick-view,
-        .cart-recommendations .product-card__quick-view {
-            grid-area: 2 / 1 / 3 / 2;
-            inset-block-start: 0;
-            inset-inline-end: 0;
-        }
+    .product-card__top + .product-card__media-area {
+        padding-block-start: var(--spacing-step-2xs);
     }
 
-    .product-card__status {
-        position: absolute;
-        z-index: 4;
-        inset: 0;
-        pointer-events: none;
+    .product-card__badge {
+        margin: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-related);
+        line-height: calc(var(--font-heading-line-height) * 0.91);
+        color: var(--pc-accent);
+        overflow-wrap: break-word;
+        max-width: 100%;
+    }
+
+    .product-card__badge-icon {
+        width: clamp(1.4rem, 4.11cqi, 1.8rem);
+        height: clamp(1.4rem, 4.11cqi, 1.8rem);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .product-card__badge-icon .icons,
+    .product-card__badge-icon svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .product-card .product-card__media[data-image-mode] {
+        width: 100%;
+        height: auto;
+        aspect-ratio: var(--aspect-ratio);
+    }
+
+    .product-card[data-card-format='full'][data-image-ratio='wide']
+        .product-card__media[data-image-mode] {
+        aspect-ratio: 450 / 180;
+    }
+
+    .product-card__media .image_img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
     }
 
     .product-card__status-badge {
-        position: absolute;
-        inset-block-start: var(--spacing-step-xs);
-        inset-inline-start: var(--spacing-step-xs);
-        max-width: calc(100% - 5.6rem);
+        max-width: 100%;
         padding: 0.35em 0.65em;
         line-height: var(--font-heading-line-height);
         white-space: nowrap;
@@ -547,73 +705,651 @@
         color: rgb(var(--color-background));
     }
 
-    .listing-grid .product-card__status-badge {
-        inset-block-start: calc(
-            4cqi + var(--font-heading-line-height) * clamp(1rem, 1.15cqi, 1.5rem)
-        );
-        inset-inline-start: 2.2cqi;
+    /* The icon sits at the end of its 44px target, on the card's inset. */
+    .product-card__quick-view {
+        position: relative;
+        z-index: 4;
+        display: grid;
+        align-items: center;
+        justify-items: end;
+        flex-shrink: 0;
+        width: 4.4rem;
+        height: 4.4rem;
+        color: rgb(var(--color-foreground));
     }
 
-    @container collection-grid (min-width: 80.01rem) {
-        .collection-page__body--with-filters .product-card__status-badge {
-            inset-block-start: calc(
-                2.9cqi + var(--font-heading-line-height) * clamp(1rem, 1.15cqi, 1.5rem)
-            );
-            inset-inline-start: 1.9cqi;
+    .product-card__quick-view:is(:hover, :focus-visible) {
+        color: var(--pc-accent);
+    }
+
+    .product-card__quick-view:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -2px;
+    }
+
+    /* Details stack in normal flow: head, metrics (rating + price), footer (swatches + link). */
+    .product-card__details {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-width: 0;
+        padding-inline: var(--spacing-step-l);
+        padding-block-end: calc(var(--spacing-step-l) + var(--spacing-step-2xs));
+        gap: var(--spacing-step-l);
+    }
+
+    .product-card__head {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-related);
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .product-card__title {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        width: fit-content;
+        max-width: 100%;
+        margin: 0;
+        font-size: calc(var(--font-heading-scale) * var(--type-step-1));
+        line-height: var(--font-heading-line-height);
+        text-transform: uppercase;
+        overflow-wrap: break-word;
+        color: rgb(var(--color-foreground));
+    }
+
+    .product-card__title-link {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .product-card__title-link::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+    }
+
+    .product-card__title-link:focus-visible {
+        outline: none;
+    }
+
+    .product-card__title-link:focus-visible::after {
+        outline: 2px solid var(--pc-accent);
+        outline-offset: -2px;
+    }
+
+    .product-card__subtitle {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin: 0;
+        line-height: calc(var(--font-body-line-height) * 0.82);
+        color: var(--color-subtle);
+        white-space: nowrap;
+    }
+
+    .product-card__metrics {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: flex-end;
+        column-gap: var(--spacing-related);
+        row-gap: var(--spacing-tight);
+        min-width: 0;
+    }
+
+    .product-card__metrics--with-rating {
+        justify-content: space-between;
+    }
+
+    .product-card__rating {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--spacing-group);
+        min-width: 0;
+    }
+
+    .product-card__stars {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-step-3xs);
+        color: rgb(var(--color-foreground));
+    }
+
+    .product-card__star {
+        width: clamp(1.2rem, 3.2cqi, 1.4rem);
+        height: clamp(1.2rem, 3.2cqi, 1.4rem);
+    }
+
+    .product-card__star svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .product-card__rating-text {
+        line-height: calc(var(--font-heading-line-height) * 0.91);
+        color: var(--color-subtle);
+        white-space: nowrap;
+    }
+
+    .product-card__price {
+        align-items: flex-end;
+        min-width: 0;
+        max-width: 100%;
+        margin: 0;
+        line-height: calc(var(--font-heading-line-height) * 0.91);
+        color: rgb(var(--color-foreground));
+        text-align: end;
+    }
+
+    .product-card__price .price__row {
+        justify-content: flex-end;
+        column-gap: var(--spacing-tight);
+    }
+
+    /* Both formats: an amount wider than the card wraps instead of being cut. */
+    .product-card :is(.price__current, .price__compare, .price__unit) {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .product-card__footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        column-gap: var(--spacing-related);
+        row-gap: var(--spacing-related);
+        margin-block-start: auto;
+        padding-block-start: var(--spacing-related);
+        min-width: 0;
+    }
+
+    .product-card__footer:has(.product-card__swatches) {
+        justify-content: space-between;
+    }
+
+    .product-card__swatches {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--spacing-related);
+        min-height: 6.99cqi;
+    }
+
+    .product-card__swatch {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: clamp(2rem, 6.16cqi, 2.7rem);
+        height: clamp(2rem, 6.16cqi, 2.7rem);
+        border-radius: 9999px;
+        border: 1px solid transparent;
+    }
+
+    .product-card__swatch--selected {
+        width: clamp(2.2rem, 6.99cqi, 3.1rem);
+        height: clamp(2.2rem, 6.99cqi, 3.1rem);
+        border: 1.5px solid var(--pc-accent);
+        padding: var(--spacing-step-3xs);
+    }
+
+    .product-card__swatch-dot {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 9999px;
+        border: 1px solid var(--pc-line);
+        background-color: var(--swatch-color, var(--color-surface-muted));
+        background-image: var(--swatch-image, none);
+        background-size: cover;
+        background-position: center;
+    }
+
+    .product-card__link {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-step-xs);
+        max-width: 100%;
+        margin-inline-start: auto;
+        line-height: calc(var(--font-heading-line-height) * 0.82);
+        text-decoration: none;
+        white-space: nowrap;
+        color: var(--pc-accent);
+    }
+
+    .product-card__link-arrow {
+        width: clamp(1.8rem, 4.72cqi, 2.1rem);
+        height: clamp(0.9rem, 2.25cqi, 1rem);
+        flex-shrink: 0;
+    }
+
+    .product-card__link-arrow svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    /* Compact card (search suggestions row, cart drawer & menu stacked). */
+    .product-card--compact {
+        min-height: 0;
+        text-decoration: none;
+        color: rgb(var(--color-foreground));
+        padding: var(--spacing-step-s);
+        gap: var(--spacing-related);
+    }
+
+    .product-card--compact:focus-visible {
+        outline: 2px solid var(--pc-accent);
+        outline-offset: -2px;
+    }
+
+    .product-card--compact[data-compact-layout='stacked'] {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .product-card--compact[data-compact-layout='row'] {
+        display: grid;
+        grid-template-columns: min(36%, 16rem) minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: var(--spacing-step-l);
+        padding-inline: 0;
+        padding-block: var(--spacing-step-m);
+    }
+
+    .product-card__compact-media {
+        width: 100%;
+        overflow: hidden;
+        flex-shrink: 0;
+    }
+
+    .product-card__compact-details {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-tight);
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .product-card__compact-title {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        max-width: 100%;
+        font-family: var(--font-heading-family);
+        font-style: var(--font-heading-style);
+        font-weight: var(--font-heading-weight-bold);
+        font-size: calc(var(--font-heading-scale) * var(--type-step-0));
+        line-height: var(--font-heading-line-height);
+        letter-spacing: var(--font-heading-letter-spacing);
+        text-transform: uppercase;
+        overflow-wrap: break-word;
+        color: rgb(var(--color-foreground));
+    }
+
+    .product-card__compact-subtitle {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--color-subtle);
+    }
+
+    .product-card__compact-price {
+        min-width: 0;
+        max-width: 100%;
+        margin: 0;
+        color: rgb(var(--color-foreground));
+        line-height: var(--font-heading-line-height);
+    }
+
+    .product-card__compact-price .price__row {
+        justify-content: flex-start;
+        column-gap: var(--spacing-tight);
+    }
+
+    .product-card__compact-arrow {
+        width: 2rem;
+        height: 1.2rem;
+        color: var(--pc-accent);
+        flex-shrink: 0;
+    }
+
+    .product-card__compact-arrow svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        a.product-card--compact:hover .product-card__compact-title {
+            color: var(--pc-accent);
         }
     }
 
-    .featured-frames .product-card__status-badge {
-        inset-block-start: 4.9258cqi;
-        inset-inline-start: 1.4845cqi;
-    }
+    /* Compact row in a card this narrow (large text on a phone): image above the copy. */
+    @container product-card (max-width: 20rem) {
+        .product-card--compact[data-compact-layout='row'] .product-card__compact-media {
+            grid-column: 1 / -1;
+            width: min(100%, 10rem);
+        }
 
-    .cart-recommendations .product-card__status-badge {
-        inset-block-start: 1.2cqi;
-        inset-inline-start: 1.2cqi;
-    }
-
-    @container (max-width: 80rem) {
-        .listing-grid .product-card__status-badge {
-            inset-block-start: calc(3.8rem + var(--font-heading-line-height) * 1.2rem);
-            inset-inline-start: 2rem;
+        .product-card--compact[data-compact-layout='row'] .product-card__compact-details {
+            grid-column: 1 / 3;
         }
     }
 
-    @container (max-width: 48rem) {
-        /* Overlay the media's centred 4:3 frame, so the badge stays on it when the copy is taller. */
-        .listing-grid .product-card__status {
-            grid-area: 1 / 1 / 2 / 2;
-            width: 100%;
+    /* Narrow full tile (e.g. product-recommendations at 375px = 144px, cart-recs at 960–1100px = 228px). */
+    @container product-card (max-width: 24rem) {
+        .product-card[data-card-format='full'] .product-card__top {
+            padding: 0 var(--spacing-step-s);
+        }
+
+        .product-card[data-card-format='full'] .product-card__media-area {
+            padding-inline: var(--spacing-step-s);
+            padding-block-end: var(--spacing-related);
+        }
+
+        .product-card[data-card-format='full'] .product-card__details {
+            padding-inline: var(--spacing-step-s);
+            padding-block-end: var(--spacing-step-m);
+            gap: var(--spacing-related);
+        }
+
+        .product-card[data-card-format='full'] .product-card__title {
+            font-size: calc(var(--font-heading-scale) * var(--type-step-0));
+        }
+
+        .product-card[data-card-format='full'] .product-card__subtitle {
+            font-size: calc(var(--font-body-scale) * var(--type-step--1));
+            white-space: normal;
+        }
+
+        .product-card[data-card-format='full'] .product-card__price {
+            font-size: calc(var(--font-body-scale) * var(--type-step-0));
+        }
+
+        .product-card[data-card-format='full'] .product-card__link {
+            white-space: normal;
+            flex-wrap: wrap;
+        }
+    }
+
+    /* Row layout shared by hosts with row_below='96rem' (Featured Frames, Cart Recs). */
+    @container product-card-host (max-width: 96rem) {
+        .product-card[data-row-below='96rem'] {
+            display: grid;
+            grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
+            column-gap: var(--spacing-group);
+            align-items: center;
+            min-height: 0;
             height: auto;
-            aspect-ratio: 4 / 3;
-            margin-block: auto;
+            padding: var(--spacing-group);
+            border: var(--product-card-border, 1px solid var(--pc-line));
         }
 
-        .listing-grid .product-card__status-badge {
-            inset-block-start: auto;
-            inset-block-end: 0;
-            inset-inline-start: 0;
-            max-width: 100%;
+        .product-card[data-row-below='96rem'] .product-card__crosshair {
+            display: var(--product-card-crosshairs, block);
+        }
+
+        .product-card[data-row-below='96rem'] .product-card__top {
+            grid-column: 1 / -1;
+            padding: 0;
+        }
+
+        .product-card[data-row-below='96rem'] .product-card__media-area {
+            padding: 0;
+        }
+
+        .product-card[data-row-below='96rem'][data-image-ratio='wide']
+            .product-card__media[data-image-mode] {
+            aspect-ratio: 4 / 3;
+        }
+
+        .product-card[data-row-below='96rem'] .product-card__details {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-step-xs);
+            padding: 0;
+            min-width: 0;
+        }
+
+        .product-card[data-row-below='96rem'] .product-card__head,
+        .product-card[data-row-below='96rem'] .product-card__metrics,
+        .product-card[data-row-below='96rem'] .product-card__footer {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: var(--spacing-step-2xs);
+            margin-block-start: 0;
+            padding-block-start: 0;
+            min-width: 0;
+        }
+
+        .product-card[data-row-below='96rem'] .product-card__title {
+            line-height: var(--font-heading-line-height);
+        }
+
+        .product-card[data-row-below='96rem'] .product-card__title-link {
+            display: block;
+            min-width: 2.4rem;
+            min-height: 2.4rem;
+        }
+
+        .product-card[data-row-below='96rem'] .product-card__subtitle {
+            font-size: calc(var(--font-body-scale) * var(--type-step--1));
+            line-height: var(--font-body-line-height);
+            overflow: visible;
+            text-overflow: clip;
+            white-space: normal;
+        }
+
+        .product-card[data-row-below='96rem'] .product-card__rating {
+            gap: var(--spacing-related);
+        }
+
+        .product-card[data-row-below='96rem'] .product-card__star {
+            width: 1.2rem;
+            height: 1.2rem;
+        }
+
+        .product-card[data-row-below='96rem'] .product-card__price {
+            font-size: calc(var(--font-body-scale) * var(--type-step-0));
+            align-items: flex-start;
+            line-height: var(--font-heading-line-height);
+            text-align: start;
+        }
+
+        .product-card[data-row-below='96rem'] .product-card__price .price__row {
+            justify-content: flex-start;
+        }
+
+        .product-card[data-row-below='96rem'] .product-card__swatches {
+            gap: var(--spacing-related);
+            min-height: 0;
+            margin-block: var(--spacing-step-2xs);
+        }
+
+        .product-card[data-row-below='96rem'] .product-card__swatch {
+            width: 2rem;
+            height: 2rem;
+        }
+
+        .product-card[data-row-below='96rem'] .product-card__swatch--selected {
+            width: 2.2rem;
+            height: 2.2rem;
+            padding: var(--spacing-step-3xs);
+        }
+
+        .product-card[data-row-below='96rem'] .product-card__link {
+            align-self: flex-start;
+            margin-inline-start: 0;
+            gap: var(--spacing-related);
+            min-height: 2.4rem;
+            min-width: 2.4rem;
+            line-height: var(--font-heading-line-height);
+            white-space: normal;
+        }
+
+        .product-card[data-row-below='96rem'] .product-card__link-arrow {
+            width: 1.8rem;
+            height: 0.9rem;
         }
     }
 
-    @container (max-width: 96rem) {
-        .featured-frames .product-card__status,
-        .cart-recommendations .product-card__status {
-            grid-area: 2 / 1 / 3 / 2;
-            width: 100%;
+    /* Row layout shared by hosts with row_below='48rem' (collection and search listings). */
+    @container product-card-host (max-width: 48rem) {
+        .product-card[data-row-below='48rem'] {
+            display: grid;
+            grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
+            column-gap: var(--spacing-group);
+            align-items: center;
+            min-height: 0;
             height: auto;
-            aspect-ratio: 4 / 3;
-            margin-block: auto;
+            padding: var(--spacing-group);
+            border: var(--product-card-border, 1px solid var(--pc-line));
         }
 
-        .featured-frames .product-card__status-badge,
-        .cart-recommendations .product-card__status-badge {
-            inset-block-start: auto;
-            inset-block-end: 0;
-            inset-inline-start: 0;
-            max-width: 100%;
+        .product-card[data-row-below='48rem'] .product-card__crosshair {
+            display: var(--product-card-crosshairs, block);
+        }
+
+        .product-card[data-row-below='48rem'] .product-card__top {
+            grid-column: 1 / -1;
+            padding: 0;
+        }
+
+        .product-card[data-row-below='48rem'] .product-card__media-area {
+            padding: 0;
+        }
+
+        .product-card[data-row-below='48rem'][data-image-ratio='wide']
+            .product-card__media[data-image-mode] {
+            aspect-ratio: 4 / 3;
+        }
+
+        .product-card[data-row-below='48rem'] .product-card__details {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-step-xs);
+            padding: 0;
+            min-width: 0;
+        }
+
+        .product-card[data-row-below='48rem'] .product-card__head,
+        .product-card[data-row-below='48rem'] .product-card__metrics,
+        .product-card[data-row-below='48rem'] .product-card__footer {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: var(--spacing-step-2xs);
+            margin-block-start: 0;
+            padding-block-start: 0;
+            min-width: 0;
+        }
+
+        .product-card[data-row-below='48rem'] .product-card__title {
+            line-height: var(--font-heading-line-height);
+        }
+
+        .product-card[data-row-below='48rem'] .product-card__title-link {
+            display: block;
+            min-width: 2.4rem;
+            min-height: 2.4rem;
+        }
+
+        .product-card[data-row-below='48rem'] .product-card__subtitle {
+            font-size: calc(var(--font-body-scale) * var(--type-step--1));
+            line-height: var(--font-body-line-height);
+            overflow: visible;
+            text-overflow: clip;
+            white-space: normal;
+        }
+
+        .product-card[data-row-below='48rem'] .product-card__rating {
+            gap: var(--spacing-related);
+        }
+
+        .product-card[data-row-below='48rem'] .product-card__star {
+            width: 1.2rem;
+            height: 1.2rem;
+        }
+
+        .product-card[data-row-below='48rem'] .product-card__price {
+            font-size: calc(var(--font-body-scale) * var(--type-step-0));
+            align-items: flex-start;
+            line-height: var(--font-heading-line-height);
+            text-align: start;
+        }
+
+        .product-card[data-row-below='48rem'] .product-card__price .price__row {
+            justify-content: flex-start;
+        }
+
+        .product-card[data-row-below='48rem'] .product-card__swatches {
+            gap: var(--spacing-related);
+            min-height: 0;
+            margin-block: var(--spacing-step-2xs);
+        }
+
+        .product-card[data-row-below='48rem'] .product-card__swatch {
+            width: 2rem;
+            height: 2rem;
+        }
+
+        .product-card[data-row-below='48rem'] .product-card__swatch--selected {
+            width: 2.2rem;
+            height: 2.2rem;
+            padding: var(--spacing-step-3xs);
+        }
+
+        .product-card[data-row-below='48rem'] .product-card__link {
+            align-self: flex-start;
+            margin-inline-start: 0;
+            gap: var(--spacing-related);
+            min-height: 2.4rem;
+            min-width: 2.4rem;
+            line-height: var(--font-heading-line-height);
+            white-space: normal;
+        }
+
+        .product-card[data-row-below='48rem'] .product-card__link-arrow {
+            width: 1.8rem;
+            height: 0.9rem;
+        }
+    }
+
+    /* At compact row widths (e.g. 375px), keep the title at step 0 to match the baseline row height. */
+    @container product-card-host (max-width: 48rem) {
+        .product-card[data-row-below='96rem'] .product-card__title,
+        .product-card[data-row-below='48rem'] .product-card__title {
+            font-size: calc(var(--font-heading-scale) * var(--type-step-0));
+        }
+    }
+
+    /* Very narrow cards (e.g. 390px at 200% text size, where 343px = 17.15rem): stack media above copy so price and details link never overflow. */
+    @container product-card-host (max-width: 24rem) {
+        .product-card[data-row-below='96rem'],
+        .product-card[data-row-below='48rem'] {
+            grid-template-columns: minmax(0, 1fr);
+            row-gap: var(--spacing-related);
+        }
+
+        .product-card[data-row-below='96rem'] .product-card__link,
+        .product-card[data-row-below='48rem'] .product-card__link {
+            flex-wrap: wrap;
+            overflow-wrap: break-word;
         }
     }
 {% endstylesheet %}

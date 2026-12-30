@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "CT2",
-    "generatedAt": "2026-12-24T15:24:51.683Z",
+    "generatedAt": "2026-12-30T09:33:40.714Z",
     "spec": "docs/design/fidelity/CT2/spec.json",
     "design": "docs/design/inputs/cart-desktop.png",
     "designHash": "0f79988bcc4e805a425c5400659eba0c7ecf23111d8bf2fb4cfe7aaf1f29f98e",
@@ -10,10 +10,10 @@
     "diffThreshold": 48,
     "specHash": "8302e09dfcdcc966b86de4d97e752664840f6bf1dc0ce30410471e9e9eb4bd24",
     "sources": {
-        "sections/cart-recommendations.liquid": "fd62c6d142bc49c4ae0e8ca673e7909bbe17cad25b8cd722cd5e13367a4d2a8e",
+        "sections/cart-recommendations.liquid": "86f14d310af598b7d70cd319062c0845f40593ecf9f1c562a0cdce35b1622a53",
         "assets/cart-recommendations.js": "606a9f90bbe374e76a386111292d32499928a0ba5fc5af0dfae09de428aa8a0b",
-        "snippets/product-card.liquid": "5d58c6dcfbc2efa0e070e22a148d3f8d40bbc677d716e7db1726f199e3f54163",
-        "sections/featured-frames.liquid": "bfae89b0ca5808553885912fed7a842d5e8b0e38bedc062706dc2dc7ed7d3ce5",
+        "snippets/product-card.liquid": "df9fc4e4bf495ef419efbaef2a7f5e52c13b39b78bcc9488a9b0facb0a388db8",
+        "sections/featured-frames.liquid": "f0861ab28691695c9a495ff09b522e53cae058ee47029583ddc5634310bb1785",
         "templates/cart.json": "2c797a34acaecd2359b5456904903b68be1a282db68f76e375e9f6c71a3b72ed",
         "layout/theme.liquid": "7b03e164b8723c237f3950d039fa3da437a1269b13e2fb71f1fadd5dadc24bcf",
         "snippets/scripts.liquid": "9bf1895f6ed62c9d2d6730a137e154f40599e652c8742861a15e185f80db859c",
@@ -22,20 +22,20 @@
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
         "assets/icon-arrow-right.svg": "361e5c0ec58db30e3dcf397ee5953f24c52a7fdea03cef526098d0314be31a00",
         "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
-        "config/settings_schema.json": "e9d462f41736c8827c253dd94c2d44c61f6f14ab42a5412fd08f179107dfc525",
+        "config/settings_schema.json": "e017c113bbe5a9a284a55e2e011e9c5ddc75adb9c439dd65211dc298d1c3ba1a",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
-        "assets/tailwind.output.css": "7174d9f7dae4d12aa6605612dcbf7267193e8027c251c8fcc05b3b8d4e32147b",
-        "locales/en.default.json": "c8d45ea519c20c3d6a7ff690cf2e446c9b1933e4c06851065249b100d6e9e448"
+        "assets/tailwind.output.css": "ddabe4d4d2e6db76e5fdb5651378b3184f3b7cd45996e7923ac787f8f97afcc4",
+        "locales/en.default.json": "5114128cc468abc09e8293bc8fc204e86151cbbaa5cb6441e976e39c25482a12"
     },
     "artifacts": {
-        "w1440-live.jpg": "396f9c8e735a6bd78a910cff0813eac2c53faaf347cd6a90a6579ecbc53f471e",
-        "w1440-design.jpg": "24d3da08715aa0eb3e8c538592a0ddf53e09b321ce7f37772173bdcc6f02a285",
-        "w1440-side.jpg": "ccc3e394b6a8f4f9acc0e459e55be0949021b1886e0823ac92a305a9964aca5d",
-        "w1440-overlay.jpg": "b8d41481396f007d736a033b35ab8551148acdb36348667b7298cdd689f17883",
-        "w1440-diff.jpg": "68453212838eb3c1b8bb356bc4c890e8095effaf75260a338cd036c0e2e56de7",
-        "w1024-live.jpg": "e56d540877ff01a2429bc06a58fa9403018c16321f0b8b8f9338450189f17980",
-        "w768-live.jpg": "75858f5db4c9c9db676c581220df54614ffe93fdc4bc22b62741abad885a7dd7",
-        "w375-live.jpg": "849c1fb1cf6609189b92b2d76a41411a69f4256a2d4207e9ca408cbad640d15a"
+        "w1440-live.jpg": "febbc1fb831fc70b8077f8164a273ed7fe70b8730c5dfb86146799119adecede",
+        "w1440-design.jpg": "a53bd1505530e0797eca4d50f79530f1a6c4a58f90e950475d51d702e6848990",
+        "w1440-side.jpg": "2b5e23055162131e6fbc3d88edb039d210f3773bcbfdc4f36020f99ed359f455",
+        "w1440-overlay.jpg": "80a2e3fefe40ab9288964680bb46dfc9c875b8a1591c08aed0d9de4d61fa437c",
+        "w1440-diff.jpg": "a7e8007f0efa9dd272b5bb3ae9eae6ca4ae30c32f18d654ac510e88dae34c4fe",
+        "w1024-live.jpg": "9743555c0ddd39be08b846a0927cd00e78c79f5a3132ecad45ef6fb3b08392cb",
+        "w768-live.jpg": "01399ab058c46cb43c9d6ec6df7742b5de652bc620a500dd3aa3ceb44ed14e06",
+        "w375-live.jpg": "fbc67b819d076cfc84d64be29be564b66b961bfb8c4fb1db0e24ef5dec31f721"
     },
     "widths": [
         {
@@ -44,7 +44,7 @@
             "scale": 1.0442,
             "frame": {
                 "width": 1393,
-                "height": 585.671875
+                "height": 529.890625
             },
             "clip": {
                 "x": 8,
@@ -52,9 +52,9 @@
                 "width": 1410,
                 "height": 582
             },
-            "masks": 28,
-            "diffRatio": 0.0123,
-            "comparedPixels": 427832,
+            "masks": 42,
+            "diffRatio": 0.0184,
+            "comparedPixels": 414245,
             "horizontalOverflow": false,
             "measures": [
                 {
@@ -126,7 +126,7 @@
                         "x": 21,
                         "y": 78.2,
                         "width": 1351,
-                        "height": 476.5
+                        "height": 420.7
                     },
                     "design": {
                         "x": 20.9,
@@ -138,7 +138,7 @@
                         "x": 0.1,
                         "y": 0.9,
                         "width": -1.3,
-                        "height": -0.7
+                        "height": -56.5
                     }
                 },
                 {
@@ -147,7 +147,7 @@
                         "x": 21,
                         "y": 78.2,
                         "width": 330.3,
-                        "height": 476.5
+                        "height": 420.7
                     },
                     "design": {
                         "x": 20.9,
@@ -159,7 +159,7 @@
                         "x": 0.1,
                         "y": 0.9,
                         "width": -3.9,
-                        "height": -0.7
+                        "height": -56.5
                     }
                 },
                 {
@@ -168,7 +168,7 @@
                         "x": 1041.8,
                         "y": 78.2,
                         "width": 330.3,
-                        "height": 476.5
+                        "height": 420.7
                     },
                     "design": {
                         "x": 1043.2,
@@ -180,7 +180,7 @@
                         "x": -1.4,
                         "y": 0.9,
                         "width": 0.3,
-                        "height": -0.7
+                        "height": -56.5
                     }
                 }
             ]
@@ -190,7 +190,7 @@
             "mode": "capture",
             "frame": {
                 "width": 977,
-                "height": 416.671875
+                "height": 383.5
             },
             "horizontalOverflow": false,
             "measures": [
@@ -227,7 +227,7 @@
                         "x": 18.7,
                         "y": 55.1,
                         "width": 939.5,
-                        "height": 334
+                        "height": 300.8
                     }
                 },
                 {
@@ -236,7 +236,7 @@
                         "x": 18.7,
                         "y": 55.1,
                         "width": 228.2,
-                        "height": 334
+                        "height": 300.8
                     }
                 },
                 {
@@ -245,7 +245,7 @@
                         "x": 730,
                         "y": 55.1,
                         "width": 228.3,
-                        "height": 334
+                        "height": 300.8
                     }
                 }
             ]
@@ -255,7 +255,7 @@
             "mode": "capture",
             "frame": {
                 "width": 721,
-                "height": 1172.328125
+                "height": 1269.015625
             },
             "horizontalOverflow": false,
             "measures": [
@@ -292,7 +292,7 @@
                         "x": 12.6,
                         "y": 48.1,
                         "width": 695.8,
-                        "height": 1100
+                        "height": 1196.7
                     }
                 },
                 {
@@ -301,16 +301,16 @@
                         "x": 12.6,
                         "y": 48.1,
                         "width": 695.8,
-                        "height": 266.3
+                        "height": 290.5
                     }
                 },
                 {
                     "name": "last card",
                     "live": {
                         "x": 12.6,
-                        "y": 881.8,
+                        "y": 954.3,
                         "width": 695.8,
-                        "height": 266.3
+                        "height": 290.5
                     }
                 }
             ]
@@ -320,7 +320,7 @@
             "mode": "capture",
             "frame": {
                 "width": 328,
-                "height": 616
+                "height": 719.125
             },
             "horizontalOverflow": false,
             "measures": [
@@ -357,7 +357,7 @@
                         "x": 10,
                         "y": 37,
                         "width": 308,
-                        "height": 560
+                        "height": 663.1
                     }
                 },
                 {
@@ -366,20 +366,20 @@
                         "x": 10,
                         "y": 37,
                         "width": 308,
-                        "height": 133.3
+                        "height": 159
                     }
                 },
                 {
                     "name": "last card",
                     "live": {
                         "x": 10,
-                        "y": 463.8,
+                        "y": 541.1,
                         "width": 308,
-                        "height": 133.3
+                        "height": 159
                     }
                 }
             ]
         }
     ],
-    "integrity": "b79e1eabd0576c5ef2a9c1d42885c19f8fdc42159883ffab4a1f3387fc225d61"
+    "integrity": "4dc0a1ca2ab75f1c47cb078f47a984fbb9d710bfb73abc28b84a2236702df0e3"
 }
