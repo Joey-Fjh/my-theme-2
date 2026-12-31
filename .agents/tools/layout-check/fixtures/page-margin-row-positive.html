@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <style>
+            :root {
+                --page-margin: 16px;
+            }
+            body {
+                margin: 0;
+            }
+            section {
+                position: relative;
+                overflow: clip;
+            }
+            p {
+                margin: 0;
+            }
+            .row {
+                display: flex;
+                gap: 12px;
+                overflow: hidden;
+            }
+            .item {
+                flex: none;
+                height: 60px;
+            }
+            #lone .item {
+                width: 500px;
+            }
+            #lone p {
+                margin-inline-start: 330px;
+                width: 55px;
+            }
+            #inside .item {
+                width: 189px;
+            }
+            #inside p {
+                margin-inline-start: 130px;
+                width: 55px;
+            }
+            #start .item {
+                width: 300px;
+            }
+            #start p {
+                margin-inline-start: 4px;
+                width: 40px;
+            }
+            #escape {
+                margin-inline: 16px;
+            }
+            #escape .item {
+                width: 300px;
+            }
+            #escape p {
+                position: absolute;
+                right: 2px;
+                top: 0;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- One oversized box is not a row. -->
+        <section id="s1">
+            <div class="row" id="lone">
+                <div class="item"><p id="p-lone">Text</p></div>
+            </div>
+        </section>
+        <!-- The last item stops at the screen edge, so its text sits in the margin for good. -->
+        <section id="s2">
+            <div class="row" id="inside">
+                <div class="item"></div>
+                <div class="item"><p id="p-inside">Text</p></div>
+            </div>
+        </section>
+        <!-- The row runs past the right edge; the first item is too close to the left one. -->
+        <section id="s3">
+            <div class="row" id="start">
+                <div class="item"><p id="p-start">Text</p></div>
+                <div class="item"></div>
+            </div>
+        </section>
+        <!-- Positioned against the section, so the row does not hide it. -->
+        <section id="s4">
+            <div class="row" id="escape">
+                <div class="item"><p id="p-escape">Text</p></div>
+                <div class="item"></div>
+            </div>
+        </section>
+    </body>
+</html>

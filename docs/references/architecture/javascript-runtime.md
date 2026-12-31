@@ -222,7 +222,7 @@ Components may read the DOM (`document.querySelector`, `this.$el`). Only global 
 
 - Every `x-data` root carries `data-module-id` on the same opening tag. The identifier has an import-map entry that maps through `asset_url` to the asset named after it (`accordion` → `accordion.js`); a missing or mismapped entry is a browser `TypeError` or a silently wrong module.
 - Every import-map entry maps through `asset_url` to a file that exists in `assets/`.
-- Every import-map entry is referenced by a `data-module-id` or a static `import` in `assets/*.js`, except entries listed in `theme-checks.config.json` under `module-import-map-unused.allowedEntries`. The on-demand adapters `carousel-swiper` and `motion-gsap` are listed there until a section asks for them.
+- Every import-map entry is referenced by a `data-module-id` or a static `import` in `assets/*.js`, except entries listed in `theme-checks.config.json` under `module-import-map-unused.allowedEntries`. The on-demand adapter `motion-gsap` is listed there until a section asks for it.
 - Below-the-fold or non-critical modules should carry `data-module-lazy`; the core loads them through `IntersectionObserver`.
 - Preload a first-viewport module chain only when the page truly needs it before interaction (for example `modulepreload` on the product form chain, or preload on hover for a predictable next step). Do not preload every module on every page.
 - The cart contract is in the static graph because `base.js` hydrates and registers the shared Alpine cart store during startup.

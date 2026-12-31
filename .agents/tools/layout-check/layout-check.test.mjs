@@ -125,6 +125,20 @@ test('page margin positive and negative', async () => {
     assert.equal(issues.length, 0);
 });
 
+test('page margin ignores what a scrolling row hides and items that peek past the screen edge', async () => {
+    await openFixture('page-margin-row-negative.html');
+    assert.deepEqual(await runCheck('checkPageMargin'), []);
+});
+
+test('page margin still reports visible text in the margin of a row', async () => {
+    await openFixture('page-margin-row-positive.html');
+    const issues = await runCheck('checkPageMargin');
+    for (const id of ['p-lone', 'p-inside', 'p-start', 'p-escape']) {
+        assert.ok(issues.some((issue) => issue.selector.includes(id)), `${id}: ${JSON.stringify(issues)}`);
+    }
+    assert.equal(issues.length, 4);
+});
+
 test('explicit full section can reach the edges and switching to page restores the gutter check', async () => {
     await openFixture('page-margin-section-modes.html');
     assert.deepEqual(await runCheck('checkPageMargin'), []);

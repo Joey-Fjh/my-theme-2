@@ -47,49 +47,89 @@
 -%}
 
 {%- capture stage_media_html -%}
-    {%- if media_count > 0 -%}
-        {%- assign slide_image_index = 0 -%}
-        {%- for media_item in gallery_items -%}
-            {%- liquid
-                assign is_initial = false
-                assign media_loading = 'lazy'
-                assign media_fetchpriority = 'auto'
-                if forloop.index0 == gallery_initial_index
-                    assign is_initial = true
-                    assign media_loading = 'eager'
-                    assign media_fetchpriority = 'high'
-                endif
-                assign is_image_media = false
-                if media_item.media_type == 'image'
-                    assign is_image_media = true
-                endif
-            -%}
-            <div
-                class="product-main__slide{% if is_initial %} is-active{% endif %}"
-                data-gallery-slide="{{ forloop.index0 }}"
-                data-gallery-index="{{ forloop.index0 }}"
-                data-media-id="{{ media_item.id }}"
-                {% if is_image_media %}
-                    data-lightbox-index="{{ slide_image_index }}"
-                {% endif %}
-                :class="{ 'is-active': isActive($el) }"
-                :hidden="!isActive($el)"
-                {% unless is_initial %}
-                    hidden
-                {% endunless %}
-            >
-                {%- render 'product-media',
-                    media: media_item,
-                    aspect_ratio: 'square',
-                    sizes: '(min-width: 1440px) 640px, (min-width: 1024px) 46vw, 100vw',
-                    loading: media_loading,
-                    fetchpriority: media_fetchpriority
-                -%}
+    {%- if media_count > 1 -%}
+        <div class="product-main__slides" data-gallery-swiper>
+            <div class="product-main__track" data-gallery-track>
+                {%- assign slide_image_index = 0 -%}
+                {%- for media_item in gallery_items -%}
+                    {%- liquid
+                        assign is_initial = false
+                        assign media_loading = 'lazy'
+                        assign media_fetchpriority = 'auto'
+                        if forloop.index0 == gallery_initial_index
+                            assign is_initial = true
+                            assign media_loading = 'eager'
+                            assign media_fetchpriority = 'high'
+                        endif
+                        assign is_image_media = false
+                        if media_item.media_type == 'image'
+                            assign is_image_media = true
+                        endif
+                    -%}
+                    <div
+                        class="product-main__slide{% if is_initial %} is-active{% endif %}"
+                        data-gallery-slide="{{ forloop.index0 }}"
+                        data-gallery-index="{{ forloop.index0 }}"
+                        data-media-id="{{ media_item.id }}"
+                        {% if is_image_media %}
+                            data-lightbox-index="{{ slide_image_index }}"
+                        {% endif %}
+                        :class="{ 'is-active': isActive($el) }"
+                        :hidden="!isSwiping && !isActive($el)"
+                        {% unless is_initial %}
+                            hidden
+                        {% endunless %}
+                    >
+                        {%- render 'product-media',
+                            media: media_item,
+                            aspect_ratio: 'square',
+                            sizes: '(min-width: 1440px) 640px, (min-width: 1024px) 46vw, 100vw',
+                            loading: media_loading,
+                            fetchpriority: media_fetchpriority
+                        -%}
+                    </div>
+                    {%- if is_image_media -%}
+                        {%- assign slide_image_index = slide_image_index | plus: 1 -%}
+                    {%- endif -%}
+                {%- endfor -%}
             </div>
-            {%- if is_image_media -%}
-                {%- assign slide_image_index = slide_image_index | plus: 1 -%}
-            {%- endif -%}
-        {%- endfor -%}
+        </div>
+        {%- if image_media_count > 0 -%}
+            <button
+                type="button"
+                class="product-main__zoom-trigger"
+                data-lightbox-open
+                aria-label="{{ 'accessibility.open_image_zoom' | t | escape }}"
+                @click="openLightbox($el)"
+            >
+                {%- render 'icons', icon: 'icon-zoom-in', size: 'sm' -%}
+            </button>
+        {%- endif -%}
+    {%- elsif media_count == 1 -%}
+        {%- assign media_item = gallery_items[0] -%}
+        {%- assign is_image_media = false -%}
+        {%- if media_item.media_type == 'image' -%}
+            {%- assign is_image_media = true -%}
+        {%- endif -%}
+        <div
+            class="product-main__slide is-active"
+            data-gallery-slide="0"
+            data-gallery-index="0"
+            data-media-id="{{ media_item.id }}"
+            {% if is_image_media %}
+                data-lightbox-index="0"
+            {% endif %}
+            :class="{ 'is-active': isActive($el) }"
+            :hidden="!isActive($el)"
+        >
+            {%- render 'product-media',
+                media: media_item,
+                aspect_ratio: 'square',
+                sizes: '(min-width: 1440px) 640px, (min-width: 1024px) 46vw, 100vw',
+                loading: 'eager',
+                fetchpriority: 'high'
+            -%}
+        </div>
         {%- if image_media_count > 0 -%}
             <button
                 type="button"
@@ -115,12 +155,19 @@
     {%- endif -%}
 {%- endcapture -%}
 
+{%- if media_count > 1 -%}
+    {{ 'vendor-swiper.min.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
+
 <div
     class="product-main__gallery"
     x-data="productGallery"
     data-module-id="product-gallery"
     data-media-count="{{ media_count }}"
     data-initial-index="{{ gallery_initial_index }}"
+    {% if media_count > 1 %}
+        data-swiper-src="{{ 'vendor-swiper.min.js' | asset_url }}"
+    {% endif %}
     {% if image_media_count > 0 %}
         data-lightbox-id="{{ lightbox_dialog_id | escape }}"
     {% endif %}

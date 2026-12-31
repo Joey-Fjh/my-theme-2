@@ -78,8 +78,11 @@ export function checkPageMargin() {
 
             if (isDeliberatePeek(el, rect, vw)) continue;
 
-            const leftOk = rect.left >= margin - 1;
-            const rightOk = rect.right <= maxRight + 1;
+            const visible = visibleHorizontalPart(el, rect);
+            if (visible.right <= visible.left) continue;
+
+            const leftOk = visible.left >= margin - 1 || isInPeekingRowItem(el, 'left', vw);
+            const rightOk = visible.right <= maxRight + 1 || isInPeekingRowItem(el, 'right', vw);
             if (leftOk && rightOk) continue;
 
             const selector = stableSelector(el);
@@ -281,6 +284,49 @@ function isDeliberatePeek(el, rect, vw) {
     if (rect.left < 0 && hasClippingAncestor(el, 'left')) return true;
     if (rect.right > vw && hasClippingAncestor(el, 'right')) return true;
     return false;
+}
+
+/** The part of the element that its clipping ancestors leave visible, for example inside a carousel row. */
+function visibleHorizontalPart(el, rect) {
+    let { left, right } = rect;
+    let position = getComputedStyle(el).position;
+    let node = el.parentElement;
+    while (node && node !== document.documentElement && position !== 'fixed') {
+        const style = getComputedStyle(node);
+        // An absolutely positioned element escapes the overflow of every static box below its containing block.
+        if (position !== 'absolute' || style.position !== 'static') {
+            if (ancestorClipsHorizontal(style)) {
+                const box = node.getBoundingClientRect();
+                left = Math.max(left, box.left);
+                right = Math.min(right, box.right);
+            }
+            position = style.position;
+        }
+        node = node.parentElement;
+    }
+    return { left, right };
+}
+
+/** Content of a row item that runs past this viewport edge on purpose, with another item of the row beside it. */
+function isInPeekingRowItem(el, edge, vw) {
+    let node = el.parentElement;
+    while (node && node !== document.body) {
+        const rect = node.getBoundingClientRect();
+        const crosses = edge === 'left' ? rect.left < 0 && rect.right > 0 : rect.right > vw && rect.left < vw;
+        if (crosses && isDeliberatePeek(node, rect, vw) && hasRowNeighbour(node, rect, edge)) return true;
+        node = node.parentElement;
+    }
+    return false;
+}
+
+function hasRowNeighbour(item, rect, edge) {
+    return [...(item.parentElement?.children ?? [])].some((other) => {
+        if (other === item || other.tagName !== item.tagName) return false;
+        const box = other.getBoundingClientRect();
+        if (box.width === 0 || box.height === 0) return false;
+        const sameRow = box.top < rect.bottom && box.bottom > rect.top;
+        return sameRow && (edge === 'left' ? box.left >= rect.right - 0.5 : box.right <= rect.left + 0.5);
+    });
 }
 
 function isInlineTextLink(link) {

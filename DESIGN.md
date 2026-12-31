@@ -141,7 +141,7 @@ Controls, inputs, cards, and technical panels are **square (`0px` radius)**. Cir
 
 ## Components
 
-Homepage sections follow the 2026-11-29 **Theme-block model**: each section owns color scheme, vertical padding, width mode, line system (rules, crosshairs, end markers, dimension lines, Hero arcs), and defining grid. Slots accept `@theme` blocks (free content) or static/private `_` blocks (fixed structure), nesting at most section → slot or `group` → content block. Shared defaults across sections: image-measured dimensions on the `1642px` canvas are `approx.`; images use `snippets/image.liquid`, icons use `snippets/icons.liquid`; unconfigured sections show neutral example content, on the storefront as in the editor (user, 2026-12-27, after `my-theme-1`), unless a component defines its own fallback below; they never render merchant setup copy. Five-question classification: **Q1 (Dynamic)** add, remove, reorder, or repeat? (Yes → dynamic block; No → section setting or static block.) **Q2 (Reuse)** reused with the same meaning in two or more sections? (Yes → public `@theme` block; No → private `_block`.) **Q3 (Granularity)** always appears as a fixed group? (Yes → one block with settings.) **Q4 (Behavior/Data)** carries interactive behavior or structured domain data? (Yes → section-owned or dedicated block.) **Q5 (Layout safety)** arbitrary insertion breaks layout? (Yes → restrict accepted block types on the section/slot.)
+Homepage sections follow the 2026-11-29 **Theme-block model**: each section owns color scheme, vertical padding, width mode, line system (rules, crosshairs, end markers, dimension lines, Hero arcs), and defining grid. Slots accept `@theme` blocks (free content) or static/private `_` blocks (fixed structure), nesting at most section → slot or `group` → content block. Shared defaults: dimensions measured on the `1642px` canvas are `approx.`; images use `snippets/image.liquid`, icons `snippets/icons.liquid`; unconfigured sections show neutral example content, on the storefront as in the editor (user, 2026-12-27, after `my-theme-1`), unless a component defines its own fallback below, and never merchant setup copy. Five questions: **Q1 (Dynamic)** add, remove, reorder, or repeat? Yes: dynamic block; no: section setting or static block. **Q2 (Reuse)** same meaning in 2+ sections? Yes: public `@theme` block; no: private `_block`. **Q3 (Granularity)** always a fixed group? Yes: one block with settings. **Q4 (Behavior/Data)** interactive behavior or structured domain data? Yes: section-owned or dedicated block. **Q5 (Layout safety)** arbitrary insertion breaks layout? Yes: restrict the block types the section/slot accepts.
 
 ### 1. Header
 
@@ -207,6 +207,10 @@ Homepage sections follow the 2026-11-29 **Theme-block model**: each section owns
 - **Blocks (Q1–Q5 → Result):** Q1 dynamic columns; Q2 footer-specific `_footer-brand`, `_footer-menu`, `_footer-newsletter` (or retained section blocks until migration); Q3 one block per column group (heading + `link_list`, or heading + description + customer form); Q4 `{% form 'customer' %}` (unverified in this session without Shopify Dev MCP) and `link_list`; Q5 footer column blocks only. **Result:** Section owns top/lower rules, 5-col grid, copyright, legal/policy links, social icons; dynamic private blocks supply brand, menus, newsletter.
 - **No-data:** Column without a menu → this design's link names as plain text. Omit unassigned social links; newsletter renders only when enabled and scoped.
 
+### 9. Carousel
+
+Recommendations and the phone product image (user, 2026-12-31). Bare thin arrows (`48px` targets) beside the heading, on phones around the ruler. Tick ruler, cobalt segment = visible part, end numbers; the product image keeps thumbnails instead. No autoplay or loop; no controls when all cards fit.
+
 ## Responsive behavior
 
 All width rules (`375px`, `768px`, `1024px`, `1440px` refinements) are **provisional, browser-judged** per the 2026-11-29 decision (only the `1642px` desktop image exists). Image-measured dimensions and split ratios below are `approx.`; settings values (the `16px` page margin/inset and `1400px` cap) are exact. `375px` is its own single-column technical sheet, not a scaled desktop.
@@ -265,11 +269,11 @@ Note: the **Header account icon** depends on Shopify customer accounts being ena
 
 ## Fidelity
 
-Design fidelity is the first visual goal: below launch constraints (stability, accessibility, SEO, maintainability, merchant configurability, mobile reliability) and above visual novelty.
+Design fidelity is the first visual goal: below launch constraints (stability, accessibility, SEO, maintainability, configurability, mobile reliability), above visual novelty.
 
 - **Side-by-side acceptance:** Each rebuild batch compares a 1440 CSS px capture against the same region of the design image (structure, proportions, lines, type, spacing, media); differences are fixed or logged with reason (unapproved capability, missing data, platform limit, accessibility).
 - **Design system, not pixels:** Rebuild intent, not AI-generated artifacts (e.g. irregular ruler numbers).
-- **Scale:** Image pixels (`1642px` width) represent ~1440 CSS px; mapping converts by ratio (~0.88) onto tokens, never copying raw pixels.
+- **Scale:** Image pixels (`1642px` width) represent ~1440 CSS px; map by ratio (~0.88) onto tokens, never raw pixels.
 - **Yielding:** Fidelity yields only to launch constraints, recorded in the batch log.
 
 ## Distinctiveness
@@ -288,7 +292,7 @@ No design images exist yet; these await their own design batches. When scoped, c
 
 - **Shared frame:** Inherit `scheme-1`, `1400px` frame, `1px` hairlines, square controls, fluid type/spacing scales.
 - **Conversion clarity:** Mono notes for optical specs (frame dimensions, lens/bridge/temple, SKU/variant codes); cobalt strictly for selected states and primary links, keeping conversion controls uncluttered.
-- **Restraint:** Omit left ruler or Hero-style arcs if they compete with filters, galleries, or cart density; let hairlines, square geometry, and type carry the brand.
+- **Restraint:** Omit left ruler or Hero-style arcs if they compete with filters, galleries, or cart density; hairlines, square geometry, and type carry the brand.
 
 ## States
 

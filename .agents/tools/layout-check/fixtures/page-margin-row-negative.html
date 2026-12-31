@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <style>
+            :root {
+                --page-margin: 16px;
+            }
+            body {
+                margin: 0;
+            }
+            section {
+                position: relative;
+                overflow: clip;
+            }
+            p {
+                margin: 0;
+            }
+            .row {
+                display: flex;
+                gap: 12px;
+                overflow: hidden;
+            }
+            .item {
+                flex: none;
+                height: 60px;
+            }
+            /* Runs to both screen edges; its second item crosses the right one. */
+            #bleed {
+                padding-inline: 16px;
+            }
+            #bleed .item {
+                width: 280px;
+            }
+            #bleed .item p {
+                margin-inline-start: 10px;
+                width: 65px;
+            }
+            /* Ends at the margin; it hides part of one text and all of the next. */
+            #inset {
+                margin-inline: 16px;
+            }
+            #inset .item {
+                width: 165px;
+            }
+            #inset .item p {
+                width: 18px;
+                overflow: hidden;
+            }
+            #inset .item .hidden {
+                margin-inline-start: 8px;
+                width: 10px;
+            }
+            #inset .wide {
+                width: 340px;
+            }
+        </style>
+    </head>
+    <body>
+        <section id="s1">
+            <div class="row" id="bleed">
+                <div class="item"><p>One</p></div>
+                <div class="item"><p>Two</p></div>
+            </div>
+        </section>
+        <section id="s2">
+            <div class="row" id="inset">
+                <div class="item wide"><p>One</p></div>
+                <div class="item">
+                    <p>Two</p>
+                    <p class="hidden">Three</p>
+                </div>
+            </div>
+        </section>
+    </body>
+</html>

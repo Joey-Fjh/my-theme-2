@@ -6,6 +6,8 @@
     assign heading_text = section.settings.heading | strip
 -%}
 
+{{ 'vendor-swiper.min.css' | asset_url | stylesheet_tag }}
+
 <section
     data-section-id="{{ section.id }}"
     class="section product-recommendations color-{{ section.settings.color_scheme }}"
@@ -15,6 +17,7 @@
     data-product-id="{{ product.id }}"
     data-limit="{{ section.settings.product_count }}"
     data-intent="{{ section.settings.intent }}"
+    data-swiper-src="{{ 'vendor-swiper.min.js' | asset_url }}"
     {% if request.design_mode %}
         data-design-mode
     {% endif %}
@@ -25,41 +28,95 @@
 >
     <div class="product-recommendations__content" data-count="{{ recommendations.products_count }}">
         {%- if has_results or request.design_mode -%}
-            {%- if heading_text != blank -%}
-                <h2 class="product-recommendations__title title-l title-wordmark">
-                    {{ heading_text | escape }}
-                </h2>
-            {%- endif -%}
-            <ul class="product-recommendations__grid" role="list">
-                {%- if has_results -%}
-                    {%- for recommended_product in recommendations.products
-                        limit: section.settings.product_count
-                    -%}
-                        <li class="product-recommendations__item">
-                            {%- render 'product-card',
-                                product: recommended_product,
-                                card_index: forloop.index,
-                                row_below: 'none'
-                            -%}
-                        </li>
-                    {%- endfor -%}
-                {%- else -%}
-                    {%- for index in (1..section.settings.product_count) -%}
-                        <li class="product-recommendations__item">
-                            {%- render 'product-card',
-                                preview_index: index,
-                                card_index: index,
-                                row_below: 'none'
-                            -%}
-                        </li>
-                    {%- endfor -%}
+            <div class="product-recommendations__shell" data-recs-shell>
+                {%- if heading_text != blank -%}
+                    <h2 class="product-recommendations__title title-l title-wordmark">
+                        {{ heading_text | escape }}
+                    </h2>
                 {%- endif -%}
-            </ul>
+
+                <div
+                    class="product-recommendations__viewport"
+                    role="region"
+                    aria-label="{{ 'sections.product-recommendations.accessibility.carousel' | t | escape }}"
+                    data-recs-viewport
+                >
+                    <ul class="product-recommendations__grid" role="list" data-recs-track>
+                        {%- if has_results -%}
+                            {%- for recommended_product in recommendations.products
+                                limit: section.settings.product_count
+                            -%}
+                                <li class="product-recommendations__item">
+                                    {%- render 'product-card',
+                                        product: recommended_product,
+                                        card_index: forloop.index,
+                                        row_below: 'none'
+                                    -%}
+                                </li>
+                            {%- endfor -%}
+                        {%- else -%}
+                            {%- for index in (1..section.settings.product_count) -%}
+                                <li class="product-recommendations__item">
+                                    {%- render 'product-card',
+                                        preview_index: index,
+                                        card_index: index,
+                                        row_below: 'none'
+                                    -%}
+                                </li>
+                            {%- endfor -%}
+                        {%- endif -%}
+                    </ul>
+                </div>
+
+                <button
+                    type="button"
+                    class="product-recommendations__arrow product-recommendations__arrow--prev"
+                    data-recs-arrow="-1"
+                    aria-label="{{ 'sections.product-recommendations.accessibility.previous' | t | escape }}"
+                    aria-disabled="true"
+                    @click="step(-1)"
+                >
+                    <span class="product-recommendations__chevron" aria-hidden="true"></span>
+                </button>
+
+                <div
+                    class="product-recommendations__ruler note-s"
+                    aria-hidden="true"
+                    data-recs-ruler
+                >
+                    <span class="product-recommendations__num">01</span>
+                    <span class="product-recommendations__scale">
+                        <span class="product-recommendations__ticks" data-recs-ticks></span>
+                        <span class="product-recommendations__now" data-recs-now></span>
+                    </span>
+                    <span class="product-recommendations__num" data-recs-end></span>
+                </div>
+
+                <button
+                    type="button"
+                    class="product-recommendations__arrow product-recommendations__arrow--next"
+                    data-recs-arrow="1"
+                    aria-label="{{ 'sections.product-recommendations.accessibility.next' | t | escape }}"
+                    aria-disabled="false"
+                    @click="step(1)"
+                >
+                    <span class="product-recommendations__chevron" aria-hidden="true"></span>
+                </button>
+                <span
+                    class="product-recommendations__probe"
+                    aria-hidden="true"
+                    data-recs-probe
+                ></span>
+            </div>
         {%- endif -%}
     </div>
 </section>
 
 {% stylesheet %}
+    .section.product-recommendations {
+        overflow-x: clip;
+    }
+
     .product-recommendations[hidden] {
         display: none;
     }
@@ -70,40 +127,335 @@
         padding-block: var(--spacing-step-l) var(--spacing-step-xs);
     }
 
+    .product-recommendations__shell {
+        --rec-gap: var(--spacing-step-l);
+        --rec-offset: 0px;
+        --rec-card-width: max(calc((100% - 3 * var(--rec-gap)) / 4), min(100%, 12rem));
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        grid-template-areas:
+            'title prev next'
+            'viewport viewport viewport'
+            'ruler ruler ruler';
+        align-items: center;
+        margin-inline: var(--spacing-step-l);
+    }
+
     .product-recommendations__title {
-        margin: 0 0 var(--spacing-related) var(--spacing-step-xl);
+        grid-area: title;
+        margin: 0 0 var(--spacing-related) var(--spacing-step-m);
         width: fit-content;
         line-height: var(--font-heading-line-height);
         color: rgb(var(--color-foreground));
     }
 
+    .product-recommendations__viewport {
+        grid-area: viewport;
+        width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: var(--rec-offset);
+        scrollbar-width: none;
+        --swiper-wrapper-transition-timing-function: var(--motion-ease-enter);
+    }
+
+    .product-recommendations__viewport::-webkit-scrollbar {
+        display: none;
+    }
+
+    .product-recommendations__viewport.is-swiper-ready {
+        width: 100%;
+        margin-inline: 0;
+        overflow: hidden;
+        scroll-snap-type: none;
+    }
+
+    .product-recommendations__viewport.can-drag {
+        cursor: grab;
+    }
+
+    .product-recommendations__viewport.can-drag.is-dragging,
+    .product-recommendations__viewport.can-drag.is-dragging a,
+    .product-recommendations__viewport.can-drag.is-dragging button {
+        cursor: grabbing;
+    }
+
+    .product-recommendations__viewport.is-swiper-ready img,
+    .product-recommendations__viewport.is-swiper-ready a {
+        -webkit-user-drag: none;
+        user-select: none;
+    }
+
+    .product-recommendations__viewport:focus-visible {
+        outline: 2px solid rgb(var(--color-foreground));
+        outline-offset: 3px;
+    }
+
     .product-recommendations__grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: var(--spacing-step-l);
-        margin: 0 var(--spacing-step-l);
-        padding: 0;
+        display: flex;
+        flex-wrap: nowrap;
+        gap: var(--rec-gap);
+        margin: 0;
+        padding-block: 0;
+        padding-inline: var(--rec-offset);
+        border-block: 1px solid transparent;
         list-style: none;
     }
 
-    .product-recommendations__item {
-        display: flex;
-        min-width: 0;
+    .product-recommendations__viewport.is-swiper-ready .product-recommendations__grid {
+        gap: 0;
+        padding-inline: 0;
     }
 
-    @container product-recommendations (max-width: 82rem) {
-        .product-recommendations__grid {
-            grid-auto-flow: column;
-            /* The minimum grows with the text size, so large text keeps a readable card. */
-            grid-auto-columns: max(48%, min(100%, 12rem));
-            grid-template-columns: none;
-            overflow-x: auto;
-            overscroll-behavior-inline: contain;
-            scroll-snap-type: x mandatory;
+    .product-recommendations__viewport .product-recommendations__item {
+        display: flex;
+        flex: 0 0 var(--rec-card-width);
+        width: var(--rec-card-width);
+        height: auto;
+        min-width: 0;
+        scroll-snap-align: start;
+    }
+
+    .product-recommendations__probe {
+        position: absolute;
+        width: var(--rec-gap);
+        height: var(--rec-offset);
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .product-recommendations__arrow {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: rgb(var(--color-foreground));
+        cursor: pointer;
+        transition:
+            color var(--motion-duration-fast) var(--motion-ease-enter),
+            opacity var(--motion-duration-fast) var(--motion-ease-enter);
+    }
+
+    .product-recommendations__arrow--prev {
+        grid-area: prev;
+    }
+
+    .product-recommendations__arrow--next {
+        grid-area: next;
+        margin-inline-end: calc(-1 * var(--spacing-step-l));
+    }
+
+    .product-recommendations__arrow[aria-disabled='true'] {
+        opacity: 0.28;
+        cursor: default;
+    }
+
+    .product-recommendations__arrow:focus-visible {
+        outline: 2px solid rgb(var(--color-foreground));
+        outline-offset: -4px;
+    }
+
+    .product-recommendations__chevron {
+        display: block;
+        width: 14px;
+        height: 14px;
+        border-top: 1.5px solid currentColor;
+        border-right: 1.5px solid currentColor;
+        transition: transform var(--motion-duration-fast) var(--motion-ease-enter);
+    }
+
+    .product-recommendations__arrow--prev .product-recommendations__chevron {
+        transform: translateX(25%) rotate(-135deg);
+    }
+
+    .product-recommendations__arrow--next .product-recommendations__chevron {
+        transform: translateX(-25%) rotate(45deg);
+    }
+
+    [dir='rtl'] .product-recommendations__arrow--prev .product-recommendations__chevron {
+        transform: translateX(-25%) rotate(45deg);
+    }
+
+    [dir='rtl'] .product-recommendations__arrow--next .product-recommendations__chevron {
+        transform: translateX(25%) rotate(-135deg);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .product-recommendations__arrow:not([aria-disabled='true']):hover {
+            color: rgb(var(--color-accent-background));
         }
 
-        .product-recommendations__item {
-            scroll-snap-align: start;
+        .product-recommendations__arrow--next:not([aria-disabled='true']):hover
+            .product-recommendations__chevron {
+            transform: translateX(calc(-25% + 3px)) rotate(45deg);
+        }
+
+        .product-recommendations__arrow--prev:not([aria-disabled='true']):hover
+            .product-recommendations__chevron {
+            transform: translateX(calc(25% - 3px)) rotate(-135deg);
+        }
+
+        [dir='rtl']
+            .product-recommendations__arrow--next:not([aria-disabled='true']):hover
+            .product-recommendations__chevron {
+            transform: translateX(calc(25% - 3px)) rotate(-135deg);
+        }
+
+        [dir='rtl']
+            .product-recommendations__arrow--prev:not([aria-disabled='true']):hover
+            .product-recommendations__chevron {
+            transform: translateX(calc(-25% + 3px)) rotate(45deg);
+        }
+    }
+
+    .product-recommendations__ruler {
+        grid-area: ruler;
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-step-m);
+        margin-block: var(--spacing-step-l) var(--spacing-step-xs);
+        line-height: inherit;
+        color: var(--color-muted);
+    }
+
+    .product-recommendations__num {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .product-recommendations__scale {
+        position: relative;
+        flex: 1 1 auto;
+        min-width: 0;
+        height: 13px;
+    }
+
+    .product-recommendations__scale::before {
+        content: '';
+        position: absolute;
+        inset-block-end: 0;
+        inset-inline: 0;
+        height: 1px;
+        background-color: var(--color-line-strong);
+    }
+
+    .product-recommendations__ticks {
+        position: absolute;
+        inset: 0;
+    }
+
+    .product-recommendations__tick {
+        position: absolute;
+        inset-block-end: 0;
+        width: 1px;
+        height: 4px;
+        background-color: var(--color-line-strong);
+    }
+
+    .product-recommendations__tick--major {
+        height: 10px;
+    }
+
+    .product-recommendations__now {
+        position: absolute;
+        inset-block-end: -1px;
+        inset-inline-start: 0;
+        height: 3px;
+        background-color: rgb(var(--color-accent-background));
+        transition-property: transform;
+        transition-duration: 0ms;
+        transition-timing-function: var(--motion-ease-enter);
+    }
+
+    .product-recommendations__shell:not(.is-ready) .product-recommendations__arrow,
+    .product-recommendations__shell:not(.is-ready) .product-recommendations__ruler,
+    .product-recommendations__shell.is-fits .product-recommendations__arrow,
+    .product-recommendations__shell.is-fits .product-recommendations__ruler {
+        display: none;
+    }
+
+    @media (width < 64rem) {
+        .product-recommendations__shell {
+            --rec-card-width: max(calc((100% - 2 * var(--rec-gap)) / 2.4), min(100%, 12rem));
+        }
+    }
+
+    @media (width < 48rem) {
+        .product-recommendations__shell {
+            --rec-offset: var(--page-inset);
+            --rec-card-width: max(
+                calc((100% - 2 * var(--rec-offset) - var(--rec-gap)) / 1.4),
+                min(calc(100% - 2 * var(--rec-offset)), 12rem)
+            );
+            grid-template-columns: auto minmax(0, 1fr) auto;
+            grid-template-areas:
+                'title title title'
+                'viewport viewport viewport'
+                'prev ruler next';
+            margin-inline: 0;
+        }
+
+        .product-recommendations__title {
+            margin-inline-start: 0;
+        }
+
+        .product-recommendations__viewport,
+        .product-recommendations__viewport.is-swiper-ready {
+            width: calc(100% + 2 * var(--page-inset));
+            margin-inline: calc(-1 * var(--page-inset));
+        }
+
+        /* The ruler reaches into the empty inner part of both arrow targets. */
+        .product-recommendations__ruler {
+            margin-block: var(--spacing-step-s) 0;
+            margin-inline: calc(-1 * var(--spacing-step-m));
+            pointer-events: none;
+        }
+
+        .product-recommendations__arrow--prev {
+            justify-content: flex-start;
+            margin-block-start: var(--spacing-step-s);
+        }
+
+        .product-recommendations__arrow--next {
+            justify-content: flex-end;
+            margin-block-start: var(--spacing-step-s);
+            margin-inline-end: 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .product-recommendations__chevron,
+        .product-recommendations__now {
+            transition: none;
+        }
+
+        .product-recommendations__arrow--next:not([aria-disabled='true']):hover
+            .product-recommendations__chevron {
+            transform: translateX(-25%) rotate(45deg);
+        }
+
+        .product-recommendations__arrow--prev:not([aria-disabled='true']):hover
+            .product-recommendations__chevron {
+            transform: translateX(25%) rotate(-135deg);
+        }
+
+        [dir='rtl']
+            .product-recommendations__arrow--next:not([aria-disabled='true']):hover
+            .product-recommendations__chevron {
+            transform: translateX(25%) rotate(-135deg);
+        }
+
+        [dir='rtl']
+            .product-recommendations__arrow--prev:not([aria-disabled='true']):hover
+            .product-recommendations__chevron {
+            transform: translateX(-25%) rotate(45deg);
         }
     }
 {% endstylesheet %}

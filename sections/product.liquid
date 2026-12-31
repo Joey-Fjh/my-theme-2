@@ -523,6 +523,12 @@
         background-color: var(--color-surface-muted);
     }
 
+    .product-main__slides,
+    .product-main__track {
+        width: 100%;
+        height: 100%;
+    }
+
     .product-main__slide {
         width: 100%;
         height: 100%;
@@ -1262,6 +1268,30 @@
         .product-main__media,
         .product-main__media-image {
             border-radius: 0;
+        }
+
+        .product-main__slides {
+            --swiper-wrapper-transition-timing-function: var(--motion-ease-enter);
+        }
+
+        .product-main__slides.is-swiping {
+            cursor: grab;
+        }
+
+        .product-main__slides.is-swiping.is-dragging,
+        .product-main__slides.is-swiping.is-dragging img {
+            cursor: grabbing;
+        }
+
+        .product-main__slides.is-swiping img {
+            -webkit-user-drag: none;
+            user-select: none;
+        }
+
+        .product-main__slides.is-swiping .product-main__slide {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
         }
 
         .product-main__zoom-trigger {
