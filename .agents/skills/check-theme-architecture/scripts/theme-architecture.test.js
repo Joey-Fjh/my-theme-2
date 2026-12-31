@@ -2182,9 +2182,8 @@ test('configured import map entries may stay unreferenced and an unlisted entry 
     await withTempThemeAsync(async (root) => {
         writeEntryScripts(
             root,
-            `{"imports":{"carousel-swiper":"{{ 'carousel-swiper.js' | asset_url }}","motion-gsap":"{{ 'motion-gsap.js' | asset_url }}","orphan":"{{ 'orphan.js' | asset_url }}"}}`,
+            `{"imports":{"motion-gsap":"{{ 'motion-gsap.js' | asset_url }}","orphan":"{{ 'orphan.js' | asset_url }}"}}`,
         );
-        writeFile(root, 'assets/carousel-swiper.js', `export const id = 'carousel-swiper';\n`);
         writeFile(root, 'assets/motion-gsap.js', `export const id = 'motion-gsap';\n`);
         writeFile(root, 'assets/orphan.js', `export const id = 'orphan';\n`);
         const failures = await runThemeLint(root);
