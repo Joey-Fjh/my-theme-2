@@ -615,9 +615,18 @@
             "apply": "Apply"
         },
         "product-card": {
+            "more_colors": "+{{ count }}",
             "accessibility": {
                 "quick_view": "Quick view for {{ title }}",
-                "rating": "{{ rating }} out of 5, {{ count }} reviews"
+                "rating": "{{ rating }} out of 5, {{ count }} reviews",
+                "swatch": "{{ title }}, {{ color }}",
+                "swatch_sold_out": "{{ title }}, {{ color }}, sold out",
+                "swatch_selected": "{{ color }}, {{ price }}",
+                "swatch_selected_sold_out": "{{ color }}, {{ price }}, sold out",
+                "more_colors": {
+                    "one": "{{ count }} more color for {{ title }}",
+                    "other": "{{ count }} more colors for {{ title }}"
+                }
             }
         }
     }

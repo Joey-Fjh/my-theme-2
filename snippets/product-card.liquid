@@ -105,6 +105,11 @@
         assign show_swatches_setting = true
     endif
 
+    assign show_second_image_setting = settings.product_card_show_second_image
+    if show_second_image_setting == null
+        assign show_second_image_setting = true
+    endif
+
     assign show_status_setting = settings.product_card_show_status
     if show_status_setting == null
         assign show_status_setting = true
@@ -137,6 +142,7 @@
     assign card_url = ''
     assign card_price = ''
     assign card_image = null
+    assign secondary_image = null
     assign card_alt = ''
     assign rating_val = ''
     assign rating_count = ''
@@ -144,6 +150,7 @@
     assign render_rating = false
     assign render_swatches = false
     assign color_option = null
+    assign total_swatches = 0
     assign selected_color = ''
     assign preview_swatch_colors = '' | split: ','
 
@@ -179,6 +186,14 @@
         assign card_image = product.featured_image | default: product.featured_media.preview_image
         if card_image != blank
             assign card_alt = card_image.alt | default: card_title | escape
+            if resolved_format == 'full' and show_second_image_setting
+                for img in product.images
+                    if img.id != card_image.id
+                        assign secondary_image = img
+                        break
+                    endif
+                endfor
+            endif
         endif
 
         if product.available == false
@@ -239,10 +254,27 @@
         if show_swatches_setting and color_option != blank and color_option.values.size > 0
             for value in color_option.values
                 if value.swatch.color != blank or value.swatch.image != blank
-                    assign render_swatches = true
-                    break
+                    assign total_swatches = total_swatches | plus: 1
                 endif
             endfor
+            if total_swatches > 0
+                assign render_swatches = true
+            endif
+
+            # A colour filter can select a sold out variant. The card then opens the same colour in stock, as its swatch does.
+            if render_swatches and resolved_format == 'full' and product.available
+                assign shown_variant = product.selected_or_first_available_variant
+                unless shown_variant.available
+                    assign color_opt_index = color_option.position | minus: 1
+                    for candidate in product.variants
+                        assign candidate_color = candidate.options[color_opt_index] | strip
+                        if candidate.available and candidate_color == selected_color
+                            assign card_url = candidate.url
+                            break
+                        endif
+                    endfor
+                endunless
+            endif
         endif
     endif
 
@@ -408,19 +440,7 @@
         {%- endif -%}
 
         <div class="product-card__media-area">
-            {%- if card_image != blank -%}
-                {% render 'image',
-                    image: card_image,
-                    aspect_ratio: image_aspect_param,
-                    mode: 'frame',
-                    fit: 'contain',
-                    loading: 'lazy',
-                    alt: card_alt,
-                    widths: '360,540,720,960,1200',
-                    sizes: '(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 44vw',
-                    wrapper_class: 'product-card__media'
-                %}
-            {%- else -%}
+            {%- if is_preview -%}
                 {% render 'image',
                     aspect_ratio: image_aspect_param,
                     mode: 'frame',
@@ -428,6 +448,52 @@
                     placeholder_style: 'plain',
                     wrapper_class: 'product-card__media'
                 %}
+            {%- else -%}
+                <div class="product-card__media-frame" data-swatch-media-slot>
+                    {%- if card_image != blank -%}
+                        {% render 'image',
+                            image: card_image,
+                            aspect_ratio: image_aspect_param,
+                            mode: 'frame',
+                            fit: 'contain',
+                            loading: 'lazy',
+                            alt: card_alt,
+                            widths: '360,540,720,960,1200',
+                            sizes: '(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 44vw',
+                            wrapper_class: 'product-card__media'
+                        %}
+                        {%- if secondary_image != blank -%}
+                            <div
+                                class="product-card__media-secondary"
+                                aria-hidden="true"
+                                x-data="productCardHover"
+                                data-module-id="product-card"
+                            >
+                                <template>
+                                    {% render 'image',
+                                        image: secondary_image,
+                                        aspect_ratio: image_aspect_param,
+                                        mode: 'frame',
+                                        fit: 'contain',
+                                        loading: 'lazy',
+                                        alt: '',
+                                        widths: '360,540,720,960,1200',
+                                        sizes: '(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 44vw',
+                                        wrapper_class: 'product-card__media-secondary-inner'
+                                    %}
+                                </template>
+                            </div>
+                        {%- endif -%}
+                    {%- else -%}
+                        {% render 'image',
+                            aspect_ratio: image_aspect_param,
+                            mode: 'frame',
+                            placeholder_key: ph_key,
+                            placeholder_style: 'plain',
+                            wrapper_class: 'product-card__media'
+                        %}
+                    {%- endif -%}
+                </div>
             {%- endif -%}
         </div>
 
@@ -489,83 +555,18 @@
                             {%- endfor -%}
                         </ul>
                     {%- else -%}
-                        <ul class="product-card__swatches" role="list">
-                            {%- assign rendered_swatches = 0 -%}
-                            {%- for value in color_option.values -%}
-                                {%- liquid
-                                    assign sw_name = value | strip
-                                    assign is_selected_val = false
-                                    if value.selected or sw_name == selected_color
-                                        assign is_selected_val = true
-                                    endif
-                                    assign sw_color = ''
-                                    assign sw_img = ''
-                                    if value.swatch.color != blank
-                                        assign sw_color = value.swatch.color
-                                    elsif value.swatch.image != blank
-                                        assign sw_img = value.swatch.image | image_url: width: 64
-                                    endif
-                                    assign has_swatch_data = false
-                                    if sw_color != blank or sw_img != blank
-                                        assign has_swatch_data = true
-                                    endif
-                                -%}
-                                {%- if is_selected_val and has_swatch_data -%}
-                                    {%- assign rendered_swatches = rendered_swatches | plus: 1 -%}
-                                    <li class="product-card__swatch product-card__swatch--selected">
-                                        <span
-                                            class="product-card__swatch-dot"
-                                            {% if sw_color != blank %}
-                                                style="--swatch-color: {{ sw_color | escape }}"
-                                            {% else %}
-                                                style="--swatch-image: url('{{ sw_img }}')"
-                                            {% endif %}
-                                            aria-hidden="true"
-                                        ></span>
-                                        <span class="sr-only">{{ sw_name | escape }}</span>
-                                    </li>
-                                    {%- break -%}
-                                {%- endif -%}
-                            {%- endfor -%}
-                            {%- for value in color_option.values -%}
-                                {%- if rendered_swatches >= 4 -%}
-                                    {%- break -%}
-                                {%- endif -%}
-                                {%- liquid
-                                    assign sw_name = value | strip
-                                    assign is_selected_val = false
-                                    if value.selected or sw_name == selected_color
-                                        assign is_selected_val = true
-                                    endif
-                                    assign sw_color = ''
-                                    assign sw_img = ''
-                                    if value.swatch.color != blank
-                                        assign sw_color = value.swatch.color
-                                    elsif value.swatch.image != blank
-                                        assign sw_img = value.swatch.image | image_url: width: 64
-                                    endif
-                                -%}
-                                {%- if is_selected_val == false -%}
-                                    {%- if sw_color != blank or sw_img != blank -%}
-                                        {%- assign rendered_swatches = rendered_swatches
-                                            | plus: 1
-                                        -%}
-                                        <li class="product-card__swatch">
-                                            <span
-                                                class="product-card__swatch-dot"
-                                                {% if sw_color != blank %}
-                                                    style="--swatch-color: {{ sw_color | escape }}"
-                                                {% else %}
-                                                    style="--swatch-image: url('{{ sw_img }}')"
-                                                {% endif %}
-                                                aria-hidden="true"
-                                            ></span>
-                                            <span class="sr-only">{{ sw_name | escape }}</span>
-                                        </li>
-                                    {%- endif -%}
-                                {%- endif -%}
-                            {%- endfor -%}
-                        </ul>
+                        {%- render 'product-card-swatches',
+                            product: product,
+                            color_option: color_option,
+                            selected_color: selected_color,
+                            total_swatches: total_swatches,
+                            card_title: card_title,
+                            card_url: card_url,
+                            card_image: card_image,
+                            image_aspect: image_aspect_param,
+                            placeholder_key: ph_key
+                        -%}
+                        <span class="sr-only" role="status" data-swatch-live></span>
                     {%- endif -%}
                 {%- endif -%}
 
@@ -637,6 +638,60 @@
     .product-card__media-area {
         flex-shrink: 0;
         padding: var(--spacing-step-l);
+    }
+
+    .product-card__media-frame {
+        position: relative;
+        width: 100%;
+    }
+
+    .product-card__media[data-swatch-loading] {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .product-card__media-secondary {
+        display: none;
+    }
+
+    .product-card__media-secondary-inner[data-image-mode] {
+        width: 100%;
+        height: 100%;
+    }
+
+    .product-card__media-secondary-inner .image_img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .product-card__media-secondary {
+            display: block;
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            opacity: 0;
+            pointer-events: none;
+            background-color: rgb(var(--color-background));
+            transition: opacity var(--motion-duration-fast) var(--motion-ease-enter);
+        }
+
+        .product-card:hover .product-card__media-secondary[data-hover-ready] {
+            opacity: 1;
+        }
+
+        .product-card[data-swatch-selected] .product-card__media-secondary {
+            display: none;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .product-card__media-secondary {
+            transition: none;
+        }
     }
 
     .product-card__top + .product-card__media-area {
@@ -876,6 +931,8 @@
     }
 
     .product-card__swatches {
+        position: relative;
+        z-index: 4;
         margin: 0;
         padding: 0;
         list-style: none;
@@ -903,6 +960,47 @@
         padding: var(--spacing-step-3xs);
     }
 
+    .product-card__swatch--interactive {
+        width: auto;
+        height: auto;
+        border: 0;
+        padding: 0;
+        flex-shrink: 0;
+    }
+
+    .product-card__swatch-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 2.4rem;
+        min-height: 2.4rem;
+        border-radius: 9999px;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .product-card__swatch-link:focus-visible {
+        outline: 2px solid var(--pc-accent);
+        outline-offset: 2px;
+    }
+
+    .product-card__swatch-ring {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: clamp(2rem, 6.16cqi, 2.7rem);
+        height: clamp(2rem, 6.16cqi, 2.7rem);
+        border-radius: 9999px;
+        border: 1px solid transparent;
+    }
+
+    .product-card__swatch--selected .product-card__swatch-ring {
+        width: clamp(2.2rem, 6.99cqi, 3.1rem);
+        height: clamp(2.2rem, 6.99cqi, 3.1rem);
+        border: 1.5px solid var(--pc-accent);
+        padding: var(--spacing-step-3xs);
+    }
+
     .product-card__swatch-dot {
         display: block;
         width: 100%;
@@ -913,6 +1011,57 @@
         background-image: var(--swatch-image, none);
         background-size: cover;
         background-position: center;
+    }
+
+    .product-card__swatch--sold-out .product-card__swatch-dot {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .product-card__swatch--sold-out .product-card__swatch-dot::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(
+            135deg,
+            transparent calc(50% - 1px),
+            var(--color-scrim-solid) calc(50% - 1px),
+            var(--color-scrim-solid) 50%,
+            var(--color-on-scrim) 50%,
+            var(--color-on-scrim) calc(50% + 1px),
+            transparent calc(50% + 1px)
+        );
+    }
+
+    .product-card__swatch-more-item {
+        display: inline-flex;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .product-card__swatch-more {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 2.4rem;
+        min-height: 2.4rem;
+        padding-inline: var(--spacing-step-3xs);
+        color: var(--color-subtle);
+        text-decoration: none;
+        white-space: nowrap;
+        line-height: var(--font-heading-line-height);
+    }
+
+    .product-card__swatch-more:focus-visible {
+        color: var(--pc-accent);
+        outline: 2px solid var(--pc-accent);
+        outline-offset: 2px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .product-card__swatch-more:hover {
+            color: var(--pc-accent);
+        }
     }
 
     .product-card__link {
@@ -1192,6 +1341,25 @@
             padding: var(--spacing-step-3xs);
         }
 
+        .product-card[data-row-below='96rem'] .product-card__swatch--interactive {
+            width: auto;
+            height: auto;
+            padding: 0;
+        }
+
+        .product-card[data-row-below='96rem'] .product-card__swatch-ring {
+            width: 2rem;
+            height: 2rem;
+        }
+
+        .product-card[data-row-below='96rem']
+            .product-card__swatch--selected
+            .product-card__swatch-ring {
+            width: 2.2rem;
+            height: 2.2rem;
+            padding: var(--spacing-step-3xs);
+        }
+
         .product-card[data-row-below='96rem'] .product-card__link {
             align-self: flex-start;
             margin-inline-start: 0;
@@ -1309,6 +1477,25 @@
         }
 
         .product-card[data-row-below='48rem'] .product-card__swatch--selected {
+            width: 2.2rem;
+            height: 2.2rem;
+            padding: var(--spacing-step-3xs);
+        }
+
+        .product-card[data-row-below='48rem'] .product-card__swatch--interactive {
+            width: auto;
+            height: auto;
+            padding: 0;
+        }
+
+        .product-card[data-row-below='48rem'] .product-card__swatch-ring {
+            width: 2rem;
+            height: 2rem;
+        }
+
+        .product-card[data-row-below='48rem']
+            .product-card__swatch--selected
+            .product-card__swatch-ring {
             width: 2.2rem;
             height: 2.2rem;
             padding: var(--spacing-step-3xs);

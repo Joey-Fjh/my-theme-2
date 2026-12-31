@@ -6,6 +6,22 @@ Last updated: 2026-12-30.
 
 ## Topics
 
+### Carousels
+
+Status: discussing · Opened: 2026-12-30 · Updated: 2026-12-30
+
+The user noticed that the theme has no carousel and asked about Swiper (2026-12-30).
+
+- Swiper and its adapter `assets/carousel-swiper.js` are in the theme, but nothing uses them, so no page downloads them. The script is 155 KB before compression.
+- The homepage design has no carousel. `docs/project.md` lists the homepage carousel as deferred.
+- The only carousel in the design images is "You may also like" on the product page: two arrows on desktop, arrows and dots on a phone. The user chose a grid for it on 2026-12-10, because four results fit. In a narrow container it is already a row that swipes and snaps, without arrows or dots.
+- The main image of the product page changes only through its thumbnails; it cannot be swiped on a phone. The design shows thumbnails and no swipe.
+- Option A: leave everything as it is.
+- Option B: "You may also like" gets the arrows and dots of the design when there are more cards than fit, and the main product image can be swiped on a phone. Built on the browser's own scrolling, which also works without JavaScript.
+- Option C: option B built on Swiper. Worth its download only for looping, autoplay or special effects, which no design shows.
+- User (2026-12-30): the look must fit the project's style, and the browser's default look does not. PC2 is finished, so this is the next discussion.
+- For that discussion: show how the arrows, dots and movement would look in this theme's style first, on desktop and phone, with no visible browser scrollbar. Choose between B and C by the result, not by the technique.
+
 ### Homepage motion
 
 Status: discussing · Opened: 2026-12-29 · Updated: 2026-12-29

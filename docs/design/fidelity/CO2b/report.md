@@ -1,6 +1,6 @@
 # Fidelity report — CO2b
 
-Generated 2026-12-30T09:33:16.100Z from `docs/design/fidelity/CO2b/spec.json` against `docs/design/inputs/collection-desktop.png` at http://127.0.0.1:9292/collections/all.
+Generated 2026-12-31T07:29:31.188Z from `docs/design/fidelity/CO2b/spec.json` against `docs/design/inputs/collection-desktop.png` at http://127.0.0.1:9292/collections/all.
 
 Spec hash `4835f4475e36da78900db9bbb0defc22ab617865279a0fbf9ed3e68a87167407`. Design image hash `e150ae745a8175b674b382999bec58754d25201f8daaff73400d40be31637664`.
 
@@ -9,7 +9,7 @@ Spec hash `4835f4475e36da78900db9bbb0defc22ab617865279a0fbf9ed3e68a87167407`. De
 | 1440 | compare | 0.0629 | 1425×2239 | no |
 | 1024 | capture | — | 1009×2907 | no |
 | 768 | capture | — | 753×2749 | no |
-| 375 | capture | — | 360×2245 | no |
+| 375 | capture | — | 360×2247 | no |
 
 ## Measured against the design at 1440
 

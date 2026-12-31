@@ -14,12 +14,13 @@ The design images supply the visual sequence. Their demo ratings, fit controls, 
 
 ## Status
 
-Updated: 2026-12-29. This section states where the project stands; finished batches live in Git.
+Updated: 2026-12-30. This section states where the project stands; finished batches live in Git.
 
 - Every page and overlay with a design input is built. The style is unified on typography roles and spacing steps, and numbered settings are split into blocks.
 - The required commerce features are built. Unit price, line and order discounts, a filled pickup answer and the installments banner are not proven with store data.
 - The harness is complete and is also in the mother template (`my-skeleton-theme`, `main` at 76d8f75).
-- Next: one product card for the whole theme with global settings, then its swatches and hover image, the discussion of homepage motion, the user's browser pass, phone width first, and the product page on product metafields; then the open lines on the [backlog](agent/backlog.md). Content and service claims are checked before launch.
+- One product card with global settings serves the whole theme. Its colour swatches switch the image, price and link, and a mouse shows the second image. An own image per colour, and "From" turning into a variant price, are not proven with store data.
+- Next: the discussions of carousels and homepage motion, the user's browser pass, phone width first, and the product page on product metafields; then the open lines on the [backlog](agent/backlog.md). Content and service claims are checked before launch.
 
 ## Decisions in force
 

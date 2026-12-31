@@ -1741,6 +1741,12 @@
                 "default": true
             },
             {
+                "type": "checkbox",
+                "id": "product_card_show_second_image",
+                "label": "t:config.product_cards.settings.show_second_image",
+                "default": true
+            },
+            {
                 "type": "text",
                 "id": "product_card_link_label",
                 "label": "t:config.product_cards.settings.link_label",

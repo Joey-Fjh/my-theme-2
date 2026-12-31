@@ -1,0 +1,232 @@
+{% doc %}
+    Renders the clickable colour swatches of one real product for `snippets/product-card.liquid`,
+    which owns their styles. Each swatch links to its variant; `assets/product-card.js` clones the
+    image and price in its `<template>` to switch the card in place.
+
+    The `t` filter already escapes its arguments, so labels built with it are not escaped again.
+
+    @param {object} product - Shopify product object.
+    @param {object} color_option - The product's colour option (`product_option`).
+    @param {string} selected_color - Name of the colour shown by the card.
+    @param {number} total_swatches - Number of colour values that have swatch data.
+    @param {string} card_title - Title shown on the card.
+    @param {string} card_url - Link of the card, used by `+N`.
+    @param {image} [card_image] - Image shown when a variant has none of its own.
+    @param {string} image_aspect - Ratio keyword passed to `snippets/image.liquid`.
+    @param {string} placeholder_key - Placeholder key used when there is no image at all.
+
+    @example
+    {% render 'product-card-swatches',
+        product: product,
+        color_option: color_option,
+        selected_color: selected_color,
+        total_swatches: total_swatches,
+        card_title: card_title,
+        card_url: card_url,
+        card_image: card_image,
+        image_aspect: 'landscape',
+        placeholder_key: 'product-1'
+    %}
+{% enddoc %}
+
+{%- liquid
+    assign color_opt_index = color_option.position | minus: 1
+    # Search and recommendation links carry tracking parameters; compare paths only.
+    assign product_path = product.url | split: '?' | first
+    assign selected_sw_idx = ''
+    assign other_sw_indices = ''
+    for value in color_option.values
+        if value.swatch.color == blank and value.swatch.image == blank
+            continue
+        endif
+        assign sw_check_name = value | strip
+        assign is_sel_check = false
+        if value.selected or sw_check_name == selected_color
+            assign is_sel_check = true
+        endif
+        if selected_sw_idx == '' and is_sel_check
+            assign selected_sw_idx = forloop.index0 | append: ''
+        elsif other_sw_indices == ''
+            assign other_sw_indices = forloop.index0 | append: ''
+        else
+            assign other_sw_indices = other_sw_indices | append: ',' | append: forloop.index0
+        endif
+    endfor
+    assign ordered_str = other_sw_indices
+    if selected_sw_idx != ''
+        if other_sw_indices != ''
+            assign ordered_str = selected_sw_idx | append: ',' | append: other_sw_indices
+        else
+            assign ordered_str = selected_sw_idx
+        endif
+    endif
+    assign ordered_sw_indices = ordered_str | split: ','
+    assign rendered_swatches = 0
+    assign has_switchable_swatches = false
+-%}
+{%- capture swatch_items_html -%}
+    {%- for idx_str in ordered_sw_indices limit: 4 -%}
+        {%- liquid
+            assign rendered_swatches = rendered_swatches | plus: 1
+            assign sw_idx = idx_str | plus: 0
+            assign value = color_option.values[sw_idx]
+            assign sw_name = value | strip
+            assign is_selected_val = false
+            if value.selected or sw_name == selected_color
+                assign is_selected_val = true
+            endif
+            assign sw_color = value.swatch.color | default: ''
+            assign sw_img = ''
+            if sw_color == blank
+                assign sw_img = value.swatch.image | image_url: width: 64
+            endif
+            assign is_other_product = false
+            assign value_path = value.product_url | split: '?' | first
+            if value_path != blank and value_path != product_path
+                assign is_other_product = true
+            endif
+        -%}
+        {%- if is_other_product -%}
+            {%- assign sw_aria = 'snippets.product-card.accessibility.swatch' | t: title: card_title, color: sw_name -%}
+            <li class="product-card__swatch product-card__swatch--interactive">
+                <a
+                    class="product-card__swatch-link"
+                    href="{{ value.product_url | escape }}"
+                    data-swatch-external="true"
+                    aria-label="{{ sw_aria }}"
+                >
+                    <span class="product-card__swatch-ring" aria-hidden="true">
+                        <span
+                            class="product-card__swatch-dot"
+                            {% if sw_color != blank %}
+                                style="--swatch-color: {{ sw_color | escape }}"
+                            {% else %}
+                                style="--swatch-image: url('{{ sw_img | escape }}')"
+                            {% endif %}
+                        ></span>
+                    </span>
+                </a>
+            </li>
+        {%- else -%}
+            {%- liquid
+                assign has_switchable_swatches = true
+                assign sw_variant = value.variant
+                assign sw_available = false
+                if sw_variant != blank and sw_variant.available
+                    assign sw_available = true
+                else
+                    for candidate in product.variants
+                        assign cand_color = candidate.options[color_opt_index] | strip
+                        if cand_color != sw_name
+                            continue
+                        endif
+                        # A colour that is sold out everywhere still opens in that colour.
+                        if sw_variant == blank
+                            assign sw_variant = candidate
+                        endif
+                        if candidate.available
+                            assign sw_variant = candidate
+                            assign sw_available = true
+                            break
+                        endif
+                    endfor
+                endif
+                assign sw_url = sw_variant.url | default: product.url
+                assign sw_image = sw_variant.featured_image | default: card_image
+                assign sw_alt = sw_image.alt | default: card_title | escape
+                assign sw_price_source = sw_variant | default: product
+                assign sw_price_money = sw_price_source.price | money
+                assign sw_aria_key = 'snippets.product-card.accessibility.swatch'
+                assign sw_status_key = 'snippets.product-card.accessibility.swatch_selected'
+                unless sw_available
+                    assign sw_aria_key = 'snippets.product-card.accessibility.swatch_sold_out'
+                    assign sw_status_key = 'snippets.product-card.accessibility.swatch_selected_sold_out'
+                endunless
+                assign sw_aria = sw_aria_key | t: title: card_title, color: sw_name
+                assign sw_status = sw_status_key | t: color: sw_name, price: sw_price_money
+            -%}
+            <li class="product-card__swatch product-card__swatch--interactive{% if is_selected_val %} product-card__swatch--selected{% endif %}{% unless sw_available %} product-card__swatch--sold-out{% endunless %}">
+                <a
+                    class="product-card__swatch-link"
+                    href="{{ sw_url | escape }}"
+                    aria-label="{{ sw_aria }}"
+                    {% if is_selected_val %}
+                        aria-current="true"
+                    {% endif %}
+                    data-swatch-trigger
+                    data-swatch-variant-id="{{ sw_variant.id }}"
+                    data-swatch-color="{{ sw_name | escape }}"
+                    data-swatch-status="{{ sw_status }}"
+                >
+                    <span class="product-card__swatch-ring" aria-hidden="true">
+                        <span
+                            class="product-card__swatch-dot"
+                            {% if sw_color != blank %}
+                                style="--swatch-color: {{ sw_color | escape }}"
+                            {% else %}
+                                style="--swatch-image: url('{{ sw_img | escape }}')"
+                            {% endif %}
+                        ></span>
+                    </span>
+                </a>
+                <template data-swatch-template>
+                    <div data-swatch-media>
+                        {%- if sw_image != blank -%}
+                            {% render 'image',
+                                image: sw_image,
+                                aspect_ratio: image_aspect,
+                                mode: 'frame',
+                                fit: 'contain',
+                                loading: 'eager',
+                                alt: sw_alt,
+                                widths: '360,540,720,960,1200',
+                                sizes: '(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 44vw',
+                                wrapper_class: 'product-card__media'
+                            %}
+                        {%- else -%}
+                            {% render 'image',
+                                aspect_ratio: image_aspect,
+                                mode: 'frame',
+                                placeholder_key: placeholder_key,
+                                placeholder_style: 'plain',
+                                wrapper_class: 'product-card__media'
+                            %}
+                        {%- endif -%}
+                    </div>
+                    <div data-swatch-price>
+                        {%- render 'price',
+                            variant: sw_variant,
+                            product: product,
+                            class: 'product-card__price price-l'
+                        -%}
+                    </div>
+                </template>
+            </li>
+        {%- endif -%}
+    {%- endfor -%}
+    {%- assign remaining_swatches = total_swatches | minus: rendered_swatches -%}
+    {%- if remaining_swatches > 0 and card_url != blank -%}
+        {%- assign more_aria = 'snippets.product-card.accessibility.more_colors' | t: count: remaining_swatches, title: card_title -%}
+        {%- assign more_label = 'snippets.product-card.more_colors' | t: count: remaining_swatches -%}
+        <li class="product-card__swatch-more-item">
+            <a
+                class="product-card__swatch-more note-s"
+                href="{{ card_url | escape }}"
+                aria-label="{{ more_aria }}"
+            >
+                {{- more_label -}}
+            </a>
+        </li>
+    {%- endif -%}
+{%- endcapture -%}
+<ul
+    class="product-card__swatches"
+    role="list"
+    {% if has_switchable_swatches %}
+        x-data="productCard"
+        data-module-id="product-card"
+        @click="onSwatchClick($event)"
+    {% endif %}
+>
+    {{- swatch_items_html -}}
+</ul>

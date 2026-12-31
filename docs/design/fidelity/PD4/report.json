@@ -1,7 +1,7 @@
 {
     "tool": "fidelity/1",
     "batch": "PD4",
-    "generatedAt": "2026-12-30T09:34:44.323Z",
+    "generatedAt": "2026-12-31T07:31:25.893Z",
     "spec": "docs/design/fidelity/PD4/spec.json",
     "design": "docs/design/inputs/product-desktop.png",
     "designHash": "1bd1f6584cad044cd8a5cee9c6fd1fb446dce98cd214227d5da5a9a1b21ced15",
@@ -14,16 +14,16 @@
         "sections/faq.liquid": "444ba61a72cfcf1c4d9a1860eb78dcc47ee21b66e15976db7dfa8281179554d6",
         "sections/product-recommendations.liquid": "75a724c103d8b5c35dbee937eeaf189be0b59b0d1428aebed7952d49ef983b60",
         "assets/product-recommendations.js": "90513ed576aa5d7fb32eec8de33f32ed698f855c99bf51ec7251e0b7e4ab77a4",
-        "snippets/scripts.liquid": "9bf1895f6ed62c9d2d6730a137e154f40599e652c8742861a15e185f80db859c",
+        "snippets/scripts.liquid": "17ce4a5ffecdea38813caaeac7af22a261314d5ecb5ef09dbe60f1c45e0b0c78",
         "sections/optician-endorsement.liquid": "8ad048810681c6224e26d0bc6fd4cc33d78d9da6d76539e3706f3eb70d786abf",
-        "snippets/product-card.liquid": "df9fc4e4bf495ef419efbaef2a7f5e52c13b39b78bcc9488a9b0facb0a388db8",
+        "snippets/product-card.liquid": "7da31aceb408de5e81219f5a97c9b1cb3fb7f527baf0cef21e88c7ea8b6e4aca",
         "snippets/image.liquid": "ecc414ae0d1d55a5b85230a25334aa301e6459dd5a55f99d0cad63dd4ac014ca",
         "snippets/icons.liquid": "fd23b7ddfdcac9f1b873f3e904a8b336ea717913aaab0c08620096e1332cc6f0",
         "snippets/css-variables.liquid": "f380ca7fe33dcc31ffce2279754d397b5210558d965a4a883d6c7915cec610a4",
         "tailwind/tailwind.typography.css": "c69e76d8f45ca9464dca4fd01284f63f2c01c2e97be8e05d921c4394521a0fb3",
-        "assets/tailwind.output.css": "ddabe4d4d2e6db76e5fdb5651378b3184f3b7cd45996e7923ac787f8f97afcc4",
-        "locales/en.default.json": "5114128cc468abc09e8293bc8fc204e86151cbbaa5cb6441e976e39c25482a12",
-        "locales/en.default.schema.json": "06ec46a9dd8b8539b664895f4bcc99d10995c5bf91d435c3fc99186c56c9b1d4"
+        "assets/tailwind.output.css": "b3cbf2aaa23bfd8fb3cedcf06436248b5453e3307790135e0040596a378ef7c1",
+        "locales/en.default.json": "934bd062b7ddca2511565a0f48f8a41fe22e9e40b5993fc1a6c330eb849aa447",
+        "locales/en.default.schema.json": "48b5a44b3fc8651bc542a0e05c1822ee877a3b67b30b843ad5bef1a6d5ae15fc"
     },
     "artifacts": {
         "w1440-live.jpg": "f0165fb752c27128f6a2af6d4d16e20d844d414116ad3f4ee854973840ec4a80",
@@ -475,5 +475,5 @@
             ]
         }
     ],
-    "integrity": "693f89043b04b674b2d431bc4af35d5fa315278e071d43b0b191f4bd78fcf407"
+    "integrity": "b17f677968d1199f1c64f5de3c01e7730b8b3504d6629cd04e83a945a4ef2684"
 }

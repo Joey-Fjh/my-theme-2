@@ -27,7 +27,7 @@ Confirmed by the user on: 2026-12-03.
 | 11 | Subtitle (colour) | card 1 `[140, 1622, 219, 1635]` | intended (store data; masked) || Implemented (masked); this dev store's products have no colour option or type, so no subtitle renders |
 | 12 | Rating stars and count | card 1 `[140, 1654, 293, 1666]` | intended when the product has rating metafields, as on the homepage card (masked) || Implemented as on the homepage card (masked); no rating metafields on this dev store |
 | 13 | Price, right aligned | card 1 `[364, 1660, 410, 1677]` | intended (store data; masked) || Matched (`w1440-overlay.jpg`; masked): right-aligned on the rating row |
-| 14 | Colour swatches | card 1 `[141, 1690, 246, 1713]` | intended when the product has colour swatches, display only, as on the homepage card (masked) || Implemented as on the homepage card (masked); no colour swatches on this dev store |
+| 14 | Colour swatches | card 1 `[141, 1690, 246, 1713]` | intended when the product has colour swatches, clickable as on the homepage card (masked) | Implemented as on the homepage card (masked); `report.md` after PC2: diff `0.0184` unchanged |
 | 15 | `ADD TO CART →` outlined button | card 1 `[139, 1738, 412, 1783]` | Unmatched by decision (user, 2026-12-03: the homepage card's details link stands in its place) | Unmatched by decision (user, 2026-12-03); `VIEW DETAILS →` sits on the button row |
 | 16 | Space under the cards to the frame bottom | `y 1811–1837` | intended || Matched (`report.md`): cards Δh `−0.7`, frame bottom on the design line |
 
